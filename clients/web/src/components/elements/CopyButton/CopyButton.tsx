@@ -32,11 +32,11 @@ export function CopyButton({ value, flush = false, label }: CopyButtonProps) {
   return (
     <MantineCopyButton value={value}>
       {({ copied, copy }) => (
-        <Tooltip label={copied ? "Copied" : "Copy"}>
+        <Tooltip label={copied ? "已复制" : "复制"}>
           <CopyActionIcon
             color={copied ? "green" : "var(--inspector-text-primary)"}
             onClick={copy}
-            aria-label={(copied ? "Copied" : "Copy") + qualifier}
+            aria-label={(copied ? "已复制" : "复制") + qualifier}
             {...(flush && { p: 0, h: "auto", w: "auto" })}
           >
             {copied ? "\u2713" : "\u2398"}

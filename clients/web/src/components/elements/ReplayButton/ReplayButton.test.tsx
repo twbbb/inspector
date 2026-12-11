@@ -6,14 +6,14 @@ import { ReplayButton } from "./ReplayButton";
 describe("ReplayButton", () => {
   it("renders a labelled replay button", () => {
     renderWithMantine(<ReplayButton onReplay={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Replay" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "重放" })).toBeInTheDocument();
   });
 
   it("invokes onReplay when clicked", async () => {
     const user = userEvent.setup();
     const onReplay = vi.fn();
     renderWithMantine(<ReplayButton onReplay={onReplay} />);
-    await user.click(screen.getByRole("button", { name: "Replay" }));
+    await user.click(screen.getByRole("button", { name: "重放" }));
     expect(onReplay).toHaveBeenCalledTimes(1);
   });
 });

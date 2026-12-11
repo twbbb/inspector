@@ -78,18 +78,18 @@ export function PromptMessagesDisplay({
       <HeaderRow>
         <HeaderLeft>
           {onClose && (
-            <CloseButton aria-label="Close messages" onClick={onClose} />
+            <CloseButton aria-label="关闭消息" onClick={onClose} />
           )}
-          <PanelHeading>Messages</PanelHeading>
+          <PanelHeading>消息</PanelHeading>
         </HeaderLeft>
         {onCopyAll && messages.length > 0 && (
-          <CopyAllButton onClick={onCopyAll}>Copy All</CopyAllButton>
+          <CopyAllButton onClick={onCopyAll}>全部复制</CopyAllButton>
         )}
       </HeaderRow>
       <MessagesScroll>
         <MessagesStack>
           {messages.length === 0 ? (
-            <Text c="dimmed">No messages to display</Text>
+            <Text c="dimmed">还没有消息</Text>
           ) : (
             messages.map((message, index) => (
               <MessageBubble key={index} index={index} message={message} />

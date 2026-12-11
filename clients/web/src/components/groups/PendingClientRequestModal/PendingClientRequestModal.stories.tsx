@@ -121,11 +121,11 @@ export const Sampling: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await body.findByText("Sampling Request");
+    await body.findByText("采样请求");
     await expect(
-      body.getByText("The server is requesting an LLM completion."),
+      body.getByText("服务端在要一段模型补全。"),
     ).toBeInTheDocument();
-    await userEvent.click(body.getByRole("button", { name: "Send Response" }));
+    await userEvent.click(body.getByRole("button", { name: "发送回复" }));
     await expect(args.onSamplingRespond).toHaveBeenCalled();
   },
 };
@@ -143,7 +143,7 @@ export const SamplingInputRequired: Story = {
   },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await body.findByText("Sampling Request");
+    await body.findByText("采样请求");
     await expect(body.getByText("input_required")).toBeInTheDocument();
     await expect(body.getByText(/sent back as a retry/i)).toBeInTheDocument();
   },
@@ -171,11 +171,11 @@ export const ElicitationForm: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await body.findByText("Elicitation Request");
+    await body.findByText("询问请求");
     await expect(
       body.getByText(/Please provide your database connection details/),
     ).toBeInTheDocument();
-    await userEvent.click(body.getByRole("button", { name: "Submit" }));
+    await userEvent.click(body.getByRole("button", { name: "提交" }));
     await expect(args.onElicitationRespond).toHaveBeenCalledWith({
       action: "accept",
       content: {},
@@ -206,7 +206,7 @@ export const ElicitationUrl: Story = {
   },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await body.findByText("Elicitation Request");
+    await body.findByText("询问请求");
     await expect(
       body.getByText("https://example.com/authorize?token=abc123"),
     ).toBeInTheDocument();

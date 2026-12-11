@@ -5,11 +5,11 @@ import { CategoryBadge } from "./CategoryBadge";
 describe("CategoryBadge", () => {
   it("renders the transport category", () => {
     renderWithMantine(<CategoryBadge category="transport" />);
-    expect(screen.getByText("transport")).toBeInTheDocument();
+    expect(screen.getByText("传输")).toBeInTheDocument();
   });
 
   it("renders the auth category", () => {
     renderWithMantine(<CategoryBadge category="auth" />);
-    expect(screen.getByText("auth")).toBeInTheDocument();
+    expect(screen.getByText("认证")).toBeInTheDocument();
   });
 });

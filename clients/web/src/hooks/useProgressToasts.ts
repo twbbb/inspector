@@ -60,7 +60,7 @@ export function useProgressToasts(
       if (liveToastIds.has(id)) {
         notifications.update({
           id,
-          title: "Tool progress",
+          title: "工具进度",
           message,
           color: "blue",
           autoClose: PROGRESS_TOAST_AUTOCLOSE_MS,
@@ -70,7 +70,7 @@ export function useProgressToasts(
       liveToastIds.add(id);
       notifications.show({
         id,
-        title: "Tool progress",
+        title: "工具进度",
         message,
         color: "blue",
         autoClose: PROGRESS_TOAST_AUTOCLOSE_MS,

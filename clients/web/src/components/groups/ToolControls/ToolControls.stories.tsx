@@ -57,7 +57,7 @@ export const WithSearch: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.type(
-      await canvas.findByPlaceholderText("Search tools..."),
+      await canvas.findByPlaceholderText("搜索工具…"),
       "git",
     );
   },

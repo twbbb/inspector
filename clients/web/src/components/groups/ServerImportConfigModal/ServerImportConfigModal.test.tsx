@@ -59,8 +59,8 @@ async function pickClientAndImport(
   user: ReturnType<typeof userEvent.setup>,
   label: string,
 ) {
-  await user.selectOptions(screen.getByLabelText("Client"), label);
-  await user.click(screen.getByRole("button", { name: "Import" }));
+  await user.selectOptions(screen.getByLabelText("客户端"), label);
+  await user.click(screen.getByRole("button", { name: "导入" }));
 }
 
 describe("ServerImportConfigModal", () => {
@@ -76,16 +76,16 @@ describe("ServerImportConfigModal", () => {
       />,
     );
     expect(
-      screen.queryByText("Import from client config"),
+      screen.queryByText("从客户端配置导入"),
     ).not.toBeInTheDocument();
   });
 
   it("renders a client dropdown, an Import button, and a file picker", () => {
     setup();
     // Import is disabled until a client is chosen.
-    expect(screen.getByRole("button", { name: "Import" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "导入" })).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: /From file/ }),
+      screen.getByRole("button", { name: /从文件/ }),
     ).toBeInTheDocument();
     // The dropdown exposes every strategy as an option.
     for (const label of ["Claude Desktop", "Cursor", "Cline", "VS Code"]) {
@@ -96,8 +96,8 @@ describe("ServerImportConfigModal", () => {
   it("enables Import once a client is selected", async () => {
     const user = userEvent.setup({ delay: null });
     setup();
-    await user.selectOptions(screen.getByLabelText("Client"), "Cursor");
-    expect(screen.getByRole("button", { name: "Import" })).toBeEnabled();
+    await user.selectOptions(screen.getByLabelText("客户端"), "Cursor");
+    expect(screen.getByRole("button", { name: "导入" })).toBeEnabled();
   });
 
   it("fetches a source and shows additions + conflicts in review", async () => {
@@ -105,11 +105,11 @@ describe("ServerImportConfigModal", () => {
     const h = setup();
     await pickClientAndImport(user, "Cursor");
     await waitFor(() =>
-      expect(screen.getByText("New servers (1)")).toBeInTheDocument(),
+      expect(screen.getByText("新服务器（1）")).toBeInTheDocument(),
     );
     expect(h.onFetchSource).toHaveBeenCalledWith("cursor");
     expect(screen.getByText("alpha")).toBeInTheDocument();
-    expect(screen.getByText("Already exists (1)")).toBeInTheDocument();
+    expect(screen.getByText("已经有了（1）")).toBeInTheDocument();
     expect(screen.getByText("existing")).toBeInTheDocument();
   });
 
@@ -117,11 +117,11 @@ describe("ServerImportConfigModal", () => {
     const user = userEvent.setup({ delay: null });
     const h = setup();
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("New servers (1)"));
+    await waitFor(() => screen.getByText("新服务器（1）"));
     // Default: 1 addition + 0 non-skipped conflicts.
-    await user.click(screen.getByRole("button", { name: /Import 1 server/ }));
+    await user.click(screen.getByRole("button", { name: /导入 1 个服务器/ }));
     await waitFor(() =>
-      expect(screen.getByText("Import complete")).toBeInTheDocument(),
+      expect(screen.getByText("导入完成")).toBeInTheDocument(),
     );
     expect(h.onAddServer).toHaveBeenCalledWith("alpha", {
       type: "stdio",
@@ -129,23 +129,23 @@ describe("ServerImportConfigModal", () => {
     });
     expect(h.onUpdateServer).not.toHaveBeenCalled();
     const addedRow = screen.getByText("alpha").parentElement as HTMLElement;
-    expect(within(addedRow).getByText("Imported")).toBeInTheDocument();
+    expect(within(addedRow).getByText("已导入")).toBeInTheDocument();
     const skippedRow = screen.getByText("existing")
       .parentElement as HTMLElement;
-    expect(within(skippedRow).getByText("Skipped")).toBeInTheDocument();
+    expect(within(skippedRow).getByText("已跳过")).toBeInTheDocument();
   });
 
   it("lets the user skip an individual new server", async () => {
     const user = userEvent.setup({ delay: null });
     setup();
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("New servers (1)"));
+    await waitFor(() => screen.getByText("新服务器（1）"));
     // Toggle the new server "alpha" to Skip (its row's segmented control).
     const alphaRow = screen.getByText("alpha").parentElement as HTMLElement;
-    await user.click(within(alphaRow).getByText("Skip"));
+    await user.click(within(alphaRow).getByText("跳过"));
     // alpha skipped + conflict "existing" skipped by default → nothing to import.
     expect(
-      screen.getByRole("button", { name: /Import 0 servers/ }),
+      screen.getByRole("button", { name: /导入 0 个服务器/ }),
     ).toBeDisabled();
   });
 
@@ -153,13 +153,13 @@ describe("ServerImportConfigModal", () => {
     const user = userEvent.setup({ delay: null });
     const h = setup();
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("New servers (1)"));
+    await waitFor(() => screen.getByText("新服务器（1）"));
     const alphaRow = screen.getByText("alpha").parentElement as HTMLElement;
-    await user.click(within(alphaRow).getByText("Skip"));
+    await user.click(within(alphaRow).getByText("跳过"));
     // Overwrite the conflict so there's still one server to import.
-    await user.click(screen.getByText("Overwrite"));
-    await user.click(screen.getByRole("button", { name: /Import 1 server/ }));
-    await waitFor(() => screen.getByText("Import complete"));
+    await user.click(screen.getByText("覆盖"));
+    await user.click(screen.getByRole("button", { name: /导入 1 个服务器/ }));
+    await waitFor(() => screen.getByText("导入完成"));
     expect(h.onAddServer).not.toHaveBeenCalled();
     expect(h.onUpdateServer).toHaveBeenCalledWith("existing", "existing", {
       type: "stdio",
@@ -167,17 +167,17 @@ describe("ServerImportConfigModal", () => {
     });
     const alphaSummaryRow = screen.getByText("alpha")
       .parentElement as HTMLElement;
-    expect(within(alphaSummaryRow).getByText("Skipped")).toBeInTheDocument();
+    expect(within(alphaSummaryRow).getByText("已跳过")).toBeInTheDocument();
   });
 
   it("overwrites a conflict when chosen", async () => {
     const user = userEvent.setup({ delay: null });
     const h = setup();
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("Already exists (1)"));
-    await user.click(screen.getByText("Overwrite"));
-    await user.click(screen.getByRole("button", { name: /Import 2 servers/ }));
-    await waitFor(() => screen.getByText("Import complete"));
+    await waitFor(() => screen.getByText("已经有了（1）"));
+    await user.click(screen.getByText("覆盖"));
+    await user.click(screen.getByRole("button", { name: /导入 2 个服务器/ }));
+    await waitFor(() => screen.getByText("导入完成"));
     expect(h.onUpdateServer).toHaveBeenCalledWith("existing", "existing", {
       type: "stdio",
       command: "e",
@@ -188,15 +188,15 @@ describe("ServerImportConfigModal", () => {
     const user = userEvent.setup({ delay: null });
     const h = setup();
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("Already exists (1)"));
-    await user.click(screen.getByText("Rename"));
-    const renameInput = screen.getByLabelText("New id for existing");
+    await waitFor(() => screen.getByText("已经有了（1）"));
+    await user.click(screen.getByText("改名"));
+    const renameInput = screen.getByLabelText("existing 的新 id");
     // Default rename value is existing-2.
     expect((renameInput as HTMLInputElement).value).toBe("existing-2");
     await user.clear(renameInput);
     await user.type(renameInput, "existing-copy");
-    await user.click(screen.getByRole("button", { name: /Import 2 servers/ }));
-    await waitFor(() => screen.getByText("Import complete"));
+    await user.click(screen.getByRole("button", { name: /导入 2 个服务器/ }));
+    await waitFor(() => screen.getByText("导入完成"));
     expect(h.onAddServer).toHaveBeenCalledWith("existing-copy", {
       type: "stdio",
       command: "e",
@@ -207,16 +207,16 @@ describe("ServerImportConfigModal", () => {
     const user = userEvent.setup({ delay: null });
     setup();
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("Already exists (1)"));
-    await user.click(screen.getByText("Rename"));
-    const renameInput = screen.getByLabelText("New id for existing");
+    await waitFor(() => screen.getByText("已经有了（1）"));
+    await user.click(screen.getByText("改名"));
+    const renameInput = screen.getByLabelText("existing 的新 id");
 
     // Collides with the incoming addition "alpha".
     await user.clear(renameInput);
     await user.type(renameInput, "alpha");
     expect(await screen.findByText(/already in use/)).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Import \d server/ }),
+      screen.getByRole("button", { name: /导入 \d 个服务器/ }),
     ).toBeDisabled();
 
     // Invalid characters.
@@ -226,7 +226,7 @@ describe("ServerImportConfigModal", () => {
       await screen.findByText(/letters, numbers, hyphens/),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Import \d server/ }),
+      screen.getByRole("button", { name: /导入 \d 个服务器/ }),
     ).toBeDisabled();
 
     // A unique, valid id clears the error and re-enables import.
@@ -234,7 +234,7 @@ describe("ServerImportConfigModal", () => {
     await user.type(renameInput, "existing-copy");
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: /Import 2 servers/ }),
+        screen.getByRole("button", { name: /导入 2 个服务器/ }),
       ).toBeEnabled(),
     );
   });
@@ -244,11 +244,11 @@ describe("ServerImportConfigModal", () => {
     const h = setup();
     h.onAddServer.mockRejectedValueOnce(new Error("boom"));
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("New servers (1)"));
-    await user.click(screen.getByRole("button", { name: /Import 1 server/ }));
-    await waitFor(() => screen.getByText("Import complete"));
+    await waitFor(() => screen.getByText("新服务器（1）"));
+    await user.click(screen.getByRole("button", { name: /导入 1 个服务器/ }));
+    await waitFor(() => screen.getByText("导入完成"));
     const failedRow = screen.getByText("alpha").parentElement as HTMLElement;
-    expect(within(failedRow).getByText("Failed")).toBeInTheDocument();
+    expect(within(failedRow).getByText("没成功")).toBeInTheDocument();
     expect(screen.getByText("boom")).toBeInTheDocument();
   });
 
@@ -356,21 +356,21 @@ describe("ServerImportConfigModal", () => {
     setup();
     // Selecting a client makes the dropdown's value non-empty (the truthy
     // branch of `vm.selectedType ?? ""`).
-    await user.selectOptions(screen.getByLabelText("Client"), "Cursor");
-    expect(screen.getByLabelText("Client")).toHaveValue("cursor");
+    await user.selectOptions(screen.getByLabelText("客户端"), "Cursor");
+    expect(screen.getByLabelText("客户端")).toHaveValue("cursor");
   });
 
   it("resets the dropdown to no selection when the placeholder is re-chosen", async () => {
     const user = userEvent.setup({ delay: null });
     setup();
-    const dropdown = screen.getByLabelText("Client");
+    const dropdown = screen.getByLabelText("客户端");
     await user.selectOptions(dropdown, "Cursor");
     expect(dropdown).toHaveValue("cursor");
     // Re-selecting the leading placeholder emits "" → `value || null` resolves
     // to null and the Import button disables again.
     await user.selectOptions(dropdown, "Select a client…");
     expect(dropdown).toHaveValue("");
-    expect(screen.getByRole("button", { name: "Import" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "导入" })).toBeDisabled();
   });
 
   it("renders a conflicts-only review without a new-servers section", async () => {
@@ -389,9 +389,9 @@ describe("ServerImportConfigModal", () => {
     );
     await pickClientAndImport(user, "Cursor");
     await waitFor(() =>
-      expect(screen.getByText("Already exists (1)")).toBeInTheDocument(),
+      expect(screen.getByText("已经有了（1）")).toBeInTheDocument(),
     );
-    expect(screen.queryByText(/New servers/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/新服务器/)).not.toBeInTheDocument();
   });
 
   it("renders an additions-only review without a conflicts section", async () => {
@@ -402,15 +402,15 @@ describe("ServerImportConfigModal", () => {
     setup(sourceWithConflict, []);
     await pickClientAndImport(user, "Cursor");
     await waitFor(() =>
-      expect(screen.getByText("New servers (2)")).toBeInTheDocument(),
+      expect(screen.getByText("新服务器（2）")).toBeInTheDocument(),
     );
-    expect(screen.queryByText(/Already exists/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/已经有了/)).not.toBeInTheDocument();
     // The default per-addition action renders as "import"; flipping one to Skip
     // exercises the explicit-action branch of `additionActions[a.id] ?? "import"`.
     const alphaRow = screen.getByText("alpha").parentElement as HTMLElement;
-    await user.click(within(alphaRow).getByText("Skip"));
+    await user.click(within(alphaRow).getByText("跳过"));
     expect(
-      screen.getByRole("button", { name: /Import 1 server/ }),
+      screen.getByRole("button", { name: /导入 1 个服务器/ }),
     ).toBeInTheDocument();
   });
 
@@ -418,11 +418,11 @@ describe("ServerImportConfigModal", () => {
     const user = userEvent.setup({ delay: null });
     setup();
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("New servers (1)"));
-    await user.click(screen.getByRole("button", { name: "Back" }));
+    await waitFor(() => screen.getByText("新服务器（1）"));
+    await user.click(screen.getByRole("button", { name: "返回" }));
     // Back to the source picker (dropdown + Import button).
-    expect(screen.getByLabelText("Client")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Import" })).toBeInTheDocument();
+    expect(screen.getByLabelText("客户端")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "导入" })).toBeInTheDocument();
   });
 
   it("closes from the summary via Done", async () => {
@@ -434,10 +434,10 @@ describe("ServerImportConfigModal", () => {
       config: { mcpServers: { only: { command: "x" } } },
     });
     await pickClientAndImport(user, "Cursor");
-    await waitFor(() => screen.getByText("New servers (1)"));
-    await user.click(screen.getByRole("button", { name: /Import 1 server/ }));
-    await waitFor(() => screen.getByText("Import complete"));
-    await user.click(screen.getByRole("button", { name: "Done" }));
+    await waitFor(() => screen.getByText("新服务器（1）"));
+    await user.click(screen.getByRole("button", { name: /导入 1 个服务器/ }));
+    await waitFor(() => screen.getByText("导入完成"));
+    await user.click(screen.getByRole("button", { name: "完成" }));
     expect(h.onClose).toHaveBeenCalled();
   });
 });

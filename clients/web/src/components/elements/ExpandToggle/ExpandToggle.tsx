@@ -34,7 +34,7 @@ export function ExpandToggle({
   ariaLabel,
 }: ExpandToggleProps) {
   const Icon = expanded ? RiCollapseVerticalLine : RiExpandVerticalLine;
-  const label = expanded ? "Collapse" : "Expand";
+  const label = expanded ? "收起" : "展开";
   return (
     <Tooltip label={label}>
       <ExpandActionIcon

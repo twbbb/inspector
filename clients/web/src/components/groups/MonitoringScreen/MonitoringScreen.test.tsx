@@ -40,14 +40,14 @@ describe("MonitoringScreen", () => {
 
   it("renders the controls tab row", () => {
     renderScreen();
-    expect(screen.getByRole("radio", { name: "Logs" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "日志" })).toBeInTheDocument();
   });
 
   it("forwards tab changes from the controls", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     renderScreen({ onChange });
-    await user.click(screen.getByRole("radio", { name: "Network" }));
+    await user.click(screen.getByRole("radio", { name: "网络" }));
     expect(onChange).toHaveBeenCalledWith("Network");
   });
 
@@ -55,7 +55,7 @@ describe("MonitoringScreen", () => {
     const user = userEvent.setup();
     const onSearchChange = vi.fn();
     renderScreen({ searchValue: "hi", onSearchChange });
-    const box = screen.getByRole("textbox", { name: "Search" });
+    const box = screen.getByRole("textbox", { name: "搜索" });
     expect(box).toHaveValue("hi");
     await user.type(box, "!");
     expect(onSearchChange).toHaveBeenCalledWith("hi!");

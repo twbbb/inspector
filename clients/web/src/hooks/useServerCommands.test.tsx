@@ -658,7 +658,7 @@ describe("onCallTool", () => {
     // A deliberate cancel never completed, so it is not a run.
     expect(h.panels().toolRunHistory).toEqual({});
     expect(notificationsMock.show).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Tool call cancelled" }),
+      expect.objectContaining({ title: "这次调用已取消" }),
     );
   });
 
@@ -681,7 +681,7 @@ describe("onCallTool", () => {
       error: expect.stringContaining("looped"),
     });
     expect(notificationsMock.show).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "URL elicitation loop" }),
+      expect.objectContaining({ title: "网址确认转圈了" }),
     );
   });
 
@@ -702,7 +702,7 @@ describe("onCallTool", () => {
       title: string;
       message: ReactElement<{ onViewDetails: () => void }>;
     };
-    expect(shown.title).toBe("URL elicitation required");
+    expect(shown.title).toBe("需要打开网址确认");
     // The toast's link is what opens the raw-error modal; the details name the
     // tool that failed rather than the message the panel already shows.
     act(() => shown.message.props.onViewDetails());
@@ -1250,7 +1250,7 @@ describe("subscriptions and completion", () => {
     await waitFor(() =>
       expect(notificationsMock.show).toHaveBeenCalledWith(
         expect.objectContaining({
-          title: "Failed to subscribe to resource",
+          title: "没能订阅这个资源",
           message: "Server does not support resource subscriptions",
         }),
       ),
@@ -1269,7 +1269,7 @@ describe("subscriptions and completion", () => {
     await waitFor(() =>
       expect(notificationsMock.show).toHaveBeenCalledWith(
         expect.objectContaining({
-          title: "Failed to unsubscribe from resource",
+          title: "没能取消订阅",
           message: "Client is not connected",
         }),
       ),
@@ -1486,7 +1486,7 @@ describe("cancellation and tasks", () => {
     });
     await act(async () => h.api().onCancelTask("t1"));
     expect(notificationsMock.show).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Failed to cancel task" }),
+      expect.objectContaining({ title: "没能取消任务" }),
     );
   });
 
@@ -1766,7 +1766,7 @@ describe("onTogglePaginatedLists", () => {
     await waitFor(() =>
       expect(notificationsMock.show).toHaveBeenCalledWith(
         expect.objectContaining({
-          title: "Pagination setting saved, but the server list did not reload",
+          title: "分页设置已保存，但服务器列表没刷新",
         }),
       ),
     );
@@ -1791,7 +1791,7 @@ describe("onTogglePaginatedLists", () => {
       expect.objectContaining({ paginatedLists: false }),
     );
     expect(notificationsMock.show).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Failed to save pagination setting" }),
+      expect.objectContaining({ title: "没能保存分页设置" }),
     );
   });
 

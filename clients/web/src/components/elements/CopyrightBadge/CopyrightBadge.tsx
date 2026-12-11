@@ -2,7 +2,7 @@ import { Text } from "@mantine/core";
 
 /** The project's copyright notice. */
 export const COPYRIGHT_NOTICE =
-  "Copyright © Model Context Protocol a Series of LF Projects, LLC.";
+  "版权所有 © Model Context Protocol，LF Projects, LLC 系列项目。";
 
 // The `copyrightBadge` variant (src/theme/Text.ts) styles it as a small grey
 // single-line label; the footer row positions it at the right (#1682).

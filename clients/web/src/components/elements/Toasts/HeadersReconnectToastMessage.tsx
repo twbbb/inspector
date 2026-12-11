@@ -13,9 +13,8 @@ export const HeadersReconnectToastMessage = ({
 }) => (
   <Stack gap={4}>
     <Text size="sm">
-      Your header changes are saved, but this connection is still sending the
-      headers it connected with. Reconnect to send the new ones.
+      请求头的修改已保存，但这条连接还在用连上时的请求头。重新连接后才会发送新的。
     </Text>
-    <ToastLinkButton onClick={onReconnect}>Reconnect now</ToastLinkButton>
+    <ToastLinkButton onClick={onReconnect}>现在重连</ToastLinkButton>
   </Stack>
 );

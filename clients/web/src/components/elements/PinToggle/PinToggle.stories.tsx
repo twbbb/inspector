@@ -16,7 +16,7 @@ export const Unpinned: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("button", { name: "Pin" }),
+      canvas.getByRole("button", { name: "固定" }),
     ).toBeInTheDocument();
   },
 };
@@ -26,7 +26,7 @@ export const Pinned: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("button", { name: "Unpin" }),
+      canvas.getByRole("button", { name: "取消固定" }),
     ).toBeInTheDocument();
   },
 };

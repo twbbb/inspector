@@ -61,7 +61,7 @@ describe("ServerCard", () => {
   it("renders STDIO transport details", () => {
     renderWithMantine(<ServerCard {...baseProps} />);
     expect(screen.getByText("STDIO")).toBeInTheDocument();
-    expect(screen.getByText("Standard I/O")).toBeInTheDocument();
+    expect(screen.getByText("本地进程（stdio）")).toBeInTheDocument();
     expect(
       screen.getByText("npx -y @modelcontextprotocol/server-everything"),
     ).toBeInTheDocument();
@@ -72,14 +72,14 @@ describe("ServerCard", () => {
       <ServerCard {...baseProps} config={httpConfig} info={undefined} />,
     );
     expect(screen.getByText("HTTP")).toBeInTheDocument();
-    expect(screen.getByText("Streamable HTTP")).toBeInTheDocument();
+    expect(screen.getByText("可流式 HTTP")).toBeInTheDocument();
     expect(screen.getByText("https://api.example.com/mcp")).toBeInTheDocument();
   });
 
   it("renders SSE transport details", () => {
     renderWithMantine(<ServerCard {...baseProps} config={sseConfig} />);
     expect(
-      screen.getByText("SSE (Server Sent Events) [deprecated]"),
+      screen.getByText("SSE（旧版推送）"),
     ).toBeInTheDocument();
     expect(screen.getByText("https://api.example.com/sse")).toBeInTheDocument();
   });
@@ -88,9 +88,9 @@ describe("ServerCard", () => {
     renderWithMantine(
       <ServerCard {...baseProps} connection={disconnected} compact />,
     );
-    expect(screen.queryByText("Standard I/O")).not.toBeInTheDocument();
+    expect(screen.queryByText("本地进程（stdio）")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Clone" }),
+      screen.queryByRole("button", { name: "复制" }),
     ).not.toBeInTheDocument();
   });
 
@@ -111,11 +111,11 @@ describe("ServerCard", () => {
         onSettings={onSettings}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Clone" }));
-    await user.click(screen.getByRole("button", { name: "Edit" }));
-    await user.click(screen.getByRole("button", { name: "Remove" }));
-    await user.click(screen.getByRole("button", { name: "Connection Info" }));
-    await user.click(screen.getByRole("button", { name: "Settings" }));
+    await user.click(screen.getByRole("button", { name: "复制" }));
+    await user.click(screen.getByRole("button", { name: "编辑" }));
+    await user.click(screen.getByRole("button", { name: "删除" }));
+    await user.click(screen.getByRole("button", { name: "连接信息" }));
+    await user.click(screen.getByRole("button", { name: "设置" }));
     expect(onClone).toHaveBeenCalledWith("srv-1");
     expect(onEdit).toHaveBeenCalledWith("srv-1");
     expect(onRemove).toHaveBeenCalledWith("srv-1");
@@ -184,10 +184,10 @@ describe("ServerCard", () => {
   it("renders Server Info button when connected", () => {
     renderWithMantine(<ServerCard {...baseProps} connection={connected} />);
     expect(
-      screen.getByRole("button", { name: "Connection Info" }),
+      screen.getByRole("button", { name: "连接信息" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Settings" }),
+      screen.getByRole("button", { name: "设置" }),
     ).toBeInTheDocument();
   });
 
@@ -200,10 +200,10 @@ describe("ServerCard", () => {
     (_label, state) => {
       renderWithMantine(<ServerCard {...baseProps} connection={state} />);
       expect(
-        screen.queryByRole("button", { name: "Connection Info" }),
+        screen.queryByRole("button", { name: "连接信息" }),
       ).not.toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Settings" }),
+        screen.getByRole("button", { name: "设置" }),
       ).toBeInTheDocument();
     },
   );
@@ -252,7 +252,7 @@ describe("ServerCard", () => {
     it("shows no Clear OAuth button without a handler", () => {
       renderWithMantine(<ServerCard {...baseProps} config={httpConfig} />);
       expect(
-        screen.queryByRole("button", { name: "Clear OAuth" }),
+        screen.queryByRole("button", { name: "清除登录状态" }),
       ).not.toBeInTheDocument();
     });
 
@@ -267,7 +267,7 @@ describe("ServerCard", () => {
           onClearOAuth={onClearOAuth}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Clear OAuth" }));
+      await user.click(screen.getByRole("button", { name: "清除登录状态" }));
       expect(onClearOAuth).toHaveBeenCalledWith("srv-1");
     });
 
@@ -280,7 +280,7 @@ describe("ServerCard", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "Clear OAuth" }),
+        screen.getByRole("button", { name: "清除登录状态" }),
       ).toBeInTheDocument();
     });
 
@@ -294,7 +294,7 @@ describe("ServerCard", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "Clear OAuth" }),
+        screen.getByRole("button", { name: "清除登录状态" }),
       ).toBeInTheDocument();
     });
   });
@@ -366,7 +366,7 @@ describe("ServerCard", () => {
           onSettings={onSettings}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Settings" }));
+      await user.click(screen.getByRole("button", { name: "设置" }));
       expect(onSettings).toHaveBeenCalledWith("srv-1");
       expect(onSelect).toHaveBeenCalledWith("srv-1");
     });
@@ -376,28 +376,28 @@ describe("ServerCard", () => {
     it("hides Clone/Edit/Remove/Settings but keeps connect + Connection Info", () => {
       renderWithMantine(<ServerCard {...baseProps} writable={false} />);
       expect(
-        screen.queryByRole("button", { name: "Clone" }),
+        screen.queryByRole("button", { name: "复制" }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: "Edit" }),
+        screen.queryByRole("button", { name: "编辑" }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: "Remove" }),
+        screen.queryByRole("button", { name: "删除" }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: "Settings" }),
+        screen.queryByRole("button", { name: "设置" }),
       ).not.toBeInTheDocument();
       // connection === connected, so Connection Info stays available.
       expect(
-        screen.getByRole("button", { name: "Connection Info" }),
+        screen.getByRole("button", { name: "连接信息" }),
       ).toBeInTheDocument();
     });
 
     it("shows mutation actions when writable (default)", () => {
       renderWithMantine(<ServerCard {...baseProps} />);
-      expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "编辑" })).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Settings" }),
+        screen.getByRole("button", { name: "设置" }),
       ).toBeInTheDocument();
     });
   });

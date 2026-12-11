@@ -9,6 +9,6 @@ import { CloseButton } from "@mantine/core";
  * reset the field's value to "". Both presets can still be overridden per-site.
  */
 export const ClearButton = CloseButton.withProps({
-  "aria-label": "Clear",
+  "aria-label": "清空",
   tabIndex: -1,
 });

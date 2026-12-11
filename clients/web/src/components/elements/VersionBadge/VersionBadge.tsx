@@ -18,7 +18,7 @@ const VersionText = Text.withProps({ variant: "versionBadge" });
 export function VersionBadge({ version }: VersionBadgeProps) {
   if (!version) return null;
   return (
-    <VersionText aria-label={`Inspector version ${version}`}>
+    <VersionText aria-label={`Inspector 版本 ${version}`}>
       v{version}
     </VersionText>
   );

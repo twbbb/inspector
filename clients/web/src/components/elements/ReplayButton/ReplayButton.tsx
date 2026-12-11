@@ -10,7 +10,7 @@ const ReplayActionIcon = ActionIcon.withProps({
   variant: "subtle",
   color: "gray",
   size: "md",
-  "aria-label": "Replay",
+  "aria-label": "重放",
 });
 
 /**
@@ -20,7 +20,7 @@ const ReplayActionIcon = ActionIcon.withProps({
  */
 export function ReplayButton({ onReplay }: ReplayButtonProps) {
   return (
-    <Tooltip label="Replay">
+    <Tooltip label="重放">
       <ReplayActionIcon onClick={onReplay}>
         <MdReplay size={18} />
       </ReplayActionIcon>

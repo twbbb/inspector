@@ -67,7 +67,7 @@ const baseProps = {
 describe("ResourcePreviewPanel", () => {
   it("renders the resource title and URI", () => {
     renderWithMantine(<ResourcePreviewPanel {...baseProps} />);
-    expect(screen.getByText("Resource")).toBeInTheDocument();
+    expect(screen.getByText("资源")).toBeInTheDocument();
     expect(screen.getByText("file:///config.json")).toBeInTheDocument();
   });
 
@@ -93,7 +93,7 @@ describe("ResourcePreviewPanel", () => {
         lastUpdated={new Date("2026-03-17T10:30:00Z")}
       />,
     );
-    expect(screen.getByText(/^Last updated:/)).toBeInTheDocument();
+    expect(screen.getByText(/^上次更新：/)).toBeInTheDocument();
   });
 
   it("renders Subscribe button when not subscribed and triggers onSubscribe", async () => {
@@ -128,7 +128,7 @@ describe("ResourcePreviewPanel", () => {
       screen.queryByRole("button", { name: "Subscribe" }),
     ).not.toBeInTheDocument();
     // Refresh stays available regardless of subscription support.
-    expect(screen.getByRole("button", { name: "Refresh" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "刷新" })).toBeInTheDocument();
   });
 
   it("hides the Unsubscribe button when subscriptionsSupported is false even if subscribed", () => {
@@ -150,7 +150,7 @@ describe("ResourcePreviewPanel", () => {
     renderWithMantine(
       <ResourcePreviewPanel {...baseProps} onRefresh={onRefresh} />,
     );
-    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    await user.click(screen.getByRole("button", { name: "刷新" }));
     expect(onRefresh).toHaveBeenCalledTimes(1);
   });
 
@@ -278,14 +278,14 @@ describe("ResourcePreviewPanel", () => {
     renderWithMantine(
       <ResourcePreviewPanel {...baseProps} onClose={onClose} />,
     );
-    await user.click(screen.getByRole("button", { name: "Close preview" }));
+    await user.click(screen.getByRole("button", { name: "关闭预览" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it("does not render a close button when onClose is omitted", () => {
     renderWithMantine(<ResourcePreviewPanel {...baseProps} />);
     expect(
-      screen.queryByRole("button", { name: "Close preview" }),
+      screen.queryByRole("button", { name: "关闭预览" }),
     ).not.toBeInTheDocument();
   });
 
@@ -329,7 +329,7 @@ describe("ResourcePreviewPanel", () => {
         screen.getByRole("heading", { level: 1, name: "Hello" }),
       ).toBeInTheDocument();
 
-      await user.click(screen.getByRole("button", { name: "View Source" }));
+      await user.click(screen.getByRole("button", { name: "看源码" }));
 
       // Source mode: raw markdown text shown, heading gone, label flipped.
       expect(screen.getByText("# Hello")).toBeInTheDocument();
@@ -337,14 +337,14 @@ describe("ResourcePreviewPanel", () => {
         screen.queryByRole("heading", { level: 1 }),
       ).not.toBeInTheDocument();
 
-      await user.click(screen.getByRole("button", { name: "View Rendered" }));
+      await user.click(screen.getByRole("button", { name: "看渲染" }));
 
       // Back to rendered.
       expect(
         screen.getByRole("heading", { level: 1, name: "Hello" }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "View Source" }),
+        screen.getByRole("button", { name: "看源码" }),
       ).toBeInTheDocument();
     });
 
@@ -352,11 +352,11 @@ describe("ResourcePreviewPanel", () => {
       const user = userEvent.setup();
       renderWithMantine(<ResourcePreviewPanel {...markdownProps} />);
       expect(
-        screen.getByRole("button", { name: "View Source" }),
+        screen.getByRole("button", { name: "看源码" }),
       ).toHaveAttribute("aria-pressed", "false");
-      await user.click(screen.getByRole("button", { name: "View Source" }));
+      await user.click(screen.getByRole("button", { name: "看源码" }));
       expect(
-        screen.getByRole("button", { name: "View Rendered" }),
+        screen.getByRole("button", { name: "看渲染" }),
       ).toHaveAttribute("aria-pressed", "true");
     });
 
@@ -373,7 +373,7 @@ describe("ResourcePreviewPanel", () => {
         />,
       );
       // Toggle gated on the first (markdown) item.
-      await user.click(screen.getByRole("button", { name: "View Source" }));
+      await user.click(screen.getByRole("button", { name: "看源码" }));
       // Markdown switches to raw text...
       expect(screen.getByText("# Hi")).toBeInTheDocument();
       // ...but the image is not forced through the text decoder — it still
@@ -393,7 +393,7 @@ describe("ResourcePreviewPanel", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "View Source" }),
+        screen.getByRole("button", { name: "看源码" }),
       ).toBeInTheDocument();
     });
 
@@ -408,7 +408,7 @@ describe("ResourcePreviewPanel", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "View Source" }),
+        screen.getByRole("button", { name: "看源码" }),
       ).toBeInTheDocument();
       vi.restoreAllMocks();
     });
@@ -419,7 +419,7 @@ describe("ResourcePreviewPanel", () => {
       );
       // JSON
       expect(
-        screen.queryByRole("button", { name: "View Source" }),
+        screen.queryByRole("button", { name: "看源码" }),
       ).not.toBeInTheDocument();
       // Plain text
       rerender(
@@ -432,7 +432,7 @@ describe("ResourcePreviewPanel", () => {
         />,
       );
       expect(
-        screen.queryByRole("button", { name: "View Source" }),
+        screen.queryByRole("button", { name: "看源码" }),
       ).not.toBeInTheDocument();
     });
 
@@ -441,9 +441,9 @@ describe("ResourcePreviewPanel", () => {
       const { rerender } = renderWithMantine(
         <ResourcePreviewPanel {...markdownProps} />,
       );
-      await user.click(screen.getByRole("button", { name: "View Source" }));
+      await user.click(screen.getByRole("button", { name: "看源码" }));
       expect(
-        screen.getByRole("button", { name: "View Rendered" }),
+        screen.getByRole("button", { name: "看渲染" }),
       ).toBeInTheDocument();
 
       // Switch to a different markdown resource — the toggle should reset.
@@ -461,7 +461,7 @@ describe("ResourcePreviewPanel", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "View Source" }),
+        screen.getByRole("button", { name: "看源码" }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("heading", { level: 1, name: "Two" }),

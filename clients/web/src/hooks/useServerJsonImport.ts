@@ -349,7 +349,7 @@ export function useServerJsonImport({
   const validation: ValidationResult[] = useMemo(() => {
     if (parseState.ok === null) {
       return [
-        { type: "info", message: "Paste server.json content to validate." },
+        { type: "info", message: "把 server.json 的内容贴进来，先检查对不对。" },
       ];
     }
     if (parseState.ok === false) {
@@ -369,7 +369,7 @@ export function useServerJsonImport({
       results.push({
         type: "error",
         message:
-          "Server id must use only letters, numbers, hyphens, underscores.",
+          "服务器 id 只能用字母、数字、短横线和下划线。",
       });
     } else if (selection?.idIsDuplicate) {
       results.push({
@@ -433,12 +433,12 @@ export function useServerJsonImport({
     // user never saw. Add is disabled then too; this covers a click that
     // lands before the button re-renders.
     if (!previewIsCurrent) {
-      setSubmitError("Wait for validation to finish before adding the server.");
+      setSubmitError("等检查完再添加服务器。");
       return false;
     }
     const live = parseDraft(draft.rawText);
     if (live.ok !== true) {
-      setSubmitError("Fix the validation errors before adding the server.");
+      setSubmitError("先改掉检查出来的问题，再添加服务器。");
       return false;
     }
     const sel = selectServerJsonOption(live.parsed, {
@@ -447,7 +447,7 @@ export function useServerJsonImport({
       existingIds,
     });
     if (!sel.idIsValid || sel.idIsDuplicate) {
-      setSubmitError("Fix the validation errors before adding the server.");
+      setSubmitError("先改掉检查出来的问题，再添加服务器。");
       return false;
     }
     const config = buildServerConfigForSelection(
@@ -460,7 +460,7 @@ export function useServerJsonImport({
     const liveSignature = runtimeControlSignature(config);
     if (liveSignature !== "" && liveSignature !== acknowledgedSignature) {
       setSubmitError(
-        "Confirm the runtime-control environment variables before adding the server.",
+        "先确认运行时要带的环境变量，再添加服务器。",
       );
       return false;
     }

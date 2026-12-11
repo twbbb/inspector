@@ -113,7 +113,7 @@ function optionalPositive(
   const n = typeof value === "number" ? value : Number(value);
   if (!Number.isFinite(n) || n <= 0 || (whole && !Number.isInteger(n))) {
     throw new Error(
-      `${label} must be a positive ${whole ? "whole number" : "number"}.`,
+      `${label}要填大于 0 的${whole ? "整数" : "数"}。`,
     );
   }
   return n;
@@ -127,11 +127,11 @@ function parseSteps(text: string, stepBy: LoadStepBy): number[] {
   });
   if (levels.some((n) => !Number.isFinite(n) || n <= 0)) {
     throw new Error(
-      "Steps must be a comma-separated list of positive numbers, e.g. 5,10,20.",
+      "档位用逗号分开，填大于 0 的数，例如 5,10,20。",
     );
   }
   if (stepBy === "concurrency" && levels.some((n) => !Number.isInteger(n))) {
-    throw new Error("Steps must be whole numbers when stepping concurrency.");
+    throw new Error("按并发分档时，档位必须是整数。");
   }
   return levels;
 }
@@ -139,20 +139,20 @@ function parseSteps(text: string, stepBy: LoadStepBy): number[] {
 /** Parse the pasted scenario, prefixing the engine's message for the form. */
 function parseScenario(text: string): LoadScenario {
   if (text.trim() === "") {
-    throw new Error("Paste a scenario: an array of steps.");
+    throw new Error("先贴一个场景：步骤组成的数组。");
   }
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch (err) {
-    throw new Error(`Scenario is not valid JSON: ${(err as Error).message}`, {
+    throw new Error(`场景不是合法的 JSON：${(err as Error).message}`, {
       cause: err,
     });
   }
   try {
     return validateLoadScenario(parsed);
   } catch (err) {
-    throw new Error(`Scenario: ${(err as Error).message}`, { cause: err });
+    throw new Error(`场景：${(err as Error).message}`, { cause: err });
   }
 }
 
@@ -171,16 +171,16 @@ export function buildLoadTestRequest(
         : undefined;
     if (scenario === undefined) {
       if (tool === undefined) {
-        throw new Error("Select a tool to load, or paste a scenario.");
+        throw new Error("先选一个工具再压测，或者贴一个场景。");
       }
       if (!tool.argsReady) {
         throw new Error(
-          "Fill in the tool's required arguments, and fix any field the form cannot send, before a tool run.",
+          "先把工具必填的参数填好，表单发不出去的字段也改掉，再开始压测。",
         );
       }
       // The same placeholder check both CLIs make before a run: the engine's
       // template compiler assumes it has passed (a reversed `{{rand:9-1}}`).
-      checkLoadTemplate(tool.args, "Tool arguments");
+      checkLoadTemplate(tool.args, "工具参数");
     }
     const stepped = isSteppedLoad(values);
     // Only the knobs the run uses are read: a value in a field the stages
@@ -188,11 +188,11 @@ export function buildLoadTestRequest(
     const concurrency =
       stepped && values.stepBy === "concurrency"
         ? undefined
-        : optionalPositive(values.concurrency, "Concurrency", true);
+        : optionalPositive(values.concurrency, "同时请求数", true);
     const rate =
       stepped && values.stepBy === "rate"
         ? undefined
-        : optionalPositive(values.rate, "Rate");
+        : optionalPositive(values.rate, "速度");
     let options: LoadOptions;
     if (stepped) {
       const stages = resolveLoadStages({
@@ -200,7 +200,7 @@ export function buildLoadTestRequest(
         stepBy: values.stepBy,
         stepDurationSec: optionalPositive(
           values.stepDurationSec,
-          "Step duration",
+          "每档时长",
         ),
       });
       // The stages set the stepped level; the other knob is the form's own —
@@ -215,10 +215,10 @@ export function buildLoadTestRequest(
     } else {
       options = resolveLoadOptions({
         concurrency,
-        durationSec: optionalPositive(values.durationSec, "Duration"),
-        requests: optionalPositive(values.requests, "Requests", true),
+        durationSec: optionalPositive(values.durationSec, "时长"),
+        requests: optionalPositive(values.requests, "请求数", true),
         rate,
-        warmupSec: optionalPositive(values.warmupSec, "Warm-up"),
+        warmupSec: optionalPositive(values.warmupSec, "预热"),
         scenario,
         progressSec: LOAD_TEST_PROGRESS_MS / 1000,
       });
@@ -249,12 +249,12 @@ export interface LoadFigure {
 
 /** Milliseconds to one decimal place, with the unit. */
 export function formatLoadMs(ms: number): string {
-  return `${ms.toFixed(1)} ms`;
+  return `${ms.toFixed(1)} 毫秒`;
 }
 
 /** A per-second figure to one decimal place. */
 export function formatLoadRate(perSec: number): string {
-  return `${perSec.toFixed(1)}/s`;
+  return `${perSec.toFixed(1)}/秒`;
 }
 
 /** An error rate (0..1) as a percentage. */
@@ -265,34 +265,34 @@ export function formatLoadPercent(rate: number): string {
 /** The headline figures of a run, in display order. */
 export function loadOverviewFigures(summary: LoadSummary): LoadFigure[] {
   const figures: LoadFigure[] = [
-    { label: "Requests", value: String(summary.requests) },
-    { label: "OK", value: String(summary.ok) },
-    { label: "Tool errors", value: String(summary.toolErrors) },
-    { label: "Errors", value: String(summary.errors) },
-    { label: "Error rate", value: formatLoadPercent(summary.errorRate) },
-    { label: "Throughput", value: formatLoadRate(summary.throughput) },
-    { label: "OK throughput", value: formatLoadRate(summary.okThroughput) },
+    { label: "请求数", value: String(summary.requests) },
+    { label: "成功", value: String(summary.ok) },
+    { label: "工具报错", value: String(summary.toolErrors) },
+    { label: "出错", value: String(summary.errors) },
+    { label: "出错比例", value: formatLoadPercent(summary.errorRate) },
+    { label: "每秒处理", value: formatLoadRate(summary.throughput) },
+    { label: "每秒成功", value: formatLoadRate(summary.okThroughput) },
     {
-      label: "Elapsed",
-      value: `${(summary.elapsedMs / 1000).toFixed(1)} s`,
+      label: "已用时",
+      value: `${(summary.elapsedMs / 1000).toFixed(1)} 秒`,
     },
-    { label: "Concurrency", value: String(summary.concurrency) },
+    { label: "同时请求数", value: String(summary.concurrency) },
   ];
   if (summary.rate !== undefined) {
     figures.push({
-      label: "Target rate",
+      label: "目标速度",
       value: formatLoadRate(summary.rate),
     });
   }
   if (summary.achievedRate !== undefined) {
     figures.push({
-      label: "Achieved rate",
+      label: "实际速度",
       value: formatLoadRate(summary.achievedRate),
     });
   }
   if (summary.droppedSlots !== undefined) {
     figures.push({
-      label: "Dropped slots",
+      label: "丢掉的次数",
       value: String(summary.droppedSlots),
     });
   }
@@ -301,14 +301,14 @@ export function loadOverviewFigures(summary: LoadSummary): LoadFigure[] {
 
 /** The latency columns every latency table shows, in order. */
 export const LOAD_LATENCY_COLUMNS = [
-  ["min", "Min"],
-  ["mean", "Mean"],
+  ["min", "最小"],
+  ["mean", "平均"],
   ["p50", "p50"],
   ["p90", "p90"],
   ["p95", "p95"],
   ["p99", "p99"],
   ["p999", "p99.9"],
-  ["max", "Max"],
+  ["max", "最大"],
 ] as const satisfies readonly (readonly [keyof LoadLatency, string])[];
 
 /** One latency distribution's cells, or dashes when there is none. */
@@ -361,7 +361,7 @@ export function loadStageRows(summary: LoadSummary): LoadBreakdownRow[] {
   return (summary.stages ?? []).map((stage) =>
     breakdownRow(
       `stage-${stage.stage}`,
-      `Stage ${stage.stage} (${stage.stepBy} ${stage.level})`,
+      `阶段 ${stage.stage}（${stage.stepBy === "concurrency" ? "同时请求数" : "速度"} ${stage.level}）`,
       stage,
     ),
   );
@@ -370,7 +370,7 @@ export function loadStageRows(summary: LoadSummary): LoadBreakdownRow[] {
 /** Thrown and tool-error messages by frequency, tagged with their kind. */
 export interface LoadErrorTally {
   key: string;
-  kind: "Error" | "Tool error";
+  kind: "出错" | "工具报错";
   message: string;
   count: number;
 }
@@ -380,14 +380,14 @@ export function loadErrorTallies(summary: LoadSummary): LoadErrorTally[] {
     ...summary.errorMessages.map(
       (e, i): LoadErrorTally => ({
         key: `error-${i}`,
-        kind: "Error",
+        kind: "出错",
         ...e,
       }),
     ),
     ...summary.toolErrorMessages.map(
       (e, i): LoadErrorTally => ({
         key: `tool-error-${i}`,
-        kind: "Tool error",
+        kind: "工具报错",
         ...e,
       }),
     ),

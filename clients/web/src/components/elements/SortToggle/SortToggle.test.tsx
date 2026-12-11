@@ -6,18 +6,18 @@ import { SortToggle } from "./SortToggle";
 describe("SortToggle", () => {
   it("renders the current value as the selected option", () => {
     renderWithMantine(<SortToggle value="newest-first" onChange={() => {}} />);
-    expect(screen.getByDisplayValue("Newest First")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("最新在前")).toBeInTheDocument();
   });
 
   it("renders 'Oldest First' when value is oldest-first", () => {
     renderWithMantine(<SortToggle value="oldest-first" onChange={() => {}} />);
-    expect(screen.getByDisplayValue("Oldest First")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("最早在前")).toBeInTheDocument();
   });
 
   it("uses the default aria-label", () => {
     renderWithMantine(<SortToggle value="newest-first" onChange={() => {}} />);
     expect(
-      screen.getByRole("textbox", { name: "Sort direction" }),
+      screen.getByRole("textbox", { name: "排序方向" }),
     ).toBeInTheDocument();
   });
 
@@ -38,8 +38,8 @@ describe("SortToggle", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     renderWithMantine(<SortToggle value="newest-first" onChange={onChange} />);
-    await user.click(screen.getByRole("textbox", { name: "Sort direction" }));
-    await user.click(await screen.findByText("Oldest First"));
+    await user.click(screen.getByRole("textbox", { name: "排序方向" }));
+    await user.click(await screen.findByText("最早在前"));
     expect(onChange).toHaveBeenCalledWith("oldest-first");
   });
 
@@ -48,8 +48,8 @@ describe("SortToggle", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     renderWithMantine(<SortToggle value="oldest-first" onChange={onChange} />);
-    await user.click(screen.getByRole("textbox", { name: "Sort direction" }));
-    await user.click(await screen.findByText("Newest First"));
+    await user.click(screen.getByRole("textbox", { name: "排序方向" }));
+    await user.click(await screen.findByText("最新在前"));
     expect(onChange).toHaveBeenCalledWith("newest-first");
   });
 
@@ -59,8 +59,8 @@ describe("SortToggle", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     renderWithMantine(<SortToggle value="newest-first" onChange={onChange} />);
-    await user.click(screen.getByRole("textbox", { name: "Sort direction" }));
-    await user.click(await screen.findByText("Newest First"));
+    await user.click(screen.getByRole("textbox", { name: "排序方向" }));
+    await user.click(await screen.findByText("最新在前"));
     expect(onChange).not.toHaveBeenCalled();
   });
 });

@@ -285,7 +285,7 @@ export const RawJsonToggle: Story = {
   },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByLabelText("Edit as JSON"));
+    await userEvent.click(canvas.getByLabelText("用 JSON 编辑"));
 
     // The widgets are gone, replaced by one editor holding the same values.
     await expect(canvas.queryByLabelText(/^Name$/)).toBeNull();
@@ -300,7 +300,7 @@ export const RawJsonToggle: Story = {
     // And back: the switch is the only way out, and it leaves the widgets on
     // screen. (This story's `onChange` is a spy, so the values it renders are
     // the ones it was given.)
-    await userEvent.click(canvas.getByLabelText("Edit as JSON"));
+    await userEvent.click(canvas.getByLabelText("用 JSON 编辑"));
     await expect(canvas.getByLabelText(/^Name$/)).toBeVisible();
   },
 };
@@ -342,10 +342,10 @@ export const ArrayOfObjects: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Item 2")).toBeVisible();
+    await expect(canvas.getByText("第 2 项")).toBeVisible();
     await expect(canvas.getAllByText("Product SKU")).toHaveLength(2);
     await expect(
-      canvas.getByRole("button", { name: "Add item to Items" }),
+      canvas.getByRole("button", { name: "给Items添加一项" }),
     ).toBeEnabled();
   },
 };

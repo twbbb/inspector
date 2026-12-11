@@ -61,7 +61,7 @@ const FieldScroll = ScrollArea.Autosize.withProps({
 
 const WarningAlert = Alert.withProps({
   variant: "warning",
-  title: "Warning",
+  title: "警告",
 });
 
 const DeclineButton = Button.withProps({
@@ -74,7 +74,7 @@ function formatQuoted(text: string): string {
 }
 
 function formatWarning(serverName: string): string {
-  return `Only provide information you trust this server with. The server \u201C${serverName}\u201D is requesting this data.`;
+  return `只填你愿意交给这个服务端的信息。服务端「${serverName}」在要这些数据。`;
 }
 
 export function ElicitationFormPanel({
@@ -113,13 +113,13 @@ export function ElicitationFormPanel({
       <WarningAlert>{formatWarning(serverName)}</WarningAlert>
       <Group justify="flex-end">
         <Button variant="light" onClick={onCancel} disabled={busy}>
-          Cancel
+          取消
         </Button>
         <DeclineButton onClick={onDecline} disabled={busy}>
-          Decline
+          拒绝
         </DeclineButton>
         <Button onClick={onSubmit} disabled={submitDisabled}>
-          Submit
+          提交
         </Button>
       </Group>
     </Stack>

@@ -15,11 +15,11 @@ const statusColor: Record<TaskStatus, string> = {
 };
 
 const statusLabel: Record<TaskStatus, string> = {
-  working: "working",
-  input_required: "input required",
-  completed: "completed",
-  failed: "failed",
-  cancelled: "cancelled",
+  working: "处理中",
+  input_required: "需要输入",
+  completed: "已完成",
+  failed: "失败",
+  cancelled: "已取消",
 };
 
 const FilledBadge = Badge.withProps({

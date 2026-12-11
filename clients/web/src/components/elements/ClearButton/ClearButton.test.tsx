@@ -6,12 +6,12 @@ import { ClearButton } from "./ClearButton";
 describe("ClearButton", () => {
   it('renders with the "Clear" accessible name', () => {
     renderWithMantine(<ClearButton />);
-    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "清空" })).toBeInTheDocument();
   });
 
   it("is removed from the keyboard tab order", () => {
     renderWithMantine(<ClearButton />);
-    expect(screen.getByRole("button", { name: "Clear" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "清空" })).toHaveAttribute(
       "tabindex",
       "-1",
     );
@@ -21,7 +21,7 @@ describe("ClearButton", () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
     renderWithMantine(<ClearButton onClick={onClick} />);
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 

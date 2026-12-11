@@ -182,9 +182,9 @@ function statusColor(entry: FetchRequestEntry): string {
 }
 
 function statusLabel(entry: FetchRequestEntry): string {
-  if (isCancellationAbort(entry)) return "Cancelled";
-  if (entry.error) return "Error";
-  if (entry.responseStatus === undefined) return "Pending";
+  if (isCancellationAbort(entry)) return "已取消";
+  if (entry.error) return "出错";
+  if (entry.responseStatus === undefined) return "等待中";
   return entry.responseStatusText
     ? `${entry.responseStatus} ${entry.responseStatusText}`
     : `${entry.responseStatus}`;
@@ -335,14 +335,14 @@ function HeaderValueCell({
         <HeaderValueText>{decoded.value}</HeaderValueText>
       )}
       {decoded.encoded && (
-        <SentinelTooltip label={`base64 sentinel — raw: ${decoded.raw}`}>
+        <SentinelTooltip label={`base64 标记 — 原文：${decoded.raw}`}>
           <Base64Badge>base64</Base64Badge>
         </SentinelTooltip>
       )}
       {mismatch && (
-        <SentinelTooltip label={`Expected: ${consistency.expected}`}>
+        <SentinelTooltip label={`期望：${consistency.expected}`}>
           <MismatchMarker
-            aria-label={`Header does not match body; expected ${consistency.expected}`}
+            aria-label={`请求头和正文对不上，期望 ${consistency.expected}`}
           >
             <RiErrorWarningLine />
           </MismatchMarker>
@@ -377,7 +377,7 @@ function HeadersTable({
   );
   const rows = Object.entries(headers);
   if (rows.length === 0) {
-    return <DimmedNote>(none)</DimmedNote>;
+    return <DimmedNote>（无）</DimmedNote>;
   }
   const byHeader = new Map((consistency ?? []).map((row) => [row.header, row]));
   const table = (
@@ -432,15 +432,17 @@ function SecretsToggle({
   return (
     <Group gap="xs">
       <DimmedNote aria-live="polite">
-        {revealed ? "Secrets revealed" : "Secrets hidden"}
+        {revealed ? "密钥已显示" : "密钥已隐藏"}
       </DimmedNote>
       <RevealButton
         onClick={onToggle}
         aria-label={
-          revealed ? `Hide secrets in ${what}` : `Reveal secrets in ${what}`
+          revealed
+            ? `隐藏${what === "body" ? "正文" : "请求头"}里的密钥`
+            : `显示${what === "body" ? "正文" : "请求头"}里的密钥`
         }
       >
-        {revealed ? "Hide" : "Reveal"}
+        {revealed ? "隐藏" : "显示"}
       </RevealButton>
     </Group>
   );
@@ -449,7 +451,7 @@ function SecretsToggle({
 const CancellationAlert = Alert.withProps({
   variant: "light",
   color: "gray",
-  title: "Request cancelled",
+  title: "请求已取消",
   icon: <RiErrorWarningLine />,
 });
 
@@ -519,7 +521,7 @@ function BodyPreview({
   if (tooLarge) {
     return (
       <DimmedNote>
-        Body too large to preview ({body.length} characters)
+        正文太大，不能预览（{body.length} 个字符）
       </DimmedNote>
     );
   }
@@ -694,15 +696,14 @@ export function NetworkEntry({
               {aborted && (
                 <CancellationAlert>
                   <Text size="xs">
-                    Cancellation appears as a connection abort — the modern
-                    transport aborts the request stream instead of sending a{" "}
-                    <MonoSpan>notifications/cancelled</MonoSpan> frame
-                    (SEP-2575).
+                    取消看起来像连接中断。新版传输会中断请求流，而不是发送{" "}
+                    <MonoSpan>notifications/cancelled</MonoSpan>{" "}
+                    帧（SEP-2575）。
                   </Text>
                 </CancellationAlert>
               )}
               <Stack gap="xs">
-                <SectionLabel>Request Headers</SectionLabel>
+                <SectionLabel>请求头</SectionLabel>
                 <HeadersTable
                   headers={entry.requestHeaders}
                   consistency={headerConsistency}
@@ -710,30 +711,30 @@ export function NetworkEntry({
               </Stack>
               {entry.requestBody && (
                 <Stack gap="xs">
-                  <SectionLabel>Request Body</SectionLabel>
+                  <SectionLabel>请求正文</SectionLabel>
                   <BodyPreview
                     key={`${entry.requestHeaders["content-type"] ?? ""}|${entry.requestBody}`}
                     body={entry.requestBody}
                     contentType={entry.requestHeaders["content-type"]}
-                    label="Request body"
+                    label="请求正文"
                   />
                 </Stack>
               )}
               {entry.responseHeaders && (
                 <Stack gap="xs">
-                  <SectionLabel>Response Headers</SectionLabel>
+                  <SectionLabel>响应头</SectionLabel>
                   <HeadersTable headers={entry.responseHeaders} />
                 </Stack>
               )}
               {entry.responseStatus !== undefined && (
                 <Stack gap="xs">
-                  <SectionLabel>Response Body</SectionLabel>
+                  <SectionLabel>响应正文</SectionLabel>
                   {entry.responseBody ? (
                     <BodyPreview
                       key={`${entry.responseHeaders?.["content-type"] ?? ""}|${entry.responseBody}`}
                       body={entry.responseBody}
                       contentType={entry.responseHeaders?.["content-type"]}
-                      label="Response body"
+                      label="响应正文"
                     />
                   ) : (
                     <DimmedNote>{uncapturedBodyNote(entry)}</DimmedNote>
@@ -742,7 +743,7 @@ export function NetworkEntry({
               )}
               {entry.error && (
                 <Stack gap="xs">
-                  <SectionLabel c="red">Error</SectionLabel>
+                  <SectionLabel c="red">出错</SectionLabel>
                   <ErrorText>{entry.error}</ErrorText>
                 </Stack>
               )}

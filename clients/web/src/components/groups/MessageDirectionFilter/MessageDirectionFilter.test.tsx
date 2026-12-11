@@ -12,12 +12,12 @@ const baseProps = {
 describe("MessageDirectionFilter", () => {
   it("renders the heading and both direction toggles", () => {
     renderWithMantine(<MessageDirectionFilter {...baseProps} />);
-    expect(screen.getByText("Filter by Message Direction")).toBeInTheDocument();
+    expect(screen.getByText("按消息方向筛选")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "client → server" }),
+      screen.getByRole("button", { name: "客户端 → 服务端" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "server → client" }),
+      screen.getByRole("button", { name: "服务端 → 客户端" }),
     ).toBeInTheDocument();
   });
 
@@ -30,7 +30,7 @@ describe("MessageDirectionFilter", () => {
         onToggleDirection={onToggleDirection}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "server → client" }));
+    await user.click(screen.getByRole("button", { name: "服务端 → 客户端" }));
     expect(onToggleDirection).toHaveBeenCalledWith("server", false);
   });
 
@@ -43,7 +43,7 @@ describe("MessageDirectionFilter", () => {
         onToggleAllDirections={onToggleAllDirections}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Deselect All" }));
+    await user.click(screen.getByRole("button", { name: "取消全选" }));
     expect(onToggleAllDirections).toHaveBeenCalledTimes(1);
   });
 
@@ -55,7 +55,7 @@ describe("MessageDirectionFilter", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Select All" }),
+      screen.getByRole("button", { name: "全选" }),
     ).toBeInTheDocument();
   });
 });

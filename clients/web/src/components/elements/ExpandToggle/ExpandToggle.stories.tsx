@@ -16,7 +16,7 @@ export const Collapsed: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("button", { name: "Expand" }),
+      canvas.getByRole("button", { name: "展开" }),
     ).toBeInTheDocument();
   },
 };
@@ -26,7 +26,7 @@ export const Expanded: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("button", { name: "Collapse" }),
+      canvas.getByRole("button", { name: "收起" }),
     ).toBeInTheDocument();
   },
 };

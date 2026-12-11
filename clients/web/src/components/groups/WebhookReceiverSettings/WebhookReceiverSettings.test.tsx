@@ -24,9 +24,9 @@ function Stateful({ refuse }: { refuse?: string }) {
 describe("WebhookReceiverSettings", () => {
   it("applies an address, then resets it", async () => {
     renderWithMantine(<Stateful />);
-    const input = screen.getByLabelText("Public address");
-    const apply = screen.getByRole("button", { name: "Apply" });
-    const reset = screen.getByRole("button", { name: "Reset" });
+    const input = screen.getByLabelText("公网地址");
+    const apply = screen.getByRole("button", { name: "应用" });
+    const reset = screen.getByRole("button", { name: "重置" });
     expect(input).toHaveValue(DEFAULT);
     expect(apply).toBeDisabled();
     expect(reset).toBeDisabled();
@@ -47,10 +47,10 @@ describe("WebhookReceiverSettings", () => {
 
   it("shows the backend's refusal under the field", async () => {
     renderWithMantine(<Stateful refuse="Invalid address: it needs https" />);
-    const input = screen.getByLabelText("Public address");
+    const input = screen.getByLabelText("公网地址");
     await userEvent.clear(input);
     await userEvent.type(input, "ftp://x");
-    await userEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await userEvent.click(screen.getByRole("button", { name: "应用" }));
     expect(
       await screen.findByText("Invalid address: it needs https"),
     ).toBeVisible();
@@ -64,10 +64,10 @@ describe("WebhookReceiverSettings", () => {
       />,
     );
     expect(
-      screen.queryByRole("button", { name: "Reset" }),
+      screen.queryByRole("button", { name: "重置" }),
     ).not.toBeInTheDocument();
-    await userEvent.type(screen.getByLabelText("Public address"), "x");
-    await userEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await userEvent.type(screen.getByLabelText("公网地址"), "x");
+    await userEvent.click(screen.getByRole("button", { name: "应用" }));
     expect(await screen.findByText("nope")).toBeVisible();
   });
 });

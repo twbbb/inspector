@@ -77,16 +77,16 @@ describe("EventsScreen", () => {
     expect(root).toHaveAttribute("data-subscription-count", "3");
     expect(root).toHaveAttribute("data-log-count", "7");
     expect(
-      screen.getByText("Select an event type to subscribe"),
+      screen.getByText("先选一种事件再订阅"),
     ).toBeInTheDocument();
-    expect(screen.getByText("Subscriptions (3)")).toBeInTheDocument();
+    expect(screen.getByText("订阅（3）")).toBeInTheDocument();
   });
 
   it("says when there are no subscriptions", () => {
     renderWithMantine(
       <EventsScreen {...baseProps()} subscriptions={[]} log={[]} />,
     );
-    expect(screen.getByText("No subscriptions yet.")).toBeInTheDocument();
+    expect(screen.getByText("还没订阅")).toBeInTheDocument();
   });
 
   it("selects a type with its schema defaults, and searches", async () => {

@@ -7,7 +7,7 @@ describe("EditReplayButton", () => {
   it("is named for assistive tech", () => {
     renderWithMantine(<EditReplayButton onClick={vi.fn()} />);
     expect(
-      screen.getByRole("button", { name: "Edit and replay" }),
+      screen.getByRole("button", { name: "编辑并重放" }),
     ).toBeInTheDocument();
   });
 
@@ -15,7 +15,7 @@ describe("EditReplayButton", () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
     renderWithMantine(<EditReplayButton onClick={onClick} />);
-    await user.click(screen.getByRole("button", { name: "Edit and replay" }));
+    await user.click(screen.getByRole("button", { name: "编辑并重放" }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 });

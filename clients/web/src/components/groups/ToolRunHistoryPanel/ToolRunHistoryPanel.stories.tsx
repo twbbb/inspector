@@ -82,13 +82,13 @@ export const ComparingTwoRuns: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole("checkbox", { name: "Compare Run #2" }),
+      canvas.getByRole("checkbox", { name: "对比第 2 次" }),
     );
     await userEvent.click(
-      canvas.getByRole("checkbox", { name: "Compare Run #1" }),
+      canvas.getByRole("checkbox", { name: "对比第 1 次" }),
     );
-    await userEvent.click(canvas.getByRole("button", { name: "Compare" }));
+    await userEvent.click(canvas.getByRole("button", { name: "对比" }));
     const body = within(canvasElement.ownerDocument.body);
-    await expect(await body.findByText("Run #1 → Run #2")).toBeInTheDocument();
+    await expect(await body.findByText("第 1 次 → 第 2 次")).toBeInTheDocument();
   },
 };

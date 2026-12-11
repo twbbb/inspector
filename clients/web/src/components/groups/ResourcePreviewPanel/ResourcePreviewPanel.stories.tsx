@@ -134,11 +134,11 @@ export const MarkdownWithViewSource: Story = {
       canvas.getByRole("heading", { level: 1, name: "Project" }),
     ).toBeInTheDocument();
     // Switch to raw source.
-    await userEvent.click(canvas.getByRole("button", { name: "View Source" }));
+    await userEvent.click(canvas.getByRole("button", { name: "看源码" }));
     await expect(canvas.getByText(/# Project/)).toBeInTheDocument();
     // Switch back to rendered.
     await userEvent.click(
-      canvas.getByRole("button", { name: "View Rendered" }),
+      canvas.getByRole("button", { name: "看渲染" }),
     );
     await expect(
       canvas.getByRole("heading", { level: 1, name: "Project" }),

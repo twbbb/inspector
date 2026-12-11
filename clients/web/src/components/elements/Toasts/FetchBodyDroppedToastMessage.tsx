@@ -15,24 +15,17 @@ export const FetchBodyDroppedToastMessage = ({
 }) => (
   <Stack gap={4}>
     <Text size="sm">
-      A response body arrived after its Network log entry had already rotated
-      out (the log hit its {maxFetchRequests}-request limit), so the body
-      couldn&apos;t be shown. This usually indicates:
+      响应正文到的时候，网络日志里对应的那条已经被挤掉了（日志上限是{" "}
+      {maxFetchRequests} 条请求），所以正文显示不出来。常见原因：
     </Text>
     <ToastCauseList>
-      <List.Item>
-        a chatty or misbehaving server (notification storms, rapid polling)
-      </List.Item>
-      <List.Item>an SSE/transport reconnect or retry storm</List.Item>
-      <List.Item>
-        a slow streaming call racing against high request volume
-      </List.Item>
-      <List.Item>
-        the Network Log Size set too low for this server&apos;s traffic
-      </List.Item>
+      <List.Item>服务端话太多或行为异常（通知风暴、频繁拉取）</List.Item>
+      <List.Item>SSE 或传输反复重连、重试</List.Item>
+      <List.Item>慢的流式调用碰上请求太多</List.Item>
+      <List.Item>这个服务的网络日志条数上限设得太低</List.Item>
     </ToastCauseList>
     <ToastLinkButton onClick={onAdjust}>
-      Adjust Network Log Size for this server
+      调高这个服务的网络日志条数
     </ToastLinkButton>
   </Stack>
 );

@@ -107,7 +107,7 @@ const ToolsTitle = Title.withProps({
 });
 
 const SearchInput = TextInput.withProps({
-  placeholder: "Search tools...",
+  placeholder: "搜索工具…",
   rightSectionPointerEvents: "auto",
 });
 
@@ -117,7 +117,7 @@ const SidebarScroll = ScrollArea.withProps({
 });
 
 const ExcludedDivider = Divider.withProps({
-  label: "Excluded (SEP-2243)",
+  label: "已排除（SEP-2243）",
   labelPosition: "left",
   mt: "sm",
 });
@@ -180,7 +180,7 @@ export function ToolControls({
   // many tools does this server expose" (#2607). Omitted until the first load
   // completes and after a failed one, where "(0)" would read as an empty server.
   const title = formatCountedLabel(
-    "Tools",
+    "工具",
     listCountOf({
       items: tools,
       canLoadMore: pagination.canLoadMore,
@@ -203,11 +203,11 @@ export function ToolControls({
         }
       />
       <ListPaginationControls {...pagination} />
-      <ListLoadError error={loadError} what="tools" onRetry={onRefreshList} />
+      <ListLoadError error={loadError} what="工具" onRetry={onRefreshList} />
       <MalformedItemsWarning
         items={malformedListItems}
         method="tools/list"
-        what="tools"
+        what="工具"
       />
       <SidebarScroll viewportRef={viewportRef}>
         <Stack gap="xs">

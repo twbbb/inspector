@@ -27,7 +27,7 @@ const HeaderRow = Group.withProps({
 });
 const DimText = Text.withProps({ size: "sm", c: "dimmed" });
 const DetailsTextarea = Textarea.withProps({
-  "aria-label": "Validation details",
+  "aria-label": "校验详情",
   readOnly: true,
   autosize: true,
   minRows: 6,
@@ -52,13 +52,13 @@ export function OutputValidationModal({
       <Stack gap="md">
         <HeaderRow>
           {/* `Modal.Title` names the dialog (wires `aria-labelledby`). */}
-          <Modal.Title flex={1}>Output schema validation</Modal.Title>
-          <CloseButton aria-label="Close" onClick={onClose} />
+          <Modal.Title flex={1}>输出 schema 校验</Modal.Title>
+          <CloseButton aria-label="关闭" onClick={onClose} />
         </HeaderRow>
         <DimText>
           {toolName
-            ? `"${toolName}" returned structuredContent that does not match its declared outputSchema. The inspector renders the app anyway, but strict MCP clients may refuse to display it.`
-            : "The tool result's structuredContent does not match the declared outputSchema. The inspector renders the app anyway, but strict MCP clients may refuse to display it."}
+            ? `"${toolName}" 返回的 structuredContent 和它声明的 outputSchema 不一致。Inspector 仍会渲染这个应用，但严格的 MCP 客户端可能不显示它。`
+            : "工具结果里的 structuredContent 和声明的 outputSchema 不一致。Inspector 仍会渲染这个应用，但严格的 MCP 客户端可能不显示它。"}
         </DimText>
         <DetailsTextarea value={message ?? ""} />
       </Stack>

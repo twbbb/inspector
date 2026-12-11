@@ -49,7 +49,7 @@ export interface ResourcePreviewPanelProps {
 }
 
 function formatLastUpdated(date: Date): string {
-  return `Last updated: ${date.toLocaleString()}`;
+  return `上次更新：${date.toLocaleString()}`;
 }
 
 // MIME kinds whose rendered preview (react-markdown, the CSV table, the
@@ -207,9 +207,9 @@ export function ResourcePreviewPanel({
       <HeaderRow>
         <HeaderLeft>
           {onClose && (
-            <CloseButton aria-label="Close preview" onClick={onClose} />
+            <CloseButton aria-label="关闭预览" onClick={onClose} />
           )}
-          <PanelHeading>Resource</PanelHeading>
+          <PanelHeading>资源</PanelHeading>
         </HeaderLeft>
         <UriGroup>
           <UriText>{uri}</UriText>
@@ -256,13 +256,13 @@ export function ResourcePreviewPanel({
               onToggle={isSubscribed ? onUnsubscribe : onSubscribe}
             />
           )}
-          <FooterButton onClick={onRefresh}>Refresh</FooterButton>
+          <FooterButton onClick={onRefresh}>刷新</FooterButton>
           {sourceToggleable && (
             <FooterButton
               aria-pressed={showSource}
               onClick={() => setShowSource((shown) => !shown)}
             >
-              {showSource ? "View Rendered" : "View Source"}
+              {showSource ? "看渲染" : "看源码"}
             </FooterButton>
           )}
         </ActionGroup>

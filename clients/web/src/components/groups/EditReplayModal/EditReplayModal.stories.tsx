@@ -44,8 +44,8 @@ export const InvalidDraftBlocksSend: Story = {
     await userEvent.keyboard("42");
 
     await expect(await body.findByText(/must be a JSON object/i)).toBeVisible();
-    await expect(body.getByRole("button", { name: "Send" })).toBeDisabled();
+    await expect(body.getByRole("button", { name: "发送" })).toBeDisabled();
     // The canvas itself holds no controls — everything is portalled.
-    await expect(canvas.queryByRole("button", { name: "Send" })).toBeNull();
+    await expect(canvas.queryByRole("button", { name: "发送" })).toBeNull();
   },
 };

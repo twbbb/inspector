@@ -13,7 +13,7 @@ describe("MrtrOriginNote", () => {
     renderWithMantine(<MrtrOriginNote origin="task-input-required" />);
     expect(screen.getByText("input_required")).toBeInTheDocument();
     expect(
-      screen.getByText(/submitted via a tasks\/update request/i),
+      screen.getByText(/订阅mitted via a tasks\/update request/i),
     ).toBeInTheDocument();
     // The task note must NOT claim the answer is a retry (that's the MRTR case).
     expect(screen.queryByText(/sent back as a retry/i)).not.toBeInTheDocument();

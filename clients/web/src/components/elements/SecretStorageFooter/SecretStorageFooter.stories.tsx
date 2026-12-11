@@ -25,7 +25,7 @@ export const Keychain: Story = {
     // Asserted on the band's full text: the "Secrets:" prefix is its own
     // `<span>`, which a `findByText` string match would not see as one string.
     const band = await canvas.findByTestId("secret-storage-footer");
-    await expect(band).toHaveTextContent("Secrets: OS keychain");
+    await expect(band).toHaveTextContent("密钥： OS keychain");
     await expect(band).toHaveAttribute("data-tone", "neutral");
   },
 };
@@ -45,14 +45,12 @@ export const EncryptedFile: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const band = await canvas.findByTestId("secret-storage-footer");
-    await expect(band).toHaveTextContent(
-      "Secrets: Encrypted file. Owner-only permissions.",
-    );
+    await expect(band).toHaveTextContent("密钥： 已加密文件。仅所有者可读写。");
     // The path is no longer printed on the band — it goes to the clipboard,
     // and stays readable in the button's accessible name.
     await expect(
       canvas.getByRole("button", {
-        name: "Secrets: Encrypted file. Owner-only permissions. Copy secrets file path: /home/node/.mcp-inspector/secrets.json",
+        name: "密钥：已加密文件。仅所有者可读写。 复制密钥文件路径：/home/node/.mcp-inspector/secrets.json",
       }),
     ).toBeInTheDocument();
   },
@@ -74,9 +72,7 @@ export const UnencryptedFile: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const band = await canvas.findByTestId("secret-storage-footer");
-    await expect(band).toHaveTextContent(
-      "Secrets: Plaintext file. Owner-only permissions.",
-    );
+    await expect(band).toHaveTextContent("密钥： 明文文件。仅所有者可读写。");
     await expect(band).toHaveAttribute("data-tone", "warn");
   },
 };
@@ -89,7 +85,7 @@ export const InMemory: Story = {
     const canvas = within(canvasElement);
     const band = await canvas.findByTestId("secret-storage-footer");
     await expect(band).toHaveTextContent(
-      "Secrets: Memory (this session only):",
+      "密钥： Memory (this session only):",
     );
     await expect(canvas.getByText(/lost on exit/)).toBeInTheDocument();
   },

@@ -27,7 +27,7 @@ const HeaderRow = Group.withProps({
 });
 const DimText = Text.withProps({ size: "sm", c: "dimmed" });
 const DetailsTextarea = Textarea.withProps({
-  "aria-label": "Error details",
+  "aria-label": "出错详情",
   readOnly: true,
   autosize: true,
   minRows: 6,
@@ -52,13 +52,13 @@ export function UrlElicitationErrorModal({
       <Stack gap="md">
         <HeaderRow>
           {/* `Modal.Title` names the dialog (wires `aria-labelledby`). */}
-          <Modal.Title flex={1}>URL elicitation required</Modal.Title>
-          <CloseButton aria-label="Close" onClick={onClose} />
+          <Modal.Title flex={1}>需要 URL 询问</Modal.Title>
+          <CloseButton aria-label="关闭" onClick={onClose} />
         </HeaderRow>
         <DimText>
           {toolName
-            ? `"${toolName}" returned a URLElicitationRequired (-32042) error with no required elicitations. Per the MCP spec the error must list the URL elicitations to complete before retrying, so the inspector has nothing to open.`
-            : "The server returned a URLElicitationRequired (-32042) error with no required elicitations. Per the MCP spec the error must list the URL elicitations to complete before retrying, so the inspector has nothing to open."}
+            ? `"${toolName}" 返回了 URLElicitationRequired（-32042），但没有列出要完成的询问。按 MCP 规范，重试前必须列出要完成的 URL 询问，所以 Inspector 没有可打开的内容。`
+            : "服务端返回了 URLElicitationRequired（-32042），但没有列出要完成的询问。按 MCP 规范，重试前必须列出要完成的 URL 询问，所以 Inspector 没有可打开的内容。"}
         </DimText>
         <DetailsTextarea value={details ?? ""} />
       </Stack>

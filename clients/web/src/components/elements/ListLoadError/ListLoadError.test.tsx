@@ -6,12 +6,12 @@ import { ListLoadError } from "./ListLoadError";
 describe("ListLoadError", () => {
   it("renders nothing when there is no error", () => {
     renderWithMantine(<ListLoadError error={null} what="tools" />);
-    expect(screen.queryByText(/Couldn't load/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/没加载到/)).not.toBeInTheDocument();
   });
 
   it("renders nothing when the error prop is omitted", () => {
     renderWithMantine(<ListLoadError what="tools" />);
-    expect(screen.queryByText(/Couldn't load/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/没加载到/)).not.toBeInTheDocument();
   });
 
   it("names what failed to load and shows the reason verbatim", () => {
@@ -22,13 +22,13 @@ describe("ListLoadError", () => {
       <ListLoadError error={new Error(message)} what="tools" />,
     );
 
-    expect(screen.getByText("Couldn't load tools")).toBeInTheDocument();
+    expect(screen.getByText("没加载到tools")).toBeInTheDocument();
     expect(screen.getByText(message)).toBeInTheDocument();
   });
 
   it("uses the given noun so each list names itself", () => {
     renderWithMantine(<ListLoadError error={new Error("x")} what="prompts" />);
-    expect(screen.getByText("Couldn't load prompts")).toBeInTheDocument();
+    expect(screen.getByText("没加载到prompts")).toBeInTheDocument();
   });
 
   it("invokes onRetry when Retry is clicked", async () => {
@@ -38,14 +38,14 @@ describe("ListLoadError", () => {
       <ListLoadError error={new Error("x")} what="tools" onRetry={onRetry} />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Retry" }));
+    await user.click(screen.getByRole("button", { name: "重试" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
   it("omits the retry affordance when no handler is given", () => {
     renderWithMantine(<ListLoadError error={new Error("x")} what="tools" />);
     expect(
-      screen.queryByRole("button", { name: "Retry" }),
+      screen.queryByRole("button", { name: "重试" }),
     ).not.toBeInTheDocument();
   });
 });

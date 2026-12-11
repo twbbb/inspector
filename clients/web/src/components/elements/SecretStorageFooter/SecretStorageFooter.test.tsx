@@ -31,7 +31,7 @@ describe("SecretStorageFooter", () => {
     // string against an element's *direct* text nodes only, so the label now
     // reads as two fragments even though it renders as one line.
     const band = screen.getByTestId("secret-storage-footer");
-    expect(band).toHaveTextContent("Secrets: OS keychain");
+    expect(band).toHaveTextContent("密钥： OS keychain");
     expect(band).toHaveAttribute("data-tone", "neutral");
   });
 
@@ -41,16 +41,14 @@ describe("SecretStorageFooter", () => {
     // is where it stays readable.
     renderWithMantine(<SecretStorageFooter info={encryptedFile} />);
     const band = screen.getByTestId("secret-storage-footer");
-    expect(band).toHaveTextContent(
-      "Secrets: Encrypted file. Owner-only permissions.",
-    );
+    expect(band).toHaveTextContent("密钥： 已加密文件。仅所有者可读写。");
     expect(band).toHaveAttribute("data-tone", "neutral");
     // The accessible name must carry the *status* as well as the affordance:
     // `aria-label` replaces descendant text, so labelling it only "Copy…"
     // would announce the button and discard the warning the band exists for.
     expect(
       screen.getByRole("button", {
-        name: "Secrets: Encrypted file. Owner-only permissions. Copy secrets file path: /home/node/.mcp-inspector/secrets.json",
+        name: "密钥：已加密文件。仅所有者可读写。 复制密钥文件路径：/home/node/.mcp-inspector/secrets.json",
       }),
     ).toBeInTheDocument();
   });
@@ -60,9 +58,7 @@ describe("SecretStorageFooter", () => {
     // itself, not hidden behind a hover.
     renderWithMantine(<SecretStorageFooter info={plaintextFile} />);
     const band = screen.getByTestId("secret-storage-footer");
-    expect(band).toHaveTextContent(
-      "Secrets: Plaintext file. Owner-only permissions.",
-    );
+    expect(band).toHaveTextContent("密钥： 明文文件。仅所有者可读写。");
     expect(band).toHaveAttribute("data-tone", "warn");
   });
 
@@ -76,7 +72,7 @@ describe("SecretStorageFooter", () => {
       configurable: true,
     });
     renderWithMantine(<SecretStorageFooter info={plaintextFile} />);
-    await user.click(screen.getByRole("button", { name: /Copy secrets file/ }));
+    await user.click(screen.getByRole("button", { name: /复制 secrets file/ }));
     expect(writeText).toHaveBeenCalledWith(
       "/home/node/.mcp-inspector/secrets.json",
     );
@@ -97,14 +93,14 @@ describe("SecretStorageFooter", () => {
       <SecretStorageFooter info={{ ...plaintextFile, looseMode: 0o644 }} />,
     );
     const band = screen.getByTestId("secret-storage-footer");
-    expect(band).toHaveTextContent("Mode 0644 — not owner-only.");
-    expect(band).not.toHaveTextContent("Owner-only permissions.");
+    expect(band).toHaveTextContent("权限是 0644，不是仅所有者。");
+    expect(band).not.toHaveTextContent("仅所有者可读写。");
   });
 
   it("warns that an in-memory store loses secrets on exit", () => {
     renderWithMantine(<SecretStorageFooter info={memory} />);
     const band = screen.getByTestId("secret-storage-footer");
-    expect(band).toHaveTextContent("Secrets: Memory (this session only):");
+    expect(band).toHaveTextContent("密钥： Memory (this session only):");
     expect(screen.getByText(/lost on exit/)).toBeInTheDocument();
     expect(band).toHaveAttribute("data-tone", "warn");
   });
@@ -114,10 +110,10 @@ describe("SecretStorageFooter", () => {
     // container should use (#2447), so the advice names both.
     const user = userEvent.setup();
     renderWithMantine(<SecretStorageFooter info={plaintextFile} />);
-    await user.hover(screen.getByRole("button", { name: /Copy secrets file/ }));
+    await user.hover(screen.getByRole("button", { name: /复制密钥文件路径/ }));
     expect(
       await screen.findByText(
-        /Set MCP_INSPECTOR_SECRET_KEY or MCP_INSPECTOR_SECRET_KEY_FILE to encrypt\./,
+        /设置 MCP_INSPECTOR_SECRET_KEY 或 MCP_INSPECTOR_SECRET_KEY_FILE 才能加密。/,
       ),
     ).toBeInTheDocument();
   });
@@ -144,11 +140,11 @@ describe("SecretStorageFooter", () => {
     expect(band).toHaveAttribute("data-tone", "warn");
 
     // The tooltip's target is the copy button, not the band around it.
-    await user.hover(screen.getByRole("button", { name: /Copy secrets file/ }));
-    const tip = await screen.findByText(/Mode 0644 could not be tightened/);
-    expect(tip).toHaveTextContent("could not determine");
+    await user.hover(screen.getByRole("button", { name: /复制密钥文件路径/ }));
+    const tip = await screen.findByText(/权限 0644 没能收紧到 0600/);
+    expect(tip).toHaveTextContent("没判断出来");
     expect(tip).not.toHaveTextContent(
-      "anyone who can read the file can read the secrets in it",
+      "谁能读这个文件，谁就能读里面的密钥",
     );
   });
 
@@ -160,9 +156,9 @@ describe("SecretStorageFooter", () => {
     renderWithMantine(<SecretStorageFooter info={plaintextFile} />);
     const button = screen.getByRole("button");
     expect(button).toHaveAccessibleName(
-      /^Secrets: Plaintext file\. Owner-only permissions\./,
+      /^密钥：明文文件。仅所有者可读写。/,
     );
-    expect(button).toHaveAccessibleName(/Copy secrets file path/);
+    expect(button).toHaveAccessibleName(/复制密钥文件路径：/);
   });
 
   it("renders nothing when the backend didn't report a store", () => {
@@ -189,8 +185,8 @@ describe("SecretStorageFooter", () => {
       />,
     );
     const band = screen.getByTestId("secret-storage-footer");
-    expect(band).toHaveTextContent("Permissions could not be checked.");
-    expect(band).not.toHaveTextContent("Owner-only");
+    expect(band).toHaveTextContent("权限没查到。");
+    expect(band).not.toHaveTextContent("仅所有者可读写。");
     expect(band).toHaveAttribute("data-tone", "warn");
   });
 
@@ -209,9 +205,8 @@ describe("SecretStorageFooter", () => {
       />,
     );
     const band = screen.getByTestId("secret-storage-footer");
-    expect(band).toHaveTextContent("Unreadable file.");
-    expect(band).toHaveTextContent("Saving a secret will fail.");
-    expect(band).not.toHaveTextContent("Encrypted file");
+    expect(band).toHaveTextContent("文件读不了。保存密钥会失败。");
+    expect(band).not.toHaveTextContent("已加密文件");
     expect(band).toHaveAttribute("data-tone", "warn");
   });
 
@@ -229,7 +224,7 @@ describe("SecretStorageFooter", () => {
       />,
     );
     const band = screen.getByTestId("secret-storage-footer");
-    expect(band).toHaveTextContent("Mode 0644 — not owner-only.");
+    expect(band).toHaveTextContent("权限是 0644，不是仅所有者。");
     expect(band).toHaveAttribute("data-tone", "warn");
   });
 
@@ -250,10 +245,10 @@ describe("SecretStorageFooter", () => {
     );
     // Hover the control the tooltip is attached to, not the band around it.
     await userEvent.hover(
-      screen.getByRole("button", { name: /Copy secrets file path/ }),
+      screen.getByRole("button", { name: /复制密钥文件路径/ }),
     );
     const tip = await screen.findByRole("tooltip");
     expect(tip).toHaveTextContent("/custom/place/secrets.json");
-    expect(tip).toHaveTextContent("Click to copy.");
+    expect(tip).toHaveTextContent("点击复制。");
   });
 });

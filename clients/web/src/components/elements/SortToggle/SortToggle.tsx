@@ -10,8 +10,8 @@ export interface SortToggleProps {
 }
 
 const OPTIONS: { value: SortDirection; label: string }[] = [
-  { value: "newest-first", label: "Newest First" },
-  { value: "oldest-first", label: "Oldest First" },
+  { value: "newest-first", label: "最新在前" },
+  { value: "oldest-first", label: "最早在前" },
 ];
 
 function isSortDirection(value: string | null): value is SortDirection {
@@ -28,7 +28,7 @@ const SortSelect = Select.withProps({
 export function SortToggle({
   value,
   onChange,
-  "aria-label": ariaLabel = "Sort direction",
+  "aria-label": ariaLabel = "排序方向",
 }: SortToggleProps) {
   const Icon = value === "newest-first" ? TbSortDescending2 : TbSortAscending2;
   return (

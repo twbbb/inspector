@@ -85,7 +85,7 @@ describe("NetworkScreen", () => {
   it("renders the network controls and panel", () => {
     renderWithMantine(<NetworkScreen {...baseProps} />);
     expect(screen.getByText("Network")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("搜索…")).toBeInTheDocument();
     expect(screen.getByText("Filter by Category")).toBeInTheDocument();
   });
 
@@ -133,7 +133,7 @@ describe("NetworkScreen", () => {
   it("filters by search text across URL, method, status, and headers", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledNetworkScreen />);
-    await user.type(screen.getByPlaceholderText("Search..."), "oauth");
+    await user.type(screen.getByPlaceholderText("搜索…"), "oauth");
     expect(
       screen.getByText("https://example.com/oauth/token"),
     ).toBeInTheDocument();
@@ -167,7 +167,7 @@ describe("NetworkScreen", () => {
   it("drops the filter sidebar when embedded, keeping the request list", () => {
     renderWithMantine(<NetworkScreen {...baseProps} embedded />);
     // The sidebar (NetworkControls, with its Search box) is not rendered.
-    expect(screen.queryByPlaceholderText("Search...")).toBeNull();
+    expect(screen.queryByPlaceholderText("搜索…")).toBeNull();
     // The stream toolbar (Export) is still present.
     expect(screen.getByRole("button", { name: "Export" })).toBeInTheDocument();
   });

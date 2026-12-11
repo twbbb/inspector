@@ -156,7 +156,7 @@ export function useMcpApps({
         // never-reaching-"ready" and read the toast.
         onResourceError: (err) => {
           notifications.show({
-            title: "App resource failed to load",
+            title: "应用资源没加载出来",
             message: errorMessage(err),
             color: "red",
           });
@@ -207,7 +207,7 @@ export function useMcpApps({
         // so the toast is the only place the user learns why.
         onResourceError: (err) => {
           notifications.show({
-            title: "Elicitation app failed to load",
+            title: "确认用的应用没打开",
             message: errorMessage(err),
             color: "red",
           });

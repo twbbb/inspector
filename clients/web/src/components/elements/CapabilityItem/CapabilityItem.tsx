@@ -20,16 +20,16 @@ export interface CapabilityItemProps {
 }
 
 const displayLabel: Record<string, string> = {
-  tools: "Tools",
-  resources: "Resources",
-  prompts: "Prompts",
-  logging: "Logging",
-  completions: "Completions",
-  tasks: "Tasks",
-  experimental: "Experimental",
-  roots: "Roots",
-  sampling: "Sampling",
-  elicitation: "Elicitation",
+  tools: "工具",
+  resources: "资源",
+  prompts: "提示词",
+  logging: "日志",
+  completions: "补全",
+  tasks: "任务",
+  experimental: "实验",
+  roots: "根目录",
+  sampling: "采样",
+  elicitation: "询问",
 };
 
 export function CapabilityItem({

@@ -37,7 +37,7 @@ function Controlled(props: Partial<EventControlsProps>) {
 describe("EventControls", () => {
   it("lists every event type sorted, with the server's count", () => {
     renderWithMantine(<EventControls {...baseProps} />);
-    expect(screen.getByRole("heading", { name: "Events (4)" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "事件 (4)" })).toBeVisible();
     const names = screen
       .getAllByRole("button", { name: /\./ })
       .map((b) => b.getAttribute("aria-label"));
@@ -72,7 +72,7 @@ describe("EventControls", () => {
     renderWithMantine(<Controlled excludedEventTypes={excluded} />);
     expect(screen.getByText("invalid.header")).toBeInTheDocument();
     await userEvent.type(
-      screen.getByPlaceholderText("Search events..."),
+      screen.getByPlaceholderText("搜索事件…"),
       "deploy",
     );
     expect(
@@ -83,7 +83,7 @@ describe("EventControls", () => {
     ).not.toBeInTheDocument();
     expect(screen.queryByText("invalid.header")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /clear/i }));
-    expect(screen.getByPlaceholderText("Search events...")).toHaveValue("");
+    expect(screen.getByPlaceholderText("搜索事件…")).toHaveValue("");
   });
 
   it("shows the reason an excluded type was left out", async () => {
@@ -104,7 +104,7 @@ describe("EventControls", () => {
         pagination={{ ...noopPagination, loaded: false }}
       />,
     );
-    expect(screen.getByRole("heading", { name: "Events" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "事件" })).toBeVisible();
     rerender(
       <EventControls
         {...baseProps}
@@ -113,7 +113,7 @@ describe("EventControls", () => {
         listChanged
       />,
     );
-    expect(screen.getByRole("heading", { name: "Events" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "事件" })).toBeVisible();
     expect(screen.getByText("list failed")).toBeInTheDocument();
   });
 });

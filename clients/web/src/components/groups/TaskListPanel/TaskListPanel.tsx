@@ -55,11 +55,11 @@ const EmptyState = Text.withProps({
 });
 
 function formatActiveTitle(count: number): string {
-  return `Active (${count})`;
+  return `正在做 (${count})`;
 }
 
 function formatCompletedTitle(count: number): string {
-  return `Completed (${count})`;
+  return `已完成 (${count})`;
 }
 
 function isActiveStatus(status: TaskStatus): boolean {
@@ -124,7 +124,7 @@ export function TaskListPanel({
   return (
     <PanelContainer>
       <HeaderRow>
-        <PanelHeading>Tasks</PanelHeading>
+        <PanelHeading>任务</PanelHeading>
         {hasResults && (
           <ListToggle
             compact={compact}
@@ -134,7 +134,7 @@ export function TaskListPanel({
       </HeaderRow>
 
       {!hasResults ? (
-        <EmptyState>No tasks</EmptyState>
+        <EmptyState>还没有任务</EmptyState>
       ) : (
         <EmbeddableScrollArea embedded={embedded} viewportRef={viewportRef}>
           <Stack gap="md">
@@ -161,7 +161,7 @@ export function TaskListPanel({
                     {formatCompletedTitle(completedTasks.length)}
                   </SubHeading>
                   <ClearHistoryButton onClick={onClearCompleted}>
-                    Clear
+                    清空
                   </ClearHistoryButton>
                 </Group>
                 {completedTasks.map((task) => (

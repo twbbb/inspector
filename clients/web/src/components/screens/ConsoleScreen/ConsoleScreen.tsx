@@ -76,7 +76,7 @@ const PanelHeaderRow = Group.withProps({
 // Sidebar filter field; `rightSectionPointerEvents="auto"` lets the clear button
 // in the right section stay clickable.
 const SearchInput = TextInput.withProps({
-  placeholder: "Search...",
+  placeholder: "搜索…",
   rightSectionPointerEvents: "auto",
 });
 
@@ -150,7 +150,7 @@ export function ConsoleScreen({
         <Sidebar>
           <SidebarCard>
             <Stack gap="md">
-              <PanelHeading>Console</PanelHeading>
+              <PanelHeading>控制台</PanelHeading>
               <SearchInput
                 value={filterText}
                 onChange={(e) =>
@@ -170,26 +170,26 @@ export function ConsoleScreen({
       )}
       <PanelContainer>
         <PanelHeaderRow>
-          <PanelHeading>Server Console</PanelHeading>
+          <PanelHeading>服务器控制台</PanelHeading>
           <Group>
             <SortToggle
               value={sortDirection}
               onChange={onSortChange}
-              aria-label="Console sort direction"
+              aria-label="控制台排序"
             />
             <Button
               variant="default"
               onClick={onClear}
               disabled={entries.length === 0}
             >
-              Clear
+              清空
             </Button>
             <Button
               variant="default"
               onClick={onExport}
               disabled={entries.length === 0}
             >
-              Export
+              导出
             </Button>
           </Group>
         </PanelHeaderRow>
@@ -208,7 +208,7 @@ export function ConsoleScreen({
           </EmbeddableScrollArea>
         ) : (
           <EmptyCenter>
-            <Text c="dimmed">No console output</Text>
+            <Text c="dimmed">还没有控制台输出</Text>
           </EmptyCenter>
         )}
       </PanelContainer>

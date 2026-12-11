@@ -412,7 +412,7 @@ const ResourceNameCaption = Text.withProps({
 const ReadFailureAlert = Alert.withProps({
   color: "red",
   variant: "light",
-  title: "Read failed",
+  title: "读取没成功",
 });
 
 /**
@@ -422,7 +422,7 @@ const ReadFailureAlert = Alert.withProps({
 const UnlistedChildrenAlert = Alert.withProps({
   color: "yellow",
   variant: "light",
-  title: "This directory lists files the entry does not",
+  title: "这个目录里有清单没写的文件",
 });
 
 /** The em dash standing in for a verdict that does not apply to a row. */
@@ -662,8 +662,12 @@ function verificationColor(status: SkillVerification["status"]): string {
  */
 function verificationLabel(state: FileState | undefined): string {
   if (!state) return "—";
-  if (state.status === "pending") return "checking…";
-  if (state.status === "error") return "read failed";
+  if (state.status === "pending") return "正在校验…";
+  if (state.status === "error") return "没读出来";
+  if (state.verification.status === "verified") return "已通过";
+  if (state.verification.status === "mismatch") return "对不上";
+  if (state.verification.status === "unverifiable") return "没法校验";
+  if (state.verification.status === "error") return "出错了";
   return state.verification.status;
 }
 
@@ -1638,17 +1642,17 @@ export function SkillsScreen({
           <Stack gap="sm">
             <ControlsRow>
               <SearchInput
-                aria-label="Search skills"
-                placeholder="Search skills"
+                aria-label="搜索技能"
+                placeholder="搜索技能"
                 value={search}
                 onChange={(event) =>
                   onUiChange({ ...ui, search: event.currentTarget.value })
                 }
               />
-              <RefreshButton onClick={onRefreshList}>Refresh</RefreshButton>
+              <RefreshButton onClick={onRefreshList}>刷新</RefreshButton>
             </ControlsRow>
             {loadError && (
-              <Alert color="red" title="Could not load skills">
+              <Alert color="red" title="技能没加载出来">
                 {errorMessage(loadError)}
               </Alert>
             )}
@@ -1658,7 +1662,7 @@ export function SkillsScreen({
               // proof it has none — an unlisted skill can still be fetched by
               // URI with `skills/get`. Claiming otherwise would be the tool
               // asserting something the protocol explicitly does not.
-              <EmptyState>No skills listed</EmptyState>
+              <EmptyState>还没有技能</EmptyState>
             ) : (
               filtered.map((skill) => {
                 // ⚠️ The collision is a property of the LISTING, not of the
@@ -1700,7 +1704,7 @@ export function SkillsScreen({
               })
             )}
             <MonoCaption>
-              {skills.length} skill(s) over {pageCount} page(s)
+              {skills.length} 个技能，共 {pageCount} 页
             </MonoCaption>
           </Stack>
         </SidebarCard>
@@ -1708,7 +1712,7 @@ export function SkillsScreen({
 
       <DetailCard>
         {!selected ? (
-          <EmptyState>Select a skill to view details</EmptyState>
+          <EmptyState>先在左边选一个技能</EmptyState>
         ) : (
           <DetailColumn data-testid="skill-detail">
             <SectionControlsRow>
@@ -1724,14 +1728,14 @@ export function SkillsScreen({
                   way to firing. */}
               <InlineRow>
                 <FetchButton onClick={fetchEntry}>
-                  Fetch with skills/get
+                  用 skills/get 拉取
                 </FetchButton>
                 <VerifyButton
                   onClick={verifyAll}
                   disabled={manifest.length === 0 || batchRunning}
                   loading={batchRunning}
                 >
-                  Verify all
+                  全部校验
                 </VerifyButton>
                 {/* The app's shared expand/collapse-all control, the same one
                     `ResourceControls` puts on its disclosure accordion.
@@ -1801,16 +1805,16 @@ export function SkillsScreen({
               >
                 <Accordion.Control>
                   <InlineRow>
-                    <SectionHeading>Conformance</SectionHeading>
+                    <SectionHeading>规范检查</SectionHeading>
                     <CountBadge color={summaryColor(errorCount, warningCount)}>
-                      {errorCount} error(s), {warningCount} warning(s)
+                      {errorCount} 个错误，{warningCount} 个警告
                     </CountBadge>
                     {/* Only once something has actually failed verification —
                         a permanent "0 digest mismatches" would read as a
                         verified result before anything had been checked. */}
                     {mismatchCount > 0 && (
                       <CountBadge color="red">
-                        {mismatchCount} mismatch(es)
+                        {mismatchCount} 处对不上
                       </CountBadge>
                     )}
                   </InlineRow>
@@ -1823,11 +1827,10 @@ export function SkillsScreen({
                         otherwise the same fact is stated twice, once as a
                         finding and once as an empty section's explanation. */}
                     {isDynamic && (
-                      <Alert color="yellow" title="Dynamic resources">
-                        This skill declares{" "}
-                        <Code>resources: &quot;dynamic&quot;</Code> — its files
-                        are generated, so no manifest is advertised and
-                        integrity cannot be verified.
+                      <Alert color="yellow" title="动态资源">
+                        这个技能声明了{" "}
+                        <Code>resources: &quot;dynamic&quot;</Code>
+                        。文件是现生成的，没有清单，也没法校验完整性。
                       </Alert>
                     )}
                     {/* A name collision is a fact about the LISTING rather
@@ -1842,7 +1845,7 @@ export function SkillsScreen({
                     {collision && (
                       <Alert
                         color="yellow"
-                        title="Another skill shares this name"
+                        title="还有一个技能用了这个名字"
                         data-testid="skill-name-collision"
                       >
                         {collision.message}
@@ -1854,8 +1857,8 @@ export function SkillsScreen({
                       // unqualified "Conforms" sits directly above a red digest
                       // mismatch and flatly contradicts it — the static checks
                       // passing says nothing about the bytes.
-                      <Alert color="green" title="No structural issues">
-                        No structural issues found in this entry.
+                      <Alert color="green" title="结构没问题">
+                        这条在结构上没有问题。
                       </Alert>
                     ) : (
                       <IssueStack data-testid="skill-issues">
@@ -1916,7 +1919,7 @@ export function SkillsScreen({
                             key={`mismatch:${index}`}
                             color="red"
                             title={
-                              sizeFailure ? "Size mismatch" : "Digest mismatch"
+                              sizeFailure ? "大小对不上" : "摘要对不上"
                             }
                           >
                             <Stack gap={2}>
@@ -1926,10 +1929,10 @@ export function SkillsScreen({
                               ) : (
                                 <>
                                   <MonoCaption>
-                                    expected {result.expectedDigest}
+                                    预期 {result.expectedDigest}
                                   </MonoCaption>
                                   <MonoCaption>
-                                    actual {result.actualDigest}
+                                    实际 {result.actualDigest}
                                   </MonoCaption>
                                 </>
                               )}
@@ -1942,7 +1945,7 @@ export function SkillsScreen({
                           <Alert
                             key={`read:${index}`}
                             color="red"
-                            title="Could not read file"
+                            title="文件没读出来"
                           >
                             <Stack gap={2}>
                               <MonoCaption>{resource.uri}</MonoCaption>
@@ -1954,7 +1957,7 @@ export function SkillsScreen({
                       return null;
                     })}
                     {fetched?.message !== undefined && (
-                      <Alert color="red" title="skills/get failed">
+                      <Alert color="red" title="skills/get 没成功">
                         {fetched.message}
                       </Alert>
                     )}
@@ -1976,21 +1979,21 @@ export function SkillsScreen({
                         }
                         title={
                           fetchedVerdict === "invalid"
-                            ? "skills/get returned a non-conforming entry"
+                            ? "skills/get 返回的条目不合规范"
                             : fetchedVerdict === "matches"
-                              ? "skills/get matches skills/list"
-                              : "skills/get returned a different snapshot"
+                              ? "skills/get 和 skills/list 一致"
+                              : "skills/get 拿到的是另一份快照"
                         }
                       >
                         <Stack gap={2}>
                           <Text size="sm">
                             {fetchedVerdict === "invalid"
                               ? fetched.wrongUri
-                                ? "This entry is for a different URI than the one requested, which is never a valid refresh of it."
-                                : "The returned entry does not conform to SEP-2640, so this is not simply a skill that changed since it was listed."
+                                ? "这条的 URI 和请求的不一样，不能当成同一次刷新。"
+                                : "返回的条目不符合 SEP-2640，不是列出来之后又改了这么简单。"
                               : fetchedVerdict === "matches"
-                                ? "The entry this server returns for this URI describes the same skill it listed (compared ignoring key and manifest order)."
-                                : "The entry this server returns for this URI differs from the one it listed. `skills/get` is a fresh snapshot, so this is expected if the skill changed since the list was fetched — and a server inconsistency if it did not."}
+                                ? "服务器按这个 URI 返回的条目，和列表里的是同一个技能（比较时忽略了键的顺序和清单顺序）。"
+                                : "服务器按这个 URI 返回的条目，和列表里的不一样。skills/get 是重新拿的一份。技能在拉列表之后改过，这是正常的；没改过，就是服务器自己不一致。"}
                           </Text>
                           {fetchedVerdict !== "matches" && (
                             <ContentViewer
@@ -1999,7 +2002,7 @@ export function SkillsScreen({
                                 text: JSON.stringify(fetched.entry, null, 2),
                               }}
                               mimeType="application/json"
-                              jsonLabel="Fetched skill entry"
+                              jsonLabel="拉到的技能条目"
                               copyable
                             />
                           )}
@@ -2035,10 +2038,10 @@ export function SkillsScreen({
                 >
                   <Accordion.Control>
                     <InlineRow>
-                      <SectionHeading>Resources</SectionHeading>
+                      <SectionHeading>资源</SectionHeading>
                       <CountBadge>
-                        {manifest.length} file(s), {totalSkillBytes(manifest)}{" "}
-                        bytes
+                        {manifest.length} 个文件，{totalSkillBytes(manifest)}{" "}
+                        字节
                       </CountBadge>
                     </InlineRow>
                   </Accordion.Control>
@@ -2048,9 +2051,9 @@ export function SkillsScreen({
                         <Table.Thead>
                           <Table.Tr>
                             <Table.Th>URI</Table.Th>
-                            <Table.Th>Size</Table.Th>
-                            <Table.Th>Digest</Table.Th>
-                            <Table.Th>Verification</Table.Th>
+                            <Table.Th>大小</Table.Th>
+                            <Table.Th>摘要</Table.Th>
+                            <Table.Th>校验</Table.Th>
                             {/* The action gets its own column so the buttons
                                 line up down the table. Sharing a cell with
                                 the verdict badge staggered them, because the
@@ -2065,7 +2068,7 @@ export function SkillsScreen({
                                 the column unnamed in a table's header
                                 navigation. */}
                             <Table.Th>
-                              <VisuallyHidden>Actions</VisuallyHidden>
+                              <VisuallyHidden>操作</VisuallyHidden>
                             </Table.Th>
                           </Table.Tr>
                         </Table.Thead>
@@ -2125,7 +2128,7 @@ export function SkillsScreen({
                                     // each one checks; the URI cell is in the
                                     // same row but is not programmatically
                                     // associated with it.
-                                    aria-label={`Verify ${resource.uri}`}
+                                    aria-label={`校验 ${resource.uri}`}
                                     // A click handler cannot await, and
                                     // `verifyRow` owns its own failures — it
                                     // records them as this row's state. The
@@ -2142,7 +2145,7 @@ export function SkillsScreen({
                                       );
                                     }}
                                   >
-                                    Verify
+                                    校验
                                   </RowVerifyButton>
                                 </ActionCell>
                               </Table.Tr>
@@ -2171,7 +2174,7 @@ export function SkillsScreen({
                   }
                 >
                   <Accordion.Control>
-                    <SectionHeading>Directory</SectionHeading>
+                    <SectionHeading>目录</SectionHeading>
                   </Accordion.Control>
                   <Accordion.Panel tabIndex={0}>
                     <Stack gap="xs">
@@ -2196,7 +2199,7 @@ export function SkillsScreen({
                                   )
                                 }
                               >
-                                Up
+                                上一级
                               </FetchButton>
                             )}
                           <FetchButton
@@ -2206,8 +2209,8 @@ export function SkillsScreen({
                             }
                           >
                             {directoryChildren === undefined
-                              ? "Read directory"
-                              : "Reload root"}
+                              ? "读取目录"
+                              : "重新加载根目录"}
                           </FetchButton>
                         </Group>
                       </SectionControlsRow>
@@ -2221,28 +2224,26 @@ export function SkillsScreen({
                           here, rather than a read error. */}
                       {unlistedChildren.length > 0 && (
                         <UnlistedChildrenAlert data-testid="skill-directory-unlisted">
-                          The server is serving {unlistedChildren.length} file
-                          {unlistedChildren.length === 1 ? "" : "s"} here that
-                          the held <Code>skills/list</Code> entry does not
-                          declare. A directory read is a live observation and
-                          does <strong>not</strong> extend the manifest: to a
-                          host acting on this skill, reading one of these is a
-                          verification failure equivalent to a digest mismatch.
-                          Re-fetch the entry with <Code>skills/get</Code> to see
-                          whether the skill has changed.
+                          服务器在这里给了 {unlistedChildren.length}{" "}
+                          个文件，手里这份 <Code>skills/list</Code>{" "}
+                          没有声明。读目录只是当场看到的，
+                          <strong>不会</strong>
+                          把它们补进清单。真要按这个技能来用，读到这些文件就算校验失败，和摘要对不上一样。用{" "}
+                          <Code>skills/get</Code>{" "}
+                          再拉一次，看技能是不是变了。
                         </UnlistedChildrenAlert>
                       )}
                       {directoryChildren !== undefined &&
                         (directoryChildren.length === 0 ? (
-                          <EmptyState>This directory is empty.</EmptyState>
+                          <EmptyState>这个目录是空的。</EmptyState>
                         ) : (
                           <ManifestTable data-testid="skill-directory">
                             <Table.Thead>
                               <Table.Tr>
-                                <Table.Th>Name</Table.Th>
+                                <Table.Th>名称</Table.Th>
                                 <Table.Th>URI</Table.Th>
-                                <Table.Th>MIME type</Table.Th>
-                                <Table.Th>In manifest</Table.Th>
+                                <Table.Th>MIME 类型</Table.Th>
+                                <Table.Th>是否在清单里</Table.Th>
                               </Table.Tr>
                             </Table.Thead>
                             <Table.Tbody>
@@ -2302,8 +2303,8 @@ export function SkillsScreen({
                                         <NoVerdictText>
                                           {child.name}
                                           {!inRoot
-                                            ? " (outside this skill)"
-                                            : " (not a direct child)"}
+                                            ? "（不在这个技能里）"
+                                            : "（不是直接子项）"}
                                         </NoVerdictText>
                                       ) : (
                                         <ResourceUriButton
@@ -2314,8 +2315,8 @@ export function SkillsScreen({
                                           // column at a glance.
                                           aria-label={
                                             isDir
-                                              ? `Open directory ${child.uri}`
-                                              : `View ${child.uri}`
+                                              ? `打开目录 ${child.uri}`
+                                              : `查看 ${child.uri}`
                                           }
                                           onClick={() =>
                                             isDir
@@ -2358,7 +2359,7 @@ export function SkillsScreen({
                                         <CountBadge
                                           color={listed ? "green" : "yellow"}
                                         >
-                                          {listed ? "listed" : "not listed"}
+                                          {listed ? "在清单里" : "不在清单里"}
                                         </CountBadge>
                                       )}
                                     </Table.Td>
@@ -2384,7 +2385,7 @@ export function SkillsScreen({
                               )
                             }
                           >
-                            Load more
+                            加载更多
                           </FetchButton>
                         )}
                     </Stack>
@@ -2409,7 +2410,7 @@ export function SkillsScreen({
                   }
                 >
                   <Accordion.Control>
-                    <SectionHeading>Frontmatter</SectionHeading>
+                    <SectionHeading>文首信息</SectionHeading>
                   </Accordion.Control>
                   <Accordion.Panel tabIndex={0}>
                     <FramedContent>
@@ -2445,7 +2446,7 @@ export function SkillsScreen({
               >
                 <Accordion.Control>
                   <ResourceHeaderRow>
-                    <SectionHeading>Skill Resource</SectionHeading>
+                    <SectionHeading>技能文件</SectionHeading>
                     {previewUri !== undefined && (
                       <ResourceNameCaption title={previewUri}>
                         {resourceFileName(previewUri)}
@@ -2458,7 +2459,7 @@ export function SkillsScreen({
                   data-testid="skill-resource-viewer"
                 >
                   {previewError !== undefined ? (
-                    <Alert color="red" title="Could not read this resource">
+                    <Alert color="red" title="这个资源没读出来">
                       {previewError}
                     </Alert>
                   ) : (

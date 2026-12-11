@@ -17,7 +17,7 @@ export const Activated: Story = {
   play: async ({ args, canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole("button", { name: "Edit and replay" }),
+      canvas.getByRole("button", { name: "编辑并重放" }),
     );
     await expect(args.onClick).toHaveBeenCalled();
   },

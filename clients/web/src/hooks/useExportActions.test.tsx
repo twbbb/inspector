@@ -307,7 +307,7 @@ describe("useExportActions", () => {
       h.run((api) => api.onReplayProtocol("r1"));
       await vi.waitFor(() => {
         expect(notificationsMock.show).toHaveBeenCalledWith(
-          expect.objectContaining({ title: "Can't replay", message: "Nope." }),
+          expect.objectContaining({ title: "没法重放", message: "Nope." }),
         );
       });
     });
@@ -318,7 +318,7 @@ describe("useExportActions", () => {
       h.run((api) => api.onReplayProtocol("r1"));
       await vi.waitFor(() => {
         expect(notificationsMock.show).toHaveBeenCalledWith(
-          expect.objectContaining({ title: "Replay failed", message: "boom" }),
+          expect.objectContaining({ title: "重放没成功", message: "boom" }),
         );
       });
     });

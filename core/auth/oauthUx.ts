@@ -29,12 +29,12 @@ export function oauthResumeSuccessMessage(
   const retry = isActionTriggeredOAuthRecovery(options?.recoverySource);
   if (authKind === "step_up") {
     return retry
-      ? "Step-up authorization succeeded. Retry your action."
-      : "Step-up authorization succeeded.";
+      ? "额外授权成功了。再做一次刚才的操作。"
+      : "额外授权成功了。";
   }
   return retry
-    ? "Authentication succeeded. Retry your action."
-    : "Authentication succeeded.";
+    ? "登录成功了。再做一次刚才的操作。"
+    : "登录成功了。";
 }
 
 export function authRecoveryRestoredMessage(options?: {
@@ -42,8 +42,8 @@ export function authRecoveryRestoredMessage(options?: {
 }): string {
   const retry = isActionTriggeredOAuthRecovery(options?.recoverySource);
   return retry
-    ? "Session credentials were updated. Retry your action."
-    : "Session credentials were updated.";
+    ? "这次连接的登录信息已更新。再做一次刚才的操作。"
+    : "这次连接的登录信息已更新。";
 }
 
 /**
@@ -56,7 +56,7 @@ export function authRecoveryRestoredMessage(options?: {
  */
 export function authRecoveryRetryFailedMessage(detail?: string): string {
   const base =
-    "Could not continue the pending authorization. The Inspector will try again the next time this tab becomes active or the session reconnects.";
+    "没能继续这次还没做完的登录。回到这个页面，或者重新连上之后，会再试一次。";
   return detail?.trim() ? `${base} (${detail.trim()})` : base;
 }
 
@@ -70,7 +70,7 @@ export function authRecoveryRetryFailedMessage(detail?: string): string {
  */
 export function authRecoveryAbandonedMessage(detail?: string): string {
   const base =
-    "Could not continue the pending authorization, and the session it belonged to has ended. Reconnect to authorize again.";
+    "没能继续这次登录，而且当时的连接已经结束了。要授权就重新连接。";
   return detail?.trim() ? `${base} (${detail.trim()})` : base;
 }
 
@@ -79,11 +79,11 @@ export function oauthResumeAbandonedMessage(
   options?: { recoverySource?: OAuthRecoverySource },
 ): string {
   if (authKind === "reauth") {
-    return "Sign-in was not completed. Re-authenticate to restore access.";
+    return "登录没做完。重新登录才能继续用。";
   }
   return isActionTriggeredOAuthRecovery(options?.recoverySource)
-    ? "Step-up authorization was not completed. Retry your action."
-    : "Step-up authorization was not completed.";
+    ? "额外授权没做完。再做一次刚才的操作。"
+    : "额外授权没做完。";
 }
 
 /** Standard-OAuth step-up (not EMA silent re-mint). */
@@ -124,19 +124,18 @@ export function stepUpConfirmMessage(
   const toolName = challenge.context?.toolName?.trim();
   if (toolName) {
     return options?.enterpriseManaged
-      ? `Tool "${toolName}" needs additional permissions from your organization before it can continue.`
-      : `Tool "${toolName}" needs additional OAuth scopes before it can continue.`;
+      ? `工具「${toolName}」还要单位再批一些权限，才能继续。`
+      : `工具「${toolName}」还要再批一些 OAuth 权限，才能继续。`;
   }
   const additional = challenge.requiredScopes?.filter(Boolean);
   if (additional?.length) {
-    const label = additional.length === 1 ? "scope" : "scopes";
     return options?.enterpriseManaged
-      ? `This operation needs additional organization ${label}: ${additional.join(", ")}.`
-      : `This operation needs additional ${label}: ${additional.join(", ")}.`;
+      ? `这个操作还要单位再批这些权限：${additional.join(", ")}。`
+      : `这个操作还要这些权限：${additional.join(", ")}。`;
   }
   return options?.enterpriseManaged
-    ? "This operation needs additional permissions from your organization before it can continue."
-    : "This operation needs additional OAuth scopes before it can continue.";
+    ? "这个操作还要单位再批一些权限，才能继续。"
+    : "这个操作还要再批一些 OAuth 权限，才能继续。";
 }
 
 /** Body copy below the step-up summary (what happens on Authorize). */
@@ -144,28 +143,28 @@ export function stepUpFollowUpMessage(options?: {
   enterpriseManaged?: boolean;
 }): string {
   return options?.enterpriseManaged
-    ? "Inspector will request the additional permissions from your enterprise identity provider. You may be asked to sign in if your organization session expired."
-    : "You will be redirected to authorize, then returned to the inspector.";
+    ? "调试器会向你单位的登录系统再要这些权限。单位登录过期的话，可能会让你再登一次。"
+    : "接下来会打开授权页面，授权完再回到这里。";
 }
 
 /** Step-up confirm action label (e.g. TUI menu item). EMA re-mints in-process when possible. */
 export function stepUpAuthorizeActionLabel(options?: {
   enterpriseManaged?: boolean;
 }): string {
-  return options?.enterpriseManaged ? "Authorize" : "Authorize (opens browser)";
+  return options?.enterpriseManaged ? "授权" : "授权（会打开浏览器）";
 }
 
 export function stepUpModalTitle(options?: {
   enterpriseManaged?: boolean;
 }): string {
   return options?.enterpriseManaged
-    ? "Additional organization permissions required"
-    : "Additional permissions required";
+    ? "还要单位再批权限"
+    : "还要再批权限";
 }
 
 /** Toast while EMA step-up is in progress after user confirms. */
 export function emaStepUpInProgressMessage(): string {
-  return "Requesting additional permissions from your organization…";
+  return "正在向单位要这些权限…";
 }
 
 /** Toast when EMA step-up completes successfully. */
@@ -174,15 +173,15 @@ export function emaStepUpSuccessMessage(options?: {
 }): string {
   const retry = isActionTriggeredOAuthRecovery(options?.recoverySource);
   return retry
-    ? "Organization permissions were updated. Retry your action."
-    : "Organization permissions were updated.";
+    ? "单位权限已更新。再做一次刚才的操作。"
+    : "单位权限已更新。";
 }
 
 /** Toast when EMA step-up fails after user confirmation. */
 export function emaStepUpFailureMessage(detail?: string): string {
   return detail?.trim()
     ? detail
-    : "Could not obtain the additional permissions from your organization.";
+    : "没能从单位拿到这些权限。";
 }
 
 /** Scopes the current operation still lacks (from the resource-server challenge). */
@@ -195,15 +194,15 @@ export function stepUpInsufficientScopeMessage(
 ): string {
   const toolName = challenge.context?.toolName?.trim();
   if (toolName) {
-    return `Authorization completed, but required permissions for tool "${toolName}" were not granted. Grant the requested scopes on the authorization server, then retry.`;
+    return `登录完成了，但工具「${toolName}」要的权限没批下来。到授权服务器上把要的权限批了，再做一次刚才的操作。`;
   }
   const missing =
     challenge.authorizationScopes?.filter(Boolean) ??
     challenge.requiredScopes?.filter(Boolean);
   if (missing?.length) {
-    return `Authorization completed, but required scopes were not granted (${missing.join(", ")}). Grant the requested permissions on the authorization server, then retry your action.`;
+    return `登录完成了，但这些权限没批下来（${missing.join(", ")}）。到授权服务器上把要的权限批了，再做一次刚才的操作。`;
   }
-  return "Authorization completed, but the required permissions were not granted. Grant the requested scopes on the authorization server, then retry your action.";
+  return "登录完成了，但要的权限没批下来。到授权服务器上把要的权限批了，再做一次刚才的操作。";
 }
 
 export type OAuthPreRedirectContext = "connect" | "session_recovery";
@@ -225,20 +224,20 @@ export function oauthPreRedirectToastCopy(
   if (authKind === "step_up") {
     return {
       title: name
-        ? `Step-up authorization for "${name}"`
-        : "Step-up authorization",
-      message: "Redirecting to authorize additional permissions…",
+        ? `正在为「${name}」做额外授权`
+        : "正在做额外授权",
+      message: "正在打开页面，申请更多权限…",
     };
   }
   if (options.enterpriseManaged) {
     return {
-      title: name ? `Re-authenticating "${name}"` : "Re-authenticating",
-      message: "Re-authenticating…",
+      title: name ? `正在重新登录「${name}」` : "正在重新登录",
+      message: "正在重新登录…",
     };
   }
   return {
-    title: name ? `Session expired for "${name}"` : "Session expired",
-    message: "Session expired, re-authenticating…",
+    title: name ? `「${name}」的登录过期了` : "登录过期了",
+    message: "登录过期了，正在重新登录…",
   };
 }
 
@@ -255,7 +254,7 @@ export function isReAuthBannerReason(
 
 /** Banner/alert heading when the recorded authorization state was lost. */
 export function lostAuthorizationStateTitle(): string {
-  return "Authorization state was lost";
+  return "登录状态丢了";
 }
 
 /**
@@ -267,26 +266,22 @@ export function lostAuthorizationStateTitle(): string {
 export function lostAuthorizationStateMessage(options?: {
   serverName?: string;
 }): string {
-  const target = options?.serverName
-    ? `"${options.serverName}"`
-    : "this server";
+  const target = options?.serverName ? `「${options.serverName}」` : "这台服务器";
   return (
-    `The stored authorization state for ${target} was lost before the ` +
-    "authorization server sent you back, so the sign-in could not be " +
-    "completed. This usually means a new browser session, a different tab, or " +
-    "authorization state that was cleared while the flow was in progress. " +
-    "Authorize again to reconnect."
+    `${target}保存的登录状态，在授权服务器把你送回来之前丢了，所以这次登录没完成。` +
+    "常见原因是开了新的浏览器会话、换了标签页，或者登录做到一半时状态被清掉了。" +
+    "重新授权就能再连上。"
   );
 }
 
 /** Action label for the lost-authorization-state recovery affordance. */
 export function lostAuthorizationStateActionLabel(): string {
-  return "Authorize again";
+  return "重新授权";
 }
 
 /** Heading for a genuine cross-authorization-server mismatch (a security signal). */
 export function issuerMismatchTitle(): string {
-  return "Authorization server mismatch";
+  return "授权服务器对不上";
 }
 
 /**
@@ -322,13 +317,11 @@ export function issuerMismatchMessage(options: {
   currentIssuer: string;
   serverName?: string;
 }): string {
-  const target = options.serverName ? `"${options.serverName}"` : "this server";
+  const target = options.serverName ? `「${options.serverName}」` : "这台服务器";
   return (
-    `Authorization for ${target} was stopped: the flow started at ` +
-    `${truncateIssuerForDisplay(options.recordedIssuer)} but the callback ` +
-    `resolved ${truncateIssuerForDisplay(options.currentIssuer)}. ` +
-    "The authorization code was not exchanged. " +
-    "Verify the server's authorization configuration before trying again."
+    `${target}的登录停住了：这次是从 ${truncateIssuerForDisplay(options.recordedIssuer)} 开始的，回调却对上了 ${truncateIssuerForDisplay(options.currentIssuer)}。` +
+    "授权码没有拿去换令牌。" +
+    "先核对这台服务器的授权配置，再试。"
   );
 }
 
@@ -358,8 +351,8 @@ export function reAuthBannerMessage(options: {
   detail?: string;
 }): string {
   const prefix = options.serverName
-    ? `Authentication for "${options.serverName}" needs attention.`
-    : "Authentication needs attention.";
+    ? `「${options.serverName}」的登录需要处理。`
+    : "登录需要处理。";
   return options.detail ? `${prefix} ${options.detail}` : prefix;
 }
 
@@ -374,7 +367,7 @@ export function reAuthBannerMessage(options: {
  * that cannot work is worse than no button.
  */
 export function insecureTokenEndpointTitle(): string {
-  return "Token endpoint is not secure";
+  return "令牌地址不安全";
 }
 
 /**
@@ -418,15 +411,13 @@ export function insecureTokenEndpointMessage(options: {
   tokenEndpoint: string;
   serverName?: string;
 }): string {
-  const target = options.serverName ? `"${options.serverName}"` : "this server";
+  const target = options.serverName ? `「${options.serverName}」` : "这台服务器";
   return (
-    `Authorization for ${target} was stopped without sending this request: ` +
-    `its token endpoint ${truncateUrlForDisplay(options.tokenEndpoint)} is ` +
-    "not HTTPS, and its host is outside the MCP SDK's loopback exemption, " +
-    "which covers only localhost, 127.0.0.1 and ::1. Re-authenticating cannot " +
-    "change this. Serve the token endpoint over HTTPS, or move it to " +
-    "localhost, 127.0.0.1 or [::1] — Server Settings → OAuth Settings has a " +
-    '"Token URL override" if the authorization server advertises a different ' +
-    "one."
+    `${target}的登录停住了，这次请求没有发出去：` +
+    `它的 token 地址 ${truncateUrlForDisplay(options.tokenEndpoint)} 不是 HTTPS，` +
+    "而且主机不在 MCP SDK 允许的本机范围里，只认 localhost、127.0.0.1 和 ::1。" +
+    "重新登录也改变不了这一点。把 token 地址改成 HTTPS，或者改到 " +
+    "localhost、127.0.0.1 或 [::1]。服务器设置 → OAuth 设置里有「token URL 覆盖」，" +
+    "授权服务器公布的地址不对时可以用它。"
   );
 }

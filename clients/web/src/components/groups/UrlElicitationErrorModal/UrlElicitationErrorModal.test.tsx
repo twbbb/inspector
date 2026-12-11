@@ -23,10 +23,10 @@ describe("UrlElicitationErrorModal", () => {
         details={DETAILS}
       />,
     );
-    expect(screen.getByText("URL elicitation required")).toBeInTheDocument();
+    expect(screen.getByText("需要 URL 询问")).toBeInTheDocument();
     expect(screen.getByText(/trigger-url-elicitation/)).toBeInTheDocument();
     const details = screen.getByLabelText(
-      "Error details",
+      "出错详情",
     ) as HTMLTextAreaElement;
     expect(details.value).toBe(DETAILS);
     expect(details.readOnly).toBe(true);
@@ -44,7 +44,7 @@ describe("UrlElicitationErrorModal", () => {
     renderWithMantine(
       <UrlElicitationErrorModal opened onClose={onClose} details={DETAILS} />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    await userEvent.click(screen.getByRole("button", { name: "关闭" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
@@ -57,7 +57,7 @@ describe("UrlElicitationErrorModal", () => {
       />,
     );
     expect(
-      screen.queryByText("URL elicitation required"),
+      screen.queryByText("需要 URL 询问"),
     ).not.toBeInTheDocument();
   });
 });

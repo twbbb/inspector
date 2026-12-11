@@ -20,7 +20,7 @@ const PinActionIcon = ActionIcon.withProps({
  */
 export function PinToggle({ pinned, onToggle }: PinToggleProps) {
   const Icon = pinned ? TiPin : TiPinOutline;
-  const label = pinned ? "Unpin" : "Pin";
+  const label = pinned ? "取消固定" : "固定";
   return (
     <Tooltip label={label}>
       <PinActionIcon aria-label={label} onClick={onToggle}>

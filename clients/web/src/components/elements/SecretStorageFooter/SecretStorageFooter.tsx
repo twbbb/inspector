@@ -131,12 +131,12 @@ const formatMode = (mode: number): string => mode.toString(8).padStart(4, "0");
  */
 function filePermissionsSentence(info: SecretStorageInfo): string {
   if (info.looseMode !== undefined) {
-    return `Mode ${formatMode(info.looseMode)} — not owner-only.`;
+    return `权限是 ${formatMode(info.looseMode)}，不是仅所有者。`;
   }
   if (info.permissionsUnknown !== undefined) {
-    return "Permissions could not be checked.";
+    return "权限没查到。";
   }
-  return "Owner-only permissions.";
+  return "仅所有者可读写。";
 }
 
 /**
@@ -162,11 +162,11 @@ function footerMessage(info: SecretStorageInfo): string {
   // "Unreadable" rather than guessing a mode: the envelope could not be
   // parsed, so neither "Plaintext" nor "Encrypted" is a claim we can make.
   if (info.encryptionUnknown !== undefined) {
-    return "Unreadable file. Saving a secret will fail.";
+    return "文件读不了。保存密钥会失败。";
   }
-  const encryption = info.plaintext ? "Plaintext" : "Encrypted";
+  const encryption = info.plaintext ? "明文" : "已加密";
   const permissions = filePermissionsSentence(info);
-  return `${encryption} file. ${permissions}`;
+  return `${encryption}文件。${permissions}`;
 }
 
 /**
@@ -181,15 +181,15 @@ function footerTooltip(info: SecretStorageInfo): string | undefined {
   const parts: string[] = [];
   if (info.encryptionUnknown !== undefined) {
     parts.push(
-      `The file could not be read (${info.encryptionUnknown}), so its contents are unknown and saving a secret will fail rather than overwrite it.`,
+      `文件没读到（${info.encryptionUnknown}），内容未知。保存密钥会失败，不会覆盖原文件。`,
     );
   } else if (info.plaintext) {
     // Advice that can actually clear the condition: someone who has already
     // set the passphrase is waiting on the next write, not on themselves.
     parts.push(
       info.pendingEncryption
-        ? "Re-encrypted the next time a secret is saved."
-        : "Set MCP_INSPECTOR_SECRET_KEY or MCP_INSPECTOR_SECRET_KEY_FILE to encrypt.",
+        ? "下次保存密钥时会重新加密。"
+        : "设置 MCP_INSPECTOR_SECRET_KEY 或 MCP_INSPECTOR_SECRET_KEY_FILE 才能加密。",
     );
   }
   if (info.looseMode !== undefined) {
@@ -203,14 +203,14 @@ function footerTooltip(info: SecretStorageInfo): string | undefined {
       // exposure we did not establish, since the envelope may hold
       // ciphertext we simply could not classify.
       info.encryptionUnknown !== undefined
-        ? `Mode ${formatMode(info.looseMode)} could not be tightened to 0600 — others can copy the file, and whether that exposes the secrets depends on encryption this build could not determine (${info.encryptionUnknown}).`
+        ? `权限 ${formatMode(info.looseMode)} 没能收紧到 0600。别人能复制这个文件。会不会泄露密钥，取决于加密情况，这次构建没判断出来（${info.encryptionUnknown}）。`
         : info.plaintext === false
-          ? `Mode ${formatMode(info.looseMode)} could not be tightened to 0600 — others can copy the file, and the passphrase is then the only thing protecting its contents.`
-          : `Mode ${formatMode(info.looseMode)} could not be tightened to 0600 — anyone who can read the file can read the secrets in it.`,
+          ? `权限 ${formatMode(info.looseMode)} 没能收紧到 0600。别人能复制这个文件。之后只有口令保护里面的内容。`
+          : `权限 ${formatMode(info.looseMode)} 没能收紧到 0600。谁能读这个文件，谁就能读里面的密钥。`,
     );
   } else if (info.permissionsUnknown !== undefined) {
     parts.push(
-      `The file's permissions could not be read (${info.permissionsUnknown}), so it is not known whether others can read it.`,
+      `文件权限没读到（${info.permissionsUnknown}），不知道别人能不能读它。`,
     );
   }
   // The path itself, not just an offer to copy it. The band no longer prints
@@ -218,7 +218,7 @@ function footerTooltip(info: SecretStorageInfo): string | undefined {
   // left a sighted user unable to see *where* a custom destination points
   // without copying it out to somewhere else first.
   parts.push(info.path);
-  parts.push("Click to copy.");
+  parts.push("点击复制。");
   return parts.join(" ");
 }
 
@@ -271,7 +271,7 @@ export function SecretStorageFooter({ info }: SecretStorageFooterProps) {
           style. */}
       <Icon size={ICON_SIZE} color={color} aria-hidden />
       <FooterMessage c={color}>
-        <FooterLabelPrefix>Secrets:</FooterLabelPrefix> {footerMessage(info)}
+        <FooterLabelPrefix>密钥：</FooterLabelPrefix> {footerMessage(info)}
       </FooterMessage>
     </FooterRow>
   );
@@ -294,7 +294,7 @@ export function SecretStorageFooter({ info }: SecretStorageFooterProps) {
     <CopyButton value={info.path} timeout={1500}>
       {({ copied, copy }) =>
         band(
-          <CaveatTooltip label={copied ? "Path copied" : tip}>
+          <CaveatTooltip label={copied ? "路径已复制" : tip}>
             {/* The accessible name has to carry **both** halves. `aria-label`
                 replaces the button's descendant text, so labelling it only
                 "Copy secrets file path …" announced the affordance and threw
@@ -307,7 +307,7 @@ export function SecretStorageFooter({ info }: SecretStorageFooterProps) {
                 superset of it (WCAG 2.5.3). */}
             <CopyTarget
               onClick={copy}
-              aria-label={`Secrets: ${footerMessage(info)} Copy secrets file path: ${info.path}`}
+              aria-label={`密钥：${footerMessage(info)} 复制密钥文件路径：${info.path}`}
             >
               {row}
             </CopyTarget>

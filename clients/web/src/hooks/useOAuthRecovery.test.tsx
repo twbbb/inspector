@@ -448,7 +448,7 @@ describe("useOAuthRecovery", () => {
       });
       // Authorizing B must not run the command A was left mid-way through.
       expect(retryA).not.toHaveBeenCalled();
-      expect(toastTitles()).toContain("Permissions updated");
+      expect(toastTitles()).toContain("权限已更新");
     });
 
     it("refuses a second step-up while one is open", async () => {
@@ -473,7 +473,7 @@ describe("useOAuthRecovery", () => {
         await raise();
       });
       expect(h.api().pendingStepUp).toBe(first);
-      expect(toastTitles()).toContain("Step-up authorization in progress");
+      expect(toastTitles()).toContain("正在做额外授权");
     });
 
     it("resets the banner and both slots on a session reset", async () => {
@@ -681,7 +681,7 @@ describe("useOAuthRecovery", () => {
         client.emit("authChallengeAmbient", {});
       });
       expect(toastTitles()).toContain(
-        'Refreshing authorization for "Server a"',
+        '正在刷新「Server a」的登录',
       );
       h.rerender({ servers: [], activeServerId: undefined, client });
     });
@@ -693,7 +693,7 @@ describe("useOAuthRecovery", () => {
       await act(async () => {
         client.emit("authChallengeAmbient", {});
       });
-      expect(toastTitles()).toContain("Refreshing authorization");
+      expect(toastTitles()).toContain("正在刷新登录");
     });
   });
 
@@ -924,7 +924,7 @@ describe("useOAuthRecovery", () => {
         ).resolves.toBe(true);
       });
       expect(client.pushRemoteAuthState).toHaveBeenCalled();
-      expect(toastTitles()).toContain("Authorization restored");
+      expect(toastTitles()).toContain("登录已恢复");
     });
 
     it("short-circuits an EMA step-up whose scopes are already stored", async () => {
@@ -1039,7 +1039,7 @@ describe("useOAuthRecovery", () => {
             ),
         ).resolves.toBeUndefined();
       });
-      expect(toastTitles()).toContain("Token endpoint is not secure");
+      expect(toastTitles()).toContain("令牌地址不安全");
     });
 
     it("does not clear a banner belonging to a different server", async () => {
@@ -1075,7 +1075,7 @@ describe("useOAuthRecovery", () => {
           );
       });
 
-      expect(toastTitles()).toContain("Token endpoint is not secure");
+      expect(toastTitles()).toContain("令牌地址不安全");
       // B's banner survives — it is still valid and still actionable.
       expect(h.api().reAuthBanner?.serverId).toBe("b");
     });
@@ -1103,7 +1103,7 @@ describe("useOAuthRecovery", () => {
             "tool",
           );
       });
-      expect(toastTitles()).toContain("Token endpoint is not secure");
+      expect(toastTitles()).toContain("令牌地址不安全");
       expect(h.api().reAuthBanner).toBeNull();
     });
 
@@ -1124,7 +1124,7 @@ describe("useOAuthRecovery", () => {
         await Promise.resolve();
       });
       await waitFor(() =>
-        expect(toastTitles()).toContain("Token endpoint is not secure"),
+        expect(toastTitles()).toContain("令牌地址不安全"),
       );
       expect(toastTitles()).not.toContain("Refresh failed");
     });
@@ -1145,7 +1145,7 @@ describe("useOAuthRecovery", () => {
         await Promise.resolve();
       });
       await waitFor(() =>
-        expect(toastTitles()).toContain("Token endpoint is not secure"),
+        expect(toastTitles()).toContain("令牌地址不安全"),
       );
     });
 
@@ -1202,7 +1202,7 @@ describe("useOAuthRecovery", () => {
           authorizationUrl: AUTH_URL,
         });
       });
-      expect(toastTitles()).toContain("Authorization pending");
+      expect(toastTitles()).toContain("登录还没做完");
 
       await act(async () => {
         becomeVisible();
@@ -1210,7 +1210,7 @@ describe("useOAuthRecovery", () => {
       await waitFor(() =>
         expect(client.checkAuthChallengeSatisfied).toHaveBeenCalled(),
       );
-      expect(toastTitles()).toContain("Authorization restored");
+      expect(toastTitles()).toContain("登录已恢复");
     });
 
     it("warns when a second deferral replaces the first", async () => {
@@ -1228,7 +1228,7 @@ describe("useOAuthRecovery", () => {
       await act(async () => {
         fire();
       });
-      expect(toastTitles()).toContain("Authorization update pending");
+      expect(toastTitles()).toContain("还有一次登录没做完");
     });
 
     it("ignores an ambient challenge with no active server", async () => {
@@ -1282,7 +1282,7 @@ describe("useOAuthRecovery", () => {
         });
       });
       await waitFor(() =>
-        expect(toastTitles()).toContain("Authorization restored"),
+        expect(toastTitles()).toContain("登录已恢复"),
       );
       expect(client.beginInteractiveAuthorization).not.toHaveBeenCalled();
     });
@@ -1368,7 +1368,7 @@ describe("useOAuthRecovery", () => {
         });
       });
       await waitFor(() =>
-        expect(toastTitles()).toContain("Token endpoint is not secure"),
+        expect(toastTitles()).toContain("令牌地址不安全"),
       );
       expect(h.api().reAuthBanner).toBeNull();
     });
@@ -1407,7 +1407,7 @@ describe("useOAuthRecovery", () => {
       await waitFor(() =>
         expect(client.handleAuthChallenge).toHaveBeenCalled(),
       );
-      expect(toastTitles()).toContain("Authorization restored");
+      expect(toastTitles()).toContain("登录已恢复");
     });
 
     it("redirects on an interactive outcome", async () => {
@@ -1524,7 +1524,7 @@ describe("useOAuthRecovery", () => {
       await waitFor(() =>
         expect(client.handleAuthChallenge).toHaveBeenCalledTimes(1),
       );
-      expect(toastTitles()).toContain("Could not continue authorization");
+      expect(toastTitles()).toContain("登录没能继续");
       expect(toastWith("token endpoint unreachable")).toBeTruthy();
 
       // Restored, so the next trigger retries it.
@@ -1556,12 +1556,12 @@ describe("useOAuthRecovery", () => {
       });
 
       await waitFor(() =>
-        expect(toastTitles()).toContain("Token endpoint is not secure"),
+        expect(toastTitles()).toContain("令牌地址不安全"),
       );
       // Neither the retry promise nor the slot that would make good on it.
       // `pendingReauth` is not on the hook's public surface, so it is read back
       // through the commit probe, as the step-up tests above do.
-      expect(toastTitles()).not.toContain("Could not continue authorization");
+      expect(toastTitles()).not.toContain("登录没能继续");
       expect(h.commits[h.commits.length - 1]?.reauthServerId).toBeUndefined();
 
       // The load-bearing assertion: coming back to the tab does not replay it.
@@ -1605,7 +1605,7 @@ describe("useOAuthRecovery", () => {
         rejectResume!(new Error("token endpoint unreachable"));
       });
       await waitFor(() =>
-        expect(toastTitles()).toContain("Could not continue authorization"),
+        expect(toastTitles()).toContain("登录没能继续"),
       );
 
       // The newer (step-up) challenge is what the next trigger acts on.
@@ -1643,7 +1643,7 @@ describe("useOAuthRecovery", () => {
         rejectResume!(new Error("token endpoint unreachable"));
       });
       await waitFor(() =>
-        expect(toastTitles()).toContain("Could not continue authorization"),
+        expect(toastTitles()).toContain("登录没能继续"),
       );
 
       // …and says so, rather than promising a retry it will not make.
@@ -1843,7 +1843,7 @@ describe("useOAuthRecovery", () => {
       const client = fakeClient();
       callbackHarness("?code=abc&state=forged", {}, client);
       await waitFor(() =>
-        expect(toastTitles()).toContain("OAuth callback rejected"),
+        expect(toastTitles()).toContain("登录回调被拒了"),
       );
       expect(client.resumeAfterOAuth).not.toHaveBeenCalled();
     });
@@ -1858,14 +1858,14 @@ describe("useOAuthRecovery", () => {
     it("toasts a provider error that cannot be matched to a server", async () => {
       callbackHarness("?error=access_denied");
       await waitFor(() =>
-        expect(toastTitles()).toContain("OAuth authorization failed"),
+        expect(toastTitles()).toContain("登录没成功"),
       );
     });
 
     it("toasts a success that cannot be matched to a server", async () => {
       callbackHarness(`?code=abc&state=${AUTH_ID}`);
       await waitFor(() =>
-        expect(toastTitles()).toContain("OAuth callback could not be matched"),
+        expect(toastTitles()).toContain("对不上是哪台服务器发起的登录"),
       );
     });
 
@@ -1918,7 +1918,7 @@ describe("useOAuthRecovery", () => {
       expect(h.spies.setActiveServerId).toHaveBeenCalledWith("a");
       expect(h.spies.clearResultPanels).toHaveBeenCalled();
       await waitFor(() =>
-        expect(toastTitles()).toContain("Authorization complete"),
+        expect(toastTitles()).toContain("登录完成"),
       );
     });
 
@@ -1939,7 +1939,7 @@ describe("useOAuthRecovery", () => {
       });
       const h = callbackHarness(`?code=abc&state=${AUTH_ID}`, {}, client);
       await waitFor(() =>
-        expect(toastTitles()).toContain('Cannot connect to "Server a"'),
+        expect(toastTitles()).toContain('连不上「Server a」'),
       );
       expect(client.disconnect).toHaveBeenCalled();
       expect(h.spies.setFailedServerId).not.toHaveBeenCalled();
@@ -1960,7 +1960,7 @@ describe("useOAuthRecovery", () => {
       });
       const h = callbackHarness(`?code=abc&state=${AUTH_ID}`, {}, client);
       await waitFor(() =>
-        expect(toastTitles()).toContain("Token endpoint is not secure"),
+        expect(toastTitles()).toContain("令牌地址不安全"),
       );
       expect(h.api().reAuthBanner).toBeNull();
       expect(h.spies.setFailedServerId).not.toHaveBeenCalled();
@@ -1979,7 +1979,7 @@ describe("useOAuthRecovery", () => {
       });
       const h = callbackHarness(`?code=abc&state=${AUTH_ID}`, {}, client);
       await waitFor(() =>
-        expect(toastTitles()).toContain("Token endpoint is not secure"),
+        expect(toastTitles()).toContain("令牌地址不安全"),
       );
       expect(h.api().reAuthBanner).toBeNull();
     });
@@ -2039,7 +2039,7 @@ describe("useOAuthRecovery", () => {
       });
       callbackHarness(`?code=abc&state=${AUTH_ID}`, {}, client);
       await waitFor(() =>
-        expect(toastTitles()).toContain("Additional permissions not granted"),
+        expect(toastTitles()).toContain("额外权限没给"),
       );
     });
 
@@ -2053,7 +2053,7 @@ describe("useOAuthRecovery", () => {
       });
       callbackHarness(`?code=abc&state=${AUTH_ID}`, {}, client);
       await waitFor(() =>
-        expect(toastTitles()).toContain("Authorization complete"),
+        expect(toastTitles()).toContain("登录完成"),
       );
       // #2724: the callback just minted the token, so only scope is checked —
       // a liveness test would reject a fresh opaque token.
@@ -2075,13 +2075,13 @@ describe("useOAuthRecovery", () => {
           tokenTypeHint: "refresh_token",
           endpoint: "https://as.example/revoke",
         }),
-      ).toContain("revoked at the authorization server");
+      ).toContain("授权服务器那边的许可也撤掉了");
     });
 
     it("warns that the grant may still be live after a failure", () => {
       const text = revocationSuffix({ status: "failed", detail: "boom" });
       expect(text).toContain("boom");
-      expect(text).toContain("may still be valid");
+      expect(text).toContain("那边可能还有效");
     });
 
     it("redacts URL query secrets in the failure detail (#2490)", () => {
@@ -2142,7 +2142,7 @@ describe("useOAuthRecovery", () => {
       });
       expect(client.disconnect).not.toHaveBeenCalled();
       expect(
-        toastWith('Stored OAuth state was removed for "Server b"'),
+        toastWith("「Server b」保存的登录状态删了"),
       ).toBeDefined();
     });
 
@@ -2427,7 +2427,7 @@ describe("useOAuthRecovery", () => {
         await h.api().handleStepUpAuthorize();
       });
       expect(retry).toHaveBeenCalledTimes(1);
-      expect(toastTitles()).toContain("Permissions updated");
+      expect(toastTitles()).toContain("权限已更新");
     });
 
     it("completes an EMA step-up with no operation to retry", async () => {
@@ -2443,7 +2443,7 @@ describe("useOAuthRecovery", () => {
       await act(async () => {
         await h.api().handleStepUpAuthorize();
       });
-      expect(toastTitles()).toContain("Permissions updated");
+      expect(toastTitles()).toContain("权限已更新");
     });
 
     it("redirects when an EMA step-up needs the browser", async () => {
@@ -2508,7 +2508,7 @@ describe("useOAuthRecovery", () => {
         "prompt",
         expect.stringContaining("IdP unreachable"),
       );
-      expect(toastTitles()).toContain("Organization permissions");
+      expect(toastTitles()).toContain("组织权限");
     });
 
     it("reports a failed retry as the command's failure, not the step-up's", async () => {
@@ -2527,7 +2527,7 @@ describe("useOAuthRecovery", () => {
       });
       // The permissions leg succeeded, so this is the retried command's
       // failure and is reported as such.
-      expect(toastTitles()).toContain("Permissions updated");
+      expect(toastTitles()).toContain("权限已更新");
       expect(toastTitles()).toContain("Retry failed");
       expect(h.spies.setSourceScopedError).toHaveBeenCalledWith(
         "tool",
@@ -2561,7 +2561,7 @@ describe("useOAuthRecovery", () => {
       await act(async () => {
         await h.api().handleStepUpAuthorize();
       });
-      expect(toastTitles()).toContain("Permissions updated");
+      expect(toastTitles()).toContain("权限已更新");
       expect(retry).not.toHaveBeenCalled();
     });
 
@@ -2586,7 +2586,7 @@ describe("useOAuthRecovery", () => {
       await act(async () => {
         await h.api().handleStepUpAuthorize();
       });
-      expect(toastTitles()).toContain("Permissions updated");
+      expect(toastTitles()).toContain("权限已更新");
       expect(retry).not.toHaveBeenCalled();
     });
 
@@ -2620,7 +2620,7 @@ describe("useOAuthRecovery", () => {
       await act(async () => {
         await h.api().handleStepUpAuthorize();
       });
-      expect(toastTitles()).toContain("Permissions updated");
+      expect(toastTitles()).toContain("权限已更新");
       expect(retry).not.toHaveBeenCalled();
     });
 
@@ -2696,7 +2696,7 @@ describe("useOAuthRecovery", () => {
       const refusedRetry = vi.fn().mockResolvedValue(undefined);
       await openStepUp(h, "tool", firstRetry);
       await openStepUp(h, "prompt", refusedRetry);
-      expect(toastTitles()).toContain("Step-up authorization in progress");
+      expect(toastTitles()).toContain("正在做额外授权");
 
       await act(async () => {
         await h.api().handleStepUpAuthorize();
@@ -2712,7 +2712,7 @@ describe("useOAuthRecovery", () => {
       act(() => h.api().handleStepUpCancel());
       expect(h.spies.setSourceScopedError).toHaveBeenCalledWith(
         "resource",
-        "Authorization cancelled.",
+        "登录取消了。",
       );
       expect(h.api().pendingStepUp).toBeNull();
     });
@@ -2722,7 +2722,7 @@ describe("useOAuthRecovery", () => {
       const h = harness({ servers: [entry("a")], activeServerId: "a", client });
       await openStepUp(h, "app");
       act(() => h.api().handleStepUpCancel());
-      expect(toastTitles()).toContain("Authorization cancelled");
+      expect(toastTitles()).toContain("登录已取消");
     });
 
     it("is a no-op with no prompt open", () => {

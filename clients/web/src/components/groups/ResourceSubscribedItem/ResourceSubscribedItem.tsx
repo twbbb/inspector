@@ -61,7 +61,7 @@ export function ResourceSubscribedItem({
           <TimestampText>{formatLastUpdated(lastUpdated)}</TimestampText>
         )}
       </NameStack>
-      <SubtleButton onClick={onUnsubscribe}>Unsubscribe</SubtleButton>
+      <SubtleButton onClick={onUnsubscribe}>取消订阅</SubtleButton>
     </ItemRow>
   );
 }

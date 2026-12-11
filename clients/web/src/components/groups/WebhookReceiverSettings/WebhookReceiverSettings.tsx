@@ -91,18 +91,16 @@ export function WebhookReceiverSettings({
   return (
     <SectionStack>
       <HintText>
-        The public address MCP servers deliver webhook events to: a tunnel or
-        reverse proxy you run that forwards to this Inspector. Held until the
-        Inspector restarts.
+        MCP 服务端把 Webhook 事件送到这个公网地址：你自己跑的隧道或反向代理，再转到这个 Inspector。Inspector 重启前一直用它。
       </HintText>
       <TextInput
-        label="Public address"
+        label="公网地址"
         placeholder="https://your-tunnel.example.com"
         value={draft}
         error={error}
         onChange={(event) => setDraft(event.currentTarget.value)}
       />
-      <CurrentText title={url}>Receiving at {url}</CurrentText>
+      <CurrentText title={url}>正在接收 {url}</CurrentText>
       <ActionRow>
         {defaultUrl !== undefined && (
           <ResetButton
@@ -110,7 +108,7 @@ export function WebhookReceiverSettings({
             // void: `submit` catches and shows its own failure.
             onClick={() => void submit(null)}
           >
-            Reset
+            重置
           </ResetButton>
         )}
         <ApplyButton
@@ -118,7 +116,7 @@ export function WebhookReceiverSettings({
           // void: `submit` catches and shows its own failure.
           onClick={() => void submit(draft)}
         >
-          Apply
+          应用
         </ApplyButton>
       </ActionRow>
     </SectionStack>

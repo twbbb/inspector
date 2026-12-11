@@ -33,7 +33,7 @@ const ControlsRow = Group.withProps({
 
 const ModeSwitch = Switch.withProps({
   size: "sm",
-  "aria-label": "Fetch lists one page at a time",
+  "aria-label": "列表一次拉一页",
 });
 
 const LoadMoreButton = Button.withProps({
@@ -71,20 +71,20 @@ export function ListPaginationControls({
     <Stack gap={4}>
       <ControlsRow>
         <ModeSwitch
-          label="Paginated"
+          label="分页"
           checked={paginated}
           onChange={(e) => onPaginatedChange(e.currentTarget.checked)}
         />
         {paginated ? (
           <LoadMoreButton disabled={!canLoadMore} onClick={onLoadMore}>
-            Load next page
+            加载下一页
           </LoadMoreButton>
         ) : null}
       </ControlsRow>
       {paginated ? (
         <StatusText>
-          {loadedPages} {loadedPages === 1 ? "page" : "pages"} loaded
-          {canLoadMore ? "" : " · end"}
+          已加载 {loadedPages} 页
+          {canLoadMore ? "" : " · 到底"}
         </StatusText>
       ) : null}
     </Stack>

@@ -16,10 +16,10 @@ describe("OutputValidationModal", () => {
         message={MESSAGE}
       />,
     );
-    expect(screen.getByText("Output schema validation")).toBeInTheDocument();
+    expect(screen.getByText("输出 schema 校验")).toBeInTheDocument();
     expect(screen.getByText(/open_pattern_editor/)).toBeInTheDocument();
     const details = screen.getByLabelText(
-      "Validation details",
+      "校验详情",
     ) as HTMLTextAreaElement;
     expect(details.value).toBe(MESSAGE);
     expect(details.readOnly).toBe(true);
@@ -30,7 +30,7 @@ describe("OutputValidationModal", () => {
       <OutputValidationModal opened onClose={vi.fn()} message={MESSAGE} />,
     );
     expect(
-      screen.getByText(/does not match the declared outputSchema/i),
+      screen.getByText(/和声明的 outputSchema 不一致/),
     ).toBeInTheDocument();
   });
 
@@ -39,7 +39,7 @@ describe("OutputValidationModal", () => {
     renderWithMantine(
       <OutputValidationModal opened onClose={onClose} message={MESSAGE} />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    await userEvent.click(screen.getByRole("button", { name: "关闭" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
@@ -52,7 +52,7 @@ describe("OutputValidationModal", () => {
       />,
     );
     expect(
-      screen.queryByText("Output schema validation"),
+      screen.queryByText("输出 schema 校验"),
     ).not.toBeInTheDocument();
   });
 });

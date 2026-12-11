@@ -151,11 +151,11 @@ const SectionLinkButton = Button.withProps({
 // #1623: only the tab/feature renames; the section discriminator and its
 // Pinned / History labels stay.
 function formatPinnedTitle(count: number): string {
-  return `Pinned Messages (${count})`;
+  return `固定的消息（${count}）`;
 }
 
 function formatHistoryTitle(count: number): string {
-  return `History (${count})`;
+  return `历史（${count}）`;
 }
 
 type ProtocolSectionName = "pinned" | "history";
@@ -171,8 +171,8 @@ function SectionActions({
 }) {
   return (
     <SectionActionGroup>
-      <SectionLinkButton onClick={onClear}>Clear</SectionLinkButton>
-      <SectionLinkButton onClick={onExport}>Export</SectionLinkButton>
+      <SectionLinkButton onClick={onClear}>清空</SectionLinkButton>
+      <SectionLinkButton onClick={onExport}>导出</SectionLinkButton>
     </SectionActionGroup>
   );
 }
@@ -450,24 +450,24 @@ export function ProtocolListPanel({
     <PanelContainer>
       <HeaderRow>
         <Group gap="sm">
-          <PanelHeading>Messages</PanelHeading>
+          <PanelHeading>消息</PanelHeading>
           {protocolEra && <EraBadge era={protocolEra} />}
         </Group>
         <Group gap="xs">
           <SortToggle
             value={sortDirection}
             onChange={onSortChange}
-            aria-label="History sort direction"
+            aria-label="历史排序"
           />
           <Button
             variant="default"
             onClick={onClearAll}
             disabled={unpinnedEntries.length === 0}
           >
-            Clear
+            清空
           </Button>
           <Button variant="default" onClick={onExport} disabled={!hasResults}>
-            Export
+            导出
           </Button>
           {hasResults && (
             <ListToggle compact={compact} onToggle={onToggleCompact} />
@@ -477,7 +477,7 @@ export function ProtocolListPanel({
 
       {!hasResults ? (
         <EmptyCenter>
-          <EmptyState>No request history</EmptyState>
+          <EmptyState>没有请求历史</EmptyState>
         </EmptyCenter>
       ) : (
         <EmbeddableScrollArea

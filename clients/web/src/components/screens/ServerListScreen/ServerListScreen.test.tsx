@@ -46,14 +46,14 @@ describe("ServerListScreen", () => {
   it("renders the 'Servers' box heading", () => {
     renderWithMantine(<ServerListScreen {...baseProps} />);
     expect(
-      screen.getByRole("heading", { name: "Servers" }),
+      screen.getByRole("heading", { name: "服务器" }),
     ).toBeInTheDocument();
   });
 
   it("renders the empty state with no servers", () => {
     renderWithMantine(<ServerListScreen {...baseProps} servers={[]} />);
     expect(
-      screen.getByText("No servers configured. Add a server to get started."),
+      screen.getByText("还没有服务器。先加一个。"),
     ).toBeInTheDocument();
   });
 
@@ -150,7 +150,7 @@ describe("ServerListScreen", () => {
   describe("read-only session (writable=false)", () => {
     it("shows the read-only banner", () => {
       renderWithMantine(<ServerListScreen {...baseProps} writable={false} />);
-      expect(screen.getByText("Read-only session")).toBeInTheDocument();
+      expect(screen.getByText("只能看，不能改")).toBeInTheDocument();
     });
 
     it("hides the Add menu and per-card mutation actions", () => {
@@ -187,7 +187,7 @@ describe("ServerListScreen", () => {
         screen.getByRole("button", { name: /add servers/i }),
       ).toBeInTheDocument();
       expect(screen.getAllByRole("button", { name: "Edit" }).length).toBe(2);
-      expect(screen.queryByText("Read-only session")).not.toBeInTheDocument();
+      expect(screen.queryByText("只能看，不能改")).not.toBeInTheDocument();
     });
   });
 

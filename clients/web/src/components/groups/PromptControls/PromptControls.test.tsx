@@ -50,9 +50,9 @@ function ControlledPromptControls(props: Partial<PromptControlsProps>) {
 describe("PromptControls", () => {
   it("renders the title and search input", () => {
     renderWithMantine(<PromptControls {...baseProps} />);
-    expect(screen.getByText("Prompts (5)")).toBeInTheDocument();
+    expect(screen.getByText("提示词 (5)")).toBeInTheDocument();
     expect(
-      screen.getByPlaceholderText("Search prompts..."),
+      screen.getByPlaceholderText("搜索提示词…"),
     ).toBeInTheDocument();
   });
 
@@ -68,7 +68,7 @@ describe("PromptControls", () => {
   it("filters prompts by name when typing in the search input", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledPromptControls />);
-    await user.type(screen.getByPlaceholderText("Search prompts..."), "trans");
+    await user.type(screen.getByPlaceholderText("搜索提示词…"), "trans");
     expect(screen.getByText("translate")).toBeInTheDocument();
     expect(screen.queryByText("summarize")).not.toBeInTheDocument();
     expect(screen.queryByText("refactor")).not.toBeInTheDocument();
@@ -78,7 +78,7 @@ describe("PromptControls", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledPromptControls />);
     await user.type(
-      screen.getByPlaceholderText("Search prompts..."),
+      screen.getByPlaceholderText("搜索提示词…"),
       "sentiment",
     );
     expect(screen.getByText("analyze")).toBeInTheDocument();
@@ -92,7 +92,7 @@ describe("PromptControls", () => {
       { name: "p2", title: "Beta Title" },
     ];
     renderWithMantine(<ControlledPromptControls prompts={promptsWithTitle} />);
-    await user.type(screen.getByPlaceholderText("Search prompts..."), "alpha");
+    await user.type(screen.getByPlaceholderText("搜索提示词…"), "alpha");
     expect(screen.getByText("Alpha Title")).toBeInTheDocument();
     expect(screen.queryByText("Beta Title")).not.toBeInTheDocument();
   });
@@ -123,7 +123,7 @@ describe("PromptControls", () => {
 
   it("does not show the list-changed indicator when listChanged is false", () => {
     renderWithMantine(<PromptControls {...baseProps} />);
-    expect(screen.queryByText("List updated")).not.toBeInTheDocument();
+    expect(screen.queryByText("列表有更新")).not.toBeInTheDocument();
   });
 
   it("shows the list-changed indicator when listChanged is true and invokes onRefreshList", async () => {
@@ -136,8 +136,8 @@ describe("PromptControls", () => {
         onRefreshList={onRefreshList}
       />,
     );
-    expect(screen.getByText("List updated")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    expect(screen.getByText("列表有更新")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "刷新" }));
     expect(onRefreshList).toHaveBeenCalledTimes(1);
   });
 
@@ -151,13 +151,13 @@ describe("PromptControls", () => {
       />,
     );
     // The Clear button only renders while searchText is non-empty.
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onSearchChange).toHaveBeenLastCalledWith("");
   });
 
   it("renders empty list when no prompts", () => {
     renderWithMantine(<PromptControls {...baseProps} prompts={[]} />);
-    expect(screen.getByText("Prompts (0)")).toBeInTheDocument();
+    expect(screen.getByText("提示词 (0)")).toBeInTheDocument();
     expect(screen.queryByText("translate")).not.toBeInTheDocument();
   });
 
@@ -165,7 +165,7 @@ describe("PromptControls", () => {
   // must not change it (#2607).
   it("counts every prompt, not just the ones the search matches", () => {
     renderWithMantine(<PromptControls {...baseProps} searchText="trans" />);
-    expect(screen.getByText("Prompts (5)")).toBeInTheDocument();
+    expect(screen.getByText("提示词 (5)")).toBeInTheDocument();
   });
 
   it("marks the count as a lower bound while more pages remain", () => {
@@ -175,7 +175,7 @@ describe("PromptControls", () => {
         pagination={{ ...noopPagination, paginated: true, canLoadMore: true }}
       />,
     );
-    expect(screen.getByText("Prompts (5+)")).toBeInTheDocument();
+    expect(screen.getByText("提示词 (5+)")).toBeInTheDocument();
   });
 
   // The connect-time load is still in flight: the empty list is not a total.
@@ -187,16 +187,16 @@ describe("PromptControls", () => {
         pagination={{ ...noopPagination, loaded: false }}
       />,
     );
-    expect(screen.getByText("Prompts")).toBeInTheDocument();
-    expect(screen.queryByText("Prompts (0)")).not.toBeInTheDocument();
+    expect(screen.getByText("提示词")).toBeInTheDocument();
+    expect(screen.queryByText("提示词 (0)")).not.toBeInTheDocument();
   });
 
   it("omits the count after a failed load", () => {
     renderWithMantine(
       <PromptControls {...baseProps} prompts={[]} loadError={new Error("x")} />,
     );
-    expect(screen.getByText("Prompts")).toBeInTheDocument();
-    expect(screen.queryByText("Prompts (0)")).not.toBeInTheDocument();
+    expect(screen.getByText("提示词")).toBeInTheDocument();
+    expect(screen.queryByText("提示词 (0)")).not.toBeInTheDocument();
   });
 
   // A failed load is rendered above the list instead of leaving the panel
@@ -212,15 +212,15 @@ describe("PromptControls", () => {
       />,
     );
 
-    expect(screen.getByText("Couldn't load prompts")).toBeInTheDocument();
+    expect(screen.getByText("没加载到提示词")).toBeInTheDocument();
     expect(screen.getByText("codec said no")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Retry" }));
+    await user.click(screen.getByRole("button", { name: "重试" }));
     expect(onRefreshList).toHaveBeenCalledTimes(1);
   });
 
   it("renders no load error by default", () => {
     renderWithMantine(<PromptControls {...baseProps} />);
-    expect(screen.queryByText(/Couldn't load/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/没加载到/)).not.toBeInTheDocument();
   });
 });

@@ -140,7 +140,7 @@ export const EmptySectionCollapsed: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Subscriptions (0)")).toBeInTheDocument();
+    await expect(canvas.getByText("订阅 (0)")).toBeInTheDocument();
     const transforms = chevronTransforms(canvasElement);
     const downCount = transforms.filter((t) => t === ROTATED_DOWN).length;
     await expect(downCount).toBe(2); // URIs + Templates down, Subscriptions right
@@ -158,7 +158,7 @@ export const SubscriptionsUnsupported: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.queryByText(/Subscriptions/)).not.toBeInTheDocument();
+    await expect(canvas.queryByText(/订阅/)).not.toBeInTheDocument();
     // Only the two remaining sections render, both open → both chevrons down.
     const transforms = chevronTransforms(canvasElement);
     await expect(transforms).toHaveLength(2);

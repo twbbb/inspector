@@ -26,7 +26,7 @@ export function ListToggle({
   variant = "default",
 }: ListToggleProps) {
   const Icon = compact ? RiExpandVerticalLine : RiCollapseVerticalLine;
-  const label = compact ? "Expand all" : "Collapse all";
+  const label = compact ? "全部展开" : "全部收起";
 
   if (variant === "subtle") {
     return (

@@ -34,7 +34,7 @@ describe("ConsoleScreen", () => {
 
   it("shows the empty state when there are no entries", () => {
     renderWithMantine(<ConsoleScreen {...makeProps({ entries: [] })} />);
-    expect(screen.getByText("No console output")).toBeInTheDocument();
+    expect(screen.getByText("还没有控制台输出")).toBeInTheDocument();
   });
 
   it("filters entries by the search text in ui", () => {
@@ -49,7 +49,7 @@ describe("ConsoleScreen", () => {
     const onUiChange = vi.fn();
     const user = userEvent.setup();
     renderWithMantine(<ConsoleScreen {...makeProps({ onUiChange })} />);
-    await user.type(screen.getByPlaceholderText("Search..."), "x");
+    await user.type(screen.getByPlaceholderText("搜索…"), "x");
     expect(onUiChange).toHaveBeenCalledWith({ filterText: "x" });
   });
 
@@ -85,8 +85,8 @@ describe("ConsoleScreen", () => {
 
   it("disables Clear and Export when there are no entries", () => {
     renderWithMantine(<ConsoleScreen {...makeProps({ entries: [] })} />);
-    expect(screen.getByRole("button", { name: "Clear" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Export" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "清空" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "导出" })).toBeDisabled();
   });
 
   it("invokes onClear and onExport", async () => {
@@ -94,8 +94,8 @@ describe("ConsoleScreen", () => {
     const onExport = vi.fn();
     const user = userEvent.setup();
     renderWithMantine(<ConsoleScreen {...makeProps({ onClear, onExport })} />);
-    await user.click(screen.getByRole("button", { name: "Clear" }));
-    await user.click(screen.getByRole("button", { name: "Export" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
+    await user.click(screen.getByRole("button", { name: "导出" }));
     expect(onClear).toHaveBeenCalledOnce();
     expect(onExport).toHaveBeenCalledOnce();
   });
@@ -103,7 +103,7 @@ describe("ConsoleScreen", () => {
   it("drops the search sidebar when embedded", () => {
     renderWithMantine(<ConsoleScreen {...makeProps({ embedded: true })} />);
     // The embedded column has no in-screen search box (the column supplies it).
-    expect(screen.queryByPlaceholderText("Search...")).toBeNull();
+    expect(screen.queryByPlaceholderText("搜索…")).toBeNull();
     // Entries still render.
     expect(screen.getByText("first line")).toBeInTheDocument();
   });

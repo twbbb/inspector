@@ -32,7 +32,7 @@ describe("ToolResultPanel", () => {
     renderWithMantine(
       <ToolResultPanel result={errorResult} onClear={() => {}} />,
     );
-    expect(screen.getByText("Tool Error")).toBeInTheDocument();
+    expect(screen.getByText("工具出错")).toBeInTheDocument();
     expect(screen.getByText("boom")).toBeInTheDocument();
   });
 
@@ -43,10 +43,10 @@ describe("ToolResultPanel", () => {
     renderWithMantine(
       <ToolResultPanel result={emptyResult} onClear={() => {}} />,
     );
-    expect(screen.getByText("Empty result")).toBeInTheDocument();
+    expect(screen.getByText("没有内容")).toBeInTheDocument();
     expect(
       screen.getByText(
-        "The tool call completed successfully and returned no content.",
+        "这次工具调用成功了，但没有返回内容。",
       ),
     ).toBeInTheDocument();
     expect(screen.queryByText("No results yet")).not.toBeInTheDocument();
@@ -73,10 +73,10 @@ describe("ToolResultPanel", () => {
     expect(screen.getByText("ok")).toBeInTheDocument();
     // The link sits inside a grouped, labeled box.
     expect(
-      screen.getByRole("heading", { name: "Resource Links" }),
+      screen.getByRole("heading", { name: "资源链接" }),
     ).toBeInTheDocument();
     await user.click(
-      screen.getByRole("button", { name: "Expand resource demo://r/1" }),
+      screen.getByRole("button", { name: "展开资源 demo://r/1" }),
     );
     expect(onReadResource).toHaveBeenCalledWith("demo://r/1");
     // The body lands in the read-only JSON editor, whose lines are
@@ -94,9 +94,9 @@ describe("ToolResultPanel", () => {
       ],
     };
     renderWithMantine(<ToolResultPanel result={result} onClear={() => {}} />);
-    // One shared "Resource Links" heading for the whole run of links.
+    // One shared "资源链接" heading for the whole run of links.
     expect(
-      screen.getAllByRole("heading", { name: "Resource Links" }),
+      screen.getAllByRole("heading", { name: "资源链接" }),
     ).toHaveLength(1);
     expect(screen.getByText("One")).toBeInTheDocument();
     expect(screen.getByText("Two")).toBeInTheDocument();
@@ -114,7 +114,7 @@ describe("ToolResultPanel", () => {
     renderWithMantine(<ToolResultPanel result={result} onClear={() => {}} />);
     // The text block between the two links splits them into two boxes.
     expect(
-      screen.getAllByRole("heading", { name: "Resource Links" }),
+      screen.getAllByRole("heading", { name: "资源链接" }),
     ).toHaveLength(2);
     expect(screen.getByText("divider")).toBeInTheDocument();
   });
@@ -167,7 +167,7 @@ describe("ToolResultPanel", () => {
       );
       expect(screen.getByText("ok")).toBeInTheDocument();
       expect(
-        screen.getByRole("heading", { name: "Structured Output" }),
+        screen.getByRole("heading", { name: "结构化输出" }),
       ).toBeInTheDocument();
     });
 
@@ -176,7 +176,7 @@ describe("ToolResultPanel", () => {
         <ToolResultPanel result={okResult} onClear={() => {}} />,
       );
       expect(
-        screen.queryByRole("heading", { name: "Structured Output" }),
+        screen.queryByRole("heading", { name: "结构化输出" }),
       ).not.toBeInTheDocument();
     });
 
@@ -187,9 +187,9 @@ describe("ToolResultPanel", () => {
           onClear={() => {}}
         />,
       );
-      expect(screen.queryByText("Empty result")).not.toBeInTheDocument();
+      expect(screen.queryByText("没有内容")).not.toBeInTheDocument();
       expect(
-        screen.getByRole("heading", { name: "Structured Output" }),
+        screen.getByRole("heading", { name: "结构化输出" }),
       ).toBeInTheDocument();
     });
 
@@ -200,9 +200,9 @@ describe("ToolResultPanel", () => {
           onClear={() => {}}
         />,
       );
-      expect(screen.getByText("Tool Error")).toBeInTheDocument();
+      expect(screen.getByText("工具出错")).toBeInTheDocument();
       expect(
-        screen.getByRole("heading", { name: "Structured Output" }),
+        screen.getByRole("heading", { name: "结构化输出" }),
       ).toBeInTheDocument();
     });
 
@@ -219,10 +219,10 @@ describe("ToolResultPanel", () => {
         />,
       );
       expect(
-        screen.getByRole("heading", { name: "Resource Links" }),
+        screen.getByRole("heading", { name: "资源链接" }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("heading", { name: "Structured Output" }),
+        screen.getByRole("heading", { name: "结构化输出" }),
       ).toBeInTheDocument();
     });
   });
@@ -231,7 +231,7 @@ describe("ToolResultPanel", () => {
     const user = userEvent.setup();
     const onClear = vi.fn();
     renderWithMantine(<ToolResultPanel result={okResult} onClear={onClear} />);
-    await user.click(screen.getByRole("button", { name: "Close results" }));
+    await user.click(screen.getByRole("button", { name: "关闭结果" }));
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 

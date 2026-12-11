@@ -219,7 +219,7 @@ const ClientErrorAlert = Alert.withProps({
   variant: "light",
   color: "red",
   icon: <RiErrorWarningLine />,
-  title: "Rejected by the Inspector",
+  title: "Inspector 拒绝了",
 });
 
 // A request whose send failed carries a `clientError` too, but nothing was
@@ -230,7 +230,7 @@ const SendFailedAlert = Alert.withProps({
   variant: "light",
   color: "red",
   icon: <RiErrorWarningLine />,
-  title: "Request failed without a response",
+  title: "请求失败，没有响应",
 });
 
 // Link (button-styled) that jumps to the correlated HTTP entry in the Network tab.
@@ -255,7 +255,7 @@ function resultTypeColor(resultType: "complete" | "input_required"): string {
 }
 
 function resultTypeLabel(resultType: "complete" | "input_required"): string {
-  return resultType === "input_required" ? "input required" : "complete";
+  return resultType === "input_required" ? "需要输入" : "已完成";
 }
 
 function formatDuration(ms: number): string {
@@ -336,9 +336,9 @@ function statusColor(status: "success" | "error" | "pending"): string {
 }
 
 function statusLabel(status: "success" | "error" | "pending"): string {
-  if (status === "success") return "OK";
-  if (status === "error") return "Error";
-  return "Pending";
+  if (status === "success") return "成功";
+  if (status === "error") return "出错";
+  return "等待中";
 }
 
 function serializeMessage(value: unknown): string {
@@ -379,11 +379,11 @@ function McpSpecErrorAlert({
       <Stack gap="xs">
         <Text size="xs">{error.description}</Text>
         {error.supported && (
-          <Text size="xs">Server supports: {error.supported.join(", ")}</Text>
+          <Text size="xs">服务端支持：{error.supported.join("、")}</Text>
         )}
         {onReveal && (
           <RevealLink onClick={onReveal}>
-            View the HTTP request in the Network tab →
+            在网络页查看这条 HTTP 请求 →
           </RevealLink>
         )}
       </Stack>
@@ -403,7 +403,7 @@ function SubscriptionTag({
 }) {
   return (
     <SubscriptionCluster>
-      <SubscriptionLabel>sub</SubscriptionLabel>
+      <SubscriptionLabel>订阅</SubscriptionLabel>
       <CopyButton value={id} />
       {scrollable ? (
         <SubscriptionIdScroll>{id}</SubscriptionIdScroll>
@@ -621,7 +621,7 @@ export function ProtocolEntry({
               )}
               {requestParams && (
                 <Stack gap="xs">
-                  <Text size="sm">Parameters:</Text>
+                  <Text size="sm">参数：</Text>
                   <ContentViewer
                     block={{
                       type: "text",
@@ -631,20 +631,20 @@ export function ProtocolEntry({
                     // Named, because an expanded entry holds two of these and a
                     // list holds many pairs — unnamed they all announce the same
                     // thing, leaving only the visible headings to tell them apart.
-                    jsonLabel={`${method} request parameters JSON`}
+                    jsonLabel={`${method} 请求参数 JSON`}
                   />
                 </Stack>
               )}
               {entry.response && (
                 <Stack gap="xs">
-                  <Text size="sm">Response:</Text>
+                  <Text size="sm">响应：</Text>
                   <ContentViewer
                     block={{
                       type: "text",
                       text: serializeMessage(entry.response),
                     }}
                     copyable
-                    jsonLabel={`${method} response JSON`}
+                    jsonLabel={`${method} 响应 JSON`}
                   />
                 </Stack>
               )}

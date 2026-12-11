@@ -57,7 +57,7 @@ describe("LoadTestModal", () => {
         onClose={vi.fn()}
       />,
     );
-    expect(screen.queryByRole("button", { name: "Start" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "开始" })).toBeNull();
   });
 
   it("runs the selected tool, shows progress, then the summary", async () => {
@@ -66,25 +66,25 @@ describe("LoadTestModal", () => {
     renderWithMantine(
       <LoadTestModal opened tool={TOOL} onRun={run.onRun} onClose={vi.fn()} />,
     );
-    expect(screen.getByText("Tool: echo")).toBeInTheDocument();
-    expect(screen.getByText(/same engine as the CLI/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Start" }));
+    expect(screen.getByText("工具：echo")).toBeInTheDocument();
+    expect(screen.getByText(/同一个引擎/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "开始" }));
     expect(run.calls[0]!.request).toMatchObject({
       toolName: "echo",
       toolArgs: { message: "hi" },
       options: { concurrency: 10, durationMs: 10_000 },
     });
-    expect(screen.getByText("Starting…")).toBeInTheDocument();
-    expect(screen.getByRole("textbox", { name: "Concurrency" })).toBeDisabled();
+    expect(screen.getByText("正在开始…")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "并发" })).toBeDisabled();
     act(() => run.calls[0]!.hooks.onProgress(PROGRESS));
     expect(
       screen.getByText(/40 calls \(40 ok, 0 failed\)/),
     ).toBeInTheDocument();
     await act(async () => run.resolve(TOOL_SUMMARY));
     expect(
-      await screen.findByRole("table", { name: "Overview" }),
+      await screen.findByRole("table", { name: "总览" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Start" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "开始" })).toBeEnabled();
   });
 
   it("stops a run on Stop", async () => {
@@ -93,10 +93,10 @@ describe("LoadTestModal", () => {
     renderWithMantine(
       <LoadTestModal opened tool={TOOL} onRun={run.onRun} onClose={vi.fn()} />,
     );
-    await user.click(screen.getByRole("button", { name: "Start" }));
+    await user.click(screen.getByRole("button", { name: "开始" }));
     const { signal } = run.calls[0]!.hooks;
     expect(signal.aborted).toBe(false);
-    await user.click(screen.getByRole("button", { name: "Stop" }));
+    await user.click(screen.getByRole("button", { name: "停止" }));
     expect(signal.aborted).toBe(true);
   });
 
@@ -106,7 +106,7 @@ describe("LoadTestModal", () => {
     const { rerender } = renderWithMantine(
       <LoadTestModal opened tool={TOOL} onRun={run.onRun} onClose={vi.fn()} />,
     );
-    await user.click(screen.getByRole("button", { name: "Start" }));
+    await user.click(screen.getByRole("button", { name: "开始" }));
     rerender(
       <LoadTestModal
         opened={false}
@@ -124,10 +124,10 @@ describe("LoadTestModal", () => {
     renderWithMantine(
       <LoadTestModal opened tool={TOOL} onRun={run.onRun} onClose={vi.fn()} />,
     );
-    await user.click(screen.getByRole("button", { name: "Start" }));
+    await user.click(screen.getByRole("button", { name: "开始" }));
     await act(async () => run.reject(new Error("Tool 'echo' not found")));
     expect(screen.getByText("Tool 'echo' not found")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Start" }));
+    await user.click(screen.getByRole("button", { name: "开始" }));
     await act(async () => run.reject("plain"));
     expect(screen.getByText("plain")).toBeInTheDocument();
   });
@@ -138,14 +138,14 @@ describe("LoadTestModal", () => {
     renderWithMantine(
       <LoadTestModal opened onRun={run.onRun} onClose={vi.fn()} />,
     );
-    expect(screen.getByRole("radio", { name: "Tool" })).toBeDisabled();
-    expect(screen.getByRole("alert")).toHaveTextContent(/Paste a scenario/);
-    expect(screen.getByRole("button", { name: "Start" })).toBeDisabled();
-    const input = screen.getByRole("textbox", { name: /Scenario/ });
+    expect(screen.getByRole("radio", { name: "工具" })).toBeDisabled();
+    expect(screen.getByRole("alert")).toHaveTextContent(/先贴一个场景/);
+    expect(screen.getByRole("button", { name: "开始" })).toBeDisabled();
+    const input = screen.getByRole("textbox", { name: /场景/ });
     await user.click(input);
     await user.paste('[{"method":"tools/call","tool":"echo"}]');
     expect(screen.queryByRole("alert")).toBeNull();
-    await user.click(screen.getByRole("button", { name: "Start" }));
+    await user.click(screen.getByRole("button", { name: "开始" }));
     expect(run.calls[0]!.request.options.scenario?.steps).toHaveLength(1);
   });
 
@@ -154,9 +154,9 @@ describe("LoadTestModal", () => {
     renderWithMantine(
       <LoadTestModal opened tool={TOOL} onRun={vi.fn()} onClose={vi.fn()} />,
     );
-    await user.click(screen.getByText("Scenario"));
+    await user.click(screen.getByText("场景"));
     expect(
-      screen.getByRole("textbox", { name: /Scenario/ }),
+      screen.getByRole("textbox", { name: /场景/ }),
     ).toBeInTheDocument();
   });
 
@@ -166,20 +166,20 @@ describe("LoadTestModal", () => {
     renderWithMantine(
       <LoadTestModal opened tool={TOOL} onRun={run.onRun} onClose={vi.fn()} />,
     );
-    await user.type(screen.getByLabelText("Requests"), "5");
-    await user.type(screen.getByLabelText("Warm-up (s)"), "1");
-    await user.clear(screen.getByLabelText("Duration (s)"));
-    await user.type(screen.getByLabelText("Rate (calls/s)"), "4");
-    await user.type(screen.getByLabelText("Steps"), "2,4");
-    expect(screen.queryByLabelText("Duration (s)")).toBeNull();
-    expect(screen.getByRole("textbox", { name: "Concurrency" })).toBeDisabled();
-    await user.clear(screen.getByLabelText("Step duration (s)"));
-    await user.type(screen.getByLabelText("Step duration (s)"), "3");
-    await user.click(screen.getByText("Rate"));
-    expect(screen.queryByLabelText("Rate (calls/s)")).toBeNull();
-    await user.clear(screen.getByRole("textbox", { name: "Concurrency" }));
-    await user.type(screen.getByRole("textbox", { name: "Concurrency" }), "6");
-    await user.click(screen.getByRole("button", { name: "Start" }));
+    await user.type(screen.getByLabelText("请求数"), "5");
+    await user.type(screen.getByLabelText("预热（秒）"), "1");
+    await user.clear(screen.getByLabelText("时长（秒）"));
+    await user.type(screen.getByLabelText("速率（次/秒）"), "4");
+    await user.type(screen.getByLabelText("阶梯"), "2,4");
+    expect(screen.queryByLabelText("时长（秒）")).toBeNull();
+    expect(screen.getByRole("textbox", { name: "并发" })).toBeDisabled();
+    await user.clear(screen.getByLabelText("每档时长（秒）"));
+    await user.type(screen.getByLabelText("每档时长（秒）"), "3");
+    await user.click(screen.getByText("速率"));
+    expect(screen.queryByLabelText("速率（次/秒）")).toBeNull();
+    await user.clear(screen.getByRole("textbox", { name: "并发" }));
+    await user.type(screen.getByRole("textbox", { name: "并发" }), "6");
+    await user.click(screen.getByRole("button", { name: "开始" }));
     expect(run.calls[0]!.request.options).toMatchObject({
       concurrency: 6,
       stages: { by: "rate", levels: [2, 4], stageMs: 3000 },

@@ -74,7 +74,7 @@ describe("ResourcesScreen", () => {
   it("renders empty preview state when nothing is selected", () => {
     renderWithMantine(<ResourcesScreen {...baseProps} />);
     expect(
-      screen.getByText("Select a resource to preview"),
+      screen.getByText("先在左边选一个资源"),
     ).toBeInTheDocument();
   });
 
@@ -86,7 +86,7 @@ describe("ResourcesScreen", () => {
       />,
     );
     await user.click(screen.getByText("x.txt"));
-    expect(screen.getByText("Read Error")).toBeInTheDocument();
+    expect(screen.getByText("读取没成功")).toBeInTheDocument();
     expect(screen.getByText("boom")).toBeInTheDocument();
   });
 
@@ -96,7 +96,7 @@ describe("ResourcesScreen", () => {
       <ControlledResourcesScreen readState={{ status: "error" }} />,
     );
     await user.click(screen.getByText("x.txt"));
-    expect(screen.getByText("Failed to read resource")).toBeInTheDocument();
+    expect(screen.getByText("资源没读出来")).toBeInTheDocument();
   });
 
   it("shows the loading state when reading", async () => {
@@ -105,7 +105,7 @@ describe("ResourcesScreen", () => {
       <ControlledResourcesScreen readState={{ status: "pending" }} />,
     );
     await user.click(screen.getByText("x.txt"));
-    expect(screen.getByText("Reading resource...")).toBeInTheDocument();
+    expect(screen.getByText("正在读取…")).toBeInTheDocument();
   });
 
   it("renders the preview panel when readState has a result", async () => {
@@ -136,7 +136,7 @@ describe("ResourcesScreen", () => {
       />,
     );
     expect(
-      screen.getByText("Select a resource to preview"),
+      screen.getByText("先在左边选一个资源"),
     ).toBeInTheDocument();
   });
 
@@ -157,7 +157,7 @@ describe("ResourcesScreen", () => {
     // Templates section is open by default; select the template to open its form.
     await user.click(screen.getByText("files"));
     expect(
-      screen.getByRole("button", { name: "Read Resource" }),
+      screen.getByRole("button", { name: "读取资源" }),
     ).toBeInTheDocument();
   });
 
@@ -169,11 +169,11 @@ describe("ResourcesScreen", () => {
     );
     await user.click(screen.getByText("files"));
     await user.type(screen.getByLabelText("path"), "alpha");
-    await user.click(screen.getByRole("button", { name: "Read Resource" }));
+    await user.click(screen.getByRole("button", { name: "读取资源" }));
     expect(onReadResource).toHaveBeenCalledWith("file:///alpha");
     // After read, the template form is gone and the preview branch is active.
     expect(
-      screen.queryByRole("button", { name: "Read Resource" }),
+      screen.queryByRole("button", { name: "读取资源" }),
     ).not.toBeInTheDocument();
   });
 
@@ -227,7 +227,7 @@ describe("ResourcesScreen", () => {
     // Submit it — the screen calls onReadResource and remembers the
     // template URI for the close handler.
     await user.type(screen.getByLabelText("path"), "alpha");
-    await user.click(screen.getByRole("button", { name: "Read Resource" }));
+    await user.click(screen.getByRole("button", { name: "读取资源" }));
     expect(onReadResource).toHaveBeenCalledWith("file:///alpha");
 
     // Parent re-renders with the read result; the preview appears.
@@ -243,12 +243,12 @@ describe("ResourcesScreen", () => {
       />,
     );
     expect(
-      screen.queryByRole("button", { name: "Read Resource" }),
+      screen.queryByRole("button", { name: "读取资源" }),
     ).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Close preview" }));
+    await user.click(screen.getByRole("button", { name: "关闭" }));
     // Closing brings the template form back.
     expect(
-      screen.getByRole("button", { name: "Read Resource" }),
+      screen.getByRole("button", { name: "读取资源" }),
     ).toBeInTheDocument();
   });
 
@@ -262,7 +262,7 @@ describe("ResourcesScreen", () => {
     );
     await user.click(screen.getByText("Dynamic"));
     await user.type(screen.getByLabelText("id"), "asdf");
-    await user.click(screen.getByRole("button", { name: "Read Resource" }));
+    await user.click(screen.getByRole("button", { name: "读取资源" }));
 
     // Server rejects the URI.
     rerender(
@@ -275,11 +275,11 @@ describe("ResourcesScreen", () => {
         }}
       />,
     );
-    expect(screen.getByText("Read Error")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Close preview" }));
+    expect(screen.getByText("读取没成功")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "关闭" }));
     // The template form is restored so the user can fix their input.
     expect(
-      screen.getByRole("button", { name: "Read Resource" }),
+      screen.getByRole("button", { name: "读取资源" }),
     ).toBeInTheDocument();
   });
 
@@ -295,9 +295,9 @@ describe("ResourcesScreen", () => {
       />,
     );
     await user.click(screen.getByText("x.txt"));
-    await user.click(screen.getByRole("button", { name: "Close preview" }));
+    await user.click(screen.getByRole("button", { name: "关闭" }));
     expect(
-      screen.getByText("Select a resource to preview"),
+      screen.getByText("先在左边选一个资源"),
     ).toBeInTheDocument();
   });
 
@@ -324,7 +324,7 @@ describe("ResourcesScreen", () => {
     const user = userEvent.setup({ delay: null });
     const onUiChange = vi.fn();
     renderWithMantine(<ControlledResourcesScreen onUiChange={onUiChange} />);
-    await user.type(screen.getByPlaceholderText("Search..."), "y.txt");
+    await user.type(screen.getByPlaceholderText("搜索…"), "y.txt");
     expect(onUiChange).toHaveBeenCalled();
     const last = onUiChange.mock.calls.at(-1)?.[0] as ResourcesUiState;
     expect(last.search).toBe("y.txt");
@@ -342,10 +342,10 @@ describe("ResourcesScreen", () => {
     await user.click(screen.getByText("x.txt"));
     // Preview branch is active (readResource present) but nothing renders:
     // no error/loader and no preview content.
-    expect(screen.queryByText("Read Error")).not.toBeInTheDocument();
-    expect(screen.queryByText("Reading resource...")).not.toBeInTheDocument();
+    expect(screen.queryByText("读取没成功")).not.toBeInTheDocument();
+    expect(screen.queryByText("正在读取…")).not.toBeInTheDocument();
     expect(
-      screen.queryByText("Select a resource to preview"),
+      screen.queryByText("先在左边选一个资源"),
     ).not.toBeInTheDocument();
   });
 

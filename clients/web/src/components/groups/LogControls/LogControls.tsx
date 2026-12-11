@@ -57,18 +57,29 @@ const HelpText = Text.withProps({
 });
 
 const ActiveLevelSelect = Select.withProps({
-  "aria-label": "Set Active Level",
+  "aria-label": "设置当前级别",
   flex: 1,
 });
 
 const PerRequestLevelSelect = Select.withProps({
-  "aria-label": "Log Level per Request",
+  "aria-label": "每次请求的日志级别",
   allowDeselect: false,
 });
 
+const LEVEL_LABEL: Record<LoggingLevel, string> = {
+  debug: "调试",
+  info: "信息",
+  notice: "通知",
+  warning: "警告",
+  error: "出错",
+  critical: "严重",
+  alert: "警报",
+  emergency: "紧急",
+};
+
 const LEVEL_OPTIONS = LOG_LEVELS.map((level) => ({
   value: level,
-  label: level,
+  label: LEVEL_LABEL[level],
 }));
 
 export interface LogControlsProps {
@@ -101,7 +112,7 @@ const LegacyLevelControl = ({
   onSetLevel,
 }: Pick<LogControlsProps, "currentLevel" | "onSetLevel">) => (
   <>
-    <SubHeading>Set Active Level</SubHeading>
+    <SubHeading>设置当前级别</SubHeading>
     <Group wrap="nowrap">
       <ActiveLevelSelect
         data={LEVEL_OPTIONS}
@@ -113,7 +124,7 @@ const LegacyLevelControl = ({
         }}
       />
       <Button size="sm" onClick={() => onSetLevel(currentLevel)}>
-        Set
+        设置
       </Button>
     </Group>
   </>
@@ -127,15 +138,13 @@ const ModernLevelControl = ({
   onSetModernLogLevel,
 }: Pick<LogControlsProps, "modernLogLevel" | "onSetModernLogLevel">) => (
   <>
-    <SubHeading>Log Level per Request</SubHeading>
+    <SubHeading>每次请求的日志级别</SubHeading>
     <HelpText>
-      Modern servers only emit logs for requests that opt in. The level you
-      choose is stamped on every request, and logs arrive on the originating
-      request&apos;s stream. Choose Off to stop requesting logs.
+      新版服务端只给声明要日志的请求打日志。你选的级别会标在每个请求上，日志从发起请求的那条流回来。选「关」就不再要日志。
     </HelpText>
     <PerRequestLevelSelect
       data={[
-        { value: MODERN_OFF_VALUE, label: "Off (no logs)" },
+        { value: MODERN_OFF_VALUE, label: "关（不要日志）" },
         ...LEVEL_OPTIONS,
       ]}
       value={modernLogLevel ?? MODERN_OFF_VALUE}
@@ -164,10 +173,10 @@ export function LogControls({
 }: LogControlsProps) {
   return (
     <Stack gap="md">
-      <PanelHeading>Logging</PanelHeading>
+      <PanelHeading>日志</PanelHeading>
 
       <TextInput
-        placeholder="Search..."
+        placeholder="搜索…"
         value={filterText}
         onChange={(e) => onFilterChange(e.currentTarget.value)}
         rightSectionPointerEvents="auto"
@@ -189,18 +198,18 @@ export function LogControls({
       )}
 
       <Group justify="space-between">
-        <SubHeading>Filter by Level</SubHeading>
+        <SubHeading>按级别筛选</SubHeading>
         <SubtleButton onClick={onToggleAllLevels}>
           {Object.values(visibleLevels).every(Boolean)
-            ? "Deselect All"
-            : "Select All"}
+            ? "取消全选"
+            : "全选"}
         </SubtleButton>
       </Group>
       <Stack gap="xs">
         {LOG_LEVELS.map((level) => (
           <FilterToggleButton
             key={level}
-            label={level}
+            label={LEVEL_LABEL[level]}
             color={LEVEL_COLORS[level].c}
             active={visibleLevels[level]}
             onToggle={(visible) => onToggleLevel(level, visible)}

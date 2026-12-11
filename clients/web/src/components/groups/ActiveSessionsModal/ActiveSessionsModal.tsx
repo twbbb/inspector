@@ -53,7 +53,7 @@ export interface ActiveSessionsModalProps {
 const SessionsModal = Modal.withProps({
   size: "xl",
   centered: true,
-  title: "Active Sessions",
+  title: "正在开着的连接",
 });
 
 const HeaderRow = Group.withProps({
@@ -75,7 +75,7 @@ const NewTabButton = Button.withProps({
 const RefreshIcon = ActionIcon.withProps({
   variant: "subtle",
   size: 36,
-  "aria-label": "Refresh sessions",
+  "aria-label": "刷新",
 });
 
 const SessionsTable = Table.withProps({
@@ -111,13 +111,13 @@ function SessionStatus({
 }) {
   return (
     <StatusBadges>
-      {current && <SmallBadge color="blue">This tab</SmallBadge>}
+      {current && <SmallBadge color="blue">当前标签页</SmallBadge>}
       {session.transportDead ? (
-        <SmallBadge color="red">Closed</SmallBadge>
+        <SmallBadge color="red">已关闭</SmallBadge>
       ) : session.consumerAttached ? (
-        <SmallBadge color="green">Attached</SmallBadge>
+        <SmallBadge color="green">有人在用</SmallBadge>
       ) : (
-        <SmallBadge color="yellow">Detached</SmallBadge>
+        <SmallBadge color="yellow">没人在用</SmallBadge>
       )}
     </StatusBadges>
   );
@@ -145,15 +145,13 @@ export function ActiveSessionsModal({
       <Stack gap="md">
         <HeaderRow>
           <HintText>
-            Sessions the Inspector backend holds open, across every tab.
-            Terminating one closes its connection and ends a STDIO server
-            process.
+            各个标签页里，Inspector 后台还开着这些连接。断开一个会关掉它的连接，并停掉本地进程（stdio）。
           </HintText>
           <HeaderActions>
-            <Tooltip label="Open a new Inspector tab with its own session">
-              <NewTabButton onClick={onOpenNewTab}>New tab</NewTabButton>
+            <Tooltip label="新开一个 Inspector 标签页，用自己的连接">
+              <NewTabButton onClick={onOpenNewTab}>新标签页</NewTabButton>
             </Tooltip>
-            <Tooltip label="Refresh">
+            <Tooltip label="刷新">
               <RefreshIcon onClick={onRefresh} loading={loading}>
                 <MdRefresh size={20} />
               </RefreshIcon>
@@ -161,31 +159,32 @@ export function ActiveSessionsModal({
           </HeaderActions>
         </HeaderRow>
         {connectionLimitReached && (
-          <Alert color="yellow" title="Browser connection limit reached">
-            The browser&apos;s maximum number of connections to the Inspector
-            are in use, so this tab is unable to operate properly until another
-            Inspector tab is closed.
+          <Alert color="yellow" title="浏览器连接数满了">
+            浏览器连 Inspector 的连接数满了。先关掉别的 Inspector
+            标签页，这个标签页才能正常用。
           </Alert>
         )}
         {error && (
-          <Alert color="red" title="Session list">
+          <Alert color="red" title="连接列表">
             {error}
           </Alert>
         )}
         {sessions.length === 0 ? (
-          <HintText>{loading ? "Loading…" : "No active sessions."}</HintText>
+          <HintText>
+            {loading ? "加载中…" : "还没有正在开着的连接。"}
+          </HintText>
         ) : (
           <SessionsTable>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>Server</Table.Th>
-                <Table.Th>Transport</Table.Th>
-                <Table.Th>Status</Table.Th>
-                <Table.Th>Created</Table.Th>
-                <Table.Th>Last consumer</Table.Th>
-                <Table.Th>Queued</Table.Th>
+                <Table.Th>服务器</Table.Th>
+                <Table.Th>传输方式</Table.Th>
+                <Table.Th>状态</Table.Th>
+                <Table.Th>创建时间</Table.Th>
+                <Table.Th>上次有人用</Table.Th>
+                <Table.Th>排队</Table.Th>
                 <Table.Th>
-                  <VisuallyHidden>Actions</VisuallyHidden>
+                  <VisuallyHidden>操作</VisuallyHidden>
                 </Table.Th>
               </Table.Tr>
             </Table.Thead>
@@ -194,7 +193,7 @@ export function ActiveSessionsModal({
                 <Table.Tr key={session.sessionId}>
                   <Table.Td>
                     <ServerNameText>
-                      {session.serverName ?? "Unnamed server"}
+                      {session.serverName ?? "未命名服务器"}
                     </ServerNameText>
                     <SessionIdText>{session.sessionId}</SessionIdText>
                   </Table.Td>
@@ -210,13 +209,13 @@ export function ActiveSessionsModal({
                   <Table.Td>{sessionAge(session.createdAt, now)}</Table.Td>
                   <Table.Td>
                     {session.consumerAttached
-                      ? "now"
+                      ? "正在用"
                       : sessionAge(session.lastConsumerSeenAt, now)}
                   </Table.Td>
                   <Table.Td>{session.queuedEvents}</Table.Td>
                   <Table.Td>
                     <TerminateButton
-                      aria-label={`Terminate session ${session.sessionId}`}
+                      aria-label={`断开 ${session.sessionId}`}
                       loading={terminatingId === session.sessionId}
                       disabled={
                         terminatingId !== undefined &&
@@ -224,7 +223,7 @@ export function ActiveSessionsModal({
                       }
                       onClick={() => onTerminate(session.sessionId)}
                     >
-                      Terminate
+                      断开
                     </TerminateButton>
                   </Table.Td>
                 </Table.Tr>

@@ -69,8 +69,7 @@ const DroppedNote = Alert.withProps({ variant: "light", color: "gray" });
 
 /** "`a`, `b` are" / "`a` is" — the list, agreeing with its verb. */
 function formatDroppedKeys(keys: string[]): string {
-  const names = keys.map((key) => `\`${key}\``).join(", ");
-  return `${names} ${keys.length === 1 ? "is" : "are"}`;
+  return keys.map((key) => `\`${key}\``).join("、");
 }
 
 /**
@@ -97,10 +96,10 @@ function parseParamsDraft(
   try {
     parsed = JSON.parse(text);
   } catch {
-    return { ok: false, error: "Not valid JSON — this cannot be sent" };
+    return { ok: false, error: "不是合法 JSON，不能发送" };
   }
   if (!isJsonObject(parsed)) {
-    return { ok: false, error: "Params must be a JSON object (`{ … }`)" };
+    return { ok: false, error: "参数必须是 JSON 对象（`{ … }`）" };
   }
   // `JSON.parse` accepts numeric literals it cannot represent: `1e400` parses to
   // `Infinity`, which `JSON.stringify` then writes as `null`. Accepting it here
@@ -110,7 +109,7 @@ function parseParamsDraft(
     return {
       ok: false,
       error:
-        "Numbers must be finite — a value like `1e400` overflows and would be sent as null",
+        "数字必须是有限值。像 `1e400` 这样会溢出，发出去会变成 null",
     };
   }
   const unsendable = findUnsendableNumberLiteral(text);
@@ -130,9 +129,9 @@ function parseParamsDraft(
   if (dropped.length > 0) {
     return {
       ok: false,
-      error: `${formatDroppedKeys(dropped)} not carried by ${method} — remove ${
-        dropped.length === 1 ? "it" : "them"
-      } so this matches what is sent`,
+      error: `${formatDroppedKeys(dropped)} 不在 ${method} 会带上的字段里。删掉${
+        dropped.length === 1 ? "它" : "它们"
+      }，才能和实际发出去的一致`,
     };
   }
   // Surviving the key check is not the same as being sent as written: see
@@ -175,15 +174,13 @@ function EditReplayForm({
       {droppedParamKeys && droppedParamKeys.length > 0 && (
         <DroppedNote>
           <Text size="xs">
-            {`Replay re-issues this request through the client's own ${method}
-              method, which carries only the fields below, so
-              ${formatDroppedKeys(droppedParamKeys)} not re-sent.`}
+            {`重放会走客户端自己的 ${method} 方法，只带下面这些字段，所以 ${formatDroppedKeys(droppedParamKeys)} 不会再发。`}
           </Text>
         </DroppedNote>
       )}
       <JsonEditor
-        ariaLabel="Request params"
-        label="Params"
+        ariaLabel="请求参数"
+        label="参数"
         value={draft}
         onChange={setDraft}
         error={parsed.ok ? undefined : parsed.error}
@@ -192,7 +189,7 @@ function EditReplayForm({
       />
       <Footer>
         <Button variant="default" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button
           // Unlike the metadata editor, this modal *has* a commit gesture to
@@ -206,7 +203,7 @@ function EditReplayForm({
             onClose();
           }}
         >
-          Send
+          发送
         </Button>
       </Footer>
     </Stack>
@@ -231,7 +228,7 @@ export function EditReplayModal({
   onClose,
 }: EditReplayModalProps) {
   return (
-    <Modal opened={opened} onClose={onClose} title="Edit and replay" size="lg">
+    <Modal opened={opened} onClose={onClose} title="编辑并重放" size="lg">
       <EditReplayForm
         method={method}
         params={params}

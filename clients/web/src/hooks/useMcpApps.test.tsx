@@ -253,7 +253,7 @@ describe("useMcpApps", () => {
       harness();
       latestDeps().sandbox.onResourceError?.(new Error("404"));
       expect(notificationsMock.show).toHaveBeenCalledWith({
-        title: "App resource failed to load",
+        title: "应用资源没加载出来",
         message: "404",
         color: "red",
       });
@@ -263,7 +263,7 @@ describe("useMcpApps", () => {
       harness();
       latestDeps().elicitation.onResourceError?.(new Error("boom"));
       expect(notificationsMock.show).toHaveBeenCalledWith({
-        title: "Elicitation app failed to load",
+        title: "确认用的应用没打开",
         message: "boom",
         color: "red",
       });

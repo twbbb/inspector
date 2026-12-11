@@ -64,10 +64,10 @@ describe("EventDetailPanel", () => {
     expect(screen.getByText(/new incident is created/)).toBeInTheDocument();
     expect(screen.getByText("webhook")).toBeInTheDocument();
     await userEvent.click(
-      screen.getByRole("button", { name: "Payload schema" }),
+      screen.getByRole("button", { name: "内容 schema" }),
     );
     expect(screen.getByText(/"incidentId"/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Input schema" }));
+    await userEvent.click(screen.getByRole("button", { name: "输入 schema" }));
     expect(screen.getByText(/"severity"/)).toBeInTheDocument();
   });
 
@@ -76,9 +76,9 @@ describe("EventDetailPanel", () => {
       <EventDetailPanel {...baseProps} eventType={headerAnnotatedType} />,
     );
     await userEvent.click(
-      screen.getByRole("button", { name: "Payload schema" }),
+      screen.getByRole("button", { name: "内容 schema" }),
     );
-    expect(screen.getByText(/occurrences are not validated/)).toBeVisible();
+    expect(screen.getByText(/出现的事件不会校验/)).toBeVisible();
   });
 
   it("names the Mcp-Name header and every mirrored Mcp-Param header", () => {
@@ -92,14 +92,14 @@ describe("EventDetailPanel", () => {
 
   it("offers only the subscribable modes, and switches between them", async () => {
     renderWithMantine(<Stateful />);
-    const group = screen.getByRole("radiogroup", { name: "Delivery mode" });
-    expect(group).toHaveTextContent("Poll");
-    expect(group).toHaveTextContent("Push");
+    const group = screen.getByRole("radiogroup", { name: "投递方式" });
+    expect(group).toHaveTextContent("轮询");
+    expect(group).toHaveTextContent("推送");
     expect(group).toHaveTextContent("Webhook");
     // Poll tuning: maxEvents, not heartbeatMs.
     expect(screen.getByLabelText("maxEvents")).toBeInTheDocument();
     expect(screen.queryByLabelText("heartbeatMs")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByText("Push"));
+    await userEvent.click(screen.getByText("推送"));
     expect(state().mode).toBe("push");
     expect(screen.getByLabelText("heartbeatMs")).toBeInTheDocument();
     expect(screen.queryByLabelText("maxEvents")).not.toBeInTheDocument();
@@ -112,7 +112,7 @@ describe("EventDetailPanel", () => {
     expect(state().tuning).toEqual({ maxAgeMs: 6000, maxEvents: 5 });
     await userEvent.clear(screen.getByLabelText("maxEvents"));
     expect(state().tuning).toEqual({ maxAgeMs: 6000 });
-    await userEvent.click(screen.getByText("Push"));
+    await userEvent.click(screen.getByText("推送"));
     await userEvent.type(screen.getByLabelText("heartbeatMs"), "15000");
     expect(state().tuning).toEqual({ maxAgeMs: 6000, heartbeatMs: 15000 });
   });
@@ -122,7 +122,7 @@ describe("EventDetailPanel", () => {
     const { rerender } = renderWithMantine(
       <EventDetailPanel {...baseProps} onSubscribe={onSubscribe} />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Subscribe" }));
+    await userEvent.click(screen.getByRole("button", { name: "订阅" }));
     expect(onSubscribe).toHaveBeenCalledTimes(1);
 
     // `region` is required and empty.
@@ -133,7 +133,7 @@ describe("EventDetailPanel", () => {
         onSubscribe={onSubscribe}
       />,
     );
-    expect(screen.getByRole("button", { name: "Subscribe" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "订阅" })).toBeDisabled();
   });
 
   it("offers Unsubscribe instead of Subscribe when the form addresses a live subscription", async () => {
@@ -148,10 +148,10 @@ describe("EventDetailPanel", () => {
       />,
     );
     expect(
-      screen.queryByRole("button", { name: "Subscribe" }),
+      screen.queryByRole("button", { name: "订阅" }),
     ).not.toBeInTheDocument();
     // Enabled even though the form would not pass subscribe validation.
-    await userEvent.click(screen.getByRole("button", { name: "Unsubscribe" }));
+    await userEvent.click(screen.getByRole("button", { name: "取消订阅" }));
     expect(onUnsubscribe).toHaveBeenCalledTimes(1);
     expect(onSubscribe).not.toHaveBeenCalled();
   });
@@ -166,18 +166,18 @@ describe("EventDetailPanel", () => {
         onUnsubscribe={onUnsubscribe}
       />,
     );
-    const button = screen.getByRole("button", { name: "Unsubscribe" });
+    const button = screen.getByRole("button", { name: "取消订阅" });
     expect(button).toBeEnabled();
     await userEvent.click(screen.getByLabelText("Edit as JSON"));
     await setAceTextByLabel(/Arguments JSON/, '{"region":');
-    expect(screen.getByRole("button", { name: "Unsubscribe" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "取消订阅" })).toBeDisabled();
   });
 
   it("refuses a restored maxEvents of 0", () => {
     renderWithMantine(
       <EventDetailPanel {...baseProps} tuning={{ maxEvents: 0 }} />,
     );
-    expect(screen.getByRole("button", { name: "Subscribe" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "订阅" })).toBeDisabled();
   });
 
   it("explains a type with no subscribable mode", () => {
@@ -189,10 +189,10 @@ describe("EventDetailPanel", () => {
       />,
     );
     expect(
-      screen.getByText(/no delivery mode the Inspector can/),
+      screen.getByText(/没有能在这里订阅的投递方式/),
     ).toBeVisible();
     expect(screen.queryByRole("radiogroup")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Subscribe" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "订阅" })).toBeDisabled();
   });
 
   it("shows why the last subscribe was refused", () => {
@@ -203,7 +203,7 @@ describe("EventDetailPanel", () => {
         subscribeError="does not advertise push delivery"
       />,
     );
-    expect(screen.getByText("Subscribe failed")).toBeInTheDocument();
+    expect(screen.getByText("订阅没成功")).toBeInTheDocument();
     expect(
       screen.getByText("does not advertise push delivery"),
     ).toBeInTheDocument();
@@ -225,19 +225,19 @@ describe("EventDetailPanel", () => {
       expect(screen.queryByLabelText("maxEvents")).not.toBeInTheDocument();
       expect(screen.queryByLabelText("heartbeatMs")).not.toBeInTheDocument();
       expect(container.innerHTML).not.toContain(SECRET.slice(6));
-      expect(screen.getByText(/does not receive its deliveries/)).toBeVisible();
-      const subscribe = screen.getByRole("button", { name: "Subscribe" });
+      expect(screen.getByText(/收不到投递内容/)).toBeVisible();
+      const subscribe = screen.getByRole("button", { name: "订阅" });
       expect(subscribe).toBeDisabled();
 
       await userEvent.type(
-        screen.getByLabelText("Callback URL"),
+        screen.getByLabelText("回调 URL"),
         "http://hooks.example.com",
       );
       expect(screen.getByText(/must use https/)).toBeInTheDocument();
       expect(subscribe).toBeDisabled();
-      await userEvent.clear(screen.getByLabelText("Callback URL"));
+      await userEvent.clear(screen.getByLabelText("回调 URL"));
       await userEvent.type(
-        screen.getByLabelText("Callback URL"),
+        screen.getByLabelText("回调 URL"),
         "https://hooks.example.com/in",
       );
       expect(subscribe).toBeEnabled();
@@ -247,7 +247,7 @@ describe("EventDetailPanel", () => {
         callbackUrl: "https://hooks.example.com/in",
         ttlMs: 60000,
       });
-      await userEvent.click(screen.getByLabelText(/No expiry/));
+      await userEvent.click(screen.getByLabelText(/不过期/));
       expect(state().tuning.noExpiry).toBe(true);
       expect(screen.getByLabelText("ttlMs")).toBeDisabled();
 
@@ -266,7 +266,7 @@ describe("EventDetailPanel", () => {
           mode="webhook"
         />,
       );
-      expect(screen.queryByText("Signing secret")).not.toBeInTheDocument();
+      expect(screen.queryByText("签名密钥")).not.toBeInTheDocument();
     });
 
     it("offers the Inspector's receiver as the callback URL (#3064)", async () => {
@@ -279,13 +279,13 @@ describe("EventDetailPanel", () => {
         />,
       );
       expect(screen.getByText(receiver)).toBeVisible();
-      expect(screen.getByText(/shown in the occurrence log/)).toBeVisible();
+      expect(screen.getByText(/显示在记录里/)).toBeVisible();
       const use = screen.getByRole("button", {
-        name: "Use the Inspector's receiver",
+        name: "用 Inspector 的接收地址",
       });
       await userEvent.click(use);
       expect(state().tuning.callbackUrl).toBe(receiver);
-      expect(screen.getByLabelText("Callback URL")).toHaveValue(receiver);
+      expect(screen.getByLabelText("回调 URL")).toHaveValue(receiver);
       expect(use).toBeDisabled();
     });
   });

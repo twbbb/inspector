@@ -9,12 +9,12 @@ describe("ToolCallErrorPanel", () => {
     renderWithMantine(
       <ToolCallErrorPanel error="Internal error" onClear={vi.fn()} />,
     );
-    expect(screen.getByText("Tool Call Failed")).toBeInTheDocument();
-    expect(screen.getByText("Tool Error")).toBeInTheDocument();
+    expect(screen.getByText("工具调用没成功")).toBeInTheDocument();
+    expect(screen.getByText("工具出错")).toBeInTheDocument();
     expect(screen.getByText("Internal error")).toBeInTheDocument();
     // No -32602 hints for a generic error.
-    expect(screen.queryByText(/does not recognize this tool/)).toBeNull();
-    expect(screen.queryByText(/against the tool/)).toBeNull();
+    expect(screen.queryByText(/不认识这个工具/)).toBeNull();
+    expect(screen.queryByText(/对照工具的 schema/)).toBeNull();
   });
 
   it("renders the unknown-tool heading + hint when the message names it (#1632)", () => {
@@ -25,9 +25,9 @@ describe("ToolCallErrorPanel", () => {
         onClear={vi.fn()}
       />,
     );
-    expect(screen.getByText("Unknown Tool")).toBeInTheDocument();
+    expect(screen.getByText("不认识这个工具")).toBeInTheDocument();
     expect(
-      screen.getByText(/does not recognize this tool/),
+      screen.getByText(/不认识这个工具/),
     ).toBeInTheDocument();
   });
 
@@ -41,16 +41,16 @@ describe("ToolCallErrorPanel", () => {
         onClear={vi.fn()}
       />,
     );
-    expect(screen.getByText("Invalid Parameters")).toBeInTheDocument();
-    expect(screen.getByText(/against the tool/)).toBeInTheDocument();
-    expect(screen.queryByText(/does not recognize this tool/)).toBeNull();
+    expect(screen.getByText("参数不对")).toBeInTheDocument();
+    expect(screen.getByText(/对照工具的 schema/)).toBeInTheDocument();
+    expect(screen.queryByText(/不认识这个工具/)).toBeNull();
   });
 
   it("invokes onClear when the close button is clicked", async () => {
     const user = userEvent.setup();
     const onClear = vi.fn();
     renderWithMantine(<ToolCallErrorPanel error="boom" onClear={onClear} />);
-    await user.click(screen.getByRole("button", { name: "Close error" }));
+    await user.click(screen.getByRole("button", { name: "关闭报错" }));
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 

@@ -851,7 +851,7 @@ describe("useConnectionLifecycle", () => {
         await h.api().onToggleConnection("a");
       });
 
-      expect(toastTitles()).toContain('Cannot connect to "Server a"');
+      expect(toastTitles()).toContain('连不上「Server a」');
       expect(h.spies.setFailedServerId).not.toHaveBeenCalledWith("a");
     });
 
@@ -871,10 +871,10 @@ describe("useConnectionLifecycle", () => {
         await h.api().onToggleConnection("a");
       });
 
-      expect(toastTitles()).toContain("Token endpoint is not secure");
+      expect(toastTitles()).toContain("令牌地址不安全");
       // The generic arm must not also fire — two notifications for one failure
       // is how the raw SDK text would creep back in beside the good copy.
-      expect(toastTitles()).not.toContain('Failed to connect to "Server a"');
+      expect(toastTitles()).not.toContain('没连上「Server a」');
       expect(h.spies.setFailedServerId).not.toHaveBeenCalledWith("a");
       // The clear is scoped: it drops this server's banner and spares another's.
       expect(
@@ -912,7 +912,7 @@ describe("useConnectionLifecycle", () => {
         await h.api().onToggleConnection("a");
       });
 
-      expect(toastTitles()).toContain("Token endpoint is not secure");
+      expect(toastTitles()).toContain("令牌地址不安全");
       expect(h.spies.setFailedServerId).not.toHaveBeenCalledWith("a");
       expect(disconnectSpy).toHaveBeenCalled();
     });
@@ -930,9 +930,9 @@ describe("useConnectionLifecycle", () => {
         await h.api().onToggleConnection("a");
       });
 
-      expect(toastTitles()).toContain("Token endpoint is not secure");
+      expect(toastTitles()).toContain("令牌地址不安全");
       expect(toastTitles()).not.toContain(
-        'OAuth authorization failed for "Server a"',
+        '「Server a」登录没成功',
       );
       expect(h.spies.setFailedServerId).not.toHaveBeenCalledWith("a");
       // The generic arm also records this as the connect error banner text;
@@ -963,8 +963,8 @@ describe("useConnectionLifecycle", () => {
       });
 
       expect(connectSpy).toHaveBeenCalledTimes(2);
-      expect(toastTitles()).toContain("Token endpoint is not secure");
-      expect(toastTitles()).not.toContain('Failed to connect to "Server a"');
+      expect(toastTitles()).toContain("令牌地址不安全");
+      expect(toastTitles()).not.toContain('没连上「Server a」');
       expect(h.spies.setFailedServerId).not.toHaveBeenCalledWith("a");
       expect(
         applyBannerUpdate(h.spies.setReAuthBanner, {
@@ -1034,7 +1034,7 @@ describe("useConnectionLifecycle", () => {
       expect(h.api().connectErrorMessage).toBe("discovery exploded");
       expect(disconnectSpy).toHaveBeenCalled();
       expect(h.spies.prepareOAuthRedirect).not.toHaveBeenCalled();
-      expect(toastTitles()).toContain('Failed to connect to "Server a"');
+      expect(toastTitles()).toContain('没连上「Server a」');
     });
 
     it("reconnects when a 401 turns out to need no authorization", async () => {
@@ -1075,7 +1075,7 @@ describe("useConnectionLifecycle", () => {
         await h.api().onToggleConnection("a");
       });
 
-      expect(toastTitles()).toContain('Cannot connect to "Server a"');
+      expect(toastTitles()).toContain('连不上「Server a」');
       expect(h.spies.setFailedServerId).not.toHaveBeenCalledWith("a");
     });
 
@@ -1091,7 +1091,7 @@ describe("useConnectionLifecycle", () => {
       expect(h.spies.setFailedServerId).toHaveBeenCalledWith("a");
       expect(h.api().connectErrorMessage).toBe("registration rejected");
       expect(toastTitles()).toContain(
-        'OAuth authorization failed for "Server a"',
+        '「Server a」登录没成功',
       );
     });
 
@@ -1105,7 +1105,7 @@ describe("useConnectionLifecycle", () => {
 
       expect(h.spies.setFailedServerId).toHaveBeenCalledWith("a");
       expect(h.api().connectErrorMessage).toBe("ECONNREFUSED");
-      expect(toastTitles()).toContain('Failed to connect to "Server a"');
+      expect(toastTitles()).toContain('没连上「Server a」');
     });
 
     it("stringifies a non-Error challenge-check rejection and survives a failed teardown", async () => {
@@ -1524,7 +1524,7 @@ describe("useConnectionLifecycle", () => {
 
       await waitFor(() =>
         expect(toastTitles()).toContain(
-          "Could not clear the stored authorization state",
+          "没能清掉保存的登录状态",
         ),
       );
       expect(connectSpy).not.toHaveBeenCalled();
@@ -1624,7 +1624,7 @@ describe("useConnectionLifecycle", () => {
       });
 
       await waitFor(() => expect(pushAuthSpy).toHaveBeenCalled());
-      expect(toastTitles()).toContain("Authorization restored");
+      expect(toastTitles()).toContain("登录已恢复");
     });
 
     it("redirects when the in-place re-authorization needs the browser", async () => {
@@ -1675,7 +1675,7 @@ describe("useConnectionLifecycle", () => {
 
       await waitFor(() =>
         expect(toastTitles()).toContain(
-          'OAuth authorization failed for "Server a"',
+          '「Server a」登录没成功',
         ),
       );
     });
@@ -1706,10 +1706,10 @@ describe("useConnectionLifecycle", () => {
       });
 
       await waitFor(() =>
-        expect(toastTitles()).toContain("Token endpoint is not secure"),
+        expect(toastTitles()).toContain("令牌地址不安全"),
       );
       expect(toastTitles()).not.toContain(
-        'OAuth authorization failed for "Server a"',
+        '「Server a」登录没成功',
       );
     });
 
@@ -1743,7 +1743,7 @@ describe("useConnectionLifecycle", () => {
       });
 
       await waitFor(() =>
-        expect(toastTitles()).toContain("OAuth authorization failed"),
+        expect(toastTitles()).toContain("登录没成功"),
       );
     });
 

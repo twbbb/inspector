@@ -23,7 +23,7 @@ function resolveSettingsChange(
 
 async function expandCimdSection(user: ReturnType<typeof userEvent.setup>) {
   await user.click(
-    screen.getByRole("button", { name: /OAuth Client ID Metadata Document/i }),
+    screen.getByRole("button", { name: /OAuth 客户端 ID 元数据文档/ }),
   );
 }
 
@@ -37,7 +37,7 @@ describe("ClientSettingsModal", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.getByText("Client Settings")).toBeInTheDocument();
+    expect(screen.getByText("客户端设置")).toBeInTheDocument();
   });
 
   it("invokes onClose when the CloseButton is clicked", async () => {
@@ -70,7 +70,7 @@ describe("ClientSettingsModal", () => {
     );
     await user.click(
       screen.getByRole("checkbox", {
-        name: "Enable enterprise IdP configuration",
+        name: "启用企业 IdP",
       }),
     );
     expect(onSettingsChange).toHaveBeenCalledWith(expect.any(Function));
@@ -94,9 +94,9 @@ describe("ClientSettingsModal", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.getByLabelText("Issuer")).toBeInTheDocument();
-    expect(screen.getByLabelText("IdP Client ID")).toBeInTheDocument();
-    expect(screen.getByLabelText("IdP Client Secret")).toBeInTheDocument();
+    expect(screen.getByLabelText("签发地址（Issuer）")).toBeInTheDocument();
+    expect(screen.getByLabelText("IdP 客户端 ID")).toBeInTheDocument();
+    expect(screen.getByLabelText("IdP 客户端密钥")).toBeInTheDocument();
   });
 
   it("calls onSettingsChange when typing issuer", async () => {
@@ -111,7 +111,7 @@ describe("ClientSettingsModal", () => {
       />,
     );
     const initial = { ...EMPTY_CLIENT_SETTINGS, emaEnabled: true };
-    await user.type(screen.getByLabelText("Issuer"), "h");
+    await user.type(screen.getByLabelText("签发地址（Issuer）"), "h");
     expect(onSettingsChange).toHaveBeenCalled();
     const call =
       onSettingsChange.mock.calls[onSettingsChange.mock.calls.length - 1]![0];
@@ -129,26 +129,26 @@ describe("ClientSettingsModal", () => {
       />,
     );
 
-    // Default: EMA open, CIMD collapsed — toggle offers "Expand all".
-    const expand = screen.getByRole("button", { name: "Expand all" });
+    // Default: EMA open, CIMD collapsed — toggle offers "全部展开".
+    const expand = screen.getByRole("button", { name: "全部展开" });
     expect(expand).toBeInTheDocument();
     expect(
-      screen.getByText("Enable enterprise IdP configuration"),
+      screen.getByText("启用企业 IdP"),
     ).toBeInTheDocument();
 
     await user.click(expand);
     expect(
-      screen.getByRole("button", { name: "Collapse all" }),
+      screen.getByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Collapse all" }));
+    await user.click(screen.getByRole("button", { name: "全部收起" }));
     expect(
-      screen.getByRole("button", { name: "Expand all" }),
+      screen.getByRole("button", { name: "全部展开" }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
     expect(
-      screen.getByRole("button", { name: "Collapse all" }),
+      screen.getByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
   });
 
@@ -228,7 +228,7 @@ describe("ClientSettingsModal", () => {
     await clickClose(user); // blocked, error revealed
     expect(onClose).not.toHaveBeenCalled();
 
-    const issuer = screen.getByLabelText("Issuer");
+    const issuer = screen.getByLabelText("签发地址（Issuer）");
     await user.clear(issuer);
     await user.type(issuer, "https://idp.test");
     expect(screen.queryByText(ISSUER_URL_ERROR)).not.toBeInTheDocument();
@@ -260,7 +260,7 @@ describe("ClientSettingsModal", () => {
     await clickClose(user); // blocked on blank clientId
     expect(onClose).not.toHaveBeenCalled();
 
-    await user.type(screen.getByLabelText("IdP Client ID"), "client-1");
+    await user.type(screen.getByLabelText("IdP 客户端 ID"), "client-1");
     await clickClose(user); // now complete -> closes
     expect(onClose).toHaveBeenCalledTimes(1);
   });
@@ -290,7 +290,7 @@ describe("ClientSettingsModal", () => {
     // Disabling enterprise IdP is the escape hatch — nothing required to save.
     await user.click(
       screen.getByRole("checkbox", {
-        name: "Enable enterprise IdP configuration",
+        name: "启用企业 IdP",
       }),
     );
     await clickClose(user);
@@ -352,7 +352,7 @@ describe("ClientSettingsModal", () => {
     expect(onClose).not.toHaveBeenCalled();
 
     await expandCimdSection(user);
-    const url = screen.getByLabelText("Client ID metadata document URL");
+    const url = screen.getByLabelText("客户端 ID 元数据文档 URL");
     await user.clear(url);
     await user.type(url, "https://example.com/cimd.json");
     expect(
@@ -416,7 +416,7 @@ describe("ClientSettingsModal", () => {
 
     await expandCimdSection(user);
     await user.type(
-      screen.getByLabelText("Client ID metadata document URL"),
+      screen.getByLabelText("客户端 ID 元数据文档 URL"),
       "https://example.com/cimd.json",
     );
     await user.click(
@@ -452,7 +452,7 @@ describe("ClientSettingsModal", () => {
     // Disabling CIMD is the escape hatch — nothing required to save.
     await expandCimdSection(user);
     await user.click(
-      screen.getByRole("checkbox", { name: "Use Client ID Metadata Document" }),
+      screen.getByRole("checkbox", { name: "使用客户端 ID 元数据文档" }),
     );
     await user.click(
       document.querySelector("button.mantine-CloseButton-root")!,
@@ -469,7 +469,7 @@ describe("ClientSettingsModal", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.queryByText("Client Settings")).not.toBeInTheDocument();
+    expect(screen.queryByText("客户端设置")).not.toBeInTheDocument();
   });
 
   describe("secret-storage footer (#1950)", () => {
@@ -496,7 +496,7 @@ describe("ClientSettingsModal", () => {
       // `getByText`'s direct-text-node matching would not see as one string.
       const band = screen.getByTestId("secret-storage-footer");
       expect(band).toHaveTextContent(
-        "Secrets: Plaintext file. Owner-only permissions.",
+        "密钥： 明文文件。仅所有者可读写。",
       );
       expect(band).toHaveAttribute("data-tone", "warn");
     });
@@ -524,7 +524,7 @@ describe("ClientSettingsModal", () => {
       />,
     );
     expect(
-      screen.queryByText("Webhook receiver (Events)"),
+      screen.queryByText("Webhook 接收（事件）"),
     ).not.toBeInTheDocument();
     unmount();
     renderWithMantine(
@@ -539,7 +539,7 @@ describe("ClientSettingsModal", () => {
         }}
       />,
     );
-    expect(screen.getByText("Webhook receiver (Events)")).toBeInTheDocument();
+    expect(screen.getByText("Webhook 接收（事件）")).toBeInTheDocument();
   });
 
   it("makes the webhook receiver a collapsible section the toggle-all covers (#3103)", async () => {
@@ -557,32 +557,32 @@ describe("ClientSettingsModal", () => {
       />,
     );
     const control = screen.getByRole("button", {
-      name: "Webhook receiver (Events)",
+      name: "Webhook 接收（事件）",
     });
     // Collapsed by default, like CIMD and Redirect.
     expect(control).toHaveAttribute("aria-expanded", "false");
     await user.click(control);
     expect(control).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByLabelText("Public address")).toBeInTheDocument();
+    expect(screen.getByLabelText("公网地址")).toBeInTheDocument();
     await user.click(control);
     expect(control).toHaveAttribute("aria-expanded", "false");
 
-    // "Expand all" opens it with the others, and only then offers "Collapse all".
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    // "全部展开" opens it with the others, and only then offers "全部收起".
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
     expect(control).toHaveAttribute("aria-expanded", "true");
-    await user.click(screen.getByRole("button", { name: "Collapse all" }));
+    await user.click(screen.getByRole("button", { name: "全部收起" }));
     expect(control).toHaveAttribute("aria-expanded", "false");
 
     // Opening the three form sections alone is not "all" while it is closed.
     for (const name of [
-      "OAuth Client ID Metadata Document",
-      "OAuth Redirect",
-      "Enterprise-Managed Authorization",
+      "OAuth 客户端 ID 元数据文档",
+      "OAuth 回调",
+      "企业统一授权",
     ]) {
       await user.click(screen.getByRole("button", { name }));
     }
     expect(
-      screen.getByRole("button", { name: "Expand all" }),
+      screen.getByRole("button", { name: "全部展开" }),
     ).toBeInTheDocument();
   });
 });

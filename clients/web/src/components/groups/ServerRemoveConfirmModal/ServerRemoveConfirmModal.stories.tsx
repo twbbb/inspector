@@ -66,7 +66,7 @@ export const StdioServer: Story = {
   args: { target: stdioTarget },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await expect(await body.findByText("Remove server?")).toBeInTheDocument();
+    await expect(await body.findByText("删除服务器？")).toBeInTheDocument();
     await expect(
       body.getByText("filesystem-server-default"),
     ).toBeInTheDocument();
@@ -82,7 +82,7 @@ export const HttpServer: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await expect(await body.findByText("remote")).toBeInTheDocument();
     await expect(
-      body.getByText(/streamable-http · https:\/\/example\.com\/mcp/),
+      body.getByText(/可流式 HTTP · https:\/\/example\.com\/mcp/),
     ).toBeInTheDocument();
   },
 };

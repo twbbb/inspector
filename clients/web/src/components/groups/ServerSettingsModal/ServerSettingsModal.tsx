@@ -317,8 +317,8 @@ export function ServerSettingsModal({
               onToggle={handleToggleAll}
             />
             {/* `Modal.Title` names the dialog (wires `aria-labelledby`). */}
-            <CenteredModalTitle>Server Settings</CenteredModalTitle>
-            <CloseButton aria-label="Close" onClick={onClose} />
+            <CenteredModalTitle>服务器设置</CenteredModalTitle>
+            <CloseButton aria-label="关闭" onClick={onClose} />
           </ModalHeaderRow>
         </Modal.Header>
         <Modal.Body>

@@ -14,7 +14,7 @@ type Story = StoryObj<typeof ClearButton>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const button = await canvas.findByRole("button", { name: "Clear" });
+    const button = await canvas.findByRole("button", { name: "清空" });
     await expect(button).toHaveAttribute("tabindex", "-1");
     await userEvent.click(button);
   },

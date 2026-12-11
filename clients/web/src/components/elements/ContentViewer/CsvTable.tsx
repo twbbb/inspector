@@ -59,7 +59,7 @@ export function CsvTable({ text }: CsvTableProps) {
     <CsvGrid>
       {truncated && (
         <Table.Caption>
-          {`Showing first ${MAX_ROWS} of ${parsed.total} rows`}
+          {`只显示前 ${MAX_ROWS} 行，共 ${parsed.total} 行`}
         </Table.Caption>
       )}
       <Table.Thead>

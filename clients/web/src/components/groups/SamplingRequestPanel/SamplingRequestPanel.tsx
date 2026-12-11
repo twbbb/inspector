@@ -41,9 +41,9 @@ export interface SamplingRequestPanelProps {
 }
 
 function formatPriority(value: number): string {
-  if (value < 0.4) return `low (${value})`;
-  if (value <= 0.7) return `medium (${value})`;
-  return `high (${value})`;
+  if (value < 0.4) return `低（${value}）`;
+  if (value <= 0.7) return `中（${value}）`;
+  return `高（${value}）`;
 }
 
 function formatOptional(value: unknown, fallback: string): string {
@@ -93,20 +93,24 @@ const RejectButton = Button.withProps({
 });
 
 const ResponseTextarea = Textarea.withProps({
-  "aria-label": "Response",
+  "aria-label": "回复",
   autosize: true,
   minRows: 3,
   rightSectionPointerEvents: "auto",
 });
 
 const ModelInput = TextInput.withProps({
-  label: "Model Used",
+  label: "使用的模型",
   rightSectionPointerEvents: "auto",
 });
 
 const StopReasonSelect = Select.withProps({
-  label: "Stop Reason",
-  data: ["endTurn", "stopSequence", "maxTokens"],
+  label: "停止原因",
+  data: [
+    { value: "endTurn", label: "回合结束" },
+    { value: "stopSequence", label: "遇到停止词" },
+    { value: "maxTokens", label: "达到上限" },
+  ],
 });
 
 export function SamplingRequestPanel({
@@ -135,10 +139,10 @@ export function SamplingRequestPanel({
     <Stack gap="md">
       <ContentScroll>
         <ContentStack>
-          <HintText>The server is requesting an LLM completion.</HintText>
+          <HintText>服务端在要一段模型补全。</HintText>
           <MrtrOriginNote origin={origin} />
 
-          <SectionTitle>Messages:</SectionTitle>
+          <SectionTitle>消息：</SectionTitle>
           {messages.map((message, index) => (
             <MessageBubble key={index} index={index} message={message} />
           ))}
@@ -146,10 +150,10 @@ export function SamplingRequestPanel({
           {modelPreferences && (
             <PreferencesContainer>
               <Stack gap="xs">
-                <SectionTitle>Model Preferences:</SectionTitle>
+                <SectionTitle>模型偏好：</SectionTitle>
                 {hints.length > 0 && (
                   <Group gap="xs">
-                    <Text size="sm">Hints:</Text>
+                    <Text size="sm">提示：</Text>
                     {hints.map((hint) => (
                       <Badge key={hint}>{hint}</Badge>
                     ))}
@@ -157,19 +161,19 @@ export function SamplingRequestPanel({
                 )}
                 {modelPreferences?.costPriority !== undefined && (
                   <Text size="sm">
-                    Cost Priority:{" "}
+                    费用优先级：{" "}
                     {formatPriority(modelPreferences.costPriority)}
                   </Text>
                 )}
                 {modelPreferences?.speedPriority !== undefined && (
                   <Text size="sm">
-                    Speed Priority:{" "}
+                    速度优先级：{" "}
                     {formatPriority(modelPreferences.speedPriority)}
                   </Text>
                 )}
                 {modelPreferences?.intelligencePriority !== undefined && (
                   <Text size="sm">
-                    Intelligence Priority:{" "}
+                    智能优先级：{" "}
                     {formatPriority(modelPreferences.intelligencePriority)}
                   </Text>
                 )}
@@ -177,28 +181,28 @@ export function SamplingRequestPanel({
             </PreferencesContainer>
           )}
 
-          <SectionTitle>Parameters:</SectionTitle>
+          <SectionTitle>参数：</SectionTitle>
           <Text size="sm">
-            Max Tokens: {formatOptional(maxTokens, "not specified")}
+            最大 token： {formatOptional(maxTokens, "未指定")}
           </Text>
           <Text size="sm">
-            Stop Sequences:{" "}
-            {stopSequences ? serializeJson(stopSequences) : "not specified"}
+            停止词：{" "}
+            {stopSequences ? serializeJson(stopSequences) : "未指定"}
           </Text>
           <Text size="sm">
-            Temperature: {formatOptional(temperature, "not specified")}
+            温度： {formatOptional(temperature, "未指定")}
           </Text>
 
           {includeContext && (
             <Group gap="xs">
-              <Text size="sm">Include Context:</Text>
+              <Text size="sm">附带上下文：</Text>
               <Badge>{includeContext}</Badge>
             </Group>
           )}
 
           <Divider />
 
-          <SectionTitle>Response:</SectionTitle>
+          <SectionTitle>回复：</SectionTitle>
           <ResponseTextarea
             value={
               draftResult.content.type === "text"
@@ -258,10 +262,10 @@ export function SamplingRequestPanel({
       </ContentScroll>
       <Group justify="flex-end">
         <RejectButton onClick={onReject} disabled={busy}>
-          Reject
+          拒绝
         </RejectButton>
         <Button onClick={onSend} disabled={busy}>
-          Send Response
+          发送回复
         </Button>
       </Group>
     </Stack>

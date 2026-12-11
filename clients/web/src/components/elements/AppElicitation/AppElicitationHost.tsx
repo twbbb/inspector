@@ -109,7 +109,7 @@ export function AppElicitationHost({
     for (const entry of entries) {
       onFail(
         entry.requestId,
-        new Error("MCP App sandbox is not available in this session"),
+        new Error("这次会话里没有 MCP App 沙箱"),
       );
     }
   }, [entries, sandboxPath, onFail]);
@@ -195,7 +195,7 @@ function AppElicitationFrame({
   // Dismissing is not an answer: the server is still waiting, so hand the
   // request to the native elicitation UI rather than inventing a `cancel`.
   const dismiss = useCallback(
-    () => fail(new Error("App-rendered elicitation dismissed")),
+    () => fail(new Error("已关闭应用里的询问")),
     [fail],
   );
 
@@ -204,7 +204,7 @@ function AppElicitationFrame({
   useEffect(() => {
     const timer = window.setTimeout(() => {
       if (sentRef.current) return;
-      fail(new Error("MCP App did not initialize in time"));
+      fail(new Error("MCP App 没有及时初始化"));
     }, APP_ELICITATION_INIT_TIMEOUT_MS);
     return () => window.clearTimeout(timer);
   }, [fail]);
@@ -213,7 +213,7 @@ function AppElicitationFrame({
     (next: AppRendererStatus) => {
       setStatus(next);
       if (next === "error") {
-        fail(new Error("MCP App failed to render"));
+        fail(new Error("MCP App 渲染失败"));
         return;
       }
       if (next !== "ready" || sentRef.current) return;
@@ -223,7 +223,7 @@ function AppElicitationFrame({
          own bridge callback, so its imperative handle is always attached by the
          time this runs. */
       if (!handle) {
-        fail(new Error("MCP App renderer is unavailable"));
+        fail(new Error("MCP App 渲染器不在"));
         return;
       }
       handle
@@ -260,7 +260,7 @@ function AppElicitationFrame({
         // out of focus order WITHOUT unmounting, so its app keeps its bridge
         // and its handshake and is live the moment it becomes top.
         inert={!isTop}
-        aria-label={`Elicitation ${entry.requestId} — ${entry.params.message} — rendered by ${entry.resourceUri}`}
+        aria-label={`询问 ${entry.requestId} — ${entry.params.message} — 由 ${entry.resourceUri} 渲染`}
         data-app-elicitation-status={status}
         data-testid="app-elicitation"
       >
@@ -270,15 +270,15 @@ function AppElicitationFrame({
               <TitleText>{entry.params.message}</TitleText>
               <CloseButton
                 onClick={dismiss}
-                aria-label="Close and use the built-in elicitation form"
+                aria-label="关闭，改用内置询问表单"
               />
             </TitleRow>
             <PromptText>
-              Answering through the server-provided MCP App.
+              通过服务端提供的 MCP App 回答。
             </PromptText>
             {status === "error" ? (
-              <Alert color="red" title="App failed to render">
-                Falling back to the built-in elicitation form.
+              <Alert color="red" title="应用渲染失败">
+                改用内置询问表单。
               </Alert>
             ) : (
               <FrameBox>

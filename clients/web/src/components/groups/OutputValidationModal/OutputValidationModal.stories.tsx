@@ -44,10 +44,10 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     // Mantine renders the modal in a portal at document.body.
     const body = within(canvasElement.ownerDocument.body);
-    await body.findByText("Output schema validation");
+    await body.findByText("输出 schema 校验");
     await expect(body.getByText(/open_pattern_editor/)).toBeInTheDocument();
     const details = body.getByLabelText(
-      "Validation details",
+      "校验详情",
     ) as HTMLTextAreaElement;
     await expect(details.value).toContain(
       "data/samples/0 must NOT have additional properties",

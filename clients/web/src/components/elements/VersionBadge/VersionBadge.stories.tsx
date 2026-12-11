@@ -19,7 +19,7 @@ export const Default: Story = {
     await expect(badge).toBeInTheDocument();
     await expect(badge).toHaveAttribute(
       "aria-label",
-      "Inspector version 2.0.0",
+      "Inspector 版本 2.0.0",
     );
   },
 };

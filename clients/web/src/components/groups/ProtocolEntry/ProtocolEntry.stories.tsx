@@ -353,7 +353,7 @@ export const UnsupportedVersion: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByText(/Server supports: 2025-06-18, 2025-11-25, 2026-07-28/),
+      canvas.getByText(/服务端支持：2025-06-18、2025-11-25、2026-07-28/),
     ).toBeInTheDocument();
   },
 };

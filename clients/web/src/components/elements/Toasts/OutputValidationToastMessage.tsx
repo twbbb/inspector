@@ -11,12 +11,9 @@ export const OutputValidationToastMessage = ({
 }) => (
   <Stack gap={4}>
     <Text size="sm">
-      The tool result&apos;s structuredContent doesn&apos;t match the
-      tool&apos;s outputSchema. The inspector renders it anyway, but strict MCP
-      clients may not.
+      工具结果的 structuredContent 和工具的 outputSchema
+      对不上。Inspector 还是会显示，但严格的 MCP 客户端可能不会。
     </Text>
-    <ToastLinkButton onClick={onViewDetails}>
-      View validation details
-    </ToastLinkButton>
+    <ToastLinkButton onClick={onViewDetails}>查看校验详情</ToastLinkButton>
   </Stack>
 );

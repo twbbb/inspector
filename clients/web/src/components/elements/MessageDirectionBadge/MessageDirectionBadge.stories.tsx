@@ -14,7 +14,7 @@ export const Outgoing: Story = {
   args: { direction: "outgoing" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("client → server")).toBeInTheDocument();
+    await expect(canvas.getByText("客户端 → 服务端")).toBeInTheDocument();
   },
 };
 
@@ -22,6 +22,6 @@ export const Incoming: Story = {
   args: { direction: "incoming" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("server → client")).toBeInTheDocument();
+    await expect(canvas.getByText("服务端 → 客户端")).toBeInTheDocument();
   },
 };

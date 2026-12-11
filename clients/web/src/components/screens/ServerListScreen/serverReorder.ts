@@ -32,26 +32,26 @@ export function buildReorderAnnouncements(
   const count = servers.length;
   return {
     onDragStart: ({ active }) =>
-      `Picked up server ${nameFor(servers, String(active.id))}. It is in position ${positionFor(
+      `拿起了服务器 ${nameFor(servers, String(active.id))}。它在第 ${positionFor(
         servers,
         String(active.id),
-      )} of ${count}.`,
+      )} 个，一共 ${count} 个。`,
     onDragOver: ({ active, over }) =>
       over
-        ? `Server ${nameFor(servers, String(active.id))} moved to position ${positionFor(
+        ? `服务器 ${nameFor(servers, String(active.id))} 移到了第 ${positionFor(
             servers,
             String(over.id),
-          )} of ${count}.`
+          )} 个，一共 ${count} 个。`
         : undefined,
     onDragEnd: ({ active, over }) =>
       over
-        ? `Server ${nameFor(servers, String(active.id))} dropped at position ${positionFor(
+        ? `服务器 ${nameFor(servers, String(active.id))} 放在了第 ${positionFor(
             servers,
             String(over.id),
-          )} of ${count}.`
-        : `Server ${nameFor(servers, String(active.id))} dropped.`,
+          )} 个，一共 ${count} 个。`
+        : `服务器 ${nameFor(servers, String(active.id))} 已放下。`,
     onDragCancel: ({ active }) =>
-      `Reorder cancelled. Server ${nameFor(servers, String(active.id))} returned to its original position.`,
+      `排序取消了。服务器 ${nameFor(servers, String(active.id))} 回到了原来的位置。`,
   };
 }
 

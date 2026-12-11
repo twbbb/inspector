@@ -46,9 +46,9 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     // Mantine renders the modal in a portal at document.body.
     const body = within(canvasElement.ownerDocument.body);
-    await body.findByText("URL elicitation required");
+    await body.findByText("需要 URL 询问");
     await expect(body.getByText(/trigger-url-elicitation/)).toBeInTheDocument();
-    const details = body.getByLabelText("Error details") as HTMLTextAreaElement;
+    const details = body.getByLabelText("出错详情") as HTMLTextAreaElement;
     await expect(details.value).toContain("-32042");
     await expect(details.readOnly).toBe(true);
   },

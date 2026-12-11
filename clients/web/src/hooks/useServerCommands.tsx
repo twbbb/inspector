@@ -499,8 +499,8 @@ export function useServerCommands({
         if (err instanceof ToolCallCancelledError) {
           setToolCallState(undefined);
           notifications.show({
-            title: "Tool call cancelled",
-            message: "A cancellation request was sent to the server.",
+            title: "这次调用已取消",
+            message: "已经告诉服务器取消。",
             color: "gray",
             autoClose: 3000,
           });
@@ -514,12 +514,12 @@ export function useServerCommands({
           setToolCallState({ status: "error", error: err.message });
           notifications.show({
             autoClose: false,
-            title: "URL elicitation loop",
+            title: "网址确认转圈了",
             color: "yellow",
             message: (
               <Text size="sm">
-                The server requested the same URL again after you completed it (
-                {err.url}), so the call was cancelled to avoid an endless loop.
+                你已经打开过这个网址（{err.url}
+                ），服务器又要了一次，所以这次调用取消了，免得一直转圈。
               </Text>
             ),
           });
@@ -539,7 +539,7 @@ export function useServerCommands({
           setToolCallState({ status: "error", error: errorMessage(err) });
           notifications.show({
             autoClose: false,
-            title: "URL elicitation required",
+            title: "需要打开网址确认",
             color: "yellow",
             message: (
               <UrlElicitationErrorToastMessage
@@ -721,7 +721,7 @@ export function useServerCommands({
       runCommandInBackground(
         () => inspectorClient.subscribeToResource(uri),
         "ambient",
-        "Failed to subscribe to resource",
+        "没能订阅这个资源",
       );
     },
     [inspectorClient, runCommandInBackground],
@@ -733,7 +733,7 @@ export function useServerCommands({
       runCommandInBackground(
         () => inspectorClient.unsubscribeFromResource(uri),
         "ambient",
-        "Failed to unsubscribe from resource",
+        "没能取消订阅",
       );
     },
     [inspectorClient, runCommandInBackground],
@@ -777,7 +777,7 @@ export function useServerCommands({
           return;
         }
         notifications.show({
-          title: "Failed to cancel task",
+          title: "没能取消任务",
           message: errorMessage(err),
           color: "red",
         });
@@ -821,7 +821,7 @@ export function useServerCommands({
       runCommandInBackground(
         () => inspectorClient.setLoggingLevel(level),
         "ambient",
-        "Failed to set log level",
+        "没能改日志级别",
       );
     },
     [inspectorClient, runCommandInBackground, setCurrentLogLevel],
@@ -997,7 +997,7 @@ export function useServerCommands({
             settlePaginationWrite();
             notifications.show({
               title:
-                "Pagination setting saved, but the server list did not reload",
+                "分页设置已保存，但服务器列表没刷新",
               message: errorMessage(err),
               color: "red",
             });
@@ -1041,7 +1041,7 @@ export function useServerCommands({
             applyLiveServerSettings(baseline);
           }
           notifications.show({
-            title: "Failed to save pagination setting",
+            title: "没能保存分页设置",
             message: errorMessage(err),
             color: "red",
           });

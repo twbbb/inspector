@@ -17,7 +17,7 @@ export function ConnectionToggle({
   status,
   disabled = false,
   onToggle,
-  "aria-label": ariaLabel = "Toggle server connection",
+  "aria-label": ariaLabel = "切换服务连接",
 }: ConnectionToggleProps) {
   const isConnected = status === "connected";
   const isConnecting = status === "connecting";

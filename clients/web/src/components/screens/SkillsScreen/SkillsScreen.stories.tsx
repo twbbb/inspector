@@ -177,10 +177,10 @@ export const ConformingSkill: Story = {
     await userEvent.click(canvas.getByText("data-analysis"));
     // A clean entry opens with Conformance COLLAPSED (#2263) — its badge
     // already carries the whole answer — so the verdict is behind one click.
-    const control = canvas.getByRole("button", { name: /Conformance/ });
+    const control = canvas.getByRole("button", { name: /规范检查/ });
     await expect(control).toHaveAttribute("aria-expanded", "false");
     await userEvent.click(control);
-    await expect(canvas.getByText("No structural issues")).toBeInTheDocument();
+    await expect(canvas.getByText("结构没问题")).toBeInTheDocument();
   },
 };
 
@@ -196,7 +196,7 @@ export const DynamicResources: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByText("dynamic-report"));
-    await expect(canvas.getByText("Dynamic resources")).toBeInTheDocument();
+    await expect(canvas.getByText("动态资源")).toBeInTheDocument();
   },
 };
 
@@ -204,9 +204,9 @@ export const DigestMismatch: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByText("tampered-notes"));
-    await userEvent.click(canvas.getByRole("button", { name: /Verify all/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /全部校验/ }));
     await expect(
-      await canvas.findByText("Digest mismatch"),
+      await canvas.findByText("摘要对不上"),
     ).toBeInTheDocument();
   },
 };
@@ -273,7 +273,7 @@ export const LongManifest: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByText("big-manifest"));
     const viewerControl = await canvas.findByRole("button", {
-      name: /Skill Resource/,
+      name: /技能文件/,
     });
 
     const detailCard = canvasElement.querySelectorAll(".mantine-Card-root")[1];
@@ -288,7 +288,7 @@ export const LongManifest: Story = {
 
     // The manifest section gave up space rather than keeping its full height,
     // so its own panel is what scrolls.
-    const resourcesControl = canvas.getByRole("button", { name: /Resources/ });
+    const resourcesControl = canvas.getByRole("button", { name: /^资源/ });
     const resourcesPanel = resourcesControl
       .closest(".mantine-Accordion-item")
       ?.querySelector(".mantine-Accordion-panel");
@@ -352,7 +352,7 @@ export const HostileHeader: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getAllByText(HOSTILE_NAME)[0]);
-    await canvas.findByRole("button", { name: /Skill Resource/ });
+    await canvas.findByRole("button", { name: /技能文件/ });
 
     const detailCard = canvasElement.querySelectorAll(".mantine-Card-root")[1];
     const accordion = canvasElement.querySelector(".disclosure-sections");
@@ -387,7 +387,7 @@ export const HostileHeader: Story = {
     // this detect the defect — an absolute threshold does not, because even an
     // unclamped name only wraps to a few lines.
     const control = await canvas.findByRole("button", {
-      name: /Skill Resource/,
+      name: /技能文件/,
     });
     const controlBefore = control.getBoundingClientRect().height;
     const accordionBefore = accordion.getBoundingClientRect().height;
@@ -429,7 +429,7 @@ export const LongSkillDocument: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByText("data-analysis"));
     const viewerControl = await canvas.findByRole("button", {
-      name: /Skill Resource/,
+      name: /技能文件/,
     });
 
     const sections = () => [
@@ -456,7 +456,7 @@ export const LongSkillDocument: Story = {
     // makes both samples measure the same content, which is what the
     // collapse-then-reopen comparison at the end assumes.
     const frontmatterPanel = (
-      await canvas.findByRole("button", { name: /Frontmatter/ })
+      await canvas.findByRole("button", { name: /文首信息/ })
     )
       .closest(".mantine-Accordion-item")
       ?.querySelector(".mantine-Accordion-panel");

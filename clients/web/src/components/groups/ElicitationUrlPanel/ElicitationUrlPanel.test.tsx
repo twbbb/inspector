@@ -24,17 +24,17 @@ describe("ElicitationUrlPanel", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Open in Browser" }),
+      screen.getByRole("button", { name: "在浏览器里打开" }),
     ).toBeDisabled();
-    expect(screen.getByText("URL refused")).toBeInTheDocument();
+    expect(screen.getByText("URL 被拒绝")).toBeInTheDocument();
     expect(screen.getByText("Refusing to open this URL.")).toBeInTheDocument();
     // Copy stays available so the user can inspect the URL.
-    expect(screen.getByRole("button", { name: "Copy URL" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "复制 URL" })).toBeEnabled();
   });
 
   it("shows no refusal when the URL may be opened", () => {
     renderWithMantine(<ElicitationUrlPanel {...baseProps} />);
-    expect(screen.queryByText("URL refused")).not.toBeInTheDocument();
+    expect(screen.queryByText("URL 被拒绝")).not.toBeInTheDocument();
   });
 
   it("renders the message, url, and request id", () => {
@@ -50,7 +50,7 @@ describe("ElicitationUrlPanel", () => {
 
   it("renders the warning alert", () => {
     renderWithMantine(<ElicitationUrlPanel {...baseProps} />);
-    expect(screen.getByText("Warning")).toBeInTheDocument();
+    expect(screen.getByText("警告")).toBeInTheDocument();
     expect(
       screen.getByText(/This will open an external URL/),
     ).toBeInTheDocument();
@@ -62,10 +62,10 @@ describe("ElicitationUrlPanel", () => {
       screen.queryByText(/Waiting for completion/),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "I've completed it" }),
+      screen.queryByRole("button", { name: "我做完了" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Open in Browser" }),
+      screen.getByRole("button", { name: "在浏览器里打开" }),
     ).toBeInTheDocument();
   });
 
@@ -73,11 +73,11 @@ describe("ElicitationUrlPanel", () => {
     renderWithMantine(<ElicitationUrlPanel {...baseProps} isWaiting />);
     expect(screen.getByText(/Waiting for completion/)).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "I've completed it" }),
+      screen.getByRole("button", { name: "我做完了" }),
     ).toBeInTheDocument();
     // The open action is relabelled so the user can reopen the tab.
     expect(
-      screen.getByRole("button", { name: "Reopen in Browser" }),
+      screen.getByRole("button", { name: "在浏览器里重新打开" }),
     ).toBeInTheDocument();
   });
 
@@ -87,7 +87,7 @@ describe("ElicitationUrlPanel", () => {
     renderWithMantine(
       <ElicitationUrlPanel {...baseProps} onCopyUrl={onCopyUrl} />,
     );
-    await user.click(screen.getByRole("button", { name: "Copy URL" }));
+    await user.click(screen.getByRole("button", { name: "复制 URL" }));
     expect(onCopyUrl).toHaveBeenCalledTimes(1);
   });
 
@@ -97,7 +97,7 @@ describe("ElicitationUrlPanel", () => {
     renderWithMantine(
       <ElicitationUrlPanel {...baseProps} onOpenInBrowser={onOpenInBrowser} />,
     );
-    await user.click(screen.getByRole("button", { name: "Open in Browser" }));
+    await user.click(screen.getByRole("button", { name: "在浏览器里打开" }));
     expect(onOpenInBrowser).toHaveBeenCalledTimes(1);
   });
 
@@ -107,7 +107,7 @@ describe("ElicitationUrlPanel", () => {
     renderWithMantine(
       <ElicitationUrlPanel {...baseProps} isWaiting onComplete={onComplete} />,
     );
-    await user.click(screen.getByRole("button", { name: "I've completed it" }));
+    await user.click(screen.getByRole("button", { name: "我做完了" }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
@@ -117,15 +117,15 @@ describe("ElicitationUrlPanel", () => {
     renderWithMantine(
       <ElicitationUrlPanel {...baseProps} onCancel={onCancel} />,
     );
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "取消" }));
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
   it("disables the completion and cancel actions when busy", () => {
     renderWithMantine(<ElicitationUrlPanel {...baseProps} isWaiting busy />);
     expect(
-      screen.getByRole("button", { name: "I've completed it" }),
+      screen.getByRole("button", { name: "我做完了" }),
     ).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "取消" })).toBeDisabled();
   });
 });

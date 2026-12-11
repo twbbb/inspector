@@ -67,7 +67,7 @@ const HintText = Text.withProps({
 const ErrorAlert = Alert.withProps({
   color: "red",
   variant: "light",
-  title: "Client registration was rejected",
+  title: "客户端注册被拒绝了",
 });
 
 // `rightSectionPointerEvents="auto"` keeps the ClearButton clickable inside the
@@ -120,7 +120,7 @@ function registrationRejectionSummary(error: OAuthRegistrationError): string {
   ].filter(Boolean);
   return parts.length > 0
     ? parts.join(" — ")
-    : "The authorization server rejected client registration.";
+    : "授权服务器拒绝了这次客户端注册。";
 }
 
 export function ClientSettingsForm({
@@ -192,11 +192,10 @@ export function ClientSettingsForm({
               {registrationRejectionSummary(registrationError)}
             </Text>
             <HintText>
-              Inspector registers as a native client (application_type
-              &quot;native&quot;) so authorization servers accept its localhost
-              redirect URI (SEP-837). If the server still rejects Dynamic Client
-              Registration, use a Client ID Metadata Document (below) or a
-              preregistered client instead.
+              Inspector 按本地客户端注册（application_type
+              &quot;native&quot;），这样授权服务器接受它的 localhost 回调
+              URI（SEP-837）。如果服务器仍然拒绝动态客户端注册，改用下面的客户端
+              ID 元数据文档，或用预先登记的客户端。
             </HintText>
           </Stack>
         </ErrorAlert>
@@ -214,24 +213,24 @@ export function ClientSettingsForm({
       >
         <Accordion.Item value="ema">
           <Accordion.Control>
-            Enterprise-Managed Authorization
+            企业统一授权
           </Accordion.Control>
           <Accordion.Panel>
             <Stack gap="md">
               <Checkbox
-                label="Enable enterprise IdP configuration"
-                description="Enterprise-managed authorization signs you in through your organization's IdP instead of each MCP server's own OAuth login. Enable enterprise-managed authorization on participating MCP server's settings."
+                label="启用企业 IdP"
+                description="企业统一授权走你们组织的 IdP 登录，而不是每台 MCP 服务器自己的 OAuth。在参与的 MCP 服务器设置里打开企业统一授权。"
                 checked={settings.emaEnabled}
                 onChange={(e) => patch({ emaEnabled: e.currentTarget.checked })}
               />
               {settings.emaEnabled && (
                 <>
                   <HintText>
-                    Register this redirect URI with your IdP: {redirectUri}
+                    把这个回调 URI 登记到你的 IdP：{redirectUri}
                   </HintText>
                   <ClearableTextInput
-                    label="Issuer"
-                    description="Your enterprise IdP issuer URL."
+                    label="签发地址（Issuer）"
+                    description="企业 IdP 的 issuer URL。"
                     value={settings.issuer}
                     onChange={(e) => patch({ issuer: e.currentTarget.value })}
                     onBlur={() => setIssuerTouched(true)}
@@ -243,8 +242,8 @@ export function ClientSettingsForm({
                     }
                   />
                   <ClearableTextInput
-                    label="IdP Client ID"
-                    description="Client id registered with your enterprise IdP (EMA legs 1–2) — not the per-server resource authorization server credentials, which go in Server Settings → OAuth Settings."
+                    label="IdP 客户端 ID"
+                    description="在企业 IdP 登记的客户端 id（EMA 第 1、2 段），不是每台服务器的资源授权服务器凭证。那些填在「服务器设置 → OAuth 设置」。"
                     value={settings.clientId}
                     onChange={(e) => patch({ clientId: e.currentTarget.value })}
                     error={showClientIdError}
@@ -255,8 +254,8 @@ export function ClientSettingsForm({
                     }
                   />
                   <ClearableTextInput
-                    label="IdP Client Secret"
-                    description="Client secret for your enterprise IdP, if required (EMA legs 1–2) — not the per-server resource authorization server credentials, which go in Server Settings → OAuth Settings."
+                    label="IdP 客户端密钥"
+                    description="企业 IdP 的客户端密钥，需要时才填（EMA 第 1、2 段），不是每台服务器的资源授权服务器凭证。那些填在「服务器设置 → OAuth 设置」。"
                     type="password"
                     value={settings.clientSecret}
                     onChange={(e) =>
@@ -273,37 +272,34 @@ export function ClientSettingsForm({
                   {settings.issuer.trim() !== "" && (
                     <IdpSessionRow>
                       <IdpSessionStack>
-                        <SectionLabel>IdP sign-in</SectionLabel>
+                        <SectionLabel>IdP 登录</SectionLabel>
                         {emaIdpLoginState === "logged_in" ? (
                           <>
-                            <SessionBadge color="green">Signed in</SessionBadge>
+                            <SessionBadge color="green">已登录</SessionBadge>
                             <HintText>
-                              Your enterprise IdP session is active. Connecting
-                              to EMA-enabled MCP servers will not prompt for IdP
-                              login until you sign out or the session expires.
+                              企业 IdP 的登录还有效。连上开了企业统一授权的 MCP
+                              服务器时，在你退出或登录过期之前，不会再要求 IdP
+                              登录。
                             </HintText>
                           </>
                         ) : emaIdpLoginState === "expired" ? (
                           <>
-                            <SessionBadge color="yellow">
-                              Session expired
-                            </SessionBadge>
+                            <SessionBadge color="yellow">登录过期</SessionBadge>
                             <HintText>
-                              Your cached IdP session has expired. The next
-                              connect to an EMA-enabled server will prompt for
-                              IdP login.
+                              缓存的 IdP 登录过期了。下次连接开了企业统一授权的服务器时，会要求
+                              IdP 登录。
                             </HintText>
                           </>
                         ) : (
                           <HintText>
-                            Not signed in to your enterprise IdP. Connecting to
-                            an EMA-enabled MCP server will open IdP login.
+                            还没登录企业 IdP。连接开了企业统一授权的 MCP
+                            服务器时，会打开 IdP 登录。
                           </HintText>
                         )}
                       </IdpSessionStack>
                       {showIdpSession && onEmaIdpLogout ? (
                         <SignOutButton onClick={onEmaIdpLogout}>
-                          Sign out
+                          退出
                         </SignOutButton>
                       ) : null}
                     </IdpSessionRow>
@@ -315,19 +311,17 @@ export function ClientSettingsForm({
         </Accordion.Item>
         <Accordion.Item value="cimd">
           <Accordion.Control>
-            OAuth Client ID Metadata Document
+            OAuth 客户端 ID 元数据文档
           </Accordion.Control>
           <Accordion.Panel>
             <Stack gap="md">
               <HintText>
-                CIMD is the preferred client-identity mechanism in the
-                2026-07-28 spec. Dynamic Client Registration still works and is
-                used by default when CIMD is off, but it is now deprecated in
-                favor of CIMD (SEP-991).
+                在 2026-07-28 规范里，CIMD 是首选的客户端身份方式。动态客户端注册还能用，CIMD
+                关掉时默认走它，但已经不推荐了，改推 CIMD（SEP-991）。
               </HintText>
               <Checkbox
-                label="Use Client ID Metadata Document"
-                description="When the authorization server supports CIMD, Inspector uses this metadata document URL as the client id. The server fetches and verifies the document during OAuth."
+                label="使用客户端 ID 元数据文档"
+                description="授权服务器支持 CIMD 时，Inspector 用这份元数据文档的 URL 当作客户端 id。服务器在 OAuth 过程中拉取并核对这份文档。"
                 checked={settings.cimdEnabled}
                 onChange={(e) =>
                   patch({ cimdEnabled: e.currentTarget.checked })
@@ -336,13 +330,13 @@ export function ClientSettingsForm({
               {settings.cimdEnabled && (
                 <>
                   <HintText>
-                    The metadata document must be served over HTTPS — or over
-                    plain HTTP from localhost, 127.0.0.1 or [::1], for a local
-                    fixture — and list this redirect URI: {redirectUri}
+                    元数据文档必须用 HTTPS 提供。本地夹具可以用普通
+                    HTTP，主机只能是 localhost、127.0.0.1 或
+                    [::1]，并列出这个回调 URI：{redirectUri}
                   </HintText>
                   <ClearableTextInput
-                    label="Client ID metadata document URL"
-                    description="HTTPS URL of your OAuth client metadata JSON document (http:// is accepted only on localhost, 127.0.0.1 or [::1])."
+                    label="客户端 ID 元数据文档 URL"
+                    description="OAuth 客户端元数据 JSON 的 HTTPS URL。只有 localhost、127.0.0.1 或 [::1] 才接受 http://。"
                     value={settings.clientMetadataUrl}
                     onChange={(e) =>
                       patch({ clientMetadataUrl: e.currentTarget.value })
@@ -363,12 +357,12 @@ export function ClientSettingsForm({
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item value="redirect">
-          <Accordion.Control>OAuth Redirect</Accordion.Control>
+          <Accordion.Control>OAuth 回调</Accordion.Control>
           <Accordion.Panel>
             <Stack gap="md">
               <ClearableTextInput
-                label="Callback path"
-                description={`Path on this origin the authorization server redirects back to. Change it when your client registration (a Client ID Metadata Document or a pre-registered client) lists a different path. Leave blank for ${DEFAULT_OAUTH_CALLBACK_PATH}.`}
+                label="回调路径"
+                description={`授权服务器跳回这个站点的路径。客户端登记（客户端 ID 元数据文档或预先登记的客户端）写了别的路径时再改。留空则用 ${DEFAULT_OAUTH_CALLBACK_PATH}。`}
                 placeholder={DEFAULT_OAUTH_CALLBACK_PATH}
                 value={settings.oauthCallbackPath}
                 onChange={(e) =>
@@ -383,13 +377,13 @@ export function ClientSettingsForm({
                   ) : null
                 }
               />
-              <HintText>Redirect URI: {redirectUri}</HintText>
+              <HintText>回调 URI：{redirectUri}</HintText>
             </Stack>
           </Accordion.Panel>
         </Accordion.Item>
         {webhookReceiver && (
           <Accordion.Item value="webhook">
-            <Accordion.Control>Webhook receiver (Events)</Accordion.Control>
+            <Accordion.Control>Webhook 接收（事件）</Accordion.Control>
             <Accordion.Panel>
               <WebhookReceiverSettings {...webhookReceiver} />
             </Accordion.Panel>

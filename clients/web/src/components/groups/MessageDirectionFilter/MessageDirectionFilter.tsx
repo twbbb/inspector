@@ -22,8 +22,8 @@ const MESSAGE_DIRECTIONS: {
   label: string;
   color: string;
 }[] = [
-  { origin: "client", label: "client → server", color: "green" },
-  { origin: "server", label: "server → client", color: "violet" },
+  { origin: "client", label: "客户端 → 服务端", color: "green" },
+  { origin: "server", label: "服务端 → 客户端", color: "violet" },
 ];
 
 export interface MessageDirectionFilterProps {
@@ -46,11 +46,11 @@ export function MessageDirectionFilter({
   return (
     <>
       <Group justify="space-between">
-        <SectionTitle>Filter by Message Direction</SectionTitle>
+        <SectionTitle>按消息方向筛选</SectionTitle>
         <SubtleButton onClick={onToggleAllDirections}>
           {Object.values(visibleDirections).every(Boolean)
-            ? "Deselect All"
-            : "Select All"}
+            ? "取消全选"
+            : "全选"}
         </SubtleButton>
       </Group>
       <Stack gap="xs">

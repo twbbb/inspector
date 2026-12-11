@@ -9,14 +9,14 @@ describe("SubscribeButton", () => {
       <SubscribeButton subscribed={false} onToggle={() => {}} />,
     );
     expect(
-      screen.getByRole("button", { name: "Subscribe" }),
+      screen.getByRole("button", { name: "订阅" }),
     ).toBeInTheDocument();
   });
 
   it("renders 'Unsubscribe' when subscribed", () => {
     renderWithMantine(<SubscribeButton subscribed onToggle={() => {}} />);
     expect(
-      screen.getByRole("button", { name: "Unsubscribe" }),
+      screen.getByRole("button", { name: "取消订阅" }),
     ).toBeInTheDocument();
   });
 
@@ -26,7 +26,7 @@ describe("SubscribeButton", () => {
     renderWithMantine(
       <SubscribeButton subscribed={false} onToggle={onToggle} />,
     );
-    await user.click(screen.getByRole("button", { name: "Subscribe" }));
+    await user.click(screen.getByRole("button", { name: "订阅" }));
     expect(onToggle).toHaveBeenCalledTimes(1);
   });
 });

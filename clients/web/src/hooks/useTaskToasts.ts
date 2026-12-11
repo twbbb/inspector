@@ -6,6 +6,7 @@ import type { InspectorClientEventSource } from "./useProgressToasts";
 import type { TaskProgress } from "../components/groups/TaskCard/TaskCard";
 import {
   formatTaskToastMessage,
+  taskStatusLabel,
   isTerminalTaskStatus,
   TASK_CANCELLED_TOAST_AUTOCLOSE_MS,
   taskToastColor,
@@ -125,7 +126,7 @@ export function useTaskToasts(
     const handleTaskUpdate = (taskId: string, task: TaskToastInput) => {
       const id = taskToastId(taskId);
       const terminal = isTerminalTaskStatus(task.status);
-      const title = `Task ${task.status}`;
+      const title = `任务${taskStatusLabel(task.status)}`;
       const message = formatTaskToastMessage(task);
       const color = taskToastColor(task.status);
       if (terminal) {
@@ -187,8 +188,8 @@ export function useTaskToasts(
       const id = taskToastId(taskId);
       const toast = {
         id,
-        title: "Task cancelled",
-        message: "The task was cancelled.",
+        title: "任务已取消",
+        message: "这个任务已经取消了。",
         color: taskToastColor("cancelled"),
         autoClose: TASK_CANCELLED_TOAST_AUTOCLOSE_MS,
       };

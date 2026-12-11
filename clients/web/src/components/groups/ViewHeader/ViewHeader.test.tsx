@@ -74,7 +74,7 @@ describe("ViewHeader", () => {
     it("shows no Clear OAuth icon when nothing is selected (#3099)", () => {
       renderWithMantine(<ViewHeader {...idleProps} />);
       expect(
-        screen.queryByRole("button", { name: "Clear OAuth" }),
+        screen.queryByRole("button", { name: "清除登录状态" }),
       ).not.toBeInTheDocument();
     });
 
@@ -91,7 +91,7 @@ describe("ViewHeader", () => {
           }}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Clear OAuth" }));
+      await user.click(screen.getByRole("button", { name: "清除登录状态" }));
       const dialog = await screen.findByRole("dialog", { name: "Clear OAuth" });
       expect(onClear).not.toHaveBeenCalled();
       expect(dialog).toHaveTextContent("remote-api");
@@ -110,7 +110,7 @@ describe("ViewHeader", () => {
       const { rerender } = renderWithMantine(
         <ViewHeader {...connectedProps} onClearOAuth={onClearOAuth} />,
       );
-      await user.click(screen.getByRole("button", { name: "Clear OAuth" }));
+      await user.click(screen.getByRole("button", { name: "清除登录状态" }));
       await screen.findByRole("dialog", { name: "Clear OAuth" });
       // The session ends; the selected entry still has credentials to clear.
       rerender(
@@ -143,7 +143,7 @@ describe("ViewHeader", () => {
           }}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Clear OAuth" }));
+      await user.click(screen.getByRole("button", { name: "清除登录状态" }));
       await screen.findByRole("dialog", { name: "Clear OAuth" });
       rerender(<ViewHeader {...idleProps} />);
       expect(
@@ -161,12 +161,12 @@ describe("ViewHeader", () => {
           onOpenActiveSessions={vi.fn()}
         />,
       );
-      expect(screen.getByText("MCP Inspector")).toBeInTheDocument();
+      expect(screen.getByText("MCP 调试器")).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Client settings" }),
+        screen.getByRole("button", { name: "客户端设置" }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Toggle color scheme" }),
+        screen.getByRole("button", { name: "切换明暗" }),
       ).toBeInTheDocument();
     });
 
@@ -181,7 +181,7 @@ describe("ViewHeader", () => {
         />,
       );
       await user.hover(screen.getByRole("link"));
-      expect(await screen.findByText("MCP Documentation")).toBeInTheDocument();
+      expect(await screen.findByText("MCP 官方文档")).toBeInTheDocument();
     });
 
     it("invokes onOpenClientSettings when the client settings button is clicked", async () => {
@@ -195,7 +195,7 @@ describe("ViewHeader", () => {
           onOpenActiveSessions={vi.fn()}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Client settings" }));
+      await user.click(screen.getByRole("button", { name: "客户端设置" }));
       expect(onOpenClientSettings).toHaveBeenCalled();
     });
 
@@ -210,7 +210,7 @@ describe("ViewHeader", () => {
           onOpenActiveSessions={onOpenActiveSessions}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Active sessions" }));
+      await user.click(screen.getByRole("button", { name: "正在开着的连接" }));
       expect(onOpenActiveSessions).toHaveBeenCalled();
     });
 
@@ -226,7 +226,7 @@ describe("ViewHeader", () => {
         />,
       );
       await user.click(
-        screen.getByRole("button", { name: "Toggle color scheme" }),
+        screen.getByRole("button", { name: "切换明暗" }),
       );
       expect(onToggleTheme).toHaveBeenCalledTimes(1);
     });
@@ -241,10 +241,10 @@ describe("ViewHeader", () => {
         />,
       );
       expect(
-        screen.queryByRole("button", { name: "Open monitoring sidebar" }),
+        screen.queryByRole("button", { name: "打开监控侧栏" }),
       ).toBeNull();
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
     });
 
@@ -261,7 +261,7 @@ describe("ViewHeader", () => {
         />,
       );
       await user.click(
-        screen.getByRole("button", { name: "Open monitoring sidebar" }),
+        screen.getByRole("button", { name: "打开监控侧栏" }),
       );
       expect(onToggle).toHaveBeenCalledTimes(1);
     });
@@ -283,7 +283,7 @@ describe("ViewHeader", () => {
         <ViewHeader {...connectedProps} onToggleTheme={onToggleTheme} />,
       );
       await user.click(
-        screen.getByRole("button", { name: "Toggle color scheme" }),
+        screen.getByRole("button", { name: "切换明暗" }),
       );
       expect(onToggleTheme).toHaveBeenCalledTimes(1);
     });
@@ -298,10 +298,10 @@ describe("ViewHeader", () => {
         />,
       );
       expect(
-        screen.queryByRole("button", { name: "Open monitoring sidebar" }),
+        screen.queryByRole("button", { name: "打开监控侧栏" }),
       ).toBeNull();
       await user.click(
-        screen.getByRole("button", { name: "Close monitoring sidebar" }),
+        screen.getByRole("button", { name: "关闭监控侧栏" }),
       );
       expect(onToggle).toHaveBeenCalledTimes(1);
     });
@@ -314,7 +314,7 @@ describe("ViewHeader", () => {
       );
       // Disconnect is always the icon, labelled by its aria-label / tooltip.
       const disconnectButton = screen.getByRole("button", {
-        name: "Disconnect from server",
+        name: "断开连接",
       });
       await user.click(disconnectButton);
       expect(onDisconnect).toHaveBeenCalledTimes(1);
@@ -331,7 +331,7 @@ describe("ViewHeader", () => {
           onDisconnect={onDisconnect}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Clear OAuth" }));
+      await user.click(screen.getByRole("button", { name: "清除登录状态" }));
       // The icon only asks; nothing is cleared until the user confirms.
       const dialog = await screen.findByRole("dialog", { name: "Clear OAuth" });
       expect(onClearOAuth).not.toHaveBeenCalled();
@@ -354,7 +354,7 @@ describe("ViewHeader", () => {
       const { rerender } = renderWithMantine(
         <ViewHeader {...connectedProps} onClearOAuth={vi.fn()} />,
       );
-      await user.click(screen.getByRole("button", { name: "Clear OAuth" }));
+      await user.click(screen.getByRole("button", { name: "清除登录状态" }));
       expect(
         await screen.findByRole("dialog", { name: "Clear OAuth" }),
       ).toHaveTextContent(/grant revoked/);
@@ -376,7 +376,7 @@ describe("ViewHeader", () => {
       renderWithMantine(
         <ViewHeader {...connectedProps} onClearOAuth={onClearOAuth} />,
       );
-      await user.click(screen.getByRole("button", { name: "Clear OAuth" }));
+      await user.click(screen.getByRole("button", { name: "清除登录状态" }));
       const dialog = await screen.findByRole("dialog", { name: "Clear OAuth" });
       await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
       expect(onClearOAuth).not.toHaveBeenCalled();
@@ -393,7 +393,7 @@ describe("ViewHeader", () => {
       const { rerender } = renderWithMantine(
         <ViewHeader {...connectedProps} onClearOAuth={onClearOAuth} />,
       );
-      await user.click(screen.getByRole("button", { name: "Clear OAuth" }));
+      await user.click(screen.getByRole("button", { name: "清除登录状态" }));
       await screen.findByRole("dialog", { name: "Clear OAuth" });
       rerender(<ViewHeader {...connectedProps} />);
       expect(
@@ -411,9 +411,9 @@ describe("ViewHeader", () => {
       renderWithMantine(
         <ViewHeader {...connectedProps} onClearOAuth={vi.fn()} />,
       );
-      const clear = screen.getByRole("button", { name: "Clear OAuth" });
+      const clear = screen.getByRole("button", { name: "清除登录状态" });
       const disconnect = screen.getByRole("button", {
-        name: "Disconnect from server",
+        name: "断开连接",
       });
       // One group: [status indicator] [Disconnect] [Clear OAuth].
       const group = Array.from(disconnect.parentElement?.children ?? []);
@@ -423,7 +423,7 @@ describe("ViewHeader", () => {
     it("keeps Disconnect beside the status indicator with no Clear OAuth icon (#3101)", () => {
       renderWithMantine(<ViewHeader {...connectedProps} />);
       const disconnect = screen.getByRole("button", {
-        name: "Disconnect from server",
+        name: "断开连接",
       });
       const group = Array.from(disconnect.parentElement?.children ?? []);
       expect(group).toEqual([expect.anything(), disconnect]);
@@ -432,7 +432,7 @@ describe("ViewHeader", () => {
     it("shows no Clear OAuth icon when there is nothing to clear (#3065)", () => {
       renderWithMantine(<ViewHeader {...connectedProps} />);
       expect(
-        screen.queryByRole("button", { name: "Clear OAuth" }),
+        screen.queryByRole("button", { name: "清除登录状态" }),
       ).not.toBeInTheDocument();
     });
 
@@ -456,7 +456,7 @@ describe("ViewHeader", () => {
       );
       // Disconnect is always the icon (labelled by its tooltip / aria-label).
       const disconnectBtn = screen.getByRole("button", {
-        name: "Disconnect from server",
+        name: "断开连接",
       });
       await user.click(disconnectBtn);
       expect(onDisconnect).toHaveBeenCalledTimes(1);
@@ -502,7 +502,7 @@ describe("ViewHeader", () => {
       expect(exitingCell?.getAttribute("data-anim")).toBe("out");
 
       // The title enters (staggered) in its own cell.
-      const title = await screen.findByText("MCP Inspector");
+      const title = await screen.findByText("MCP 调试器");
       expect(title.closest("[data-anim]")?.getAttribute("data-anim")).toBe(
         "in",
       );
@@ -567,7 +567,7 @@ describe("ViewHeader", () => {
       ).toBe("in");
       expect(
         screen
-          .getByRole("button", { name: "Disconnect from server" })
+          .getByRole("button", { name: "断开连接" })
           .closest("[data-anim]")
           ?.getAttribute("data-anim"),
       ).toBe("in");
@@ -589,7 +589,7 @@ describe("ViewHeader", () => {
       ).toBe("out");
       expect(
         screen
-          .getByRole("button", { name: "Disconnect from server" })
+          .getByRole("button", { name: "断开连接" })
           .closest("[data-anim]")
           ?.getAttribute("data-anim"),
       ).toBe("out");
@@ -603,7 +603,7 @@ describe("ViewHeader", () => {
       );
       await waitFor(() =>
         expect(
-          screen.queryByRole("button", { name: "Disconnect from server" }),
+          screen.queryByRole("button", { name: "断开连接" }),
         ).not.toBeInTheDocument(),
       );
     });
@@ -615,7 +615,7 @@ describe("ViewHeader", () => {
         colorScheme: "dark",
       });
       expect(
-        screen.getByRole("button", { name: "Toggle color scheme" }),
+        screen.getByRole("button", { name: "切换明暗" }),
       ).toBeInTheDocument();
       expect(screen.getByAltText("MCP")).toBeInTheDocument();
     });
@@ -638,7 +638,7 @@ describe("ViewHeader", () => {
       );
       expect(
         screen
-          .getByText("MCP Inspector")
+          .getByText("MCP 调试器")
           .closest("[data-anim]")
           ?.getAttribute("data-anim"),
       ).toBe("in");
@@ -649,7 +649,7 @@ describe("ViewHeader", () => {
       rerender(<ViewHeader {...connectedProps} />);
       expect(
         screen
-          .getByText("MCP Inspector")
+          .getByText("MCP 调试器")
           .closest("[data-anim]")
           ?.getAttribute("data-anim"),
       ).toBe("out");
@@ -698,7 +698,7 @@ describe("ViewHeader", () => {
         <ViewHeader {...connectedProps} onTabChange={onTabChange} />,
       );
       // Tabs always render as a SegmentedControl (radios); pick another one.
-      await user.click(screen.getByRole("radio", { name: "Resources" }));
+      await user.click(screen.getByRole("radio", { name: "资源" }));
       expect(onTabChange).toHaveBeenCalledWith("Resources");
     });
   });

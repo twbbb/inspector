@@ -62,11 +62,11 @@ describe("ConnectionInfoContent", () => {
         transport="stdio"
       />,
     );
-    expect(screen.getByText("Server Implementation")).toBeInTheDocument();
+    expect(screen.getByText("服务器实现")).toBeInTheDocument();
     expect(screen.getByText("Everything Server")).toBeInTheDocument();
     expect(screen.getByText("2.1.0")).toBeInTheDocument();
     expect(screen.getByText("2025-03-26")).toBeInTheDocument();
-    expect(screen.getByText("stdio")).toBeInTheDocument();
+    expect(screen.getByText("本地进程（stdio）")).toBeInTheDocument();
   });
 
   it("renders an em-dash when server version is missing", () => {
@@ -195,12 +195,12 @@ describe("ConnectionInfoContent", () => {
         transport="stdio"
       />,
     );
-    expect(screen.getByText("Server Capabilities")).toBeInTheDocument();
-    expect(screen.getByText("Client Capabilities")).toBeInTheDocument();
-    expect(screen.getByText("Tools")).toBeInTheDocument();
-    expect(screen.getByText("Resources")).toBeInTheDocument();
-    expect(screen.getByText("Roots")).toBeInTheDocument();
-    expect(screen.getByText("Sampling")).toBeInTheDocument();
+    expect(screen.getByText("服务器能力")).toBeInTheDocument();
+    expect(screen.getByText("客户端能力")).toBeInTheDocument();
+    expect(screen.getByText("工具")).toBeInTheDocument();
+    expect(screen.getByText("资源")).toBeInTheDocument();
+    expect(screen.getByText("根目录")).toBeInTheDocument();
+    expect(screen.getByText("采样")).toBeInTheDocument();
   });
 
   it("marks Tasks supported on a modern connection that advertises the tasks extension (#1887)", () => {
@@ -219,7 +219,7 @@ describe("ConnectionInfoContent", () => {
         protocolEra="modern"
       />,
     );
-    expect(capabilityMark("Tasks")).toBe(SUPPORTED_MARK);
+    expect(capabilityMark("任务")).toBe(SUPPORTED_MARK);
   });
 
   it("still marks Tasks unsupported on a modern connection without the extension (#1887)", () => {
@@ -231,7 +231,7 @@ describe("ConnectionInfoContent", () => {
         protocolEra="modern"
       />,
     );
-    expect(capabilityMark("Tasks")).toBe(UNSUPPORTED_MARK);
+    expect(capabilityMark("任务")).toBe(UNSUPPORTED_MARK);
   });
 
   it("does not read the tasks extension on a legacy connection (#1887)", () => {
@@ -251,7 +251,7 @@ describe("ConnectionInfoContent", () => {
     );
     // Legacy tasks support is `capabilities.tasks`, which this server omits —
     // an extension key alone must not turn the row green.
-    expect(capabilityMark("Tasks")).toBe(UNSUPPORTED_MARK);
+    expect(capabilityMark("任务")).toBe(UNSUPPORTED_MARK);
   });
 
   it("marks Tasks supported on a legacy connection from capabilities.tasks", () => {
@@ -271,7 +271,7 @@ describe("ConnectionInfoContent", () => {
         protocolEra="legacy"
       />,
     );
-    expect(capabilityMark("Tasks")).toBe(SUPPORTED_MARK);
+    expect(capabilityMark("任务")).toBe(SUPPORTED_MARK);
   });
 
   it("does not extension-promote a capability other than tasks (#1887)", () => {
@@ -289,8 +289,8 @@ describe("ConnectionInfoContent", () => {
         protocolEra="modern"
       />,
     );
-    expect(capabilityMark("Prompts")).toBe(UNSUPPORTED_MARK);
-    expect(capabilityMark("Tasks")).toBe(UNSUPPORTED_MARK);
+    expect(capabilityMark("提示词")).toBe(UNSUPPORTED_MARK);
+    expect(capabilityMark("任务")).toBe(UNSUPPORTED_MARK);
   });
 
   // #2607: the list-backed capabilities show how many entries the server
@@ -308,11 +308,11 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(capabilityMark("Tools (15)")).toBe(SUPPORTED_MARK);
-    expect(capabilityMark("Prompts (10+)")).toBe(SUPPORTED_MARK);
-    expect(capabilityMark("Resources (0)")).toBe(SUPPORTED_MARK);
+    expect(capabilityMark("工具 (15)")).toBe(SUPPORTED_MARK);
+    expect(capabilityMark("提示词 (10+)")).toBe(SUPPORTED_MARK);
+    expect(capabilityMark("资源 (0)")).toBe(SUPPORTED_MARK);
     // A capability with no list carries no count.
-    expect(capabilityMark("Logging")).toBe(SUPPORTED_MARK);
+    expect(capabilityMark("日志")).toBe(SUPPORTED_MARK);
   });
 
   it("shows the bare name when a list has no count, or is unsupported", () => {
@@ -327,10 +327,10 @@ describe("ConnectionInfoContent", () => {
         listCounts={{ prompts: { count: 3, partial: false } }}
       />,
     );
-    expect(capabilityMark("Tools")).toBe(SUPPORTED_MARK);
+    expect(capabilityMark("工具")).toBe(SUPPORTED_MARK);
     // Prompts is unsupported, so its stale count is not shown.
-    expect(capabilityMark("Prompts")).toBe(UNSUPPORTED_MARK);
-    expect(screen.queryByText("Prompts (3)")).not.toBeInTheDocument();
+    expect(capabilityMark("提示词")).toBe(UNSUPPORTED_MARK);
+    expect(screen.queryByText("提示词 (3)")).not.toBeInTheDocument();
   });
 
   it("renders instructions when present", () => {
@@ -341,7 +341,7 @@ describe("ConnectionInfoContent", () => {
         transport="stdio"
       />,
     );
-    expect(screen.getByText("Server Instructions")).toBeInTheDocument();
+    expect(screen.getByText("服务器说明")).toBeInTheDocument();
     expect(screen.getByText("Use tools/list first.")).toBeInTheDocument();
   });
 
@@ -353,7 +353,7 @@ describe("ConnectionInfoContent", () => {
         transport="stdio"
       />,
     );
-    expect(screen.queryByText("Server Instructions")).not.toBeInTheDocument();
+    expect(screen.queryByText("服务器说明")).not.toBeInTheDocument();
   });
 
   it("defaults to the Legacy era, and marks the session N/A for stdio", () => {
@@ -364,12 +364,12 @@ describe("ConnectionInfoContent", () => {
         transport="stdio"
       />,
     );
-    expect(screen.getByText("Era")).toBeInTheDocument();
-    expect(screen.getByText("Legacy")).toBeInTheDocument();
+    expect(screen.getByText("代际")).toBeInTheDocument();
+    expect(screen.getByText("旧版")).toBeInTheDocument();
     // stdio has no HTTP session concept.
-    expect(screen.getByText("N/A (stdio)")).toBeInTheDocument();
+    expect(screen.getByText("本地进程（stdio），没有会话")).toBeInTheDocument();
     // No discover result → no Discovery section.
-    expect(screen.queryByText("Discovery")).not.toBeInTheDocument();
+    expect(screen.queryByText("发现")).not.toBeInTheDocument();
   });
 
   it("marks a legacy HTTP connection as session-based", () => {
@@ -381,8 +381,8 @@ describe("ConnectionInfoContent", () => {
         protocolEra="legacy"
       />,
     );
-    expect(screen.getByText("Legacy")).toBeInTheDocument();
-    expect(screen.getByText("Session-based")).toBeInTheDocument();
+    expect(screen.getByText("旧版")).toBeInTheDocument();
+    expect(screen.getByText("有会话")).toBeInTheDocument();
   });
 
   it("shows the Modern era as sessionless and renders the discovery section", () => {
@@ -404,9 +404,9 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("Modern")).toBeInTheDocument();
-    expect(screen.getByText("Sessionless")).toBeInTheDocument();
-    expect(screen.getByText("Discovery")).toBeInTheDocument();
+    expect(screen.getByText("新版")).toBeInTheDocument();
+    expect(screen.getByText("无会话")).toBeInTheDocument();
+    expect(screen.getByText("发现")).toBeInTheDocument();
     expect(screen.getByText("2026-07-28, 2025-11-25")).toBeInTheDocument();
   });
 
@@ -424,9 +424,9 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("Supported versions")).toBeInTheDocument();
+    expect(screen.getByText("支持的版本")).toBeInTheDocument();
     // Extensions moved out of Discovery into their own era-transparent section.
-    expect(screen.queryByText("Discovery")).toBeInTheDocument();
+    expect(screen.queryByText("发现")).toBeInTheDocument();
     // Exactly three em dashes: empty supported versions, plus the two extension
     // sections (the fixtures advertise none).
     expect(screen.getAllByText("—")).toHaveLength(3);
@@ -449,8 +449,8 @@ describe("ConnectionInfoContent", () => {
     );
     // No discoverResult (legacy) but the server's extension still renders,
     // sourced from the negotiated server capabilities rather than discovery.
-    expect(screen.queryByText("Discovery")).not.toBeInTheDocument();
-    expect(screen.getByText("Server Extensions")).toBeInTheDocument();
+    expect(screen.queryByText("发现")).not.toBeInTheDocument();
+    expect(screen.getByText("服务器扩展")).toBeInTheDocument();
     expect(
       screen.getByText("io.modelcontextprotocol/tasks"),
     ).toBeInTheDocument();
@@ -472,7 +472,7 @@ describe("ConnectionInfoContent", () => {
       />,
     );
     expect(
-      screen.getByText("Client Advertised Extensions"),
+      screen.getByText("客户端声明的扩展"),
     ).toBeInTheDocument();
     // One row per identifier, not a comma-joined string: two ~30-character
     // ids wrap mid-name in a half-width column.
@@ -491,9 +491,9 @@ describe("ConnectionInfoContent", () => {
         protocolEra="legacy"
       />,
     );
-    expect(screen.getByText("Server Extensions")).toBeInTheDocument();
+    expect(screen.getByText("服务器扩展")).toBeInTheDocument();
     expect(
-      screen.getByText("Client Advertised Extensions"),
+      screen.getByText("客户端声明的扩展"),
     ).toBeInTheDocument();
     // Exactly two em dashes: the two extension sections (the server version is
     // present in the fixture, so it does not em-dash).
@@ -510,7 +510,7 @@ describe("ConnectionInfoContent", () => {
       />,
     );
     expect(
-      screen.queryByText("Skills Extension Options"),
+      screen.queryByText("Skills 扩展选项"),
     ).not.toBeInTheDocument();
   });
 
@@ -534,7 +534,7 @@ describe("ConnectionInfoContent", () => {
         protocolEra="legacy"
       />,
     );
-    expect(screen.getByText("Skills Extension Options")).toBeInTheDocument();
+    expect(screen.getByText("Skills 扩展选项")).toBeInTheDocument();
     // Asserted on the attribute, not the copy: "Not supported" contains
     // "Supported", so a text check would pass for either answer.
     expect(screen.getByTestId("skills-directory-read")).toHaveAttribute(
@@ -582,8 +582,8 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("Client registration")).toBeInTheDocument();
-    expect(screen.getByText("Client ID Metadata (CIMD)")).toBeInTheDocument();
+    expect(screen.getByText("客户端注册")).toBeInTheDocument();
+    expect(screen.getByText("客户端 ID 元数据（CIMD）")).toBeInTheDocument();
   });
 
   it("renders OAuth details when provided", () => {
@@ -602,11 +602,11 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("OAuth Details")).toBeInTheDocument();
-    expect(screen.getByText("Standard")).toBeInTheDocument();
-    expect(screen.getByText("Authorized")).toBeInTheDocument();
+    expect(screen.getByText("OAuth 详情")).toBeInTheDocument();
+    expect(screen.getByText("标准")).toBeInTheDocument();
+    expect(screen.getByText("已授权")).toBeInTheDocument();
     expect(screen.getByText("client-abc")).toBeInTheDocument();
-    expect(screen.getByText("Auth URL")).toBeInTheDocument();
+    expect(screen.getByText("授权 URL")).toBeInTheDocument();
     expect(
       screen.getByText("https://auth.example.com/authorize"),
     ).toBeInTheDocument();
@@ -634,7 +634,7 @@ describe("ConnectionInfoContent", () => {
     // Server Implementation *and* OAuth Details, because the defect being
     // guarded against is the two halves disagreeing — checking one alone would
     // pass on a modal that is internally inconsistent.
-    for (const label of ["Name", "Protocol", "Client ID", "Scopes"]) {
+    for (const label of ["名字", "协议", "客户端 ID", "权限范围"]) {
       expect(screen.getAllByText(label)[0]).toHaveStyle({ fontWeight: "600" });
     }
     // `getByText`, not `queryByText` + `?? ""`: an absent value would make the
@@ -647,7 +647,7 @@ describe("ConnectionInfoContent", () => {
     // Badge values count too. `ThemeBadge` defaults to `fw: 600`, so Status,
     // Transport and Era read bold-label/bold-value unless overridden — the
     // whole-modal claim is false without this.
-    for (const badge of ["streamable-http", "Legacy", "Authorized"]) {
+    for (const badge of ["可流式 HTTP", "旧版", "已授权"]) {
       // `getByText` lands on the Badge's inner label span; `fw` is applied to
       // the root, so walk up to it or the assertion reads an empty string and
       // passes against anything.
@@ -691,10 +691,10 @@ describe("ConnectionInfoContent", () => {
     // value are siblings in a column, and neither sits in a SimpleGrid.
     for (const [label, value] of [
       [
-        "Client ID",
+        "客户端 ID",
         "http://127.0.0.1:8093/client-metadata.json?profile=long-enough-to-wrap",
       ],
-      ["Auth URL", "https://auth.example.com/authorize"],
+      ["授权 URL", "https://auth.example.com/authorize"],
     ]) {
       const labelNode = screen.getByText(label);
       const valueNode = screen.getByText(value);
@@ -720,7 +720,7 @@ describe("ConnectionInfoContent", () => {
 
     // OAuthTokenField renders its own caption, so the weight convention has to
     // be asserted through it — the other weight test renders no token at all.
-    for (const caption of ["Access Token", "ID Token"]) {
+    for (const caption of ["访问 token", "ID token"]) {
       expect(screen.getByText(caption).style.fontWeight).toBe("600");
     }
   });
@@ -749,17 +749,17 @@ describe("ConnectionInfoContent", () => {
     // this guards against — it broke the scan down the label column, and the
     // tokens already used the full-width layout at the bottom.
     const order = [
-      "Client registration",
-      "Scopes",
-      "Auth URL",
-      "Client ID",
-      "Access Token",
+      "客户端注册",
+      "权限范围",
+      "授权 URL",
+      "客户端 ID",
+      "访问 token",
     ];
     const positions = order.map((label) => {
       const node = screen.getAllByText(label)[0];
       expect(node).toBeInTheDocument();
       return (
-        node.compareDocumentPosition(screen.getAllByText("Protocol")[0]) &
+        node.compareDocumentPosition(screen.getAllByText("协议")[0]) &
         Node.DOCUMENT_POSITION_PRECEDING
       );
     });
@@ -789,9 +789,9 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("Enterprise-managed")).toBeInTheDocument();
-    expect(screen.getByText("IdP session")).toBeInTheDocument();
-    expect(screen.getByText("Signed in")).toBeInTheDocument();
+    expect(screen.getByText("企业统一授权")).toBeInTheDocument();
+    expect(screen.getByText("IdP 登录")).toBeInTheDocument();
+    expect(screen.getByText("已登录")).toBeInTheDocument();
   });
 
   it("renders the EMA idp session as Session expired", () => {
@@ -807,8 +807,8 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("IdP session")).toBeInTheDocument();
-    expect(screen.getByText("Session expired")).toBeInTheDocument();
+    expect(screen.getByText("IdP 登录")).toBeInTheDocument();
+    expect(screen.getByText("登录过期")).toBeInTheDocument();
   });
 
   it("renders the EMA idp session as Not signed in for the none state", () => {
@@ -824,8 +824,8 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("IdP session")).toBeInTheDocument();
-    expect(screen.getByText("Not signed in")).toBeInTheDocument();
+    expect(screen.getByText("IdP 登录")).toBeInTheDocument();
+    expect(screen.getByText("还没登录")).toBeInTheDocument();
   });
 
   it("omits the IdP session row when EMA oauth has no idpSession", () => {
@@ -837,8 +837,8 @@ describe("ConnectionInfoContent", () => {
         oauth={{ protocol: "ema", authorized: true }}
       />,
     );
-    expect(screen.getByText("Enterprise-managed")).toBeInTheDocument();
-    expect(screen.queryByText("IdP session")).not.toBeInTheDocument();
+    expect(screen.getByText("企业统一授权")).toBeInTheDocument();
+    expect(screen.queryByText("IdP 登录")).not.toBeInTheDocument();
   });
 
   it("hides optional OAuth fields that are not provided", () => {
@@ -850,12 +850,12 @@ describe("ConnectionInfoContent", () => {
         oauth={{ protocol: "standard", authorized: false }}
       />,
     );
-    expect(screen.getByText("OAuth Details")).toBeInTheDocument();
-    expect(screen.getByText("Not authorized")).toBeInTheDocument();
-    expect(screen.queryByText("Auth URL")).not.toBeInTheDocument();
-    expect(screen.queryByText("Scopes")).not.toBeInTheDocument();
-    expect(screen.queryByText("Access Token")).not.toBeInTheDocument();
-    expect(screen.queryByText("ID Token")).not.toBeInTheDocument();
+    expect(screen.getByText("OAuth 详情")).toBeInTheDocument();
+    expect(screen.getByText("还没授权")).toBeInTheDocument();
+    expect(screen.queryByText("授权 URL")).not.toBeInTheDocument();
+    expect(screen.queryByText("权限范围")).not.toBeInTheDocument();
+    expect(screen.queryByText("访问 token")).not.toBeInTheDocument();
+    expect(screen.queryByText("ID token")).not.toBeInTheDocument();
   });
 
   it("renders the ID Token row when the token set carries one", () => {
@@ -872,8 +872,8 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("Access Token")).toBeInTheDocument();
-    expect(screen.getByText("ID Token")).toBeInTheDocument();
+    expect(screen.getByText("访问 token")).toBeInTheDocument();
+    expect(screen.getByText("ID token")).toBeInTheDocument();
     expect(screen.getByText("id-token-456")).toBeInTheDocument();
   });
 
@@ -903,10 +903,10 @@ describe("ConnectionInfoContent", () => {
     expect(new Set(names).size).toBe(names.length);
 
     for (const name of [
-      "Copy Access Token",
-      "Copy ID Token",
-      "Decode JWT for Access Token",
-      "Decode JWT for ID Token",
+      "复制 访问 token",
+      "复制 ID token",
+      "解码 JWT：访问 token",
+      "解码 JWT：ID token",
     ]) {
       expect(screen.getByRole("button", { name })).toBeInTheDocument();
     }
@@ -925,8 +925,8 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.queryByText("Access Token")).not.toBeInTheDocument();
-    expect(screen.getByText("ID Token")).toBeInTheDocument();
+    expect(screen.queryByText("访问 token")).not.toBeInTheDocument();
+    expect(screen.getByText("ID token")).toBeInTheDocument();
   });
 
   it("omits the ID Token row when only an access token is present", () => {
@@ -942,8 +942,8 @@ describe("ConnectionInfoContent", () => {
         }}
       />,
     );
-    expect(screen.getByText("Access Token")).toBeInTheDocument();
-    expect(screen.queryByText("ID Token")).not.toBeInTheDocument();
+    expect(screen.getByText("访问 token")).toBeInTheDocument();
+    expect(screen.queryByText("ID token")).not.toBeInTheDocument();
   });
 
   it("does not render OAuth section when oauth prop is omitted", () => {
@@ -954,7 +954,7 @@ describe("ConnectionInfoContent", () => {
         transport="stdio"
       />,
     );
-    expect(screen.queryByText("OAuth Details")).not.toBeInTheDocument();
+    expect(screen.queryByText("OAuth 详情")).not.toBeInTheDocument();
   });
 
   it("calls onClearOAuth from the OAuth section", async () => {
@@ -994,7 +994,7 @@ describe("ConnectionInfoContent connection activity (#2318)", () => {
         transport="streamable-http"
       />,
     );
-    expect(screen.queryByText("Connection Activity")).not.toBeInTheDocument();
+    expect(screen.queryByText("连接动态")).not.toBeInTheDocument();
   });
 
   it("renders the idle state: nothing unanswered, nothing received, stream not opened", () => {
@@ -1006,7 +1006,7 @@ describe("ConnectionInfoContent connection activity (#2318)", () => {
         diagnostics={{ capturedAt: NOW, outstandingRequests: [] }}
       />,
     );
-    expect(screen.getByText("Connection Activity")).toBeInTheDocument();
+    expect(screen.getByText("连接动态")).toBeInTheDocument();
     expect(screen.getByText(NO_OUTSTANDING_REQUESTS_LABEL)).toBeInTheDocument();
     expect(screen.getByText(NO_RESPONSE_YET_LABEL)).toBeInTheDocument();
     expect(screen.getByText(NO_NOTIFICATION_STREAM_LABEL)).toBeInTheDocument();
@@ -1037,12 +1037,12 @@ describe("ConnectionInfoContent connection activity (#2318)", () => {
     const outstanding = screen.getByTestId("connection-activity-outstanding");
     expect(outstanding.children).toHaveLength(2);
     expect(outstanding.children[0]?.textContent).toBe(
-      "tools/list — sent 1m00s ago",
+      "tools/list — 1m00s前发出",
     );
-    expect(outstanding.children[1]?.textContent).toBe("ping — sent 12s ago");
-    expect(screen.getByText("initialize — 1m01s ago")).toBeInTheDocument();
+    expect(outstanding.children[1]?.textContent).toBe("ping — 12s前发出");
+    expect(screen.getByText("initialize — 1m01s前收到")).toBeInTheDocument();
     expect(
-      screen.getByText("GET /mcp — open for 4m12s, 0 events delivered"),
+      screen.getByText("GET /mcp — 已开 4m12s，送达 0 条"),
     ).toBeInTheDocument();
   });
 
@@ -1055,7 +1055,8 @@ describe("ConnectionInfoContent connection activity (#2318)", () => {
         diagnostics={{ capturedAt: NOW, outstandingRequests: [] }}
       />,
     );
-    // Both the Session row and the Notification stream row read N/A (stdio).
-    expect(screen.getAllByText(NO_STREAM_ON_STDIO_LABEL)).toHaveLength(2);
+    // Session row is translated here; the notification stream still uses the util label.
+    expect(screen.getByText("本地进程（stdio），没有会话")).toBeInTheDocument();
+    expect(screen.getAllByText(NO_STREAM_ON_STDIO_LABEL)).toHaveLength(1);
   });
 });

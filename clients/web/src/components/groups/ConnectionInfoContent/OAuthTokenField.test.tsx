@@ -23,13 +23,13 @@ describe("OAuthTokenField", () => {
 
     expect(screen.getByText(/eyJhbGciOiJub25lIn0/)).toBeInTheDocument();
     await user.click(
-      screen.getByRole("button", { name: "Decode JWT for Access Token" }),
+      screen.getByRole("button", { name: "解码 JWT：Access Token" }),
     );
     expect(screen.getByText(/"sub": "user"/)).toBeInTheDocument();
     expect(screen.queryByText(/eyJhbGciOiJub25lIn0/)).not.toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: "Show token for Access Token" }),
+      screen.getByRole("button", { name: "显示 token：Access Token" }),
     );
     expect(screen.getByText(/eyJhbGciOiJub25lIn0/)).toBeInTheDocument();
     expect(screen.queryByText(/"sub": "user"/)).not.toBeInTheDocument();
@@ -43,7 +43,7 @@ describe("OAuthTokenField", () => {
       />,
     );
     expect(
-      screen.queryByRole("button", { name: "Decode JWT for Access Token" }),
+      screen.queryByRole("button", { name: "解码 JWT：Access Token" }),
     ).not.toBeInTheDocument();
   });
 
@@ -57,7 +57,7 @@ describe("OAuthTokenField", () => {
 
     renderWithMantine(<OAuthTokenField label="Access Token" token={jwt} />);
     await user.click(
-      screen.getByRole("button", { name: "Decode JWT for Access Token" }),
+      screen.getByRole("button", { name: "解码 JWT：Access Token" }),
     );
     await user.click(screen.getByRole("button", { name: "Copy Access Token" }));
 
@@ -110,7 +110,7 @@ describe("OAuthTokenField", () => {
     expect(screen.queryByText("Access Token")).not.toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: "Decode JWT for ID Token" }),
+      screen.getByRole("button", { name: "解码 JWT：ID Token" }),
     );
     expect(screen.getByText(/"sub": "user"/)).toBeInTheDocument();
   });
@@ -121,7 +121,7 @@ describe("OAuthTokenField", () => {
     renderWithMantine(<OAuthTokenField label="ID Token" token={jwt} />);
 
     expect(
-      screen.getByRole("button", { name: "Decode JWT for ID Token" }),
+      screen.getByRole("button", { name: "解码 JWT：ID Token" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Copy ID Token" }),

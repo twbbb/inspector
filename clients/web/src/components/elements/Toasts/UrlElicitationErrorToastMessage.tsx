@@ -11,11 +11,8 @@ export const UrlElicitationErrorToastMessage = ({
 }) => (
   <Stack gap={4}>
     <Text size="sm">
-      The server reported a URLElicitationRequired error but listed no required
-      elicitations, so there&apos;s nothing to open.
+      服务端报了 URLElicitationRequired，但没有列出要完成的询问，所以没有可打开的内容。
     </Text>
-    <ToastLinkButton onClick={onViewDetails}>
-      View error details
-    </ToastLinkButton>
+    <ToastLinkButton onClick={onViewDetails}>查看出错详情</ToastLinkButton>
   </Stack>
 );

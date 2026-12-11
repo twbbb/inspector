@@ -11,25 +11,25 @@ describe("isModernEra / formatEra", () => {
   });
 
   it("labels the era", () => {
-    expect(formatEra("modern")).toBe("Modern");
-    expect(formatEra("legacy")).toBe("Legacy");
-    expect(formatEra(undefined)).toBe("Legacy");
+    expect(formatEra("modern")).toBe("新版");
+    expect(formatEra("legacy")).toBe("旧版");
+    expect(formatEra(undefined)).toBe("旧版");
   });
 });
 
 describe("EraBadge", () => {
   it("renders Modern for a modern connection", () => {
     renderWithMantine(<EraBadge era="modern" />);
-    expect(screen.getByText("Modern")).toBeInTheDocument();
+    expect(screen.getByText("新版")).toBeInTheDocument();
   });
 
   it("renders Legacy for a legacy connection", () => {
     renderWithMantine(<EraBadge era="legacy" />);
-    expect(screen.getByText("Legacy")).toBeInTheDocument();
+    expect(screen.getByText("旧版")).toBeInTheDocument();
   });
 
   it("renders Legacy when the era is undefined", () => {
     renderWithMantine(<EraBadge era={undefined} />);
-    expect(screen.getByText("Legacy")).toBeInTheDocument();
+    expect(screen.getByText("旧版")).toBeInTheDocument();
   });
 });

@@ -128,6 +128,14 @@ const KIND_COLORS: Record<EventLogEntry["kind"], string> = {
   terminated: "red",
 };
 
+const KIND_LABELS: Record<EventLogEntry["kind"], string> = {
+  event: "事件",
+  gap: "缺口",
+  error: "出错",
+  reconnect: "重连",
+  terminated: "已结束",
+};
+
 function EntryBody({
   entry,
   subscription,
@@ -142,7 +150,7 @@ function EntryBody({
           <EntryMeta>
             {entry.occurrence.timestamp} · eventId {entry.occurrence.eventId}
             {entry.occurrence.cursor != null &&
-              ` · cursor ${entry.occurrence.cursor}`}
+              ` · 游标 ${entry.occurrence.cursor}`}
           </EntryMeta>
           <PayloadBlock>{formatPayload(entry.occurrence.data)}</PayloadBlock>
         </>
@@ -150,20 +158,19 @@ function EntryBody({
     case "gap":
       return (
         <EntryText>
-          Events may have been missed (the server truncated the replay).
-          Resuming from cursor {formatCursor(entry.cursor)}.
+          {`可能漏了事件（服务端把回放截断了）。从游标 ${formatCursor(entry.cursor)} 继续。`}
         </EntryText>
       );
     case "error":
       return <EntryText>{describeEventsError(entry.error)}</EntryText>;
     case "reconnect":
-      return <EntryText>Reconnecting: {entry.reason}</EntryText>;
+      return <EntryText>正在重连：{entry.reason}</EntryText>;
     case "terminated":
       return (
         <EntryText>
           {entry.reason}: {describeEventsError(entry.error)}
           {subscription?.termination?.canResubscribe &&
-            " — the event type is still listed; Resume is offered."}
+            "。事件类型还在列表里，可以继续。"}
         </EntryText>
       );
   }
@@ -180,14 +187,14 @@ function ValidationFlag({ entry }: { entry: EventLogEntry }) {
     case "invalid":
       return (
         <PayloadErrorTooltip label={entry.payloadError}>
-          <ValidationBadge color="red">payload invalid</ValidationBadge>
+          <ValidationBadge color="red">内容不合规</ValidationBadge>
         </PayloadErrorTooltip>
       );
     case "valid":
-      return <ValidationBadge color="green">payload valid</ValidationBadge>;
+      return <ValidationBadge color="green">内容合规</ValidationBadge>;
     case "unchecked":
       return (
-        <ValidationBadge color="gray">payload not checked</ValidationBadge>
+        <ValidationBadge color="gray">内容没校验</ValidationBadge>
       );
   }
 }
@@ -211,15 +218,15 @@ export function EventLogPanel({
     <PanelStack data-testid="event-log" data-entry-count={entries.length}>
       <HeaderRow>
         <PanelTitle>
-          Occurrences{filteredTo ? ` — ${filteredTo}` : ""} ({entries.length})
+          记录{filteredTo ? ` — ${filteredTo}` : ""} ({entries.length})
         </PanelTitle>
         <ClearLogButton onClick={onClear} disabled={entries.length === 0}>
-          Clear
+          清空
         </ClearLogButton>
       </HeaderRow>
       <LogScroll>
         {newestFirst.length === 0 ? (
-          <EmptyText>No occurrences yet.</EmptyText>
+          <EmptyText>还没有记录。</EmptyText>
         ) : (
           <Stack gap="xs">
             {newestFirst.map((entry) => {
@@ -233,7 +240,7 @@ export function EventLogPanel({
                   <EntryStack>
                     <EntryHeader>
                       <KindBadge color={KIND_COLORS[entry.kind]}>
-                        {entry.kind}
+                        {KIND_LABELS[entry.kind]}
                       </KindBadge>
                       <EntryMeta>
                         {subscription

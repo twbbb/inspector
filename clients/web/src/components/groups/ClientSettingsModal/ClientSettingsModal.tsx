@@ -121,8 +121,8 @@ export function ClientSettingsModal({
               onToggle={handleToggleAll}
             />
             {/* `Modal.Title` names the dialog (wires `aria-labelledby`). */}
-            <CenteredModalTitle>Client Settings</CenteredModalTitle>
-            <CloseButton aria-label="Close" onClick={handleClose} />
+            <CenteredModalTitle>客户端设置</CenteredModalTitle>
+            <CloseButton aria-label="关闭" onClick={handleClose} />
           </ModalHeaderRow>
         </Modal.Header>
         <Modal.Body>

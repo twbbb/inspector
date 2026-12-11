@@ -185,7 +185,7 @@ function extractHtmlAndMeta(
       return { html: text, meta: carried?.meta };
     }
   }
-  throw new Error("UI resource has no text (HTML) content");
+  throw new Error("UI 资源没有文本（HTML）内容");
 }
 
 /**
@@ -310,11 +310,11 @@ export function createAppBridgeFactory(
   return async (iframe, source) => {
     const client = deps.getClient();
     if (!client) {
-      throw new Error("Cannot render MCP App: no connected MCP client.");
+      throw new Error("不能渲染 MCP App：没有连上的 MCP 客户端。");
     }
     const targetWindow = iframe.contentWindow;
     if (!targetWindow) {
-      throw new Error("Cannot render MCP App: sandbox iframe has no window.");
+      throw new Error("不能渲染 MCP App：沙箱 iframe 没有窗口。");
     }
 
     // Per-app copy so the approved-sandbox echo (set on sandboxready below)
@@ -464,7 +464,7 @@ export function createAppBridgeFactory(
         .map((item) => sanitizeDownloadLabel(describeDownloadItem(item, true)))
         .join("\n");
       const approved = window.confirm(
-        `This MCP App wants to download or open ${contents.length} item(s):\n\n${summary}`,
+        `这个 MCP App 想下载或打开 ${contents.length} 项：\n\n${summary}`,
       );
       if (!approved) return { isError: true };
       let succeeded = 0;

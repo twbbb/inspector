@@ -18,6 +18,12 @@ const COLOR_BY_MODE: ReadonlyMap<string, string> = new Map([
   ["webhook", "grape"],
 ]);
 
+const LABEL_BY_MODE: ReadonlyMap<string, string> = new Map([
+  ["poll", "拉取"],
+  ["push", "推送"],
+  ["webhook", "Webhook"],
+]);
+
 const ModeBadge = Badge.withProps({
   variant: "filled",
   autoContrast: true,
@@ -32,7 +38,7 @@ const ModeBadge = Badge.withProps({
 export function DeliveryModeBadge({ mode }: DeliveryModeBadgeProps) {
   return (
     <ModeBadge color={filledBadgeColor(COLOR_BY_MODE.get(mode) ?? "gray")}>
-      {mode}
+      {LABEL_BY_MODE.get(mode) ?? mode}
     </ModeBadge>
   );
 }

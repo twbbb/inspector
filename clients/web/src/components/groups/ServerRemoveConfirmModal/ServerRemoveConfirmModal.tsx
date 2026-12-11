@@ -21,7 +21,7 @@ const Summary = Paper.withProps({
 const RemoveServerModal = Modal.withProps({
   size: "md",
   centered: true,
-  title: "Remove server?",
+  title: "删除服务器？",
 });
 const BoldInline = Text.withProps({ component: "span", fw: 600 });
 const IdText = Text.withProps({ size: "sm", fw: 600 });
@@ -38,6 +38,12 @@ function summarize(config: ServerEntry["config"] | undefined): string {
   // sse/streamable-http have url.
   if ("url" in config) return config.url;
   return [config.command, ...(config.args ?? [])].join(" ");
+}
+
+function transportLabel(type: string | undefined): string {
+  if (type === "sse") return "SSE（旧版推送）";
+  if (type === "streamable-http") return "可流式 HTTP";
+  return "本地进程（stdio）";
 }
 
 export function ServerRemoveConfirmModal({
@@ -66,16 +72,16 @@ export function ServerRemoveConfirmModal({
     <RemoveServerModal opened={opened} onClose={onCancel}>
       <Stack gap="md">
         <Text size="sm">
-          The entry will be removed from{" "}
-          <BoldInline>~/.mcp-inspector/mcp.json</BoldInline>. You can add it
-          back at any time.
+          这条会从{" "}
+          <BoldInline>~/.mcp-inspector/mcp.json</BoldInline>{" "}
+          里删掉。以后还能再加回来。
         </Text>
         {target ? (
           <Summary>
             <Stack gap={4}>
               <IdText>{target.id}</IdText>
               <DimText>
-                {target.config.type ?? "stdio"} · {summarize(target.config)}
+                {transportLabel(target.config.type)} · {summarize(target.config)}
               </DimText>
             </Stack>
           </Summary>
@@ -83,7 +89,7 @@ export function ServerRemoveConfirmModal({
         {error ? <FieldError>{error}</FieldError> : null}
         <Actions>
           <Button variant="default" onClick={onCancel} disabled={submitting}>
-            Cancel
+            取消
           </Button>
           <Button
             color="red"
@@ -92,7 +98,7 @@ export function ServerRemoveConfirmModal({
             }}
             loading={submitting}
           >
-            Remove
+            删除
           </Button>
         </Actions>
       </Stack>

@@ -36,9 +36,9 @@ export function WebhookSecretField({
   return (
     <SecretRow>
       <Code>{MASKED_WEBHOOK_SECRET}</Code>
-      <CopyButton value={secret} label="webhook secret" />
+      <CopyButton value={secret} label="Webhook 密钥" />
       {onRegenerate && (
-        <RegenerateButton onClick={onRegenerate}>Regenerate</RegenerateButton>
+        <RegenerateButton onClick={onRegenerate}>重新生成</RegenerateButton>
       )}
     </SecretRow>
   );

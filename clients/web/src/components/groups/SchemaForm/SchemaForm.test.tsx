@@ -211,7 +211,7 @@ describe("SchemaForm", () => {
       />,
     );
     // The Clear button only renders while the value is truthy.
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onChange).toHaveBeenCalledWith({ name: "" });
   });
 
@@ -1886,7 +1886,7 @@ describe("SchemaForm raw JSON (#2151)", () => {
   }
 
   async function enableRawJson(user: ReturnType<typeof userEvent.setup>) {
-    await user.click(screen.getByLabelText("Edit as JSON"));
+    await user.click(screen.getByLabelText("用 JSON 编辑"));
   }
 
   // #2171. The widgets hand every value over as text, so `callTool` retypes a
@@ -1989,7 +1989,7 @@ describe("SchemaForm raw JSON (#2151)", () => {
     await enableRawJson(user);
 
     await setAceTextByLabel(/Arguments JSON/, '{"name":"b","count":9}');
-    await user.click(screen.getByLabelText("Edit as JSON"));
+    await user.click(screen.getByLabelText("用 JSON 编辑"));
 
     expect((screen.getByLabelText(/^Name$/) as HTMLInputElement).value).toBe(
       "b",
@@ -2047,7 +2047,7 @@ describe("SchemaForm raw JSON (#2151)", () => {
     await setAceTextByLabel(/Arguments JSON/, '{"a":');
     expect(onValidityChange).toHaveBeenLastCalledWith(true);
 
-    await user.click(screen.getByLabelText("Edit as JSON"));
+    await user.click(screen.getByLabelText("用 JSON 编辑"));
     expect(onValidityChange).toHaveBeenLastCalledWith(false);
   });
 
@@ -2140,7 +2140,7 @@ describe("SchemaForm raw JSON (#2151)", () => {
       <RawHarness schema={union} initial={{ kind: "email" }} />,
     );
     expect(
-      (screen.getByRole("textbox", { name: /Variant/ }) as HTMLInputElement)
+      (screen.getByRole("textbox", { name: /变体/ }) as HTMLInputElement)
         .value,
     ).toBe("Email");
 
@@ -2151,12 +2151,12 @@ describe("SchemaForm raw JSON (#2151)", () => {
     );
 
     expect(
-      (screen.getByRole("textbox", { name: /Variant/ }) as HTMLInputElement)
+      (screen.getByRole("textbox", { name: /变体/ }) as HTMLInputElement)
         .value,
     ).toBe("SMS");
 
     // And the widgets agree with it on the way back.
-    await user.click(screen.getByLabelText("Edit as JSON"));
+    await user.click(screen.getByLabelText("用 JSON 编辑"));
     // Anchored: the branch picker's own options carry these words too.
     expect(screen.getByLabelText(/^Phone$/)).toBeInTheDocument();
     expect(screen.queryByLabelText(/^Address$/)).toBeNull();
@@ -2219,13 +2219,13 @@ describe("SchemaForm raw JSON (#2151)", () => {
     renderWithMantine(<RawHarness schema={union} initial={{ kind: "sms" }} />);
     await enableRawJson(user);
     expect(
-      (screen.getByRole("textbox", { name: /Variant/ }) as HTMLInputElement)
+      (screen.getByRole("textbox", { name: /变体/ }) as HTMLInputElement)
         .value,
     ).toBe("SMS");
 
     await setAceTextByLabel(/Arguments JSON/, '{"note":"mid-edit"}');
     expect(
-      (screen.getByRole("textbox", { name: /Variant/ }) as HTMLInputElement)
+      (screen.getByRole("textbox", { name: /变体/ }) as HTMLInputElement)
         .value,
     ).toBe("SMS");
   });
@@ -2255,7 +2255,7 @@ describe("SchemaForm raw JSON (#2151)", () => {
     );
 
     // Switch branches — `address` belongs to the outgoing shape and is dropped.
-    await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+    await user.click(screen.getByRole("textbox", { name: /变体/ }));
     await user.click(screen.getByRole("option", { name: "SMS" }));
 
     await enableRawJson(user);
@@ -2307,10 +2307,10 @@ describe("SchemaForm raw JSON (#2151)", () => {
       },
     };
     renderWithMantine(<RawHarness schema={nested} />);
-    expect(screen.getAllByLabelText("Edit as JSON")).toHaveLength(1);
+    expect(screen.getAllByLabelText("用 JSON 编辑")).toHaveLength(1);
 
     await enableRawJson(user);
-    expect(screen.getAllByLabelText("Edit as JSON")).toHaveLength(1);
+    expect(screen.getAllByLabelText("用 JSON 编辑")).toHaveLength(1);
   });
 
   // #2224: a root union whose alternatives are all declined resolves to a base
@@ -2336,7 +2336,7 @@ describe("SchemaForm raw JSON (#2151)", () => {
     };
 
     function switchElement(): HTMLInputElement {
-      return screen.getByLabelText("Edit as JSON") as HTMLInputElement;
+      return screen.getByLabelText("用 JSON 编辑") as HTMLInputElement;
     }
 
     it("opens the editor when the form would otherwise be empty", () => {
@@ -2421,7 +2421,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
     renderWithMantine(<StringHarness />);
     expect(screen.getByRole("textbox", { name: /Note/ }).tagName).toBe("INPUT");
     expect(
-      screen.getByRole("button", { name: "Enlarge Note" }),
+      screen.getByRole("button", { name: "放大Note" }),
     ).toBeInTheDocument();
   });
 
@@ -2429,7 +2429,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
     const user = userEvent.setup();
     renderWithMantine(<StringHarness />);
 
-    await user.click(screen.getByRole("button", { name: "Enlarge Note" }));
+    await user.click(screen.getByRole("button", { name: "放大Note" }));
 
     const textarea = screen.getByRole("textbox", {
       name: /Note/,
@@ -2442,7 +2442,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
   it("carries the constraints of the field it replaced", async () => {
     const user = userEvent.setup();
     renderWithMantine(<StringHarness />);
-    await user.click(screen.getByRole("button", { name: "Enlarge Note" }));
+    await user.click(screen.getByRole("button", { name: "放大Note" }));
     expect(screen.getByRole("textbox", { name: /Note/ })).toHaveAttribute(
       "maxlength",
       "40",
@@ -2452,9 +2452,9 @@ describe("SchemaForm multiline strings (#2042)", () => {
   it("is one-way — the enlarge button is gone once used", async () => {
     const user = userEvent.setup();
     renderWithMantine(<StringHarness />);
-    await user.click(screen.getByRole("button", { name: "Enlarge Note" }));
+    await user.click(screen.getByRole("button", { name: "放大Note" }));
     expect(
-      screen.queryByRole("button", { name: "Enlarge Note" }),
+      screen.queryByRole("button", { name: "放大Note" }),
     ).not.toBeInTheDocument();
   });
 
@@ -2463,13 +2463,13 @@ describe("SchemaForm multiline strings (#2042)", () => {
     renderWithMantine(<StringHarness />);
 
     await user.type(screen.getByRole("textbox", { name: /Note/ }), "typed");
-    await user.click(screen.getByRole("button", { name: "Enlarge Note" }));
+    await user.click(screen.getByRole("button", { name: "放大Note" }));
     const textarea = screen.getByRole("textbox", {
       name: /Note/,
     }) as HTMLTextAreaElement;
     expect(textarea.value).toBe("typed");
 
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(textarea.value).toBe("");
   });
 
@@ -2477,10 +2477,10 @@ describe("SchemaForm multiline strings (#2042)", () => {
     const user = userEvent.setup();
     renderWithMantine(<StringHarness />);
     expect(
-      screen.queryByRole("button", { name: "Clear" }),
+      screen.queryByRole("button", { name: "清空" }),
     ).not.toBeInTheDocument();
     await user.type(screen.getByRole("textbox", { name: /Note/ }), "x");
-    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "清空" })).toBeInTheDocument();
   });
 
   // Enlarging belongs to the field the user enlarged, not to its name — the
@@ -2489,7 +2489,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
     const user = userEvent.setup();
     const { rerender } = renderWithMantine(<StringHarness resetKey="tool-a" />);
 
-    await user.click(screen.getByRole("button", { name: "Enlarge Note" }));
+    await user.click(screen.getByRole("button", { name: "放大Note" }));
     expect(screen.getByRole("textbox", { name: /Note/ }).tagName).toBe(
       "TEXTAREA",
     );
@@ -2502,7 +2502,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
     const user = userEvent.setup();
     const { rerender } = renderWithMantine(<StringHarness resetKey="tool-a" />);
 
-    await user.click(screen.getByRole("button", { name: "Enlarge Note" }));
+    await user.click(screen.getByRole("button", { name: "放大Note" }));
     rerender(<StringHarness resetKey="tool-a" />);
     expect(screen.getByRole("textbox", { name: /Note/ }).tagName).toBe(
       "TEXTAREA",
@@ -2524,10 +2524,10 @@ describe("SchemaForm multiline strings (#2042)", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Enlarge Note" }),
+      screen.getByRole("button", { name: "放大Note" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Enlarge Summary" }),
+      screen.getByRole("button", { name: "放大Summary" }),
     ).toBeInTheDocument();
   });
 
@@ -2540,7 +2540,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
     renderWithMantine(<StringHarness />);
 
     await user.type(screen.getByRole("textbox", { name: /Note/ }), "typed");
-    await user.click(screen.getByRole("button", { name: "Enlarge Note" }));
+    await user.click(screen.getByRole("button", { name: "放大Note" }));
 
     const textarea = screen.getByRole("textbox", {
       name: /Note/,
@@ -2570,7 +2570,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
         disabled
       />,
     );
-    expect(screen.getByRole("button", { name: "Enlarge Note" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "放大Note" })).toBeDisabled();
   });
   describe("a root-level union (#2123)", () => {
     const UNION_SCHEMA: InspectorFormSchema = {
@@ -2604,7 +2604,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
       expect(screen.getByRole("textbox", { name: /Address/ })).toBeTruthy();
       expect(screen.queryByRole("textbox", { name: /Phone/ })).toBeNull();
       expect(
-        (screen.getByRole("textbox", { name: /Variant/ }) as HTMLInputElement)
+        (screen.getByRole("textbox", { name: /变体/ }) as HTMLInputElement)
           .value,
       ).toBe("email");
     });
@@ -2614,7 +2614,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
       renderWithMantine(
         <SchemaForm schema={UNION_SCHEMA} values={{}} onChange={vi.fn()} />,
       );
-      await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+      await user.click(screen.getByRole("textbox", { name: /变体/ }));
       await user.click(screen.getByRole("option", { name: "sms" }));
       expect(screen.getByRole("textbox", { name: /Phone/ })).toBeTruthy();
       expect(screen.queryByRole("textbox", { name: /Address/ })).toBeNull();
@@ -2630,7 +2630,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
           onChange={onChange}
         />,
       );
-      await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+      await user.click(screen.getByRole("textbox", { name: /变体/ }));
       await user.click(screen.getByRole("option", { name: "sms" }));
       // `address` belongs to a shape this call is no longer making, so it must
       // not ride along invisibly into the submitted arguments.
@@ -2756,7 +2756,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
         />,
       );
       expect(
-        (screen.getByRole("textbox", { name: /Variant/ }) as HTMLInputElement)
+        (screen.getByRole("textbox", { name: /变体/ }) as HTMLInputElement)
           .value,
       ).toBe("sms");
       expect(screen.getByRole("textbox", { name: /Phone/ })).toBeTruthy();
@@ -2787,7 +2787,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
           onChange={onChange}
         />,
       );
-      await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+      await user.click(screen.getByRole("textbox", { name: /变体/ }));
       await user.click(screen.getByRole("option", { name: "B" }));
       // Branch B types `value` as a boolean; carrying the 3 would check the box
       // and submit a number the branch rejects.
@@ -2820,7 +2820,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
           onChange={onChange}
         />,
       );
-      await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+      await user.click(screen.getByRole("textbox", { name: /变体/ }));
       await user.click(screen.getByRole("option", { name: "B" }));
       // Branch B does not redeclare `count`, so it is a root argument there —
       // dropping it would erase a value the schema still accepts.
@@ -2853,7 +2853,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
       await user.type(before, "-");
       expect(before.value).toBe("-");
 
-      await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+      await user.click(screen.getByRole("textbox", { name: /变体/ }));
       await user.click(screen.getByRole("option", { name: "B" }));
       expect((screen.getByLabelText(/Value/) as HTMLInputElement).value).toBe(
         "",
@@ -2892,7 +2892,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
         <SchemaForm schema={nested} values={{}} onChange={vi.fn()} />,
       );
       const [outer, inner] = screen.getAllByRole("textbox", {
-        name: /Variant/,
+        name: /变体/,
       });
       await user.click(inner!);
       await user.click(screen.getByRole("option", { name: "Inner B" }));
@@ -2951,7 +2951,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
           onChange={onChange}
         />,
       );
-      await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+      await user.click(screen.getByRole("textbox", { name: /变体/ }));
       await user.click(screen.getByRole("option", { name: "B" }));
       expect(onChange).toHaveBeenCalledWith({ count: undefined });
     });
@@ -3026,7 +3026,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
       // Still the email branch — the one the values describe — not whatever
       // now sits at the old index.
       expect(
-        (screen.getByRole("textbox", { name: /Variant/ }) as HTMLInputElement)
+        (screen.getByRole("textbox", { name: /变体/ }) as HTMLInputElement)
           .value,
       ).toBe("email");
       expect(screen.getByRole("textbox", { name: /Address/ })).toBeTruthy();
@@ -3084,7 +3084,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
         <SchemaForm schema={schema} values={{}} onChange={vi.fn()} />,
       );
       expect(screen.getByRole("textbox", { name: /Only/ })).toBeTruthy();
-      expect(screen.queryByRole("textbox", { name: /Variant/ })).toBeNull();
+      expect(screen.queryByRole("textbox", { name: /变体/ })).toBeNull();
     });
 
     it("renders root allOf fields", () => {
@@ -3113,7 +3113,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
           resetKey="tool-a"
         />,
       );
-      await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+      await user.click(screen.getByRole("textbox", { name: /变体/ }));
       await user.click(screen.getByRole("option", { name: "sms" }));
       expect(screen.getByRole("textbox", { name: /Phone/ })).toBeTruthy();
 
@@ -3134,7 +3134,7 @@ describe("SchemaForm multiline strings (#2042)", () => {
       const { rerender } = renderWithMantine(
         <SchemaForm schema={UNION_SCHEMA} values={{}} onChange={vi.fn()} />,
       );
-      await user.click(screen.getByRole("textbox", { name: /Variant/ }));
+      await user.click(screen.getByRole("textbox", { name: /变体/ }));
       await user.click(screen.getByRole("option", { name: "sms" }));
 
       // No `resetKey`, so nothing resets the selection: index 1 must be clamped
@@ -3225,7 +3225,7 @@ describe("SchemaForm enlarge keyboard access (#2138)", () => {
     renderWithMantine(<TwoStringHarness />);
 
     await user.type(noteField(), "typed");
-    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "清空" })).toBeInTheDocument();
     await user.tab();
 
     expect(screen.getByRole("textbox", { name: /Summary/ })).toHaveFocus();
@@ -3508,7 +3508,7 @@ describe("SchemaForm enlarge keyboard access (#2138)", () => {
     }
 
     renderWithMantine(<PrototypeHarness />);
-    await user.click(screen.getByRole("button", { name: "Enlarge Ctor" }));
+    await user.click(screen.getByRole("button", { name: "放大Ctor" }));
 
     const field = screen.getByRole("textbox", {
       name: /Ctor/,
@@ -3622,7 +3622,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
         onChange={vi.fn()}
       />,
     );
-    expect(screen.getByText("Item 1")).toBeInTheDocument();
+    expect(screen.getByText("第 1 项")).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: /sku/ })).toHaveValue("A1");
     expect(screen.getByRole("textbox", { name: /quantity/ })).toHaveValue("2");
     expect(screen.getByText("Product SKU")).toBeInTheDocument();
@@ -3634,9 +3634,9 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
     renderWithMantine(
       <SchemaForm schema={issueSchema} values={{}} onChange={vi.fn()} />,
     );
-    expect(screen.getByText("No items")).toBeInTheDocument();
+    expect(screen.getByText("没有项目")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Add item to items" }),
+      screen.getByRole("button", { name: "给items添加一项" }),
     ).toBeEnabled();
   });
 
@@ -3648,7 +3648,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
         onChange={vi.fn()}
       />,
     );
-    expect(screen.getByText("No items")).toBeInTheDocument();
+    expect(screen.getByText("没有项目")).toBeInTheDocument();
   });
 
   it("adds, edits and removes items", async () => {
@@ -3656,7 +3656,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
     const onValues = vi.fn();
     renderWithMantine(<Harness schema={issueSchema} onValues={onValues} />);
 
-    await user.click(screen.getByRole("button", { name: "Add item to items" }));
+    await user.click(screen.getByRole("button", { name: "给items添加一项" }));
     expect(onValues).toHaveBeenLastCalledWith({ items: [{}] });
 
     await user.type(screen.getByRole("textbox", { name: /sku/ }), "A1");
@@ -3665,13 +3665,13 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
       items: [{ sku: "A1", quantity: 3 }],
     });
 
-    await user.click(screen.getByRole("button", { name: "Add item to items" }));
+    await user.click(screen.getByRole("button", { name: "给items添加一项" }));
     expect(onValues).toHaveBeenLastCalledWith({
       items: [{ sku: "A1", quantity: 3 }, {}],
     });
 
     await user.click(
-      screen.getByRole("button", { name: "Remove item 1 from items" }),
+      screen.getByRole("button", { name: "从items移除第 1 项" }),
     );
     expect(onValues).toHaveBeenLastCalledWith({ items: [{}] });
     expect(screen.getAllByRole("textbox", { name: /sku/ })[0]).toHaveValue("");
@@ -3697,7 +3697,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
       },
     };
     renderWithMantine(<Harness schema={schema} onValues={onValues} />);
-    await user.click(screen.getByRole("button", { name: "Add item to lines" }));
+    await user.click(screen.getByRole("button", { name: "给lines添加一项" }));
     expect(onValues).toHaveBeenLastCalledWith({
       lines: [{ kind: "line", quantity: 1 }],
     });
@@ -3720,7 +3720,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Remove item 1 from items" }),
+      screen.getByRole("button", { name: "从items移除第 1 项" }),
     );
     const remaining = screen.getByRole("textbox", { name: /sku/ });
     expect(remaining.tagName).toBe("TEXTAREA");
@@ -3741,15 +3741,15 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
       },
     };
     renderWithMantine(<Harness schema={schema} initial={{ pair: [{}] }} />);
-    const add = screen.getByRole("button", { name: "Add item to pair" });
+    const add = screen.getByRole("button", { name: "给pair添加一项" });
     expect(
-      screen.getByRole("button", { name: "Remove item 1 from pair" }),
+      screen.getByRole("button", { name: "从pair移除第 1 项" }),
     ).toBeDisabled();
 
     await user.click(add);
     expect(add).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: "Remove item 1 from pair" }),
+      screen.getByRole("button", { name: "从pair移除第 1 项" }),
     ).toBeEnabled();
   });
 
@@ -3763,10 +3763,10 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Add item to items" }),
+      screen.getByRole("button", { name: "给items添加一项" }),
     ).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: "Remove item 1 from items" }),
+      screen.getByRole("button", { name: "从items移除第 1 项" }),
     ).toBeDisabled();
   });
 
@@ -3793,7 +3793,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
         onChange={vi.fn()}
       />,
     );
-    expect(screen.getByText("No items")).toBeInTheDocument();
+    expect(screen.getByText("没有项目")).toBeInTheDocument();
   });
 
   it("surfaces a row's invalid draft through the outer form, and clears it when the row goes", async () => {
@@ -3810,7 +3810,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
     expect(onValidityChange).toHaveBeenLastCalledWith(true);
 
     await user.click(
-      screen.getByRole("button", { name: "Remove item 1 from items" }),
+      screen.getByRole("button", { name: "从items移除第 1 项" }),
     );
     expect(onValidityChange).toHaveBeenLastCalledWith(false);
   });
@@ -3976,7 +3976,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
         onChange={vi.fn()}
       />,
     );
-    const second = screen.getByRole("group", { name: "Item 2" });
+    const second = screen.getByRole("group", { name: "第 2 项" });
     expect(second).toContainElement(
       screen.getAllByRole("textbox", { name: /sku/ })[1],
     );
@@ -3991,7 +3991,7 @@ describe("SchemaForm array-of-object fields (#2561)", () => {
       />,
     );
     expect(
-      screen.queryByRole("button", { name: "Add item to items" }),
+      screen.queryByRole("button", { name: "给items添加一项" }),
     ).not.toBeInTheDocument();
     expect(getAceTextByLabel(/items/)).toContain("7");
   });
@@ -4076,7 +4076,7 @@ describe("SchemaForm enum pickers filter as you type", () => {
     await user.click(input);
     await user.type(input, "zzz");
     expect(optionNames()).toEqual([]);
-    expect(screen.getByText("No matching options")).toBeInTheDocument();
+    expect(screen.getByText("没有匹配项")).toBeInTheDocument();
     await user.keyboard("{Enter}");
     expect(onChange).not.toHaveBeenCalled();
 
@@ -4153,7 +4153,7 @@ describe("SchemaForm enum pickers filter as you type", () => {
 
     // A search that is typed and then cleared changes no selection.
     await user.type(input, "zzz");
-    expect(screen.getByText("No matching options")).toBeInTheDocument();
+    expect(screen.getByText("没有匹配项")).toBeInTheDocument();
     await user.clear(input);
     expect(onChange).toHaveBeenCalledTimes(2);
   });

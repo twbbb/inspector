@@ -55,7 +55,7 @@ export function ResizeHandle({
   step = 16,
   onChange,
   onCommit,
-  "aria-label": ariaLabel = "Resize panel",
+  "aria-label": ariaLabel = "调整面板宽度",
 }: ResizeHandleProps) {
   // Gesture origin, captured on pointer down. `null` while idle.
   const drag = useRef<{ startX: number; startWidth: number } | null>(null);

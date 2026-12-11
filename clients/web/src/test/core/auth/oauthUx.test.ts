@@ -52,7 +52,7 @@ describe("oauthUx step-up copy", () => {
         requiredScopes: ["weather:read"],
         authorizationScopes: ["mcp", "tools:read", "weather:read"],
       }),
-    ).toBe("This operation needs additional scope: weather:read.");
+    ).toBe("这个操作还要这些权限：weather:read。");
   });
 
   it("stepUpConfirmMessage uses plural label and organization language for multiple EMA scopes", () => {
@@ -65,7 +65,7 @@ describe("oauthUx step-up copy", () => {
         { enterpriseManaged: true },
       ),
     ).toBe(
-      "This operation needs additional organization scopes: weather:read, weather:write.",
+      "这个操作还要单位再批这些权限：weather:read, weather:write。",
     );
   });
 
@@ -76,7 +76,7 @@ describe("oauthUx step-up copy", () => {
         requiredScopes: ["weather:read", "weather:write"],
       }),
     ).toBe(
-      "This operation needs additional scopes: weather:read, weather:write.",
+      "这个操作还要这些权限：weather:read, weather:write。",
     );
   });
 
@@ -93,26 +93,24 @@ describe("oauthUx step-up copy", () => {
         { enterpriseManaged: true },
       ),
     ).toBe(
-      "This operation needs additional permissions from your organization before it can continue.",
+      "这个操作还要单位再批一些权限，才能继续。",
     );
   });
 
   it("stepUpConfirmMessage uses organization language for EMA", () => {
     expect(
       stepUpConfirmMessage(challenge, { enterpriseManaged: true }),
-    ).toMatch(/organization/i);
+    ).toMatch(/单位/);
     expect(stepUpFollowUpMessage({ enterpriseManaged: true })).toMatch(
-      /identity provider/i,
+      /登录系统/,
     );
-    expect(stepUpFollowUpMessage()).toMatch(/redirected to authorize/i);
-    expect(stepUpModalTitle({ enterpriseManaged: true })).toMatch(
-      /organization/i,
-    );
-    expect(stepUpModalTitle()).toBe("Additional permissions required");
+    expect(stepUpFollowUpMessage()).toMatch(/打开授权页面/);
+    expect(stepUpModalTitle({ enterpriseManaged: true })).toMatch(/单位/);
+    expect(stepUpModalTitle()).toBe("还要再批权限");
     expect(stepUpAuthorizeActionLabel({ enterpriseManaged: true })).toBe(
-      "Authorize",
+      "授权",
     );
-    expect(stepUpAuthorizeActionLabel()).toBe("Authorize (opens browser)");
+    expect(stepUpAuthorizeActionLabel()).toBe("授权（会打开浏览器）");
   });
 
   it("isStandardOAuthStepUp is true only for non-EMA insufficient_scope", () => {
@@ -141,25 +139,25 @@ describe("oauthUx step-up copy", () => {
   });
 
   it("emaStepUpInProgressMessage describes requesting organization permissions", () => {
-    expect(emaStepUpInProgressMessage()).toMatch(/organization/i);
+    expect(emaStepUpInProgressMessage()).toMatch(/单位/);
   });
 
   it("emaStepUpSuccessMessage suggests retry only for command-scoped recovery", () => {
     expect(emaStepUpSuccessMessage()).toBe(
-      "Organization permissions were updated.",
+      "单位权限已更新。",
     );
     expect(emaStepUpSuccessMessage({ recoverySource: "tool" })).toMatch(
-      /Retry your action/,
+      /再做一次刚才的操作/,
     );
   });
 
   it("emaStepUpFailureMessage returns detail when present, else generic copy", () => {
     expect(emaStepUpFailureMessage("boom")).toBe("boom");
     expect(emaStepUpFailureMessage("   ")).toBe(
-      "Could not obtain the additional permissions from your organization.",
+      "没能从单位拿到这些权限。",
     );
     expect(emaStepUpFailureMessage()).toBe(
-      "Could not obtain the additional permissions from your organization.",
+      "没能从单位拿到这些权限。",
     );
   });
 
@@ -188,33 +186,31 @@ describe("oauthUx resume/restore copy", () => {
   it("oauthResumeSuccessMessage step_up varies with retry", () => {
     expect(
       oauthResumeSuccessMessage("step_up", { recoverySource: "tool" }),
-    ).toBe("Step-up authorization succeeded. Retry your action.");
+    ).toBe("额外授权成功了。再做一次刚才的操作。");
     expect(oauthResumeSuccessMessage("step_up")).toBe(
-      "Step-up authorization succeeded.",
+      "额外授权成功了。",
     );
   });
 
   it("oauthResumeSuccessMessage reauth varies with retry", () => {
     expect(
       oauthResumeSuccessMessage("reauth", { recoverySource: "prompt" }),
-    ).toBe("Authentication succeeded. Retry your action.");
-    expect(oauthResumeSuccessMessage("reauth")).toBe(
-      "Authentication succeeded.",
-    );
+    ).toBe("登录成功了。再做一次刚才的操作。");
+    expect(oauthResumeSuccessMessage("reauth")).toBe("登录成功了。");
   });
 
   it("authRecoveryRestoredMessage varies with retry", () => {
     expect(authRecoveryRestoredMessage({ recoverySource: "resource" })).toBe(
-      "Session credentials were updated. Retry your action.",
+      "这次连接的登录信息已更新。再做一次刚才的操作。",
     );
     expect(authRecoveryRestoredMessage()).toBe(
-      "Session credentials were updated.",
+      "这次连接的登录信息已更新。",
     );
   });
 
   it("authRecoveryRetryFailedMessage appends only a non-blank detail", () => {
     const base =
-      "Could not continue the pending authorization. The Inspector will try again the next time this tab becomes active or the session reconnects.";
+      "没能继续这次还没做完的登录。回到这个页面，或者重新连上之后，会再试一次。";
     expect(authRecoveryRetryFailedMessage()).toBe(base);
     expect(authRecoveryRetryFailedMessage("   ")).toBe(base);
     expect(authRecoveryRetryFailedMessage(" token endpoint 500 ")).toBe(
@@ -224,7 +220,7 @@ describe("oauthUx resume/restore copy", () => {
 
   it("authRecoveryAbandonedMessage promises no retry", () => {
     const base =
-      "Could not continue the pending authorization, and the session it belonged to has ended. Reconnect to authorize again.";
+      "没能继续这次登录，而且当时的连接已经结束了。要授权就重新连接。";
     expect(authRecoveryAbandonedMessage()).toBe(base);
     expect(authRecoveryAbandonedMessage("  ")).toBe(base);
     expect(authRecoveryAbandonedMessage(" nope ")).toBe(`${base} (nope)`);
@@ -234,18 +230,18 @@ describe("oauthUx resume/restore copy", () => {
   it("oauthResumeAbandonedMessage reauth is retry-agnostic", () => {
     expect(
       oauthResumeAbandonedMessage("reauth", { recoverySource: "tool" }),
-    ).toBe("Sign-in was not completed. Re-authenticate to restore access.");
+    ).toBe("登录没做完。重新登录才能继续用。");
     expect(oauthResumeAbandonedMessage("reauth")).toBe(
-      "Sign-in was not completed. Re-authenticate to restore access.",
+      "登录没做完。重新登录才能继续用。",
     );
   });
 
   it("oauthResumeAbandonedMessage step_up varies with retry", () => {
     expect(
       oauthResumeAbandonedMessage("step_up", { recoverySource: "app" }),
-    ).toBe("Step-up authorization was not completed. Retry your action.");
+    ).toBe("额外授权没做完。再做一次刚才的操作。");
     expect(oauthResumeAbandonedMessage("step_up")).toBe(
-      "Step-up authorization was not completed.",
+      "额外授权没做完。",
     );
   });
 });
@@ -257,7 +253,7 @@ describe("oauthUx insufficient-scope resolution copy", () => {
         reason: "insufficient_scope",
         context: { toolName: "get_temp" },
       }),
-    ).toMatch(/tool "get_temp"/);
+    ).toMatch(/工具「get_temp」/);
   });
 
   it("uses authorizationScopes when present and no tool", () => {
@@ -268,7 +264,7 @@ describe("oauthUx insufficient-scope resolution copy", () => {
         requiredScopes: ["c"],
       }),
     ).toBe(
-      "Authorization completed, but required scopes were not granted (a, b). Grant the requested permissions on the authorization server, then retry your action.",
+      "登录完成了，但这些权限没批下来（a, b）。到授权服务器上把要的权限批了，再做一次刚才的操作。",
     );
   });
 
@@ -285,7 +281,7 @@ describe("oauthUx insufficient-scope resolution copy", () => {
     expect(
       stepUpInsufficientScopeMessage({ reason: "insufficient_scope" }),
     ).toBe(
-      "Authorization completed, but the required permissions were not granted. Grant the requested scopes on the authorization server, then retry your action.",
+      "登录完成了，但要的权限没批下来。到授权服务器上把要的权限批了，再做一次刚才的操作。",
     );
   });
 });
@@ -300,13 +296,13 @@ describe("oauthUx pre-redirect toast copy", () => {
   it("step_up toast includes server name when provided", () => {
     expect(oauthPreRedirectToastCopy("step_up", { serverName: "svc" })).toEqual(
       {
-        title: 'Step-up authorization for "svc"',
-        message: "Redirecting to authorize additional permissions…",
+        title: "正在为「svc」做额外授权",
+        message: "正在打开页面，申请更多权限…",
       },
     );
     expect(oauthPreRedirectToastCopy("step_up", {})).toEqual({
-      title: "Step-up authorization",
-      message: "Redirecting to authorize additional permissions…",
+      title: "正在做额外授权",
+      message: "正在打开页面，申请更多权限…",
     });
   });
 
@@ -317,22 +313,22 @@ describe("oauthUx pre-redirect toast copy", () => {
         enterpriseManaged: true,
       }),
     ).toEqual({
-      title: 'Re-authenticating "svc"',
-      message: "Re-authenticating…",
+      title: "正在重新登录「svc」",
+      message: "正在重新登录…",
     });
     expect(
       oauthPreRedirectToastCopy("reauth", { enterpriseManaged: true }),
-    ).toEqual({ title: "Re-authenticating", message: "Re-authenticating…" });
+    ).toEqual({ title: "正在重新登录", message: "正在重新登录…" });
   });
 
   it("default reauth toast signals an expired session", () => {
     expect(oauthPreRedirectToastCopy("reauth", { serverName: "svc" })).toEqual({
-      title: 'Session expired for "svc"',
-      message: "Session expired, re-authenticating…",
+      title: "「svc」的登录过期了",
+      message: "登录过期了，正在重新登录…",
     });
     expect(oauthPreRedirectToastCopy("reauth", {})).toEqual({
-      title: "Session expired",
-      message: "Session expired, re-authenticating…",
+      title: "登录过期了",
+      message: "登录过期了，正在重新登录…",
     });
   });
 });
@@ -353,29 +349,29 @@ describe("oauthUx re-auth banner", () => {
   it("reAuthBannerMessage varies with server name and detail", () => {
     expect(
       reAuthBannerMessage({ serverName: "svc", detail: "Token expired." }),
-    ).toBe('Authentication for "svc" needs attention. Token expired.');
+    ).toBe("「svc」的登录需要处理。 Token expired.");
     expect(reAuthBannerMessage({ serverName: "svc" })).toBe(
-      'Authentication for "svc" needs attention.',
+      "「svc」的登录需要处理。",
     );
     expect(reAuthBannerMessage({ detail: "Token expired." })).toBe(
-      "Authentication needs attention. Token expired.",
+      "登录需要处理。 Token expired.",
     );
-    expect(reAuthBannerMessage({})).toBe("Authentication needs attention.");
+    expect(reAuthBannerMessage({})).toBe("登录需要处理。");
   });
 });
 
 describe("oauthUx issuer-binding copy", () => {
   it("explains lost authorization state in plain language, with the server name", () => {
     const withName = lostAuthorizationStateMessage({ serverName: "svc" });
-    expect(withName).toContain('"svc"');
-    expect(withName).toContain("was lost");
-    expect(withName).toContain("Authorize again");
+    expect(withName).toContain("「svc」");
+    expect(withName).toContain("丢了");
+    expect(withName).toContain("重新授权");
     // Never leaks the SDK's security-flavoured wording.
     expect(withName).not.toContain("discoveryState");
     expect(withName).not.toContain("AuthorizationServerMismatchError");
-    expect(lostAuthorizationStateMessage()).toContain("this server");
-    expect(lostAuthorizationStateTitle()).toBe("Authorization state was lost");
-    expect(lostAuthorizationStateActionLabel()).toBe("Authorize again");
+    expect(lostAuthorizationStateMessage()).toContain("这台服务器");
+    expect(lostAuthorizationStateTitle()).toBe("登录状态丢了");
+    expect(lostAuthorizationStateActionLabel()).toBe("重新授权");
   });
 
   it("names both issuers for a genuine mismatch and offers no retry nudge", () => {
@@ -384,18 +380,18 @@ describe("oauthUx issuer-binding copy", () => {
       currentIssuer: "https://evil.example.com",
       serverName: "svc",
     });
-    expect(message).toContain('"svc"');
+    expect(message).toContain("「svc」");
     expect(message).toContain("https://old.example.com");
     expect(message).toContain("https://evil.example.com");
-    expect(message).toContain("was not exchanged");
+    expect(message).toContain("没有拿去换令牌");
     expect(message).not.toContain("Authorize again");
     expect(
       issuerMismatchMessage({
         recordedIssuer: "https://old.example.com",
         currentIssuer: "https://evil.example.com",
       }),
-    ).toContain("this server");
-    expect(issuerMismatchTitle()).toBe("Authorization server mismatch");
+    ).toContain("这台服务器");
+    expect(issuerMismatchTitle()).toBe("授权服务器对不上");
   });
 
   it("bounds an overlong remote-supplied issuer in the mismatch copy", () => {
@@ -444,7 +440,7 @@ describe("insecureTokenEndpoint copy", () => {
   const ENDPOINT = "http://tenant.example.localhost:3300/api/oauth/token";
 
   it("names the failure as a configuration problem, not an auth failure", () => {
-    expect(insecureTokenEndpointTitle()).toBe("Token endpoint is not secure");
+    expect(insecureTokenEndpointTitle()).toBe("令牌地址不安全");
   });
 
   it("describes the scheme as not-HTTPS rather than as plain HTTP", () => {
@@ -454,7 +450,7 @@ describe("insecureTokenEndpoint copy", () => {
     const message = insecureTokenEndpointMessage({
       tokenEndpoint: "ftp://as.example.com/token",
     });
-    expect(message).toContain("not HTTPS");
+    expect(message).toContain("不是 HTTPS");
     expect(message).not.toContain("plain HTTP");
   });
 
@@ -463,17 +459,17 @@ describe("insecureTokenEndpoint copy", () => {
       tokenEndpoint: ENDPOINT,
       serverName: "Acme",
     });
-    expect(message).toContain('"Acme"');
+    expect(message).toContain("「Acme」");
     expect(message).toContain(ENDPOINT);
     expect(message).toContain("HTTPS");
     expect(message).toContain("127.0.0.1");
     // Bracketed: a bare IPv6 literal is not a legal URL host, so `::1` copied
     // into the Token URL override would not parse.
     expect(message).toContain("[::1]");
-    expect(message).toContain("Token URL override");
+    expect(message).toContain("token URL 覆盖");
     // The section name the UI actually renders. Sending someone to a settings
     // section that does not exist is the worst error this message could make.
-    expect(message).toContain("OAuth Settings");
+    expect(message).toContain("OAuth 设置");
     expect(message).not.toContain("Server Settings → Authorization");
   });
 
@@ -482,7 +478,7 @@ describe("insecureTokenEndpoint copy", () => {
     // were legitimately sent earlier in the session. Scope the claim to the
     // request actually refused.
     const message = insecureTokenEndpointMessage({ tokenEndpoint: ENDPOINT });
-    expect(message).toContain("without sending this request");
+    expect(message).toContain("这次请求没有发出去");
     expect(message).not.toContain("before any credentials were sent");
   });
 
@@ -490,13 +486,13 @@ describe("insecureTokenEndpoint copy", () => {
     // The bug this copy fixes (#2280) was a Re-authenticate button that could
     // never succeed. If this sentence goes, the copy stops doing its job.
     expect(insecureTokenEndpointMessage({ tokenEndpoint: ENDPOINT })).toContain(
-      "Re-authenticating cannot change this",
+      "重新登录也改变不了这一点",
     );
   });
 
   it("falls back to a generic subject with no server name", () => {
     const message = insecureTokenEndpointMessage({ tokenEndpoint: ENDPOINT });
-    expect(message).toContain("this server");
+    expect(message).toContain("这台服务器");
     expect(message).not.toContain('""');
   });
 

@@ -10,12 +10,12 @@ const PanelHeading = Title.withProps({ order: 2, size: "h4" });
 // it was so the look is unchanged.
 const SubHeading = Title.withProps({ order: 3, size: "h5" });
 
-const STATUS_OPTIONS: TaskStatus[] = [
-  "working",
-  "input_required",
-  "completed",
-  "failed",
-  "cancelled",
+const STATUS_OPTIONS: { value: TaskStatus; label: string }[] = [
+  { value: "working", label: "正在做" },
+  { value: "input_required", label: "需要输入" },
+  { value: "completed", label: "已完成" },
+  { value: "failed", label: "没成功" },
+  { value: "cancelled", label: "已取消" },
 ];
 
 const ToolbarButton = Button.withProps({
@@ -29,7 +29,7 @@ const HeaderRow = Group.withProps({
 });
 
 const SearchInput = TextInput.withProps({
-  placeholder: "Search...",
+  placeholder: "搜索…",
   rightSectionPointerEvents: "auto",
 });
 
@@ -41,7 +41,7 @@ const FilterTitle = Title.withProps({
 });
 
 const StatusSelect = Select.withProps({
-  placeholder: "All statuses",
+  placeholder: "全部状态",
   clearable: true,
 });
 
@@ -63,10 +63,10 @@ export function TaskControls({
   return (
     <Stack gap="md">
       <HeaderRow>
-        <PanelHeading>Tasks</PanelHeading>
-        <ToolbarButton onClick={onRefresh}>Refresh</ToolbarButton>
+        <PanelHeading>任务</PanelHeading>
+        <ToolbarButton onClick={onRefresh}>刷新</ToolbarButton>
       </HeaderRow>
-      <SubHeading>Search</SubHeading>
+      <SubHeading>搜索</SubHeading>
       <SearchInput
         value={searchText}
         onChange={(event) => onSearchChange(event.currentTarget.value)}
@@ -75,13 +75,13 @@ export function TaskControls({
         }
       />
 
-      <FilterTitle>Filter by Status</FilterTitle>
+      <FilterTitle>按状态筛选</FilterTitle>
       <StatusSelect
         data={STATUS_OPTIONS}
         value={statusFilter ?? null}
         onChange={(value) =>
           onStatusFilterChange(
-            value && STATUS_OPTIONS.includes(value as TaskStatus)
+            STATUS_OPTIONS.some((option) => option.value === value)
               ? (value as TaskStatus)
               : undefined,
           )

@@ -117,7 +117,7 @@ const MarkdownWrapper = Flex.withProps({
 });
 
 const PreviewImage = Image.withProps({
-  alt: "Content preview",
+  alt: "内容预览",
   maw: 400,
   radius: "md",
 });
@@ -546,7 +546,7 @@ function BlockContent({
         <Stack gap="xs">
           <ContentWrapper>
             <CodeBlock>
-              {embedded ? embedded.text : `[blob: ${block.resource.uri}]`}
+              {embedded ? embedded.text : `[二进制：${block.resource.uri}]`}
             </CodeBlock>
           </ContentWrapper>
         </Stack>
@@ -574,7 +574,7 @@ export function ContentViewer({
   copyable = false,
   mimeType,
   wrap = true,
-  jsonLabel = "JSON content",
+  jsonLabel = "JSON 内容",
   jsonMaxLines = JSON_DISPLAY_MAX_LINES,
 }: ContentViewerProps) {
   if (contents) {

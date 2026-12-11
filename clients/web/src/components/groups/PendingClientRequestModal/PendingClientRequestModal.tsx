@@ -96,8 +96,8 @@ function createDefaultSamplingResult(): CreateMessageResult {
 
 function titleFor(content: PendingClientRequestContent): string {
   return content.kind === "sampling"
-    ? "Sampling Request"
-    : "Elicitation Request";
+    ? "采样请求"
+    : "询问请求";
 }
 
 // Empty handler — the modal is intentionally non-dismissable; the request is
@@ -203,7 +203,7 @@ function ElicitationFormModalBody({
  */
 function elicitationUrlRefusal(safeUrl: URL | null): string | undefined {
   if (safeUrl) return undefined;
-  return "Refusing to open this URL: only http: and https: URLs can be opened from an elicitation request.";
+  return "不打开这个 URL：询问请求里只打开 http: 和 https:。";
 }
 
 function ElicitationUrlModalBody({

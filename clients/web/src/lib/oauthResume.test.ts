@@ -209,15 +209,13 @@ describe("oauthResume", () => {
 
   it("returns toast copy by auth kind", () => {
     expect(oauthResumeToastMessage("step_up", { recoverySource: "tool" })).toBe(
-      "Step-up authorization succeeded. Retry your action.",
+      "额外授权成功了。再做一次刚才的操作。",
     );
-    expect(oauthResumeToastMessage("step_up")).toBe(
-      "Step-up authorization succeeded.",
-    );
+    expect(oauthResumeToastMessage("step_up")).toBe("额外授权成功了。");
     expect(oauthResumeToastMessage("reauth", { recoverySource: "tool" })).toBe(
-      "Authentication succeeded. Retry your action.",
+      "登录成功了。再做一次刚才的操作。",
     );
-    expect(oauthResumeToastMessage("reauth")).toBe("Authentication succeeded.");
+    expect(oauthResumeToastMessage("reauth")).toBe("登录成功了。");
   });
 
   it("returns insufficient-scope message with tool context", () => {

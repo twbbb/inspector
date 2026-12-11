@@ -16,7 +16,7 @@ export function SubscribeButton({
 }: SubscribeButtonProps) {
   return (
     <ToggleButton onClick={onToggle}>
-      {subscribed ? "Unsubscribe" : "Subscribe"}
+      {subscribed ? "取消订阅" : "订阅"}
     </ToggleButton>
   );
 }

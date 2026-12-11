@@ -42,7 +42,7 @@ export function SortableServerCard(props: SortableServerCardProps) {
   const grip = (
     <DragHandle
       ref={setActivatorNodeRef}
-      aria-label={`Reorder ${props.name}`}
+      aria-label={`拖动排序 ${props.name}`}
       {...attributes}
       {...listeners}
     >

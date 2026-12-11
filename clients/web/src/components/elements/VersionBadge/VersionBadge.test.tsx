@@ -7,7 +7,7 @@ describe("VersionBadge", () => {
     renderWithMantine(<VersionBadge version="2.0.0" />);
     const badge = screen.getByText("v2.0.0");
     expect(badge).toBeInTheDocument();
-    expect(badge).toHaveAttribute("aria-label", "Inspector version 2.0.0");
+    expect(badge).toHaveAttribute("aria-label", "Inspector 版本 2.0.0");
   });
 
   it("renders nothing when the version is undefined", () => {

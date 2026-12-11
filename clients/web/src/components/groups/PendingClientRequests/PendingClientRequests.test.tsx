@@ -9,7 +9,7 @@ describe("PendingClientRequests", () => {
         <div>child</div>
       </PendingClientRequests>,
     );
-    expect(screen.getByText("Pending Client Requests (3)")).toBeInTheDocument();
+    expect(screen.getByText("等待中的客户端请求（3）")).toBeInTheDocument();
   });
 
   it("renders the children", () => {

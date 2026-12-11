@@ -59,11 +59,11 @@ export function AppControls({
   return (
     <Stack gap="sm">
       <Group justify="space-between">
-        <PanelHeading>MCP Apps ({tools.length})</PanelHeading>
+        <PanelHeading>MCP 应用 ({tools.length})</PanelHeading>
         <ListChangedIndicator visible={listChanged} onRefresh={onRefreshList} />
       </Group>
       <TextInput
-        placeholder="Search apps..."
+        placeholder="搜索应用…"
         value={searchText}
         onChange={(e) => onSearchChange(e.currentTarget.value)}
         rightSectionPointerEvents="auto"
@@ -75,7 +75,7 @@ export function AppControls({
         <Stack gap="xs">
           {filteredTools.length === 0 ? (
             <EmptyState>
-              {tools.length === 0 ? "No apps available" : "No matching apps"}
+              {tools.length === 0 ? "还没有应用" : "没有匹配的应用"}
             </EmptyState>
           ) : (
             filteredTools.map((tool) => (

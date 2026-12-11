@@ -13,15 +13,15 @@ const baseProps = {
 describe("TaskControls", () => {
   it("renders the title and refresh button", () => {
     renderWithMantine(<TaskControls {...baseProps} />);
-    expect(screen.getByText("Tasks")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Refresh" })).toBeInTheDocument();
+    expect(screen.getByText("任务")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "刷新" })).toBeInTheDocument();
   });
 
   it("invokes onRefresh when Refresh is clicked", async () => {
     const user = userEvent.setup();
     const onRefresh = vi.fn();
     renderWithMantine(<TaskControls {...baseProps} onRefresh={onRefresh} />);
-    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    await user.click(screen.getByRole("button", { name: "刷新" }));
     expect(onRefresh).toHaveBeenCalledTimes(1);
   });
 
@@ -31,7 +31,7 @@ describe("TaskControls", () => {
     renderWithMantine(
       <TaskControls {...baseProps} onSearchChange={onSearchChange} />,
     );
-    await user.type(screen.getByPlaceholderText("Search..."), "x");
+    await user.type(screen.getByPlaceholderText("搜索…"), "x");
     expect(onSearchChange).toHaveBeenCalledWith("x");
   });
 
@@ -66,8 +66,8 @@ describe("TaskControls", () => {
     );
     // Open the Select and choose a real status — the truthy branch of
     // `value && STATUS_OPTIONS.includes(value)` passes it straight through.
-    await user.click(screen.getByPlaceholderText("All statuses"));
-    await user.click(await screen.findByText("completed"));
+    await user.click(screen.getByPlaceholderText("全部状态"));
+    await user.click(await screen.findByText("已完成"));
     expect(onStatusFilterChange).toHaveBeenCalledWith("completed");
   });
 

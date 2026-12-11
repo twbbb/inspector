@@ -54,12 +54,12 @@ export function ListLoadError({ error, what, onRetry }: ListLoadErrorProps) {
   if (!error) return null;
 
   return (
-    <ErrorAlert title={`Couldn't load ${what}`}>
+    <ErrorAlert title={`没加载到${what}`}>
       <Stack gap="xs">
         <MessageScroll>
           <ErrorMessage>{errorMessage(error)}</ErrorMessage>
         </MessageScroll>
-        {onRetry && <RetryButton onClick={onRetry}>Retry</RetryButton>}
+        {onRetry && <RetryButton onClick={onRetry}>重试</RetryButton>}
       </Stack>
     </ErrorAlert>
   );

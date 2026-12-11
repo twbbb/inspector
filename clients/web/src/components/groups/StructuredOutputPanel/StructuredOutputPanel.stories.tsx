@@ -44,7 +44,7 @@ export const Nested: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("heading", { name: "Structured Output" }),
+      canvas.getByRole("heading", { name: "结构化输出" }),
     ).toBeInTheDocument();
     // The section starts expanded, so the payload is visible without a click.
     // Asserted on the container's text: the JSON renders in Ace, which puts
@@ -134,13 +134,13 @@ export const Collapsed: Story = {
     window.addEventListener("error", recordResizeLoop);
     try {
       const toggle = canvas.getByRole("button", {
-        name: "Expand structured output",
+        name: "展开结构化输出",
       });
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
       await userEvent.click(toggle);
       await waitFor(() =>
         expect(
-          canvas.getByRole("button", { name: "Collapse structured output" }),
+          canvas.getByRole("button", { name: "收起结构化输出" }),
         ).toHaveAttribute("aria-expanded", "true"),
       );
       await waitFor(() =>

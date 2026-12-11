@@ -55,7 +55,7 @@ const EntryLabel = Text.withProps({
 
 /** `label` when the entry had one, else its position in the response. */
 function describeEntry(item: MalformedListItem): string {
-  return item.label ?? `entry ${item.index}`;
+  return item.label ?? `第 ${item.index} 条`;
 }
 
 /**
@@ -76,13 +76,10 @@ export function MalformedItemsWarning({
 
   return (
     <WarningAlert
-      title={`${mine.length} malformed ${
-        mine.length === 1 ? "entry" : "entries"
-      } dropped`}
+      title={`丢掉了 ${mine.length} 条格式不对的内容`}
     >
       <SummaryText>
-        The server returned {what} that don&apos;t match the MCP schema. The
-        rest of the list is shown below.
+        服务端返回的{what}不符合 MCP schema。下面是其余内容。
       </SummaryText>
       <EntryScroll>
         <EntryList>

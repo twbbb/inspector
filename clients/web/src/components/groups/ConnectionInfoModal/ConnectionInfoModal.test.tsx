@@ -34,7 +34,7 @@ describe("ConnectionInfoModal", () => {
         transport="stdio"
       />,
     );
-    expect(screen.queryByText("Connection Info")).not.toBeInTheDocument();
+    expect(screen.queryByText("连接信息")).not.toBeInTheDocument();
   });
 
   it("renders the modal title and ConnectionInfoContent when opened", () => {
@@ -48,11 +48,11 @@ describe("ConnectionInfoModal", () => {
         transport="stdio"
       />,
     );
-    expect(screen.getByText("Connection Info")).toBeInTheDocument();
+    expect(screen.getByText("连接信息")).toBeInTheDocument();
     expect(screen.getByText("Test Server")).toBeInTheDocument();
     expect(screen.getByText("0.1.0")).toBeInTheDocument();
     expect(screen.getByText("2025-06-18")).toBeInTheDocument();
-    expect(screen.getByText("stdio")).toBeInTheDocument();
+    expect(screen.getByText("本地进程（stdio）")).toBeInTheDocument();
     expect(screen.getByText("Be excellent to each other.")).toBeInTheDocument();
   });
 
@@ -68,7 +68,7 @@ describe("ConnectionInfoModal", () => {
         listCounts={{ tools: { count: 70, partial: false } }}
       />,
     );
-    expect(screen.getByText("Tools (70)")).toBeInTheDocument();
+    expect(screen.getByText("工具 (70)")).toBeInTheDocument();
   });
 
   it("forwards connection diagnostics to ConnectionInfoContent (#2318)", () => {
@@ -88,8 +88,8 @@ describe("ConnectionInfoModal", () => {
         }}
       />,
     );
-    expect(screen.getByText("Connection Activity")).toBeInTheDocument();
-    expect(screen.getByText("tools/list — sent 1m00s ago")).toBeInTheDocument();
+    expect(screen.getByText("连接动态")).toBeInTheDocument();
+    expect(screen.getByText("tools/list — 1m00s前发出")).toBeInTheDocument();
   });
 
   it("forwards oauth details to ConnectionInfoContent", () => {
@@ -110,7 +110,7 @@ describe("ConnectionInfoModal", () => {
         }}
       />,
     );
-    expect(screen.getByText("OAuth Details")).toBeInTheDocument();
+    expect(screen.getByText("OAuth 详情")).toBeInTheDocument();
     expect(
       screen.getByText("https://auth.example.com/authorize"),
     ).toBeInTheDocument();
@@ -131,7 +131,7 @@ describe("ConnectionInfoModal", () => {
         transport="stdio"
       />,
     );
-    await user.click(screen.getByRole("button", { name: /close/i }));
+    await user.click(screen.getByRole("button", { name: /关闭/ }));
     expect(onClose).toHaveBeenCalled();
   });
 

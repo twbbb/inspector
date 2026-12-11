@@ -76,8 +76,8 @@ function isUrlMode(
 
 function getBadgeLabel(request: ElicitRequest["params"]): string {
   return isFormMode(request)
-    ? "elicitation/create (form)"
-    : "elicitation/create (url)";
+    ? "elicitation/create（表单）"
+    : "elicitation/create（URL）";
 }
 
 export function InlineElicitationRequest({
@@ -129,17 +129,17 @@ export function InlineElicitationRequest({
             {isWaiting && (
               <Group>
                 <Loader size="xs" />
-                <Text size="xs">Waiting...</Text>
+                <Text size="xs">等待中…</Text>
               </Group>
             )}
           </>
         )}
 
         <ActionsRow>
-          <CompactButton onClick={onCancel}>Cancel</CompactButton>
+          <CompactButton onClick={onCancel}>取消</CompactButton>
           {isFormMode(request) && (
             <Button size="xs" onClick={onSubmit} disabled={submitDisabled}>
-              Submit
+              提交
             </Button>
           )}
         </ActionsRow>

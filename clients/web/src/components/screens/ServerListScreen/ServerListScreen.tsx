@@ -164,7 +164,7 @@ const GRID_SURFACE_STYLES = {
 const ReadOnlyAlert = Alert.withProps({
   color: "gray",
   variant: "light",
-  title: "Read-only session",
+  title: "只能看，不能改",
 });
 
 // Semantic h2 (visually h4), directly under the page's visually hidden h1
@@ -305,14 +305,14 @@ export function ServerListScreen({
     <ScreenLayout>
       {!writable && (
         <ReadOnlyAlert>
-          This server list was launched with <Code>--config</Code> or an ad-hoc
-          server and can't be edited here. Changes won't be saved. Use{" "}
-          <Code>--catalog</Code> (or no flag) to manage a writable catalog.
+          这次的服务器列表是用 <Code>--config</Code>{" "}
+          或临时加的服务器打开的，这里改不了，改动也不会保存。要用{" "}
+          <Code>--catalog</Code>（或不加参数）才能改这份清单。
         </ReadOnlyAlert>
       )}
       <PanelContainer>
         <PanelHeader>
-          <PanelTitle>Servers</PanelTitle>
+          <PanelTitle>服务器</PanelTitle>
           <ServerListControls
             serverCount={servers.length}
             compact={compact}
@@ -328,7 +328,7 @@ export function ServerListScreen({
         {servers.length === 0 ? (
           <EmptyCenter>
             <EmptyState>
-              No servers configured. Add a server to get started.
+              还没有服务器。先加一个。
             </EmptyState>
           </EmptyCenter>
         ) : (

@@ -50,16 +50,16 @@ export function RootsTable({
 }: RootsTableProps) {
   return (
     <Stack gap="md">
-      <Title order={4}>Roots Configuration</Title>
-      <HintText>Filesystem roots exposed to the connected server:</HintText>
+      <Title order={4}>根目录</Title>
+      <HintText>连上的服务器能看到这些目录：</HintText>
 
       {roots.length > 0 && (
         <Table>
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>Name</Table.Th>
+              <Table.Th>名字</Table.Th>
               <Table.Th>URI</Table.Th>
-              <Table.Th>Actions</Table.Th>
+              <Table.Th>操作</Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
@@ -80,13 +80,13 @@ export function RootsTable({
         </Table>
       )}
 
-      <AddRootButton onClick={onAddRoot}>+ Add Root</AddRootButton>
+      <AddRootButton onClick={onAddRoot}>添加根目录</AddRootButton>
 
       <Divider />
 
-      <Title order={5}>Add New Root:</Title>
+      <Title order={5}>添加根目录：</Title>
       <TextInput
-        label="Name"
+        label="名字"
         value={newRootDraft.name}
         onChange={(e) =>
           onNewRootDraftChange({
@@ -125,14 +125,13 @@ export function RootsTable({
       />
       <Group justify="flex-end">
         <Button variant="light" onClick={onBrowse}>
-          Browse
+          浏览
         </Button>
-        <Button onClick={onAddRoot}>Add</Button>
+        <Button onClick={onAddRoot}>添加</Button>
       </Group>
 
-      <Alert variant="warning" title="Warning">
-        Roots give the server access to these directories. Only add directories
-        you trust the server to access.
+      <Alert variant="warning" title="注意">
+        根目录会让服务器读到这些文件夹。只添加你放心让服务器访问的目录。
       </Alert>
     </Stack>
   );

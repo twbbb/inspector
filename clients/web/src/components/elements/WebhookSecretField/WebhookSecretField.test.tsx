@@ -14,10 +14,10 @@ describe("WebhookSecretField", () => {
     expect(screen.getByText(MASKED_WEBHOOK_SECRET)).toBeInTheDocument();
     expect(container.innerHTML).not.toContain(SECRET.slice(6));
     expect(
-      screen.getByRole("button", { name: "Copy webhook secret" }),
+      screen.getByRole("button", { name: "复制 Webhook 密钥" }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Regenerate" }),
+      screen.queryByRole("button", { name: "重新生成" }),
     ).not.toBeInTheDocument();
   });
 
@@ -26,7 +26,7 @@ describe("WebhookSecretField", () => {
     renderWithMantine(
       <WebhookSecretField secret={SECRET} onRegenerate={onRegenerate} />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Regenerate" }));
+    await userEvent.click(screen.getByRole("button", { name: "重新生成" }));
     expect(onRegenerate).toHaveBeenCalledOnce();
   });
 });

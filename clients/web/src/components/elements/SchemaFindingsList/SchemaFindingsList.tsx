@@ -144,9 +144,9 @@ export function SchemaFindingsList({
         <Accordion.Item value={SECTION_VALUE}>
           <Accordion.Control>
             <InlineRow>
-              <SectionHeading>Schema portability</SectionHeading>
+              <SectionHeading>schema 可移植性</SectionHeading>
               <CountBadge color={summaryColor(errorCount)}>
-                {errorCount} error(s), {warningCount} warning(s)
+                {errorCount} 处出错，{warningCount} 处警告
               </CountBadge>
             </InlineRow>
           </Accordion.Control>
@@ -158,20 +158,19 @@ export function SchemaFindingsList({
                 >
                   <FindingHeadRow>
                     <SeverityLabel c={severityColor(finding.severity)}>
-                      {finding.severity}
+                      {finding.severity === "error" ? "出错" : "警告"}
                     </SeverityLabel>
                     <Code>
                       {describeSchemaPath(finding.schema, finding.path)}
                     </Code>
                   </FindingHeadRow>
                   <FindingText>{finding.issue}</FindingText>
-                  <FindingText>Fix: {finding.suggestion}</FindingText>
+                  <FindingText>改法：{finding.suggestion}</FindingText>
                 </FindingBlock>
               ))}
               <FindingsNote>
-                These constructs are legal JSON Schema but are refused or
-                mishandled by some MCP clients, so a tool can work here and fail
-                there.
+                这些写法符合 JSON Schema，但有的 MCP
+                客户端会拒绝或处理不好，所以工具在这里能用，换个客户端可能不行。
               </FindingsNote>
             </FindingsBody>
           </Accordion.Panel>

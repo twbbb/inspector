@@ -6,7 +6,7 @@ describe("CapabilityItem", () => {
   it("renders the supported check mark", () => {
     renderWithMantine(<CapabilityItem capability="tools" supported />);
     expect(screen.getByText("✓")).toBeInTheDocument();
-    expect(screen.getByText("Tools")).toBeInTheDocument();
+    expect(screen.getByText("工具")).toBeInTheDocument();
   });
 
   it("renders the unsupported cross mark", () => {
@@ -14,21 +14,21 @@ describe("CapabilityItem", () => {
       <CapabilityItem capability="prompts" supported={false} />,
     );
     expect(screen.getByText("✗")).toBeInTheDocument();
-    expect(screen.getByText("Prompts")).toBeInTheDocument();
+    expect(screen.getByText("提示词")).toBeInTheDocument();
   });
 
   it("appends the count when provided", () => {
     renderWithMantine(
       <CapabilityItem capability="resources" supported count={5} />,
     );
-    expect(screen.getByText("Resources (5)")).toBeInTheDocument();
+    expect(screen.getByText("资源 (5)")).toBeInTheDocument();
   });
 
   it("marks a partial count as a lower bound", () => {
     renderWithMantine(
       <CapabilityItem capability="tools" supported count={10} partial />,
     );
-    expect(screen.getByText("Tools (10+)")).toBeInTheDocument();
+    expect(screen.getByText("工具 (10+)")).toBeInTheDocument();
   });
 
   it("falls back to capability key for unknown labels", () => {

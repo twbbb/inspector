@@ -25,7 +25,7 @@ export const WithServers: Story = {
     // and clicking it fires onExport. Unit tests cover the same path under
     // happy-dom; this catches anything browser-specific in the wiring.
     const body = within(canvasElement.ownerDocument.body);
-    const exportBtn = await body.findByRole("button", { name: /Export/ });
+    const exportBtn = await body.findByRole("button", { name: /导出/ });
     await expect(exportBtn).not.toBeDisabled();
     await userEvent.click(exportBtn);
     await expect(args.onExport).toHaveBeenCalledTimes(1);
@@ -44,7 +44,7 @@ export const WithoutServers: Story = {
   },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    const exportBtn = await body.findByRole("button", { name: /Export/ });
+    const exportBtn = await body.findByRole("button", { name: /导出/ });
     await expect(exportBtn).toBeDisabled();
   },
 };

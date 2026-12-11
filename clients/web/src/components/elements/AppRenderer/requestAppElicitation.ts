@@ -41,7 +41,7 @@ export async function requestAppElicitation(
   // NOT `bridge.getAppCapabilities()` directly: ext-apps 2.0.0 strips the
   // `elicitation` key when it parses `ui/initialize`. See appCapabilities.ts.
   if (!appAdvertisesElicitation(bridge)) {
-    throw new Error("App does not support elicitation");
+    throw new Error("应用不支持询问");
   }
   // Since ext-apps 2.0.0 `AppBridge` extends the SDK v2 `Protocol`, whose
   // `request()` takes the standard `Request` shape — `ElicitRequest` is one —

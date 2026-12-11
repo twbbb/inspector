@@ -29,7 +29,7 @@ export function HtmlFrame({ html }: HtmlFrameProps) {
     // `.withProps()` extraction rule doesn't apply.
     <Box
       component="iframe"
-      title="HTML preview"
+      title="HTML 预览"
       src={url}
       sandbox=""
       w="100%"

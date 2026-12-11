@@ -32,10 +32,10 @@ export const AllVisible: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("button", { name: "client → server" }),
+      canvas.getByRole("button", { name: "客户端 → 服务端" }),
     ).toBeInTheDocument();
     await expect(
-      canvas.getByRole("button", { name: "Deselect All" }),
+      canvas.getByRole("button", { name: "取消全选" }),
     ).toBeInTheDocument();
   },
 };

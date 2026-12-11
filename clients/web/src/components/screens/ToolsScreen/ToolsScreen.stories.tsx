@@ -254,7 +254,7 @@ export const WithSamplingModal: Story = {
   render: (args) => (
     <>
       <StatefulToolsScreen {...args} />
-      <Modal opened={true} onClose={fn()} title="Sampling Request" size="lg">
+      <Modal opened={true} onClose={fn()} title="采样请求" size="lg">
         <SamplingRequestPanel
           request={{
             messages: [
@@ -296,7 +296,7 @@ export const WithElicitationModal: Story = {
   render: (args) => (
     <>
       <StatefulToolsScreen {...args} />
-      <Modal opened={true} onClose={fn()} title="Elicitation Request" size="lg">
+      <Modal opened={true} onClose={fn()} title="补充信息" size="lg">
         <ElicitationFormPanel
           request={elicitFormRequest}
           serverName="postgres-server"
@@ -325,7 +325,7 @@ export const WithPendingRequests: Story = {
       <Modal
         opened={true}
         onClose={fn()}
-        title="Pending Client Requests"
+        title="还在等的请求"
         size="lg"
       >
         <PendingClientRequests count={2}>

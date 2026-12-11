@@ -31,8 +31,8 @@ export function ListChangedIndicator({
   return (
     <Group gap="xs">
       <Dot />
-      <UpdateLabel>List updated</UpdateLabel>
-      <RefreshButton onClick={onRefresh}>Refresh</RefreshButton>
+      <UpdateLabel>列表有更新</UpdateLabel>
+      <RefreshButton onClick={onRefresh}>刷新</RefreshButton>
     </Group>
   );
 }

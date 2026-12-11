@@ -15,7 +15,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("button", { name: "Replay" }),
+      canvas.getByRole("button", { name: "重放" }),
     ).toBeInTheDocument();
   },
 };

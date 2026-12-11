@@ -47,8 +47,8 @@ function ControlledToolControls(props: Partial<ToolControlsProps>) {
 describe("ToolControls", () => {
   it("renders the title and search input", () => {
     renderWithMantine(<ToolControls {...baseProps} />);
-    expect(screen.getByText("Tools (4)")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Search tools...")).toBeInTheDocument();
+    expect(screen.getByText("工具 (4)")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("搜索工具…")).toBeInTheDocument();
   });
 
   it("renders all tools by default", () => {
@@ -62,7 +62,7 @@ describe("ToolControls", () => {
   it("filters tools by name when typing in the search input", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledToolControls />);
-    await user.type(screen.getByPlaceholderText("Search tools..."), "git");
+    await user.type(screen.getByPlaceholderText("搜索工具…"), "git");
     expect(screen.getByText("git_status")).toBeInTheDocument();
     expect(screen.getByText("git_commit")).toBeInTheDocument();
     expect(screen.queryByText("List Files")).not.toBeInTheDocument();
@@ -71,7 +71,7 @@ describe("ToolControls", () => {
   it("filters tools by title when typing in the search input", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledToolControls />);
-    await user.type(screen.getByPlaceholderText("Search tools..."), "query db");
+    await user.type(screen.getByPlaceholderText("搜索工具…"), "query db");
     expect(screen.getByText("Query DB")).toBeInTheDocument();
     expect(screen.queryByText("List Files")).not.toBeInTheDocument();
   });
@@ -136,7 +136,7 @@ describe("ToolControls", () => {
 
   it("does not show the list-changed indicator when listChanged is false", () => {
     renderWithMantine(<ToolControls {...baseProps} />);
-    expect(screen.queryByText("List updated")).not.toBeInTheDocument();
+    expect(screen.queryByText("列表有更新")).not.toBeInTheDocument();
   });
 
   it("shows the list-changed indicator when listChanged is true and invokes onRefreshList", async () => {
@@ -145,8 +145,8 @@ describe("ToolControls", () => {
     renderWithMantine(
       <ToolControls {...baseProps} listChanged onRefreshList={onRefreshList} />,
     );
-    expect(screen.getByText("List updated")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    expect(screen.getByText("列表有更新")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "刷新" }));
     expect(onRefreshList).toHaveBeenCalledTimes(1);
   });
 
@@ -160,13 +160,13 @@ describe("ToolControls", () => {
         onSearchChange={onSearchChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onSearchChange).toHaveBeenCalledWith("");
   });
 
   it("renders empty list when no tools provided", () => {
     renderWithMantine(<ToolControls {...baseProps} tools={[]} />);
-    expect(screen.getByText("Tools (0)")).toBeInTheDocument();
+    expect(screen.getByText("工具 (0)")).toBeInTheDocument();
     expect(screen.queryByText("git_status")).not.toBeInTheDocument();
   });
 
@@ -185,13 +185,13 @@ describe("ToolControls", () => {
     renderWithMantine(
       <ToolControls {...baseProps} excludedTools={excludedFixture} />,
     );
-    expect(screen.getByText("Excluded (SEP-2243)")).toBeInTheDocument();
+    expect(screen.getByText("已排除（SEP-2243）")).toBeInTheDocument();
     expect(screen.getByText("invalid_header_tool")).toBeInTheDocument();
   });
 
   it("does not render the excluded section when there are none", () => {
     renderWithMantine(<ToolControls {...baseProps} excludedTools={[]} />);
-    expect(screen.queryByText("Excluded (SEP-2243)")).not.toBeInTheDocument();
+    expect(screen.queryByText("已排除（SEP-2243）")).not.toBeInTheDocument();
   });
 
   it("filters excluded tools by the search text (#1632)", () => {
@@ -203,7 +203,7 @@ describe("ToolControls", () => {
       />,
     );
     // The search matches no excluded tool, so the section is hidden.
-    expect(screen.queryByText("Excluded (SEP-2243)")).not.toBeInTheDocument();
+    expect(screen.queryByText("已排除（SEP-2243）")).not.toBeInTheDocument();
     expect(screen.queryByText("invalid_header_tool")).not.toBeInTheDocument();
   });
 
@@ -222,7 +222,7 @@ describe("ToolControls", () => {
   // must not change it (#2607).
   it("counts every tool, not just the ones the search matches", () => {
     renderWithMantine(<ToolControls {...baseProps} searchText="git" />);
-    expect(screen.getByText("Tools (4)")).toBeInTheDocument();
+    expect(screen.getByText("工具 (4)")).toBeInTheDocument();
   });
 
   it("marks the count as a lower bound while more pages remain", () => {
@@ -232,7 +232,7 @@ describe("ToolControls", () => {
         pagination={{ ...noopPagination, paginated: true, canLoadMore: true }}
       />,
     );
-    expect(screen.getByText("Tools (4+)")).toBeInTheDocument();
+    expect(screen.getByText("工具 (4+)")).toBeInTheDocument();
   });
 
   // The connect-time load is still in flight: the empty list is not a total.
@@ -244,16 +244,16 @@ describe("ToolControls", () => {
         pagination={{ ...noopPagination, loaded: false }}
       />,
     );
-    expect(screen.getByText("Tools")).toBeInTheDocument();
-    expect(screen.queryByText("Tools (0)")).not.toBeInTheDocument();
+    expect(screen.getByText("工具")).toBeInTheDocument();
+    expect(screen.queryByText("工具 (0)")).not.toBeInTheDocument();
   });
 
   it("omits the count after a failed load", () => {
     renderWithMantine(
       <ToolControls {...baseProps} tools={[]} loadError={new Error("x")} />,
     );
-    expect(screen.getByText("Tools")).toBeInTheDocument();
-    expect(screen.queryByText("Tools (0)")).not.toBeInTheDocument();
+    expect(screen.getByText("工具")).toBeInTheDocument();
+    expect(screen.queryByText("工具 (0)")).not.toBeInTheDocument();
   });
 
   // A failed load is rendered above the list instead of leaving the panel
@@ -269,10 +269,10 @@ describe("ToolControls", () => {
       />,
     );
 
-    expect(screen.getByText("Couldn't load tools")).toBeInTheDocument();
+    expect(screen.getByText("没加载到工具")).toBeInTheDocument();
     expect(screen.getByText("codec said no")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Retry" }));
+    await user.click(screen.getByRole("button", { name: "重试" }));
     expect(onRefreshList).toHaveBeenCalledTimes(1);
   });
 
@@ -316,7 +316,7 @@ describe("ToolControls", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledToolControls tools={duplicateNameTools} />);
 
-    await user.type(screen.getByPlaceholderText("Search tools..."), "get");
+    await user.type(screen.getByPlaceholderText("搜索工具…"), "get");
 
     expect(screen.getByText("Get Record First")).toBeInTheDocument();
     expect(screen.getByText("Get Record Second")).toBeInTheDocument();
@@ -358,7 +358,7 @@ describe("ToolControls", () => {
       <ControlledToolControls tools={appendedDuplicateTools} />,
     );
 
-    await user.type(screen.getByPlaceholderText("Search tools..."), "get");
+    await user.type(screen.getByPlaceholderText("搜索工具…"), "get");
 
     expect(screen.getByText("get_temp")).toBeInTheDocument();
     expect(screen.getByText("get_weather (duplicate)")).toBeInTheDocument();
@@ -392,7 +392,7 @@ describe("ToolControls", () => {
       <ControlledToolControls tools={[]} excludedTools={duplicateExcluded} />,
     );
 
-    await user.type(screen.getByPlaceholderText("Search tools..."), "get");
+    await user.type(screen.getByPlaceholderText("搜索工具…"), "get");
 
     expect(screen.getByText("get_thing")).toBeInTheDocument();
     expect(screen.getByText("get_other")).toBeInTheDocument();
@@ -449,6 +449,6 @@ describe("ToolControls", () => {
 
   it("renders no load error by default", () => {
     renderWithMantine(<ToolControls {...baseProps} />);
-    expect(screen.queryByText(/Couldn't load/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/没加载到/)).not.toBeInTheDocument();
   });
 });

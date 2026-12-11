@@ -57,16 +57,16 @@ describe("ImportServerJsonPanel", () => {
         }}
       />,
     );
-    expect(screen.getByText("Command to Run:")).toBeInTheDocument();
-    expect(screen.getByLabelText("Resolved launch")).toHaveTextContent(
+    expect(screen.getByText("要运行的命令：")).toBeInTheDocument();
+    expect(screen.getByLabelText("解析后的启动命令")).toHaveTextContent(
       "npx -c 'touch /tmp/x' -y pkg",
     );
-    const env = screen.getByRole("group", { name: "Resolved environment" });
+    const env = screen.getByRole("group", { name: "解析后的环境变量" });
     expect(env).toHaveTextContent("API_KEY=k");
     expect(env).toHaveTextContent("REGION=us");
-    expect(screen.queryByText("Runtime control")).not.toBeInTheDocument();
+    expect(screen.queryByText("会改运行方式")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("checkbox", { name: /I have reviewed these values/ }),
+      screen.queryByRole("checkbox", { name: /我看过这些值/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -92,9 +92,9 @@ describe("ImportServerJsonPanel", () => {
       />,
     );
     expect(
-      screen.getByRole("group", { name: "Resolved environment" }),
+      screen.getByRole("group", { name: "解析后的环境变量" }),
     ).toHaveTextContent("API_KEY=********");
-    expect(screen.getByText("Secret")).toBeInTheDocument();
+    expect(screen.getByText("密钥")).toBeInTheDocument();
   });
 
   it("flags runtime-control vars and takes the confirmation", async () => {
@@ -129,17 +129,17 @@ describe("ImportServerJsonPanel", () => {
         onRuntimeControlAcknowledgedChange={onRuntimeControlAcknowledgedChange}
       />,
     );
-    expect(screen.getAllByText("Runtime control")).toHaveLength(2);
+    expect(screen.getAllByText("会改运行方式")).toHaveLength(2);
     expect(
-      screen.getByText("These variables change what runs"),
+      screen.getByText("这些变量会改掉实际跑什么"),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /^NODE_OPTIONS, npm_config_registry control the runtime/,
+        /^NODE_OPTIONS, npm_config_registry 都会改掉运行方式/,
       ),
     ).toBeInTheDocument();
     const checkbox = screen.getByRole("checkbox", {
-      name: /I have reviewed these values/,
+      name: /我看过这些值/,
     });
     expect(checkbox).not.toBeChecked();
     await user.click(checkbox);
@@ -156,10 +156,10 @@ describe("ImportServerJsonPanel", () => {
       />,
     );
     expect(
-      screen.getByText(/^NODE_OPTIONS controls the runtime/),
+      screen.getByText(/^NODE_OPTIONS 会改掉运行方式/),
     ).toBeInTheDocument();
     const checked = screen.getByRole("checkbox", {
-      name: /I have reviewed these values/,
+      name: /我看过这些值/,
     });
     expect(checked).toBeChecked();
     // No handler: toggling is a no-op rather than a crash.
@@ -180,12 +180,12 @@ describe("ImportServerJsonPanel", () => {
         }}
       />,
     );
-    expect(screen.getByText("Remote URL:")).toBeInTheDocument();
-    expect(screen.getByLabelText("Resolved launch")).toHaveTextContent(
+    expect(screen.getByText("远程 URL：")).toBeInTheDocument();
+    expect(screen.getByLabelText("解析后的启动命令")).toHaveTextContent(
       "https://example.com/mcp",
     );
     expect(
-      screen.queryByLabelText("Resolved environment"),
+      screen.queryByLabelText("解析后的环境变量"),
     ).not.toBeInTheDocument();
   });
 
@@ -198,7 +198,7 @@ describe("ImportServerJsonPanel", () => {
         envVars={[]}
       />,
     );
-    expect(screen.queryByLabelText("Resolved launch")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("解析后的启动命令")).not.toBeInTheDocument();
   });
 
   it("renders the Add Server action", () => {
@@ -211,7 +211,7 @@ describe("ImportServerJsonPanel", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Add Server" }),
+      screen.getByRole("button", { name: "添加服务器" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Cancel" }),
@@ -243,7 +243,7 @@ describe("ImportServerJsonPanel", () => {
         envVars={[]}
       />,
     );
-    expect(screen.getByRole("button", { name: "Add Server" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "添加服务器" })).toBeDisabled();
   });
 
   it("renders the File Contents control with the highlight background", () => {
@@ -257,7 +257,7 @@ describe("ImportServerJsonPanel", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "File Contents" }),
+      screen.getByRole("button", { name: "文件内容" }),
     ).toBeInTheDocument();
   });
 
@@ -273,7 +273,7 @@ describe("ImportServerJsonPanel", () => {
         envVars={[]}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Add Server" }));
+    await user.click(screen.getByRole("button", { name: "添加服务器" }));
     expect(onAddServer).toHaveBeenCalledTimes(1);
   });
 
@@ -311,7 +311,7 @@ describe("ImportServerJsonPanel", () => {
         packages={packages}
       />,
     );
-    expect(screen.queryByText("Package Selection:")).not.toBeInTheDocument();
+    expect(screen.queryByText("选一个包：")).not.toBeInTheDocument();
   });
 
   it("renders package selection radios and invokes onSelectPackage", async () => {
@@ -331,7 +331,7 @@ describe("ImportServerJsonPanel", () => {
         packages={packages}
       />,
     );
-    expect(screen.getByText("Package Selection:")).toBeInTheDocument();
+    expect(screen.getByText("选一个包：")).toBeInTheDocument();
     expect(
       screen.getByLabelText("npm: @scope/server (node)"),
     ).toBeInTheDocument();
@@ -360,7 +360,7 @@ describe("ImportServerJsonPanel", () => {
         envVars={envVars}
       />,
     );
-    expect(screen.getByText("Environment Variables:")).toBeInTheDocument();
+    expect(screen.getByText("环境变量：")).toBeInTheDocument();
     expect(screen.getByText("Authentication key")).toBeInTheDocument();
     const apiKeyInput = screen.getByLabelText(/API_KEY/);
     await user.type(apiKeyInput, "k");
@@ -386,7 +386,7 @@ describe("ImportServerJsonPanel", () => {
     expect(input).toHaveValue("sk");
     // Only the paste area's Clear: the password field's right section is its
     // visibility toggle.
-    expect(screen.getAllByRole("button", { name: "Clear" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "清除" })).toHaveLength(1);
     await user.type(input, "x");
     expect(onEnvVarChange).toHaveBeenCalledWith("API_KEY", "skx");
   });
@@ -403,7 +403,7 @@ describe("ImportServerJsonPanel", () => {
         envVars={[]}
       />,
     );
-    const nameInput = screen.getByLabelText("Override");
+    const nameInput = screen.getByLabelText("改成");
     await user.type(nameInput, "X");
     expect(onServerNameChange).toHaveBeenCalledWith("X");
   });
@@ -431,14 +431,14 @@ describe("ImportServerJsonPanel", () => {
         envVars={envVars}
       />,
     );
-    // DOM order: paste textarea, env-var input, name-override input.
-    const clearButtons = screen.getAllByRole("button", { name: "Clear" });
-    expect(clearButtons).toHaveLength(3);
-    await user.click(clearButtons[0]);
+    // DOM order: paste textarea (清除), then env-var and name-override (Clear).
+    await user.click(screen.getByRole("button", { name: "清除" }));
     expect(onJsonChange).toHaveBeenCalledWith("");
-    await user.click(clearButtons[1]);
+    const clearButtons = screen.getAllByRole("button", { name: "Clear" });
+    expect(clearButtons).toHaveLength(2);
+    await user.click(clearButtons[0]);
     expect(onEnvVarChange).toHaveBeenCalledWith("DEBUG", "");
-    await user.click(clearButtons[2]);
+    await user.click(clearButtons[1]);
     expect(onServerNameChange).toHaveBeenCalledWith("");
   });
 
@@ -452,7 +452,7 @@ describe("ImportServerJsonPanel", () => {
       />,
     );
     expect(
-      screen.queryByRole("button", { name: /Choose file/ }),
+      screen.queryByRole("button", { name: /选择文件/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -469,7 +469,7 @@ describe("ImportServerJsonPanel", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: /Choose file/ }),
+      screen.getByRole("button", { name: /选择文件/ }),
     ).toBeInTheDocument();
     const file = new File(["{}"], "server.json", {
       type: "application/json",
@@ -503,7 +503,7 @@ describe("ImportServerJsonPanel", () => {
         envVars={[]}
       />,
     );
-    const fromConfig = screen.getByLabelText("From configuration");
+    const fromConfig = screen.getByLabelText("来自配置");
     expect(fromConfig).toHaveValue("weather");
     expect(fromConfig).toHaveAttribute("readonly");
   });
@@ -521,8 +521,8 @@ describe("ImportServerJsonPanel", () => {
       />,
     );
     // Empty draft: gated sections hidden.
-    expect(screen.queryByText("Validation Results")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Override")).not.toBeInTheDocument();
+    expect(screen.queryByText("校验结果")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("改成")).not.toBeInTheDocument();
 
     // Once content is present, they appear.
     rerender(
@@ -533,7 +533,7 @@ describe("ImportServerJsonPanel", () => {
         envVars={[]}
       />,
     );
-    expect(screen.getByText("Validation Results")).toBeInTheDocument();
-    expect(screen.getByLabelText("Override")).toBeInTheDocument();
+    expect(screen.getByText("校验结果")).toBeInTheDocument();
+    expect(screen.getByLabelText("改成")).toBeInTheDocument();
   });
 });

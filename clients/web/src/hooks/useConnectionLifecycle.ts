@@ -725,7 +725,7 @@ export function useConnectionLifecycle({
 
         if (isEmaClientNotConfiguredError(err)) {
           notifications.show({
-            title: `Cannot connect to "${target.name}"`,
+            title: `连不上「${target.name}」`,
             message: err.message,
             color: "red",
             autoClose: false,
@@ -810,7 +810,7 @@ export function useConnectionLifecycle({
             const message = errorMessage(recoveryErr);
             setConnectErrorMessage(message);
             notifications.show({
-              title: `Failed to connect to "${target.name}"`,
+              title: `没连上「${target.name}」`,
               message,
               color: "red",
             });
@@ -847,7 +847,7 @@ export function useConnectionLifecycle({
             await client.disconnect().catch(() => {});
             if (isEmaClientNotConfiguredError(authErr)) {
               notifications.show({
-                title: `Cannot connect to "${target.name}"`,
+                title: `连不上「${target.name}」`,
                 message: authErr.message,
                 color: "red",
                 autoClose: false,
@@ -876,7 +876,7 @@ export function useConnectionLifecycle({
             const message = errorMessage(authErr);
             setConnectErrorMessage(message);
             notifications.show({
-              title: `OAuth authorization failed for "${target.name}"`,
+              title: `「${target.name}」登录没成功`,
               message,
               color: "red",
             });
@@ -891,7 +891,7 @@ export function useConnectionLifecycle({
         const message = errorMessage(err);
         setConnectErrorMessage(message);
         notifications.show({
-          title: `Failed to connect to "${target.name}"`,
+          title: `没连上「${target.name}」`,
           message,
           color: "red",
         });
@@ -1128,7 +1128,7 @@ export function useConnectionLifecycle({
             });
           } catch (err) {
             notifications.show({
-              title: "Could not clear the stored authorization state",
+              title: "没能清掉保存的登录状态",
               message: errorMessage(err),
               color: "red",
               // The banner is already dismissed and the flow is dead, so this
@@ -1155,7 +1155,7 @@ export function useConnectionLifecycle({
           if (authUrl === undefined) {
             await inspectorClient.pushRemoteAuthState();
             notifications.show({
-              title: "Authorization restored",
+              title: "登录已恢复",
               message: authRecoveryRestoredMessage(),
               color: "green",
               autoClose: 4000,
@@ -1188,8 +1188,8 @@ export function useConnectionLifecycle({
           const message = errorMessage(err);
           notifications.show({
             title: server
-              ? `OAuth authorization failed for "${server.name}"`
-              : "OAuth authorization failed",
+              ? `「${server.name}」登录没成功`
+              : "登录没成功",
             message,
             color: "red",
           });

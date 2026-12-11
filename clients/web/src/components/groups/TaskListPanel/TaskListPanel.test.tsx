@@ -47,14 +47,14 @@ const baseProps = {
 describe("TaskListPanel", () => {
   it("renders the title and tasks grouped by active vs completed", () => {
     renderWithMantine(<TaskListPanel {...baseProps} tasks={sampleTasks} />);
-    expect(screen.getByText("Tasks")).toBeInTheDocument();
-    expect(screen.getByText("Active (2)")).toBeInTheDocument();
-    expect(screen.getByText("Completed (2)")).toBeInTheDocument();
+    expect(screen.getByText("任务")).toBeInTheDocument();
+    expect(screen.getByText("正在做 (2)")).toBeInTheDocument();
+    expect(screen.getByText("已完成 (2)")).toBeInTheDocument();
   });
 
   it("renders the empty state when there are no tasks", () => {
     renderWithMantine(<TaskListPanel {...baseProps} tasks={[]} />);
-    expect(screen.getByText("No tasks")).toBeInTheDocument();
+    expect(screen.getByText("还没有任务")).toBeInTheDocument();
   });
 
   it("renders empty state when status filter eliminates all results", () => {
@@ -65,7 +65,7 @@ describe("TaskListPanel", () => {
         statusFilter="cancelled"
       />,
     );
-    expect(screen.getByText("No tasks")).toBeInTheDocument();
+    expect(screen.getByText("还没有任务")).toBeInTheDocument();
   });
 
   it("filters tasks by status filter", () => {
@@ -76,8 +76,8 @@ describe("TaskListPanel", () => {
         statusFilter="working"
       />,
     );
-    expect(screen.getByText("Active (1)")).toBeInTheDocument();
-    expect(screen.queryByText(/^Completed/)).not.toBeInTheDocument();
+    expect(screen.getByText("正在做 (1)")).toBeInTheDocument();
+    expect(screen.queryByText(/^已完成/)).not.toBeInTheDocument();
   });
 
   it("ignores the status filter when embedded (only the search box is exposed there)", () => {
@@ -91,8 +91,8 @@ describe("TaskListPanel", () => {
         embedded
       />,
     );
-    expect(screen.getByText("Active (2)")).toBeInTheDocument();
-    expect(screen.getByText("Completed (2)")).toBeInTheDocument();
+    expect(screen.getByText("正在做 (2)")).toBeInTheDocument();
+    expect(screen.getByText("已完成 (2)")).toBeInTheDocument();
   });
 
   it("still applies the search text when embedded", () => {
@@ -106,8 +106,8 @@ describe("TaskListPanel", () => {
       />,
     );
     // Status filter ignored, but the text filter narrows to the failed task.
-    expect(screen.getByText("Completed (1)")).toBeInTheDocument();
-    expect(screen.queryByText(/^Active/)).not.toBeInTheDocument();
+    expect(screen.getByText("已完成 (1)")).toBeInTheDocument();
+    expect(screen.queryByText(/^正在做/)).not.toBeInTheDocument();
   });
 
   it("filters tasks by search text matching statusMessage", () => {
@@ -118,8 +118,8 @@ describe("TaskListPanel", () => {
         searchText="Connection"
       />,
     );
-    expect(screen.getByText("Completed (1)")).toBeInTheDocument();
-    expect(screen.queryByText(/^Active/)).not.toBeInTheDocument();
+    expect(screen.getByText("已完成 (1)")).toBeInTheDocument();
+    expect(screen.queryByText(/^正在做/)).not.toBeInTheDocument();
   });
 
   it("filters tasks by taskId", () => {
@@ -130,7 +130,7 @@ describe("TaskListPanel", () => {
         searchText="task-input-1"
       />,
     );
-    expect(screen.getByText("Active (1)")).toBeInTheDocument();
+    expect(screen.getByText("正在做 (1)")).toBeInTheDocument();
   });
 
   it("invokes onClearCompleted when Clear is clicked", async () => {
@@ -143,7 +143,7 @@ describe("TaskListPanel", () => {
         onClearCompleted={onClearCompleted}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onClearCompleted).toHaveBeenCalledTimes(1);
   });
 
@@ -157,7 +157,7 @@ describe("TaskListPanel", () => {
         onCancel={onCancel}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Cancel Task" }));
+    await user.click(screen.getByRole("button", { name: "取消任务" }));
     expect(onCancel).toHaveBeenCalledWith("task-working-1");
   });
 
@@ -165,16 +165,16 @@ describe("TaskListPanel", () => {
     renderWithMantine(
       <TaskListPanel {...baseProps} tasks={[sampleTasks[2], sampleTasks[3]]} />,
     );
-    expect(screen.getByText("Completed (2)")).toBeInTheDocument();
-    expect(screen.queryByText(/^Active/)).not.toBeInTheDocument();
+    expect(screen.getByText("已完成 (2)")).toBeInTheDocument();
+    expect(screen.queryByText(/^正在做/)).not.toBeInTheDocument();
   });
 
   it("renders only the active section when no completed tasks remain", () => {
     renderWithMantine(
       <TaskListPanel {...baseProps} tasks={[sampleTasks[0], sampleTasks[1]]} />,
     );
-    expect(screen.getByText("Active (2)")).toBeInTheDocument();
-    expect(screen.queryByText(/^Completed/)).not.toBeInTheDocument();
+    expect(screen.getByText("正在做 (2)")).toBeInTheDocument();
+    expect(screen.queryByText(/^已完成/)).not.toBeInTheDocument();
   });
 
   it("forwards progress to the matching active TaskCard", () => {
@@ -196,19 +196,19 @@ describe("TaskListPanel", () => {
     renderWithMantine(<TaskListPanel {...baseProps} tasks={sampleTasks} />);
     // Initially expanded — Collapse buttons are present
     expect(
-      screen.getAllByRole("button", { name: "Collapse" }).length,
+      screen.getAllByRole("button", { name: "收起" }).length,
     ).toBeGreaterThan(0);
 
     // The ListToggle is labelled "Collapse all" / "Expand all" — distinct from
     // the per-entry "Collapse" / "Expand" buttons.
     const toggle = screen.getByRole("button", {
-      name: /Collapse all|Expand all/,
+      name: /全部收起|全部展开/,
     });
     await user.click(toggle);
 
     // After toggle, entries collapsed — they show Expand
     expect(
-      screen.getAllByRole("button", { name: "Expand" }).length,
+      screen.getAllByRole("button", { name: "展开" }).length,
     ).toBeGreaterThan(0);
   });
 });

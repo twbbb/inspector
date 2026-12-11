@@ -50,7 +50,7 @@ describe("FetchBodyDroppedToastMessage", () => {
     );
     await userEvent.click(
       screen.getByRole("button", {
-        name: "Adjust Network Log Size for this server",
+        name: "调高这个服务的网络日志条数",
       }),
     );
     expect(onAdjust).toHaveBeenCalledTimes(1);
@@ -65,7 +65,7 @@ describe("HeadersReconnectToastMessage", () => {
     );
     expect(screen.getByText(/still sending the headers/)).toBeInTheDocument();
     await userEvent.click(
-      screen.getByRole("button", { name: "Reconnect now" }),
+      screen.getByRole("button", { name: "现在重连" }),
     );
     expect(onReconnect).toHaveBeenCalledTimes(1);
   });
@@ -79,7 +79,7 @@ describe("OutputValidationToastMessage", () => {
     );
     expect(screen.getByText(/outputSchema/)).toBeInTheDocument();
     await userEvent.click(
-      screen.getByRole("button", { name: "View validation details" }),
+      screen.getByRole("button", { name: "查看校验详情" }),
     );
     expect(onViewDetails).toHaveBeenCalledTimes(1);
   });
@@ -95,7 +95,7 @@ describe("UrlElicitationErrorToastMessage", () => {
       screen.getByText(/listed no required\s+elicitations/),
     ).toBeInTheDocument();
     await userEvent.click(
-      screen.getByRole("button", { name: "View error details" }),
+      screen.getByRole("button", { name: "查看出错详情" }),
     );
     expect(onViewDetails).toHaveBeenCalledTimes(1);
   });

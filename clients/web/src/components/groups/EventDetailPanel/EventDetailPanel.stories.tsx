@@ -57,7 +57,7 @@ export const AllModes: Story = {
   args: { eventType: allModesType },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByText("Push"));
+    await userEvent.click(canvas.getByText("推送"));
     await expect(canvas.getByLabelText("heartbeatMs")).toBeInTheDocument();
   },
 };
@@ -65,7 +65,7 @@ export const AlreadySubscribed: Story = {
   args: { eventType: allModesType, onUnsubscribe: fn() },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Unsubscribe" }));
+    await userEvent.click(canvas.getByRole("button", { name: "取消订阅" }));
     await expect(args.onUnsubscribe).toHaveBeenCalledTimes(1);
   },
 };
@@ -85,7 +85,7 @@ export const Webhook: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText(/whsec_•+/)).toBeInTheDocument();
     await expect(
-      canvas.getByRole("button", { name: "Subscribe" }),
+      canvas.getByRole("button", { name: "订阅" }),
     ).toBeEnabled();
   },
 };

@@ -33,13 +33,13 @@ function getLabel(
 ): string {
   switch (status) {
     case "connected":
-      return latencyMs != null ? `Connected (${latencyMs}ms)` : "Connected";
+      return latencyMs != null ? `已连接（${latencyMs}ms）` : "已连接";
     case "connecting":
-      return "Connecting...";
+      return "连接中…";
     case "disconnected":
-      return "Disconnected";
+      return "已断开";
     case "error":
-      return retryCount != null ? `Error (${retryCount})` : "Error";
+      return retryCount != null ? `出错（${retryCount}）` : "出错";
   }
 }
 
@@ -66,7 +66,7 @@ export function ServerStatusIndicator({
   // A failed connection settles the status back to "disconnected"; the `failed`
   // flag distinguishes it as a failure (red + "Failed") from a deliberate
   // disconnect (grey), overriding the status-derived label and color.
-  const label = failed ? "Failed" : getLabel(status, latencyMs, retryCount);
+  const label = failed ? "失败" : getLabel(status, latencyMs, retryCount);
   const color = failed
     ? "var(--inspector-status-error)"
     : statusColorVar[status];

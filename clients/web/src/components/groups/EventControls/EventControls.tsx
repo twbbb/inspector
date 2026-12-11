@@ -60,7 +60,7 @@ const EventsTitle = Title.withProps({
 });
 
 const SearchInput = TextInput.withProps({
-  placeholder: "Search events...",
+  placeholder: "搜索事件…",
   rightSectionPointerEvents: "auto",
 });
 
@@ -70,7 +70,7 @@ const SidebarScroll = ScrollArea.withProps({
 });
 
 const ExcludedDivider = Divider.withProps({
-  label: "Excluded (SEP-2243)",
+  label: "已排除（SEP-2243）",
   labelPosition: "left",
   mt: "sm",
 });
@@ -134,7 +134,7 @@ export function EventControls({
   // The server's total, not the filtered view, withheld until a first load
   // (#2607) — "(0)" before then would read as an empty server.
   const title = formatCountedLabel(
-    "Events",
+    "事件",
     listCountOf({
       items: eventTypes,
       canLoadMore: pagination.canLoadMore,
@@ -157,7 +157,7 @@ export function EventControls({
         }
       />
       <ListPaginationControls {...pagination} />
-      <ListLoadError error={loadError} what="events" onRetry={onRefreshList} />
+      <ListLoadError error={loadError} what="事件" onRetry={onRefreshList} />
       <SidebarScroll viewportRef={viewportRef}>
         <Stack gap="xs">
           {visible.map((eventType) => (

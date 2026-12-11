@@ -79,15 +79,15 @@ function ControlledResourceControls(props: Partial<ResourceControlsProps>) {
 describe("ResourceControls", () => {
   it("renders title and section counts", () => {
     renderWithMantine(<ResourceControls {...baseProps} />);
-    expect(screen.getByText("Resources")).toBeInTheDocument();
-    expect(screen.getByText("URIs (2)")).toBeInTheDocument();
-    expect(screen.getByText("Templates (1)")).toBeInTheDocument();
-    expect(screen.getByText("Subscriptions (1)")).toBeInTheDocument();
+    expect(screen.getByText("资源")).toBeInTheDocument();
+    expect(screen.getByText("URI (2)")).toBeInTheDocument();
+    expect(screen.getByText("模板 (1)")).toBeInTheDocument();
+    expect(screen.getByText("订阅 (1)")).toBeInTheDocument();
   });
 
   it("does not show ListChangedIndicator when listChanged is false", () => {
     renderWithMantine(<ResourceControls {...baseProps} />);
-    expect(screen.queryByText("List updated")).not.toBeInTheDocument();
+    expect(screen.queryByText("列表有更新")).not.toBeInTheDocument();
   });
 
   it("shows ListChangedIndicator and triggers onRefreshList when listChanged", async () => {
@@ -100,18 +100,18 @@ describe("ResourceControls", () => {
         onRefreshList={onRefreshList}
       />,
     );
-    expect(screen.getByText("List updated")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    expect(screen.getByText("列表有更新")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "刷新" }));
     expect(onRefreshList).toHaveBeenCalledTimes(1);
   });
 
   it("filters resources, templates, and subscriptions by search text", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledResourceControls />);
-    await user.type(screen.getByPlaceholderText("Search..."), "README");
-    expect(screen.getByText("URIs (1)")).toBeInTheDocument();
-    expect(screen.getByText("Templates (0)")).toBeInTheDocument();
-    expect(screen.getByText("Subscriptions (0)")).toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText("搜索…"), "README");
+    expect(screen.getByText("URI (1)")).toBeInTheDocument();
+    expect(screen.getByText("模板 (0)")).toBeInTheDocument();
+    expect(screen.getByText("订阅 (0)")).toBeInTheDocument();
   });
 
   it("invokes onSelectUri when a resource is clicked", async () => {
@@ -173,7 +173,7 @@ describe("ResourceControls", () => {
         onUnsubscribeResource={onUnsubscribeResource}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Unsubscribe" }));
+    await user.click(screen.getByRole("button", { name: "取消订阅" }));
     expect(onUnsubscribeResource).toHaveBeenCalledWith("file:///config.json");
   });
 
@@ -186,24 +186,24 @@ describe("ResourceControls", () => {
         subscriptions={[]}
       />,
     );
-    expect(screen.getByText("URIs (0)")).toBeInTheDocument();
-    expect(screen.getByText("Templates (0)")).toBeInTheDocument();
-    expect(screen.getByText("Subscriptions (0)")).toBeInTheDocument();
+    expect(screen.getByText("URI (0)")).toBeInTheDocument();
+    expect(screen.getByText("模板 (0)")).toBeInTheDocument();
+    expect(screen.getByText("订阅 (0)")).toBeInTheDocument();
   });
 
   it("seeds the accordion to all-open when compact is false", () => {
     renderWithMantine(<ResourceControls {...baseProps} compact={false} />);
-    // All three sections open → ListToggle reads "Collapse all".
+    // All three sections open → ListToggle reads "全部收起".
     expect(
-      screen.getByRole("button", { name: "Collapse all" }),
+      screen.getByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
   });
 
   it("seeds the accordion to all-closed when compact is true", () => {
     renderWithMantine(<ResourceControls {...baseProps} compact />);
-    // All three sections closed → ListToggle reads "Expand all".
+    // All three sections closed → ListToggle reads "全部展开".
     expect(
-      screen.getByRole("button", { name: "Expand all" }),
+      screen.getByRole("button", { name: "全部展开" }),
     ).toBeInTheDocument();
   });
 
@@ -216,13 +216,13 @@ describe("ResourceControls", () => {
         onCompactChange={onCompactChange}
       />,
     );
-    // All sections start open → ListToggle reads "Collapse all"; clicking
+    // All sections start open → ListToggle reads "全部收起"; clicking
     // it collapses everything and records compact=true.
-    await user.click(screen.getByRole("button", { name: "Collapse all" }));
+    await user.click(screen.getByRole("button", { name: "全部收起" }));
     expect(onCompactChange).toHaveBeenCalledWith(true);
-    // Now collapsed → ListToggle reads "Expand all"; clicking re-expands
+    // Now collapsed → ListToggle reads "全部展开"; clicking re-expands
     // and records compact=false.
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
     expect(onCompactChange).toHaveBeenLastCalledWith(false);
   });
 
@@ -237,15 +237,15 @@ describe("ResourceControls", () => {
         openSections={["resources", "templates", "subscriptions"]}
       />,
     );
-    expect(screen.getByRole("button", { name: /URIs \(2\)/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /URI \(2\)/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
     expect(
-      screen.getByRole("button", { name: /Templates \(1\)/ }),
+      screen.getByRole("button", { name: /模板 \(1\)/ }),
     ).toHaveAttribute("aria-expanded", "true");
     expect(
-      screen.getByRole("button", { name: /Subscriptions \(0\)/ }),
+      screen.getByRole("button", { name: /订阅 \(0\)/ }),
     ).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -263,7 +263,7 @@ describe("ResourceControls", () => {
         onOpenSectionsChange={onOpenSectionsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Templates \(1\)/ }));
+    await user.click(screen.getByRole("button", { name: /模板 \(1\)/ }));
     // Mantine emits ["resources"]; "subscriptions" is merged back in.
     expect(onOpenSectionsChange).toHaveBeenCalledWith(
       expect.arrayContaining(["resources", "subscriptions"]),
@@ -275,17 +275,17 @@ describe("ResourceControls", () => {
     renderWithMantine(
       <ResourceControls {...baseProps} subscriptionsSupported={false} />,
     );
-    expect(screen.getByText("URIs (2)")).toBeInTheDocument();
-    expect(screen.getByText("Templates (1)")).toBeInTheDocument();
-    expect(screen.queryByText(/Subscriptions/)).not.toBeInTheDocument();
+    expect(screen.getByText("URI (2)")).toBeInTheDocument();
+    expect(screen.getByText("模板 (1)")).toBeInTheDocument();
+    expect(screen.queryByText(/订阅/)).not.toBeInTheDocument();
   });
 
   it("shows the Subscriptions section by default (subscriptionsSupported omitted)", () => {
     renderWithMantine(<ResourceControls {...baseProps} />);
-    expect(screen.getByText("Subscriptions (1)")).toBeInTheDocument();
+    expect(screen.getByText("订阅 (1)")).toBeInTheDocument();
   });
 
-  it("reads 'Collapse all' with subscriptions hidden when the two visible sections are open", () => {
+  it("reads '全部收起' with subscriptions hidden when the two visible sections are open", () => {
     // allSections drops "subscriptions", so the remaining two open sections
     // must still count as fully expanded — even if persisted openSections
     // still carries a stale "subscriptions" entry.
@@ -298,7 +298,7 @@ describe("ResourceControls", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Collapse all" }),
+      screen.getByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
   });
 
@@ -316,7 +316,7 @@ describe("ResourceControls", () => {
         onOpenSectionsChange={onOpenSectionsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Templates \(1\)/ }));
+    await user.click(screen.getByRole("button", { name: /模板 \(1\)/ }));
     expect(onOpenSectionsChange).toHaveBeenCalledTimes(1);
     expect(onOpenSectionsChange.mock.calls[0][0]).not.toContain(
       "subscriptions",
@@ -332,8 +332,8 @@ describe("ResourceControls", () => {
     renderWithMantine(
       <ControlledResourceControls resources={resourcesWithTitle} />,
     );
-    await user.type(screen.getByPlaceholderText("Search..."), "special");
-    expect(screen.getByText("URIs (1)")).toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText("搜索…"), "special");
+    expect(screen.getByText("URI (1)")).toBeInTheDocument();
   });
 
   describe("modern listen-stream chrome (#1630)", () => {
@@ -351,14 +351,14 @@ describe("ResourceControls", () => {
         />,
       );
       // The labelled badge sits in the accordion header (next to the count).
-      expect(screen.getByText("Listening")).toBeInTheDocument();
+      expect(screen.getByText("监听中")).toBeInTheDocument();
     });
 
     it("renders no stream chrome on the legacy era even when a stream is active", () => {
       renderWithMantine(
         <ControlledResourceControls subscriptionStreamState={activeAck} />,
       );
-      expect(screen.queryByText("Listening")).not.toBeInTheDocument();
+      expect(screen.queryByText("监听中")).not.toBeInTheDocument();
     });
 
     it("renders no stream chrome on the modern era when the stream is inactive", () => {
@@ -373,7 +373,7 @@ describe("ResourceControls", () => {
         />,
       );
       expect(
-        screen.queryByText(/Listening|Stream ended/),
+        screen.queryByText(/监听中|流已结束/),
       ).not.toBeInTheDocument();
     });
 
@@ -385,16 +385,16 @@ describe("ResourceControls", () => {
           subscriptionStreamState={activeAck}
         />,
       );
-      expect(screen.getByText("Listening")).toBeInTheDocument();
+      expect(screen.getByText("监听中")).toBeInTheDocument();
 
       // A query matching none of the (live) subscriptions empties the section;
       // the badge hides with it rather than sitting next to "Subscriptions (0)".
       await user.type(
-        screen.getByPlaceholderText("Search..."),
+        screen.getByPlaceholderText("搜索…"),
         "no-such-resource",
       );
-      expect(screen.getByText("Subscriptions (0)")).toBeInTheDocument();
-      expect(screen.queryByText("Listening")).not.toBeInTheDocument();
+      expect(screen.getByText("订阅 (0)")).toBeInTheDocument();
+      expect(screen.queryByText("监听中")).not.toBeInTheDocument();
     });
 
     // A badge tooltip is not enough for this one: the server broke the listen
@@ -410,7 +410,7 @@ describe("ResourceControls", () => {
           }}
         />,
       );
-      expect(screen.getByText("Not acknowledged")).toBeInTheDocument();
+      expect(screen.getByText("未确认")).toBeInTheDocument();
       expect(
         screen.getByText(NEVER_ACKNOWLEDGED_SUBSCRIPTION_MESSAGE),
       ).toBeInTheDocument();
@@ -435,10 +435,10 @@ describe("ResourceControls", () => {
           }}
         />,
       );
-      expect(screen.getByText("Subscriptions (0)")).toBeInTheDocument();
-      expect(screen.getByText("Refused")).toBeInTheDocument();
+      expect(screen.getByText("订阅 (0)")).toBeInTheDocument();
+      expect(screen.getByText("已拒绝")).toBeInTheDocument();
 
-      await user.click(screen.getByText("Subscriptions (0)"));
+      await user.click(screen.getByText("订阅 (0)"));
       expect(
         await screen.findByText(subscriptionListenRefusalMessage(refusal)),
       ).toBeVisible();
@@ -457,7 +457,7 @@ describe("ResourceControls", () => {
           }}
         />,
       );
-      expect(screen.queryByText("Refused")).not.toBeInTheDocument();
+      expect(screen.queryByText("已拒绝")).not.toBeInTheDocument();
     });
 
     it("shows no such notice while the stream is healthy", () => {
@@ -486,19 +486,19 @@ describe("ResourceControls", () => {
       />,
     );
 
-    expect(screen.getByText("Couldn't load resources")).toBeInTheDocument();
+    expect(screen.getByText("没加载到资源")).toBeInTheDocument();
     expect(screen.getByText("codec said no")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Retry" }));
+    await user.click(screen.getByRole("button", { name: "重试" }));
     expect(onRefreshList).toHaveBeenCalledTimes(1);
   });
 
   it("renders no load error by default", () => {
     renderWithMantine(<ResourceControls {...baseProps} />);
-    expect(screen.queryByText(/Couldn't load/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/没加载到/)).not.toBeInTheDocument();
   });
 
-  // Nothing in the protocol makes `resources/list` URIs unique, and the store
+  // Nothing in the protocol makes `resources/list` URI unique, and the store
   // does not dedupe them either — `ManagedListState.applyItems` replaces the
   // list wholesale, so a repeat is what the server actually sent. Keying a row
   // on the URI alone therefore collides, which React warns about on every
@@ -535,7 +535,7 @@ describe("ResourceControls", () => {
 
     // The console warning was the reported symptom, so assert on it directly:
     // React only emits it when two siblings share a key.
-    it("renders repeated URIs without a React key collision", () => {
+    it("renders repeated URI without a React key collision", () => {
       const consoleError = vi
         .spyOn(console, "error")
         .mockImplementation(() => {});
@@ -563,13 +563,13 @@ describe("ResourceControls", () => {
       }
     });
 
-    it("removes every non-matching row when resource URIs repeat", async () => {
+    it("removes every non-matching row when resource URI repeat", async () => {
       const user = userEvent.setup();
       renderWithMantine(
         <ControlledResourceControls resources={duplicateUriResources} />,
       );
 
-      await user.type(screen.getByPlaceholderText("Search..."), "notes");
+      await user.type(screen.getByPlaceholderText("搜索…"), "notes");
 
       expect(screen.getByText("Notes")).toBeInTheDocument();
       // Both copies are orphaned by the collision on the broken build; the
@@ -588,14 +588,14 @@ describe("ResourceControls", () => {
         />,
       );
 
-      await user.type(screen.getByPlaceholderText("Search..."), "logs");
+      await user.type(screen.getByPlaceholderText("搜索…"), "logs");
 
       expect(screen.getByText("Logs")).toBeInTheDocument();
       expect(screen.queryByText("Profile First")).not.toBeInTheDocument();
       expect(screen.queryByText("Profile Second")).not.toBeInTheDocument();
     });
 
-    it("renders one row per subscription when their URIs repeat", () => {
+    it("renders one row per subscription when their URI repeat", () => {
       renderWithMantine(
         <ResourceControls
           {...baseProps}
@@ -604,13 +604,13 @@ describe("ResourceControls", () => {
           subscriptions={duplicateSubscriptions}
         />,
       );
-      expect(screen.getByText("Subscriptions (3)")).toBeInTheDocument();
+      expect(screen.getByText("订阅 (3)")).toBeInTheDocument();
       expect(
-        screen.getAllByRole("button", { name: "Unsubscribe" }),
+        screen.getAllByRole("button", { name: "取消订阅" }),
       ).toHaveLength(3);
     });
 
-    it("removes every non-matching row when subscription URIs repeat", async () => {
+    it("removes every non-matching row when subscription URI repeat", async () => {
       const user = userEvent.setup();
       renderWithMantine(
         <ControlledResourceControls
@@ -620,11 +620,11 @@ describe("ResourceControls", () => {
         />,
       );
 
-      await user.type(screen.getByPlaceholderText("Search..."), "beta");
+      await user.type(screen.getByPlaceholderText("搜索…"), "beta");
 
-      expect(screen.getByText("Subscriptions (1)")).toBeInTheDocument();
+      expect(screen.getByText("订阅 (1)")).toBeInTheDocument();
       expect(
-        screen.getAllByRole("button", { name: "Unsubscribe" }),
+        screen.getAllByRole("button", { name: "取消订阅" }),
       ).toHaveLength(1);
     });
   });

@@ -99,13 +99,13 @@ describe("buildLoadTestRequest", () => {
   it("refuses a tool run with no tool selected", () => {
     expect(buildLoadTestRequest(form(), undefined)).toEqual({
       ok: false,
-      error: "Select a tool to load, or paste a scenario.",
+      error: "先选一个工具再压测，或者贴一个场景。",
     });
   });
 
   it("refuses a tool run whose form arguments are not sendable", () => {
     expect(errorOf(form(), { ...TOOL, argsReady: false })).toMatch(
-      /required arguments/,
+      /必填的参数/,
     );
     // A scenario run does not use them.
     expect(
@@ -122,7 +122,7 @@ describe("buildLoadTestRequest", () => {
   it("refuses a malformed placeholder in the tool arguments", () => {
     expect(
       errorOf(form(), { ...TOOL, args: { message: "{{rand:9-1}}" } }),
-    ).toMatch(/^Tool arguments\.message: \{\{rand:9-1\}\}/);
+    ).toMatch(/^工具参数\.message: \{\{rand:9-1\}\}/);
   });
 
   it("ignores a field the stages override", () => {
@@ -139,11 +139,11 @@ describe("buildLoadTestRequest", () => {
 
   it("refuses non-positive and fractional values, naming the field", () => {
     expect(errorOf(form({ concurrency: 0 }))).toBe(
-      "Concurrency must be a positive whole number.",
+      "同时请求数要填大于 0 的整数。",
     );
-    expect(errorOf(form({ concurrency: 1.5 }))).toMatch(/^Concurrency/);
-    expect(errorOf(form({ rate: -1 }))).toBe("Rate must be a positive number.");
-    expect(errorOf(form({ durationSec: "abc" }))).toMatch(/^Duration/);
+    expect(errorOf(form({ concurrency: 1.5 }))).toMatch(/^同时请求数/);
+    expect(errorOf(form({ rate: -1 }))).toBe("速度要填大于 0 的数。");
+    expect(errorOf(form({ durationSec: "abc" }))).toMatch(/^时长/);
   });
 
   it("builds a scenario run with no tool", () => {
@@ -163,12 +163,12 @@ describe("buildLoadTestRequest", () => {
   });
 
   it("explains an empty, unparseable or invalid scenario", () => {
-    expect(errorOf(form({ target: "scenario" }))).toMatch(/Paste a scenario/);
+    expect(errorOf(form({ target: "scenario" }))).toMatch(/先贴一个场景/);
     expect(errorOf(form({ target: "scenario", scenarioText: "[" }))).toMatch(
-      /^Scenario is not valid JSON/,
+      /^场景不是合法的 JSON/,
     );
     expect(errorOf(form({ target: "scenario", scenarioText: "[]" }))).toMatch(
-      /^Scenario: a scenario needs at least one step/,
+      /^场景：/,
     );
   });
 
@@ -208,9 +208,9 @@ describe("buildLoadTestRequest", () => {
   });
 
   it("refuses malformed steps", () => {
-    expect(errorOf(form({ steps: "1,,2" }))).toMatch(/comma-separated/);
-    expect(errorOf(form({ steps: "0" }))).toMatch(/comma-separated/);
-    expect(errorOf(form({ steps: "1.5" }))).toMatch(/whole numbers/);
+    expect(errorOf(form({ steps: "1,,2" }))).toMatch(/逗号分开/);
+    expect(errorOf(form({ steps: "0" }))).toMatch(/逗号分开/);
+    expect(errorOf(form({ steps: "1.5" }))).toMatch(/必须是整数/);
   });
 });
 
@@ -224,8 +224,8 @@ describe("isSteppedLoad", () => {
 
 describe("formatters", () => {
   it("formats milliseconds, rates and percentages", () => {
-    expect(formatLoadMs(1.234)).toBe("1.2 ms");
-    expect(formatLoadRate(3)).toBe("3.0/s");
+    expect(formatLoadMs(1.234)).toBe("1.2 毫秒");
+    expect(formatLoadRate(3)).toBe("3.0/秒");
     expect(formatLoadPercent(0.1234)).toBe("12.34%");
   });
 });
@@ -233,9 +233,9 @@ describe("formatters", () => {
 describe("summary rows", () => {
   it("lists the headline figures, adding the rate figures when present", () => {
     const plain = loadOverviewFigures(SUMMARY);
-    expect(plain.map((f) => f.label)).not.toContain("Target rate");
-    expect(plain.find((f) => f.label === "Error rate")?.value).toBe("20.00%");
-    expect(plain.find((f) => f.label === "Elapsed")?.value).toBe("2.5 s");
+    expect(plain.map((f) => f.label)).not.toContain("目标速度");
+    expect(plain.find((f) => f.label === "出错比例")?.value).toBe("20.00%");
+    expect(plain.find((f) => f.label === "已用时")?.value).toBe("2.5 秒");
     const rated = loadOverviewFigures({
       ...SUMMARY,
       rate: 5,
@@ -243,22 +243,22 @@ describe("summary rows", () => {
       droppedSlots: 2,
     });
     expect(rated.slice(-3)).toEqual([
-      { label: "Target rate", value: "5.0/s" },
-      { label: "Achieved rate", value: "4.5/s" },
-      { label: "Dropped slots", value: "2" },
+      { label: "目标速度", value: "5.0/秒" },
+      { label: "实际速度", value: "4.5/秒" },
+      { label: "丢掉的次数", value: "2" },
     ]);
   });
 
   it("renders a latency distribution, or dashes for none", () => {
     expect(loadLatencyCells(LATENCY)).toEqual([
-      "1.0 ms",
-      "2.0 ms",
-      "2.0 ms",
-      "3.0 ms",
-      "3.5 ms",
-      "4.0 ms",
-      "4.5 ms",
-      "5.0 ms",
+      "1.0 毫秒",
+      "2.0 毫秒",
+      "2.0 毫秒",
+      "3.0 毫秒",
+      "3.5 毫秒",
+      "4.0 毫秒",
+      "4.5 毫秒",
+      "5.0 毫秒",
     ]);
     expect(loadLatencyCells(null)).toEqual(Array(8).fill("—"));
   });
@@ -288,7 +288,7 @@ describe("summary rows", () => {
         ok: "8",
         failed: "2",
         errorRate: "20.00%",
-        throughput: "4.0/s",
+        throughput: "4.0/秒",
         p50: "—",
         p99: "—",
       },
@@ -299,16 +299,16 @@ describe("summary rows", () => {
         stages: [{ stage: 1, stepBy: "concurrency", level: 2, ...SUMMARY }],
       }),
     ).toMatchObject([
-      { key: "stage-1", label: "Stage 1 (concurrency 2)", p99: "4.0 ms" },
+      { key: "stage-1", label: "阶段 1（同时请求数 2）", p99: "4.0 毫秒" },
     ]);
   });
 
   it("tallies thrown and tool errors together, tagged by kind", () => {
     expect(loadErrorTallies(SUMMARY)).toEqual([
-      { key: "error-0", kind: "Error", message: "boom", count: 1 },
+      { key: "error-0", kind: "出错", message: "boom", count: 1 },
       {
         key: "tool-error-0",
-        kind: "Tool error",
+        kind: "工具报错",
         message: "rate limited",
         count: 1,
       },

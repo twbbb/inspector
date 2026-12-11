@@ -97,7 +97,7 @@ describe("ToolsScreen", () => {
   it("renders the empty selection state", () => {
     renderWithMantine(<ToolsScreen {...baseProps} />);
     expect(
-      screen.getByText("Select a tool to view details"),
+      screen.getByText("先在左边选一个工具"),
     ).toBeInTheDocument();
     // There is no separate results placeholder pane anymore (#1661) — results
     // replace the input form in the single content pane when they exist.
@@ -109,7 +109,7 @@ describe("ToolsScreen", () => {
     renderWithMantine(<ControlledToolsScreen />);
     await user.click(screen.getByText("alpha"));
     expect(
-      screen.queryByText("Select a tool to view details"),
+      screen.queryByText("先在左边选一个工具"),
     ).not.toBeInTheDocument();
   });
 
@@ -180,7 +180,7 @@ describe("ToolsScreen", () => {
     expect(screen.getByRole("textbox", { name: /zip/i })).toBeInTheDocument();
     expect(screen.queryByLabelText(/city/i)).toBeNull();
 
-    await user.click(screen.getByRole("button", { name: /Execute/ }));
+    await user.click(screen.getByRole("button", { name: /运行/ }));
     expect(onCallTool).toHaveBeenCalledWith(
       "get_weather",
       { zip: "94103" },
@@ -214,14 +214,14 @@ describe("ToolsScreen", () => {
     await user.click(screen.getByText("add"));
     await user.click(screen.getByLabelText("Edit as JSON"));
     await setAceTextByLabel(/Arguments JSON/, '{"count":"01"}');
-    await user.click(screen.getByRole("button", { name: /Execute/ }));
+    await user.click(screen.getByRole("button", { name: /运行/ }));
 
     expect(onCallTool).not.toHaveBeenCalled();
 
     // And it is the draft that blocks it, not the screen: rewritten with the
     // declared type, the very same click dispatches.
     await setAceTextByLabel(/Arguments JSON/, '{"count":1}');
-    await user.click(screen.getByRole("button", { name: /Execute/ }));
+    await user.click(screen.getByRole("button", { name: /运行/ }));
     expect(onCallTool).toHaveBeenCalledWith("add", { count: 1 }, false);
   });
 
@@ -229,7 +229,7 @@ describe("ToolsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledToolsScreen />);
     expect(screen.getByText("beta")).toBeInTheDocument();
-    await user.type(screen.getByPlaceholderText("Search tools..."), "alpha");
+    await user.type(screen.getByPlaceholderText("搜索工具…"), "alpha");
     expect(screen.getByText("alpha")).toBeInTheDocument();
     expect(screen.queryByText("beta")).not.toBeInTheDocument();
   });
@@ -243,7 +243,7 @@ describe("ToolsScreen", () => {
     const field = screen.getByRole("textbox", { name: /mode/i });
     await user.clear(field);
     await user.type(field, "slow");
-    await user.click(screen.getByRole("button", { name: /Execute/ }));
+    await user.click(screen.getByRole("button", { name: /运行/ }));
     expect(onCallTool).toHaveBeenCalledWith("gamma", { mode: "slow" }, false);
   });
 
@@ -262,10 +262,10 @@ describe("ToolsScreen", () => {
       />,
     );
     expect(
-      screen.queryByText("Select a tool to view details"),
+      screen.queryByText("先在左边选一个工具"),
     ).not.toBeInTheDocument();
     expect(screen.getByText("Results")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Execute/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /运行/ })).toBeInTheDocument();
   });
 
   it("keeps the input form when the result is dismissed", async () => {
@@ -298,7 +298,7 @@ describe("ToolsScreen", () => {
     expect(screen.getByText("Results")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Close results" }));
     expect(
-      await screen.findByRole("button", { name: /Execute/ }),
+      await screen.findByRole("button", { name: /运行/ }),
     ).toBeInTheDocument();
     expect(screen.queryByText("Results")).toBeNull();
   });
@@ -349,7 +349,7 @@ describe("ToolsScreen", () => {
     const onCallTool = vi.fn();
     renderWithMantine(<ControlledToolsScreen onCallTool={onCallTool} />);
     await user.click(screen.getByText("alpha"));
-    await user.click(screen.getByRole("button", { name: /Execute/ }));
+    await user.click(screen.getByRole("button", { name: /运行/ }));
     expect(onCallTool).toHaveBeenCalledWith("alpha", {}, false);
   });
 
@@ -359,7 +359,7 @@ describe("ToolsScreen", () => {
     renderWithMantine(<ControlledToolsScreen onCallTool={onCallTool} />);
     await user.click(screen.getByText("gamma"));
     // Execute without editing the form: the default must still be sent.
-    await user.click(screen.getByRole("button", { name: /Execute/ }));
+    await user.click(screen.getByRole("button", { name: /运行/ }));
     expect(onCallTool).toHaveBeenCalledWith("gamma", { mode: "fast" }, false);
   });
 
@@ -572,7 +572,7 @@ describe("automation contract (#2148)", () => {
       expect(screen.getByText("History")).toBeInTheDocument();
       expect(screen.getAllByTestId("tool-run")).toHaveLength(2);
       expect(
-        screen.getByRole("button", { name: /Execute/ }),
+        screen.getByRole("button", { name: /运行/ }),
       ).toBeInTheDocument();
     });
 

@@ -44,7 +44,7 @@ describe("ElicitationFormPanel", () => {
 
   it("renders the warning with the server name", () => {
     renderWithMantine(<ElicitationFormPanel {...baseProps} />);
-    expect(screen.getByText("Warning")).toBeInTheDocument();
+    expect(screen.getByText("警告")).toBeInTheDocument();
     expect(screen.getByText(/postgres-server/)).toBeInTheDocument();
   });
 
@@ -56,9 +56,9 @@ describe("ElicitationFormPanel", () => {
 
   it("renders Submit, Decline, and Cancel buttons", () => {
     renderWithMantine(<ElicitationFormPanel {...baseProps} />);
-    expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Decline" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "提交" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "拒绝" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "取消" })).toBeInTheDocument();
   });
 
   it("invokes onSubmit when Submit is clicked", async () => {
@@ -67,7 +67,7 @@ describe("ElicitationFormPanel", () => {
     renderWithMantine(
       <ElicitationFormPanel {...baseProps} onSubmit={onSubmit} />,
     );
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "提交" }));
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
@@ -77,7 +77,7 @@ describe("ElicitationFormPanel", () => {
     renderWithMantine(
       <ElicitationFormPanel {...baseProps} onDecline={onDecline} />,
     );
-    await user.click(screen.getByRole("button", { name: "Decline" }));
+    await user.click(screen.getByRole("button", { name: "拒绝" }));
     expect(onDecline).toHaveBeenCalledTimes(1);
   });
 
@@ -87,7 +87,7 @@ describe("ElicitationFormPanel", () => {
     renderWithMantine(
       <ElicitationFormPanel {...baseProps} onCancel={onCancel} />,
     );
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "取消" }));
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
@@ -99,7 +99,7 @@ describe("ElicitationFormPanel", () => {
         values={{}}
       />,
     );
-    expect(screen.getByRole("button", { name: "Submit" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "提交" })).toBeDisabled();
     rerender(
       <ElicitationFormPanel
         {...baseProps}
@@ -107,14 +107,14 @@ describe("ElicitationFormPanel", () => {
         values={{ name: "Ada" }}
       />,
     );
-    expect(screen.getByRole("button", { name: "Submit" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "提交" })).toBeEnabled();
   });
 
   it("locks all actions when busy", () => {
     renderWithMantine(<ElicitationFormPanel {...baseProps} busy />);
-    expect(screen.getByRole("button", { name: "Submit" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Decline" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "提交" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "拒绝" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "取消" })).toBeDisabled();
   });
 
   it("invokes onChange when a schema field is updated", async () => {
@@ -142,7 +142,7 @@ describe("ElicitationFormPanel", () => {
     renderWithMantine(
       <ElicitationFormPanel {...baseProps} request={numberRequest} />,
     );
-    const submit = screen.getByRole("button", { name: "Submit" });
+    const submit = screen.getByRole("button", { name: "提交" });
     expect(submit).toBeEnabled();
 
     // Past MAX_SAFE_INTEGER the field reports no value rather than a rounded

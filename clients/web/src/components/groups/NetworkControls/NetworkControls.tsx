@@ -41,10 +41,10 @@ export function NetworkControls({
   const allSelected = NETWORK_CATEGORIES.every((c) => visibleCategories[c]);
   return (
     <Stack gap="md">
-      <PanelHeading>Network</PanelHeading>
+      <PanelHeading>网络</PanelHeading>
 
       <TextInput
-        placeholder="Search..."
+        placeholder="搜索…"
         value={filterText}
         onChange={(e) => onFilterChange(e.currentTarget.value)}
         rightSectionPointerEvents="auto"
@@ -54,16 +54,16 @@ export function NetworkControls({
       />
 
       <Group justify="space-between">
-        <SubHeading>Filter by Category</SubHeading>
+        <SubHeading>按类别筛选</SubHeading>
         <SubtleButton onClick={onToggleAllCategories}>
-          {allSelected ? "Deselect All" : "Select All"}
+          {allSelected ? "取消全选" : "全选"}
         </SubtleButton>
       </Group>
       <Stack gap="xs">
         {NETWORK_CATEGORIES.map((category) => (
           <FilterToggleButton
             key={category}
-            label={category}
+            label={category === "auth" ? "认证" : "传输"}
             color={CATEGORY_COLORS[category]}
             active={visibleCategories[category]}
             onToggle={(visible) => onToggleCategory(category, visible)}

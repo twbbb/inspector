@@ -27,10 +27,21 @@ describe("LogLevelBadge", () => {
     "emergency",
   ];
 
+  const label: Record<LoggingLevel, string> = {
+    debug: "调试",
+    info: "信息",
+    notice: "通知",
+    warning: "警告",
+    error: "出错",
+    critical: "严重",
+    alert: "警报",
+    emergency: "紧急",
+  };
+
   it.each(levels)("renders the %s level label", (level) => {
     colorSchemeMock.value = "light";
     renderWithMantine(<LogLevelBadge level={level} />);
-    expect(screen.getByText(level)).toBeInTheDocument();
+    expect(screen.getByText(label[level])).toBeInTheDocument();
   });
 
   it("uses black text in dark mode", () => {
@@ -38,7 +49,7 @@ describe("LogLevelBadge", () => {
     // Rendering under the mocked dark scheme exercises the dark arm of the
     // text-color ternary (line 23); the badge still renders its label.
     renderWithMantine(<LogLevelBadge level="error" />);
-    expect(screen.getByText("error")).toBeInTheDocument();
+    expect(screen.getByText("出错")).toBeInTheDocument();
     colorSchemeMock.value = "light";
   });
 });

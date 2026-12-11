@@ -8,23 +8,23 @@ describe("ListChangedIndicator", () => {
     renderWithMantine(
       <ListChangedIndicator visible={false} onRefresh={() => {}} />,
     );
-    expect(screen.queryByText("List updated")).not.toBeInTheDocument();
+    expect(screen.queryByText("列表有更新")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Refresh" }),
+      screen.queryByRole("button", { name: "刷新" }),
     ).not.toBeInTheDocument();
   });
 
   it("renders the message and refresh button when visible", () => {
     renderWithMantine(<ListChangedIndicator visible onRefresh={() => {}} />);
-    expect(screen.getByText("List updated")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Refresh" })).toBeInTheDocument();
+    expect(screen.getByText("列表有更新")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "刷新" })).toBeInTheDocument();
   });
 
   it("invokes onRefresh on click", async () => {
     const user = userEvent.setup();
     const onRefresh = vi.fn();
     renderWithMantine(<ListChangedIndicator visible onRefresh={onRefresh} />);
-    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    await user.click(screen.getByRole("button", { name: "刷新" }));
     expect(onRefresh).toHaveBeenCalledTimes(1);
   });
 });

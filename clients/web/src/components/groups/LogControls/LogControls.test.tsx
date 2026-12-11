@@ -39,31 +39,31 @@ const baseProps = {
 describe("LogControls", () => {
   it("renders the title and search input", () => {
     renderWithMantine(<LogControls {...baseProps} />);
-    expect(screen.getByText("Logging")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
-    expect(screen.getByText("Set Active Level")).toBeInTheDocument();
-    expect(screen.getByText("Filter by Level")).toBeInTheDocument();
+    expect(screen.getByText("日志")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("搜索…")).toBeInTheDocument();
+    expect(screen.getByText("设置当前级别")).toBeInTheDocument();
+    expect(screen.getByText("按级别筛选")).toBeInTheDocument();
   });
 
   it("renders a button for each log level", () => {
     renderWithMantine(<LogControls {...baseProps} />);
-    expect(screen.getByRole("button", { name: "debug" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "info" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "notice" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "warning" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "error" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "调试" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "信息" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "通知" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "警告" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "出错" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "critical" }),
+      screen.getByRole("button", { name: "严重" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "alert" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "警报" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "emergency" }),
+      screen.getByRole("button", { name: "紧急" }),
     ).toBeInTheDocument();
   });
 
   it("displays the current active level in the select", () => {
     renderWithMantine(<LogControls {...baseProps} currentLevel="warning" />);
-    const inputs = screen.getAllByDisplayValue("warning");
+    const inputs = screen.getAllByDisplayValue("警告");
     expect(inputs.length).toBeGreaterThan(0);
   });
 
@@ -73,7 +73,7 @@ describe("LogControls", () => {
     renderWithMantine(
       <LogControls {...baseProps} onFilterChange={onFilterChange} />,
     );
-    await user.type(screen.getByPlaceholderText("Search..."), "x");
+    await user.type(screen.getByPlaceholderText("搜索…"), "x");
     expect(onFilterChange).toHaveBeenCalledWith("x");
   });
 
@@ -88,7 +88,7 @@ describe("LogControls", () => {
       />,
     );
     // The clear button only renders when filterText is non-empty (line 62).
-    const clearButton = screen.getByRole("button", { name: "Clear" });
+    const clearButton = screen.getByRole("button", { name: "清空" });
     await user.click(clearButton);
     expect(onFilterChange).toHaveBeenCalledWith("");
   });
@@ -103,7 +103,7 @@ describe("LogControls", () => {
         onSetLevel={onSetLevel}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Set" }));
+    await user.click(screen.getByRole("button", { name: "设置" }));
     expect(onSetLevel).toHaveBeenCalledWith("warning");
   });
 
@@ -112,10 +112,10 @@ describe("LogControls", () => {
     const onSetLevel = vi.fn();
     renderWithMantine(<LogControls {...baseProps} onSetLevel={onSetLevel} />);
     // Open the select dropdown
-    const inputs = screen.getAllByDisplayValue("info");
+    const inputs = screen.getAllByDisplayValue("信息");
     await user.click(inputs[0]);
     const errorOption = await screen.findByRole("option", {
-      name: "error",
+      name: "出错",
       hidden: true,
     });
     await user.click(errorOption);
@@ -129,10 +129,10 @@ describe("LogControls", () => {
     const user = userEvent.setup();
     const onSetLevel = vi.fn();
     renderWithMantine(<LogControls {...baseProps} onSetLevel={onSetLevel} />);
-    const inputs = screen.getAllByDisplayValue("info");
+    const inputs = screen.getAllByDisplayValue("信息");
     await user.click(inputs[0]);
     const infoOption = await screen.findByRole("option", {
-      name: "info",
+      name: "信息",
       hidden: true,
     });
     await user.click(infoOption);
@@ -142,7 +142,7 @@ describe("LogControls", () => {
   it("renders Deselect All when all levels are visible", () => {
     renderWithMantine(<LogControls {...baseProps} />);
     expect(
-      screen.getByRole("button", { name: "Deselect All" }),
+      screen.getByRole("button", { name: "取消全选" }),
     ).toBeInTheDocument();
   });
 
@@ -151,7 +151,7 @@ describe("LogControls", () => {
       <LogControls {...baseProps} visibleLevels={someVisible} />,
     );
     expect(
-      screen.getByRole("button", { name: "Select All" }),
+      screen.getByRole("button", { name: "全选" }),
     ).toBeInTheDocument();
   });
 
@@ -161,7 +161,7 @@ describe("LogControls", () => {
     renderWithMantine(
       <LogControls {...baseProps} onToggleAllLevels={onToggleAllLevels} />,
     );
-    await user.click(screen.getByRole("button", { name: "Deselect All" }));
+    await user.click(screen.getByRole("button", { name: "取消全选" }));
     expect(onToggleAllLevels).toHaveBeenCalledTimes(1);
   });
 
@@ -169,11 +169,11 @@ describe("LogControls", () => {
     renderWithMantine(
       <LogControls {...baseProps} visibleLevels={someVisible} />,
     );
-    expect(screen.getByRole("button", { name: "debug" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "调试" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
-    expect(screen.getByRole("button", { name: "warning" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "警告" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -185,7 +185,7 @@ describe("LogControls", () => {
     renderWithMantine(
       <LogControls {...baseProps} onToggleLevel={onToggleLevel} />,
     );
-    await user.click(screen.getByRole("button", { name: "debug" }));
+    await user.click(screen.getByRole("button", { name: "调试" }));
     expect(onToggleLevel).toHaveBeenCalledWith("debug", false);
   });
 
@@ -199,7 +199,7 @@ describe("LogControls", () => {
         onToggleLevel={onToggleLevel}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "debug" }));
+    await user.click(screen.getByRole("button", { name: "调试" }));
     expect(onToggleLevel).toHaveBeenCalledWith("debug", true);
   });
 
@@ -207,15 +207,15 @@ describe("LogControls", () => {
     it("replaces the legacy Set selector with the per-request control", () => {
       renderWithMantine(<LogControls {...baseProps} protocolEra="modern" />);
       // Legacy affordances are gone...
-      expect(screen.queryByText("Set Active Level")).toBeNull();
-      expect(screen.queryByRole("button", { name: "Set" })).toBeNull();
+      expect(screen.queryByText("设置当前级别")).toBeNull();
+      expect(screen.queryByRole("button", { name: "设置" })).toBeNull();
       // ...replaced by the per-request opt-in control + its explanation.
-      expect(screen.getByText("Log Level per Request")).toBeInTheDocument();
+      expect(screen.getByText("每次请求的日志级别")).toBeInTheDocument();
       expect(
         screen.getByText(/logs arrive on the originating request/i),
       ).toBeInTheDocument();
       // Filter-by-level survives the era fork.
-      expect(screen.getByText("Filter by Level")).toBeInTheDocument();
+      expect(screen.getByText("按级别筛选")).toBeInTheDocument();
     });
 
     it("shows Off when not opted in", () => {
@@ -227,7 +227,7 @@ describe("LogControls", () => {
         />,
       );
       expect(
-        screen.getAllByDisplayValue("Off (no logs)").length,
+        screen.getAllByDisplayValue("关（不要日志）").length,
       ).toBeGreaterThan(0);
     });
 
@@ -239,7 +239,7 @@ describe("LogControls", () => {
           modernLogLevel="warning"
         />,
       );
-      expect(screen.getAllByDisplayValue("warning").length).toBeGreaterThan(0);
+      expect(screen.getAllByDisplayValue("警告").length).toBeGreaterThan(0);
     });
 
     it("invokes onSetModernLogLevel with the chosen level", async () => {
@@ -253,9 +253,9 @@ describe("LogControls", () => {
           onSetModernLogLevel={onSetModernLogLevel}
         />,
       );
-      await user.click(screen.getAllByDisplayValue("Off (no logs)")[0]);
+      await user.click(screen.getAllByDisplayValue("关（不要日志）")[0]);
       const errorOption = await screen.findByRole("option", {
-        name: "error",
+        name: "出错",
         hidden: true,
       });
       await user.click(errorOption);
@@ -273,9 +273,9 @@ describe("LogControls", () => {
           onSetModernLogLevel={onSetModernLogLevel}
         />,
       );
-      await user.click(screen.getAllByDisplayValue("debug")[0]);
+      await user.click(screen.getAllByDisplayValue("调试")[0]);
       const offOption = await screen.findByRole("option", {
-        name: "Off (no logs)",
+        name: "关（不要日志）",
         hidden: true,
       });
       await user.click(offOption);

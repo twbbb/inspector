@@ -52,9 +52,9 @@ const baseProps = {
 describe("LogStreamPanel", () => {
   it("renders the title and toolbar buttons", () => {
     renderWithMantine(<LogStreamPanel {...baseProps} />);
-    expect(screen.getByText("Log Stream")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Export" })).toBeInTheDocument();
+    expect(screen.getByText("日志流")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "清空" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "导出" })).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Copy All" }),
     ).not.toBeInTheDocument();
@@ -76,7 +76,7 @@ describe("LogStreamPanel", () => {
 
   it("renders empty state when there are no entries", () => {
     renderWithMantine(<LogStreamPanel {...baseProps} entries={[]} />);
-    expect(screen.getByText("No log entries")).toBeInTheDocument();
+    expect(screen.getByText("没有日志")).toBeInTheDocument();
   });
 
   it("renders empty state when all entries are filtered out", () => {
@@ -93,7 +93,7 @@ describe("LogStreamPanel", () => {
     renderWithMantine(
       <LogStreamPanel {...baseProps} visibleLevels={hideAll} />,
     );
-    expect(screen.getByText("No log entries")).toBeInTheDocument();
+    expect(screen.getByText("没有日志")).toBeInTheDocument();
   });
 
   it("filters entries by visibleLevels", () => {
@@ -137,7 +137,7 @@ describe("LogStreamPanel", () => {
     const user = userEvent.setup();
     const onClear = vi.fn();
     renderWithMantine(<LogStreamPanel {...baseProps} onClear={onClear} />);
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 
@@ -145,14 +145,14 @@ describe("LogStreamPanel", () => {
     const user = userEvent.setup();
     const onExport = vi.fn();
     renderWithMantine(<LogStreamPanel {...baseProps} onExport={onExport} />);
-    await user.click(screen.getByRole("button", { name: "Export" }));
+    await user.click(screen.getByRole("button", { name: "导出" }));
     expect(onExport).toHaveBeenCalledTimes(1);
   });
 
   it("renders entries newest-first by default", () => {
     renderWithMantine(<LogStreamPanel {...baseProps} />);
     const items = screen.getAllByText(
-      /Server started|Failed to read|Loading config|deprecated/,
+      /Server started|失败 to read|Loading config|deprecated/,
     );
     // Newest receivedAt is the warning entry; oldest is "Server started".
     expect(items[0]).toHaveTextContent('{"code":42,"msg":"deprecated"}');
@@ -164,7 +164,7 @@ describe("LogStreamPanel", () => {
       <LogStreamPanel {...baseProps} sortDirection="oldest-first" />,
     );
     const items = screen.getAllByText(
-      /Server started|Failed to read|Loading config|deprecated/,
+      /Server started|失败 to read|Loading config|deprecated/,
     );
     expect(items[0]).toHaveTextContent("Server started");
     expect(items[items.length - 1]).toHaveTextContent(
@@ -179,9 +179,9 @@ describe("LogStreamPanel", () => {
       <LogStreamPanel {...baseProps} onSortChange={onSortChange} />,
     );
     await user.click(
-      screen.getByRole("textbox", { name: "Logs sort direction" }),
+      screen.getByRole("textbox", { name: "日志排序" }),
     );
-    await user.click(await screen.findByText("Oldest First"));
+    await user.click(await screen.findByText("最早在前"));
     expect(onSortChange).toHaveBeenCalledWith("oldest-first");
   });
 });

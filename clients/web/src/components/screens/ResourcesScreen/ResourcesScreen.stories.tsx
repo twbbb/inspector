@@ -163,7 +163,7 @@ async function expandUserProfileTemplate(canvasElement: HTMLElement) {
   const userIdInput = await canvas.findByLabelText("userId");
   await userEvent.type(userIdInput, "42");
   await userEvent.click(
-    await canvas.findByRole("button", { name: "Read Resource" }),
+    await canvas.findByRole("button", { name: "读取资源" }),
   );
 }
 
@@ -256,7 +256,7 @@ export const ModernSubscriptionStream: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByText("Listening")).toBeInTheDocument();
+    await expect(await canvas.findByText("监听中")).toBeInTheDocument();
   },
 };
 

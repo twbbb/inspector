@@ -217,9 +217,9 @@ describe("webhook options (#3031)", () => {
     expect(callbackUrlError(undefined)).toBeUndefined();
     expect(callbackUrlError("  ")).toBeUndefined();
     expect(callbackUrlError("https://hooks.example.com")).toBeUndefined();
-    expect(callbackUrlError("nope")).toBe("Not a valid URL.");
+    expect(callbackUrlError("nope")).toBe("这不是有效的网址。");
     expect(callbackUrlError("http://hooks.example.com")).toMatch(
-      /must use https/,
+      /必须用 https/,
     );
   });
 
@@ -242,12 +242,12 @@ describe("webhook options (#3031)", () => {
         data: { reason: "challenge_failed" },
       }),
     ).toMatch(
-      /^The server could not verify the callback endpoint \(challenge_failed\): the endpoint did not echo the verification challenge/,
+      /^服务器没能核实这个回调地址（challenge_failed）：这个地址没有把验证口令原样回过来/,
     );
     expect(
       describeWebhookError({ code: -32027, message: "verify failed" }),
     ).toBe(
-      "-32027 CallbackEndpointError: verify failed. The server could not verify the callback endpoint.",
+      "-32027 CallbackEndpointError: verify failed。服务器没能核实这个回调地址。",
     );
     expect(
       describeWebhookError({
@@ -255,17 +255,17 @@ describe("webhook options (#3031)", () => {
         message: "x",
         data: { reason: 5 },
       }),
-    ).toMatch(/could not verify the callback endpoint\.$/);
+    ).toMatch(/没能核实这个回调地址。$/);
     expect(
       describeWebhookError({ code: -32027, message: "x", data: "flat" }),
-    ).toMatch(/could not verify the callback endpoint\.$/);
+    ).toMatch(/没能核实这个回调地址。$/);
   });
 
   it("says Forbidden means an authenticated principal is needed", () => {
     expect(
       describeWebhookError({ code: -32024, message: "Forbidden" }),
     ).toMatch(
-      /^-32024 Forbidden: Forbidden\. Webhook subscriptions need an authenticated principal/,
+      /^-32024 Forbidden: Forbidden。Webhook 订阅要先登录/,
     );
   });
 
@@ -290,18 +290,18 @@ describe("webhook options (#3031)", () => {
   });
 
   it("formats the grant and the suggestion", () => {
-    expect(formatRefreshBefore(undefined)).toBe("not granted yet");
-    expect(formatRefreshBefore(null)).toBe("never (no expiry)");
+    expect(formatRefreshBefore(undefined)).toBe("还没批下来");
+    expect(formatRefreshBefore(null)).toBe("永不过期");
     expect(formatRefreshBefore("2026-11-24T11:00:00Z")).toBe(
       "2026-11-24T11:00:00Z",
     );
-    expect(formatTtlSuggestion(undefined)).toBe("server default");
-    expect(formatTtlSuggestion(null)).toBe("no expiry");
-    expect(formatTtlSuggestion(3_600_000)).toBe("60 min");
+    expect(formatTtlSuggestion(undefined)).toBe("用服务器默认");
+    expect(formatTtlSuggestion(null)).toBe("不过期");
+    expect(formatTtlSuggestion(3_600_000)).toBe("60 分钟");
   });
 
   it("describes a deliveryStatus, line by reported field", () => {
-    expect(describeDeliveryStatus({ active: true })).toEqual(["Delivering"]);
+    expect(describeDeliveryStatus({ active: true })).toEqual(["正在投递"]);
     expect(
       describeDeliveryStatus({
         active: false,
@@ -310,10 +310,10 @@ describe("webhook options (#3031)", () => {
         lastDeliveryAt: "T0",
       }),
     ).toEqual([
-      "Suspended after repeated failures (this refresh reactivated it)",
-      "Last error: http_4xx — the endpoint answered with a 4xx status",
-      "Failing since T1",
-      "Last delivery T0",
+      "连续失败后暂停了（这次刷新又重新打开）",
+      "上次出错：http_4xx — 这个地址回了 4xx。",
+      "从 T1 起一直失败",
+      "上次投递 T0",
     ]);
     expect(
       describeDeliveryStatus({
@@ -323,12 +323,12 @@ describe("webhook options (#3031)", () => {
         retryAfterMs: 60_000,
       }),
     ).toEqual([
-      "Delivering",
-      "Throttled: deliveries delayed, not failing (about 1 min)",
+      "正在投递",
+      "被限速了：投递变慢，但不是失败（大约 1 分钟）",
     ]);
     expect(describeDeliveryStatus({ active: true, throttled: true })).toEqual([
-      "Delivering",
-      "Throttled: deliveries delayed, not failing",
+      "正在投递",
+      "被限速了：投递变慢，但不是失败",
     ]);
   });
 });
@@ -398,18 +398,18 @@ describe("filterEventTypes", () => {
 describe("formatting", () => {
   it("formats a cursor, naming null", () => {
     expect(formatCursor("c-1")).toBe("c-1");
-    expect(formatCursor(null)).toBe("none (from now)");
+    expect(formatCursor(null)).toBe("没有（从现在开始）");
   });
 
   it("formats intervals by scale", () => {
-    expect(formatInterval(750)).toBe("750 ms");
-    expect(formatInterval(30000)).toBe("30 s");
-    expect(formatInterval(1500)).toBe("1.5 s");
-    expect(formatInterval(90000)).toBe("1.5 min");
+    expect(formatInterval(750)).toBe("750 毫秒");
+    expect(formatInterval(30000)).toBe("30 秒");
+    expect(formatInterval(1500)).toBe("1.5 秒");
+    expect(formatInterval(90000)).toBe("1.5 分钟");
   });
 
   it("formats arguments and payloads", () => {
-    expect(formatSubscriptionArguments({})).toBe("no arguments");
+    expect(formatSubscriptionArguments({})).toBe("没有参数");
     expect(formatSubscriptionArguments({ a: 1 })).toBe('{"a":1}');
     expect(formatPayload({ a: 1 })).toBe('{\n  "a": 1\n}');
   });
@@ -427,11 +427,11 @@ describe("formatting", () => {
 describe("subscription state", () => {
   it("reports the granted heartbeat or the next poll", () => {
     expect(subscriptionInterval(activePoll)).toEqual({
-      label: "Next poll",
+      label: "下次拉取",
       ms: 5000,
     });
     expect(subscriptionInterval(reconnectingPush)).toEqual({
-      label: "Heartbeat",
+      label: "心跳",
       ms: 30000,
     });
     expect(subscriptionInterval(terminatedPush)).toBeUndefined();

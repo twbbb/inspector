@@ -67,18 +67,18 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={null} />,
     );
-    expect(screen.queryByText("Sampling Request")).not.toBeInTheDocument();
-    expect(screen.queryByText("Elicitation Request")).not.toBeInTheDocument();
+    expect(screen.queryByText("采样请求")).not.toBeInTheDocument();
+    expect(screen.queryByText("询问请求")).not.toBeInTheDocument();
   });
 
   it("renders the sampling title, queue position, and panel", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={samplingContent} />,
     );
-    expect(screen.getByText("Sampling Request")).toBeInTheDocument();
+    expect(screen.getByText("采样请求")).toBeInTheDocument();
     expect(screen.getByText("1 of 1")).toBeInTheDocument();
     expect(
-      screen.getByText("The server is requesting an LLM completion."),
+      screen.getByText("服务端在要一段模型补全。"),
     ).toBeInTheDocument();
     // Legacy server-request origin: no MRTR note.
     expect(screen.queryByText("input_required")).not.toBeInTheDocument();
@@ -100,7 +100,7 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={samplingContent} />,
     );
-    await user.click(screen.getByRole("button", { name: "Send Response" }));
+    await user.click(screen.getByRole("button", { name: "发送回复" }));
     expect(baseProps.onSamplingRespond).toHaveBeenCalledWith({
       model: "stub-model",
       stopReason: "endTurn",
@@ -118,7 +118,7 @@ describe("PendingClientRequestModal", () => {
       .getAllByRole("textbox")
       .find((el) => el.tagName === "TEXTAREA") as HTMLTextAreaElement;
     await user.type(textarea, "Paris");
-    await user.click(screen.getByRole("button", { name: "Send Response" }));
+    await user.click(screen.getByRole("button", { name: "发送回复" }));
     expect(baseProps.onSamplingRespond).toHaveBeenCalledWith(
       expect.objectContaining({
         content: { type: "text", text: "Paris" },
@@ -131,7 +131,7 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={samplingContent} />,
     );
-    await user.click(screen.getByRole("button", { name: "Reject" }));
+    await user.click(screen.getByRole("button", { name: "拒绝" }));
     expect(baseProps.onSamplingReject).toHaveBeenCalledTimes(1);
   });
 
@@ -140,22 +140,22 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={samplingContent} />,
     );
-    const sendResponse = screen.getByRole("button", { name: "Send Response" });
+    const sendResponse = screen.getByRole("button", { name: "发送回复" });
     await user.click(sendResponse);
     // After the first dispatch the actions lock (busy); a second click no-ops.
     await user.click(sendResponse);
     expect(baseProps.onSamplingRespond).toHaveBeenCalledTimes(1);
     expect(
-      screen.getByRole("button", { name: "Send Response" }),
+      screen.getByRole("button", { name: "发送回复" }),
     ).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Reject" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "拒绝" })).toBeDisabled();
   });
 
   it("renders the elicitation form with the server name warning", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={formContent} />,
     );
-    expect(screen.getByText("Elicitation Request")).toBeInTheDocument();
+    expect(screen.getByText("询问请求")).toBeInTheDocument();
     expect(screen.getByText(/Please provide your name/)).toBeInTheDocument();
     expect(screen.getByText(/Everything Server/)).toBeInTheDocument();
   });
@@ -165,7 +165,7 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={formContent} />,
     );
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "提交" }));
     expect(baseProps.onElicitationRespond).toHaveBeenCalledWith({
       action: "accept",
       content: {},
@@ -199,7 +199,7 @@ describe("PendingClientRequestModal", () => {
     );
     // Submit without touching any field: the default-only fields must still be
     // sent (the v1-parity bug this guards against dropped them).
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "提交" }));
     expect(baseProps.onElicitationRespond).toHaveBeenCalledWith({
       action: "accept",
       content: {
@@ -214,7 +214,7 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={formContent} />,
     );
-    await user.click(screen.getByRole("button", { name: "Decline" }));
+    await user.click(screen.getByRole("button", { name: "拒绝" }));
     expect(baseProps.onElicitationRespond).toHaveBeenCalledWith({
       action: "decline",
     });
@@ -225,7 +225,7 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={formContent} />,
     );
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "取消" }));
     expect(baseProps.onElicitationRespond).toHaveBeenCalledWith({
       action: "cancel",
     });
@@ -239,9 +239,9 @@ describe("PendingClientRequestModal", () => {
     );
     // Before opening there is no completion action.
     expect(
-      screen.queryByRole("button", { name: "I've completed it" }),
+      screen.queryByRole("button", { name: "我做完了" }),
     ).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Open in Browser" }));
+    await user.click(screen.getByRole("button", { name: "在浏览器里打开" }));
     expect(openSpy).toHaveBeenCalledWith(
       "https://example.com/authorize",
       "_blank",
@@ -251,7 +251,7 @@ describe("PendingClientRequestModal", () => {
     // explicit completion step.
     expect(baseProps.onElicitationRespond).not.toHaveBeenCalled();
     expect(
-      screen.getByRole("button", { name: "I've completed it" }),
+      screen.getByRole("button", { name: "我做完了" }),
     ).toBeInTheDocument();
     openSpy.mockRestore();
   });
@@ -270,7 +270,7 @@ describe("PendingClientRequestModal", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Open in Browser" }),
+      screen.getByRole("button", { name: "在浏览器里打开" }),
     ).toBeDisabled();
     expect(
       screen.getByText(/only http: and https: URLs can be opened/),
@@ -285,8 +285,8 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={urlContent} />,
     );
-    await user.click(screen.getByRole("button", { name: "Open in Browser" }));
-    await user.click(screen.getByRole("button", { name: "I've completed it" }));
+    await user.click(screen.getByRole("button", { name: "在浏览器里打开" }));
+    await user.click(screen.getByRole("button", { name: "我做完了" }));
     expect(baseProps.onElicitationRespond).toHaveBeenCalledWith({
       action: "accept",
     });
@@ -303,7 +303,7 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={urlContent} />,
     );
-    await user.click(screen.getByRole("button", { name: "Copy URL" }));
+    await user.click(screen.getByRole("button", { name: "复制 URL" }));
     expect(writeText).toHaveBeenCalledWith("https://example.com/authorize");
   });
 
@@ -318,10 +318,10 @@ describe("PendingClientRequestModal", () => {
     );
     // Before copying there is no completion action.
     expect(
-      screen.queryByRole("button", { name: "I've completed it" }),
+      screen.queryByRole("button", { name: "我做完了" }),
     ).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Copy URL" }));
-    await user.click(screen.getByRole("button", { name: "I've completed it" }));
+    await user.click(screen.getByRole("button", { name: "复制 URL" }));
+    await user.click(screen.getByRole("button", { name: "我做完了" }));
     expect(baseProps.onElicitationRespond).toHaveBeenCalledWith({
       action: "accept",
     });
@@ -333,8 +333,8 @@ describe("PendingClientRequestModal", () => {
     renderWithMantine(
       <PendingClientRequestModal {...baseProps} request={urlContent} />,
     );
-    await user.click(screen.getByRole("button", { name: "Open in Browser" }));
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "在浏览器里打开" }));
+    await user.click(screen.getByRole("button", { name: "取消" }));
     expect(baseProps.onElicitationRespond).toHaveBeenCalledTimes(1);
     expect(baseProps.onElicitationRespond).toHaveBeenCalledWith({
       action: "cancel",

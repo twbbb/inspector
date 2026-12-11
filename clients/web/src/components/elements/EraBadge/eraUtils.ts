@@ -11,5 +11,5 @@ export function isModernEra(era: ProtocolEra | undefined): boolean {
 }
 
 export function formatEra(era: ProtocolEra | undefined): string {
-  return isModernEra(era) ? "Modern" : "Legacy";
+  return isModernEra(era) ? "新版" : "旧版";
 }

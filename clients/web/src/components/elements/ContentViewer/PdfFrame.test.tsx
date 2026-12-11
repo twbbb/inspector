@@ -18,7 +18,7 @@ describe("PdfFrame", () => {
     const { container } = renderWithMantine(<PdfFrame data={PDF_BASE64} />);
     const iframe = container.querySelector("iframe");
     expect(iframe).toHaveAttribute("src", "blob:pdf-url#view=FitH");
-    expect(iframe).toHaveAttribute("title", "PDF preview");
+    expect(iframe).toHaveAttribute("title", "PDF 预览");
     // The blob is built with the PDF MIME type.
     const blobArg = vi.mocked(URL.createObjectURL).mock.calls[0][0] as Blob;
     expect(blobArg.type).toBe("application/pdf");
@@ -36,6 +36,6 @@ describe("PdfFrame", () => {
     // `atob` throws on this; the frame must fall back instead of crashing.
     const { container } = renderWithMantine(<PdfFrame data="not%%base64" />);
     expect(container.querySelector("iframe")).toBeNull();
-    expect(container.textContent).toContain("preview not supported");
+    expect(container.textContent).toContain("不能预览");
   });
 });

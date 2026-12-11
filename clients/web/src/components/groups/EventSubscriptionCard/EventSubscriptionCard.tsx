@@ -143,17 +143,17 @@ const NoteText = Text.withProps({
 });
 
 const UNSUBSCRIBE_LABELS = {
-  pending: "Unsubscribing…",
-  done: "Unsubscribed on the server.",
-  gone: "Already gone on the server (it had lapsed or been dropped).",
-  failed: "Unsubscribe failed",
+  pending: "正在取消订阅…",
+  done: "已在服务端取消订阅。",
+  gone: "服务端上已经没有了（过期或被丢掉了）。",
+  failed: "取消订阅没成功",
 } as const;
 
 const RELIST_LABELS = {
-  pending: "re-listing event types…",
-  done: "event types re-listed",
-  failed: "re-list failed",
-  skipped: "no re-list",
+  pending: "正在重新拉取事件类型…",
+  done: "已重新拉取事件类型",
+  failed: "重新拉取没成功",
+  skipped: "没有重新拉取",
 } as const;
 
 /** How a nonzero tally reads: a lost or repeated event warns, a failure is an error. */
@@ -233,13 +233,13 @@ export function EventSubscriptionCard({
         <SectionDivider />
         <DetailStack>
           <DetailRow>
-            <DetailLabel>Arguments</DetailLabel>
+            <DetailLabel>参数</DetailLabel>
             <DetailValue>
               {formatSubscriptionArguments(subscription.arguments)}
             </DetailValue>
           </DetailRow>
           <DetailRow>
-            <DetailLabel>Cursor</DetailLabel>
+            <DetailLabel>游标</DetailLabel>
             <DetailValue>{formatCursor(cursor)}</DetailValue>
           </DetailRow>
           {interval && (
@@ -251,43 +251,41 @@ export function EventSubscriptionCard({
           {webhook && (
             <>
               <DetailRow>
-                <DetailLabel>Callback</DetailLabel>
+                <DetailLabel>回调</DetailLabel>
                 <DetailValue>{webhook.url}</DetailValue>
               </DetailRow>
               {webhookSecret !== undefined && (
                 <DetailRow>
-                  <DetailLabel>Secret</DetailLabel>
+                  <DetailLabel>密钥</DetailLabel>
                   <WebhookSecretField secret={webhookSecret} />
                 </DetailRow>
               )}
               {webhook.id !== undefined && (
                 <DetailRow>
-                  <DetailLabel>Webhook id</DetailLabel>
+                  <DetailLabel>Webhook 编号</DetailLabel>
                   <DetailValue>{webhook.id}</DetailValue>
                 </DetailRow>
               )}
               <DetailRow>
-                <DetailLabel>TTL asked</DetailLabel>
+                <DetailLabel>要的 TTL</DetailLabel>
                 <DetailValue>{formatTtlSuggestion(webhook.ttlMs)}</DetailValue>
               </DetailRow>
               <DetailRow>
-                <DetailLabel>Expires</DetailLabel>
+                <DetailLabel>到期</DetailLabel>
                 <DetailValue>
                   {formatRefreshBefore(webhook.refreshBefore)}
                 </DetailValue>
               </DetailRow>
               {live && webhook.nextRefreshAt && (
                 <DetailRow>
-                  <DetailLabel>Next refresh</DetailLabel>
+                  <DetailLabel>下次刷新</DetailLabel>
                   <DetailValue>
                     {webhook.nextRefreshAt.toISOString()}
                   </DetailValue>
                 </DetailRow>
               )}
               <NoteText>
-                {webhook.refreshes} successful subscribe
-                {webhook.refreshes === 1 ? "" : "s"}
-                {webhook.truncated ? " · last response truncated (gap)" : ""}
+                {`${webhook.refreshes} 次订阅成功${webhook.truncated ? " · 上次响应被截断（有缺口）" : ""}`}
               </NoteText>
               {webhook.deliveryStatus ? (
                 describeDeliveryStatus(webhook.deliveryStatus).map((line) => (
@@ -295,8 +293,7 @@ export function EventSubscriptionCard({
                 ))
               ) : (
                 <NoteText>
-                  No delivery status reported (a server includes it on a
-                  refresh, if at all).
+                  还没有投递状态（服务端只在刷新时才可能带上）。
                 </NoteText>
               )}
               {webhook.unsubscribe && (
@@ -315,33 +312,31 @@ export function EventSubscriptionCard({
           // Deliveries go to the callback, never here, so only what the
           // management loop sees is counted.
           <TallyRow>
-            <Tally value={counts.gaps} name="gaps" tone="warning" />
-            <Tally value={counts.errors} name="errors" tone="danger" />
-            <Tally value={counts.reconnects} name="retries" tone="warning" />
+            <Tally value={counts.gaps} name="缺口" tone="warning" />
+            <Tally value={counts.errors} name="出错" tone="danger" />
+            <Tally value={counts.reconnects} name="重试" tone="warning" />
           </TallyRow>
         ) : (
           <TallyRow>
-            <Tally value={counts.events} name="events" />
-            <Tally value={counts.gaps} name="gaps" tone="warning" />
-            <Tally value={counts.errors} name="errors" tone="danger" />
-            <Tally value={counts.reconnects} name="reconnects" tone="warning" />
-            <Tally value={counts.duplicates} name="duplicates" tone="warning" />
+            <Tally value={counts.events} name="事件" />
+            <Tally value={counts.gaps} name="缺口" tone="warning" />
+            <Tally value={counts.errors} name="出错" tone="danger" />
+            <Tally value={counts.reconnects} name="重连" tone="warning" />
+            <Tally value={counts.duplicates} name="重复" tone="warning" />
             <Tally
               value={counts.invalidPayloads}
-              name="invalid payloads"
+              name="无效内容"
               tone="danger"
             />
           </TallyRow>
         )}
         {termination ? (
           <ErrorText>
-            Terminated ({termination.reason},{" "}
-            {RELIST_LABELS[termination.relist]}
-            ): {describeError(termination.error)}
+            {`已结束（${termination.reason}，${RELIST_LABELS[termination.relist]}）：${describeError(termination.error)}`}
           </ErrorText>
         ) : (
           lastError && (
-            <ErrorText>Last error: {describeError(lastError)}</ErrorText>
+            <ErrorText>上次出错：{describeError(lastError)}</ErrorText>
           )
         )}
         <ActionRow>
@@ -349,28 +344,28 @@ export function EventSubscriptionCard({
             {live ? (
               <>
                 <StopButton onClick={onStop}>
-                  {webhook ? "Unsubscribe" : "Stop"}
+                  {webhook ? "取消订阅" : "停止"}
                 </StopButton>
                 {webhook && onRefresh && (
-                  <ActionButton onClick={onRefresh}>Refresh now</ActionButton>
+                  <ActionButton onClick={onRefresh}>马上刷新</ActionButton>
                 )}
               </>
             ) : (
               <>
                 {canResumeSubscription(subscription) && (
-                  <ActionButton onClick={onResume}>Resume</ActionButton>
+                  <ActionButton onClick={onResume}>继续</ActionButton>
                 )}
                 {webhook?.unsubscribe?.status === "failed" && (
                   <ActionButton onClick={onStop}>
-                    Retry unsubscribe
+                    再试取消订阅
                   </ActionButton>
                 )}
-                <ActionButton onClick={onRemove}>Remove</ActionButton>
+                <ActionButton onClick={onRemove}>删除</ActionButton>
               </>
             )}
           </ActionGroup>
           <ActionButton onClick={onToggleLogFilter} aria-pressed={logFiltered}>
-            {logFiltered ? "Show all events" : "Filter Log"}
+            {logFiltered ? "显示全部事件" : "筛选记录"}
           </ActionButton>
         </ActionRow>
       </CardStack>

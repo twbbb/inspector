@@ -101,7 +101,7 @@ export function AppDetailPanel({
           loading={isOpening}
           data-testid="open-app"
         >
-          Open App
+          打开应用
         </OpenAppButton>
       </PanelStack>
     </PanelScroll>

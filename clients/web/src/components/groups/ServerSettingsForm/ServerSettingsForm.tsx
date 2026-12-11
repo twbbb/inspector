@@ -164,12 +164,12 @@ export interface ServerSettingsFormProps {
 // in a single-line input; that is harmless, because the parser ignores
 // whitespace inside the PEM body.
 const RESOURCE_AS_PRIVATE_KEY_DESCRIPTION =
-  "PKCS#8 PEM or private JWK registered for this client at the resource authorization server. When set, the token request authenticates with private_key_jwt (a client assertion signed with this key, aud = the token endpoint) and the client secret is not sent. Kept in the secret store, never in mcp.json.";
+  "在资源授权服务器上为这个客户端登记的 PKCS#8 PEM 或私钥 JWK。填了之后，换 token 时用 private_key_jwt 证明身份（用这把密钥签的客户端断言，aud 是 token 端点），不再发送客户端密钥。放在密钥库里，不写进 mcp.json。";
 
 const PROTOCOL_ERA_OPTIONS: { value: ServerProtocolEra; label: string }[] = [
-  { value: "legacy", label: "Legacy (2025-11-25 handshake)" },
-  { value: "auto", label: "Auto (probe, fall back to legacy)" },
-  { value: "modern", label: "Modern (2026-07-28, sessionless)" },
+  { value: "legacy", label: "旧版（2025-11-25 握手）" },
+  { value: "auto", label: "自动（先探测，不行就用旧版）" },
+  { value: "modern", label: "新版（2026-07-28，无会话）" },
 ];
 
 const PROTOCOL_ERA_VALUES: ReadonlySet<ServerProtocolEra> = new Set(
@@ -185,7 +185,7 @@ function isProtocolEra(value: string | null): value is ServerProtocolEra {
 const MODERN_LOG_LEVEL_OPTIONS: { value: ModernLogLevel; label: string }[] =
   MODERN_LOG_LEVELS.map((level) => ({
     value: level,
-    label: level === "off" ? "Off (no logs)" : level,
+    label: level === "off" ? "关闭（不记日志）" : level,
   }));
 
 const MODERN_LOG_LEVEL_VALUES: ReadonlySet<ModernLogLevel> = new Set(
@@ -215,7 +215,7 @@ const LogSizeInput = NumberInput.withProps({
 });
 
 const TimeoutInput = NumberInput.withProps({
-  suffix: " ms",
+  suffix: " 毫秒",
 });
 
 // Positive integers only — `0` is not "unlimited" for a verification budget.
@@ -231,7 +231,7 @@ const SkillBytesInput = NumberInput.withProps({
   allowDecimal: false,
   allowNegative: false,
   thousandSeparator: ",",
-  suffix: " bytes",
+  suffix: " 字节",
 });
 
 const ExtensionsHint = Text.withProps({
@@ -331,12 +331,14 @@ function KeyValueRows({
     <>
       {items.map((item, index) => {
         const key = item.key.trim();
-        const rowLabel = key ? `${key}, row ${index + 1}` : `row ${index + 1}`;
+        const rowLabel = key
+          ? `${key}，第 ${index + 1} 行`
+          : `第 ${index + 1} 行`;
         return (
           <Group key={index} grow>
             <ClearableTextInput
-              placeholder="Key"
-              aria-label={`${entityLabel} name, ${rowLabel}`}
+              placeholder="键"
+              aria-label={`${entityLabel}名，${rowLabel}`}
               value={item.key}
               onChange={(e) =>
                 onChange(index, e.currentTarget.value, item.value)
@@ -344,28 +346,28 @@ function KeyValueRows({
               rightSection={
                 item.key ? (
                   <ClearButton
-                    aria-label={`Clear ${entityLabel} name, ${rowLabel}`}
+                    aria-label={`清除${entityLabel}名，${rowLabel}`}
                     onClick={() => onChange(index, "", item.value)}
                   />
                 ) : null
               }
             />
             <ClearableTextInput
-              placeholder="Value"
-              aria-label={`${entityLabel} value, ${rowLabel}`}
+              placeholder="值"
+              aria-label={`${entityLabel}值，${rowLabel}`}
               value={item.value}
               onChange={(e) => onChange(index, item.key, e.currentTarget.value)}
               rightSection={
                 item.value ? (
                   <ClearButton
-                    aria-label={`Clear ${entityLabel} value, ${rowLabel}`}
+                    aria-label={`清除${entityLabel}值，${rowLabel}`}
                     onClick={() => onChange(index, item.key, "")}
                   />
                 ) : null
               }
             />
             <RemoveIcon
-              aria-label={`Remove ${entityLabel}, ${rowLabel}`}
+              aria-label={`删除${entityLabel}，${rowLabel}`}
               onClick={() => onRemove(index)}
             >
               X
@@ -400,12 +402,12 @@ function AuthorizationParamRows({
   return (
     <>
       {params.map((param, index) => {
-        const rowLabel = param.key.trim() || `row ${index + 1}`;
+        const rowLabel = param.key.trim() || `第 ${index + 1} 行`;
         return (
           <AuthorizationParamRow key={index}>
             <ClearableTextInput
-              aria-label={`Authorization parameter name, ${rowLabel}`}
-              placeholder="Parameter (e.g. kc_idp_hint)"
+              aria-label={`授权参数名，${rowLabel}`}
+              placeholder="参数（例如 kc_idp_hint）"
               value={param.key}
               error={authorizationParamKeyError(param.key)}
               onChange={(e) =>
@@ -420,8 +422,8 @@ function AuthorizationParamRows({
               }
             />
             <ClearableTextInput
-              aria-label={`Authorization parameter value, ${rowLabel}`}
-              placeholder="Value"
+              aria-label={`授权参数值，${rowLabel}`}
+              placeholder="值"
               value={param.value}
               onChange={(e) =>
                 onChange(index, param.key, e.currentTarget.value)
@@ -433,7 +435,7 @@ function AuthorizationParamRows({
               }
             />
             <RemoveIcon
-              aria-label={`Remove authorization parameter ${rowLabel}`}
+              aria-label={`删除授权参数 ${rowLabel}`}
               onClick={() => onRemove(index)}
             >
               X
@@ -466,7 +468,7 @@ function RootRows({
       {roots.map((root, index) => (
         <Group key={index} grow>
           <ClearableTextInput
-            placeholder="URI (e.g. file:///path)"
+            placeholder="URI（例如 file:///path）"
             value={root.uri}
             onChange={(e) =>
               onChange(index, e.currentTarget.value, root.name ?? "")
@@ -480,7 +482,7 @@ function RootRows({
             }
           />
           <ClearableTextInput
-            placeholder="Name (optional)"
+            placeholder="名字（可不填）"
             value={root.name ?? ""}
             onChange={(e) => onChange(index, root.uri, e.currentTarget.value)}
             rightSection={
@@ -536,11 +538,11 @@ export function ServerSettingsForm({
   // description when EMA is on (#1692).
   const enterpriseManaged = settings.enterpriseManaged ?? false;
   const clientIdLabel = enterpriseManaged
-    ? "Resource AS Client ID"
-    : "Client ID";
+    ? "资源授权服务器客户端 ID"
+    : "客户端 ID";
   const clientSecretLabel = enterpriseManaged
-    ? "Resource AS Client Secret"
-    : "Client Secret";
+    ? "资源授权服务器客户端密钥"
+    : "客户端密钥";
   // The exact redirect URI the connect path sends (#2524). Read from the same
   // `redirectUrlProvider` the OAuth flow uses, so this field cannot drift from
   // the value the authorization server actually receives. It follows the
@@ -550,17 +552,17 @@ export function ServerSettingsForm({
   // enterprise IdP, so it is registered on the IdP client from Client Settings
   // — not on the Resource AS client named by the fields beside it.
   const redirectUriOriginNote =
-    "It depends on the origin the Inspector is opened from — localhost vs 127.0.0.1, a different port or host each change it.";
+    "它跟着打开 Inspector 的地址走。localhost 和 127.0.0.1、端口、主机变了，这里都会变。";
   const redirectUriDescription = enterpriseManaged
-    ? `Register this exact URI on the enterprise IdP client configured in Client Settings — the IdP authorization request carries it, not the Resource AS client above. ${redirectUriOriginNote}`
-    : `Register this exact URI with your authorization server when using a pre-registered client ID. ${redirectUriOriginNote}`;
+    ? `把这个 URI 原样登记到「客户端设置」里的企业 IdP 客户端上。发给 IdP 的授权请求会带上它，不是上面那个资源授权服务器客户端。${redirectUriOriginNote}`
+    : `用预先登记的客户端 ID 时，把这个 URI 原样登记到授权服务器。${redirectUriOriginNote}`;
   const resourceAsDescription = enterpriseManaged
-    ? "The resource authorization server's registered client credential (EMA leg 3) — not the app client id/secret, which belong in Client Settings."
+    ? "资源授权服务器上登记的客户端凭证（EMA 第 3 段），不是应用的客户端 id 和密钥。那些填在「客户端设置」。"
     : undefined;
   // A resource AS that registers public clients issues no secret, and leg 3
   // redeems without one (#2725) — so say the field may stay empty.
   const resourceAsSecretDescription = enterpriseManaged
-    ? `${resourceAsDescription} Leave it empty for a public client (token_endpoint_auth_method "none").`
+    ? `${resourceAsDescription} 公开客户端可以留空（token_endpoint_auth_method "none"）。`
     : undefined;
   // The modern per-request "Log Level per Request" control is meaningless on a
   // legacy connection (#1629). Hide it when legacy is pinned, or when an `auto`
@@ -648,7 +650,7 @@ export function ServerSettingsForm({
   // custom authorization parameters are: that leg authorizes against the
   // enterprise IdP, a different authorization server.
   const endpointOverrideEmaNote = settings.enterpriseManaged
-    ? " Not applied while Enterprise-managed authorization is on: that flow authorizes against the enterprise IdP, a different authorization server."
+    ? " 开着企业统一授权时不生效：那条流程找的是企业 IdP，是另一台授权服务器。"
     : "";
 
   // #2068 — the opt-out only removes the SDK's *automatic* `offline_access`.
@@ -668,7 +670,7 @@ export function ServerSettingsForm({
   // reason to touch it. Say so rather than leave it looking effective, matching
   // how the endpoint overrides annotate themselves.
   const refreshTokenEmaNote = settings.enterpriseManaged
-    ? " Not applied while Enterprise-managed authorization is on: that flow signs in against the enterprise IdP using its own fixed scope, which this setting cannot change."
+    ? " 开着企业统一授权时不生效：那条流程用企业 IdP 自己固定的 scope 登录，这个设置改不了。"
     : "";
 
   const rejectedParamKeys = authorizationParams
@@ -750,12 +752,12 @@ export function ServerSettingsForm({
       }
     >
       <Accordion.Item value="options">
-        <Accordion.Control>Options</Accordion.Control>
+        <Accordion.Control>选项</Accordion.Control>
         <Accordion.Panel>
           <Stack gap="md">
             <Select
-              label="Protocol Era"
-              description="Which MCP protocol era to negotiate with this server (independent of the transport). Legacy uses the 2025-11-25 initialize handshake; Auto probes server/discover and falls back to legacy; Modern pins the 2026-07-28 sessionless protocol. Defaults to Legacy — debugging tools should not auto-probe."
+              label="协议代际"
+              description="跟这台服务器谈哪一代 MCP 协议，跟传输方式无关。旧版走 2025-11-25 的 initialize 握手；自动会先试 server/discover，不行就退回旧版；新版固定用 2026-07-28、没有会话。默认是旧版，调试工具不该自己去探测。"
               data={PROTOCOL_ERA_OPTIONS}
               value={settings.protocolEra ?? DEFAULT_PROTOCOL_ERA}
               onChange={(value) => {
@@ -769,8 +771,8 @@ export function ServerSettingsForm({
             />
             {showModernLogLevel && (
               <Select
-                label="Log Level per Request"
-                description="Modern-era only. On 2026-07-28 servers there is no logging/setLevel — the client opts into logs per request by stamping this level in each request's _meta, and logs arrive on the originating request's stream. Off requests no logs. Defaults to Debug so a modern connection surfaces server logs out of the box. Legacy servers ignore this and use Set Active Level."
+                label="每次请求的日志级别"
+                description="只有新版才有用。2026-07-28 的服务器没有 logging/setLevel，客户端在每个请求的 _meta 里带上这个级别，日志回到发出这个请求的流上。选关闭就不收日志。默认是 debug，连上新版就能看到服务器日志。旧版服务器不看这个，用 Set Active Level。"
                 data={MODERN_LOG_LEVEL_OPTIONS}
                 value={settings.modernLogLevel ?? DEFAULT_MODERN_LOG_LEVEL}
                 onChange={(value) => {
@@ -784,21 +786,21 @@ export function ServerSettingsForm({
               />
             )}
             <Checkbox
-              label="Auto Refresh on List Changed Notifications"
-              description="When checked, tool/prompt/resource lists refresh automatically when the server sends a */list_changed notification. When unchecked, the list-changed indicator appears and you refresh on demand."
+              label="列表变化时自动刷新"
+              description="勾上后，服务器发来 */list_changed 通知时，工具、提示词、资源列表会自己刷新。不勾的话，只出现「列表变了」的提示，你再手动刷新。"
               checked={settings.autoRefreshOnListChanged ?? false}
               onChange={(e) => onAutoRefreshChange(e.currentTarget.checked)}
             />
             <Checkbox
-              label="Fetch Lists One Page at a Time"
-              description="When checked, the Tools, Resources, and Prompts lists load a single page and reveal a “Load next page” control instead of auto-loading every page. Useful defensively for servers with very large lists. The per-list sidebar toggle sets this too."
+              label="列表一次只取一页"
+              description="勾上后，工具、资源、提示词列表只加载一页，并出现「加载下一页」。服务器列表特别大时可以用。侧边栏里每个列表的开关也会改这里。"
               checked={settings.paginatedLists ?? false}
               onChange={(e) => onPaginatedListsChange(e.currentTarget.checked)}
             />
             {showSuppressNotificationStream ? (
               <Checkbox
-                label="Suppress Notification Stream"
-                description="Legacy era only. When checked, the Inspector does not open the standalone GET notification stream after the initialize handshake. Server-to-client notifications that are not part of a request's own response — list changes, resource updates, standalone logs — will not arrive while this is on. Use it to test whether a server that answers initialize but then times out every request cannot serve a second concurrent request, and to inspect such a server anyway. Modern-era connections never open this stream and are unaffected. Takes effect on the next connect."
+                label="关掉通知流"
+                description="只有旧版才有用。勾上后，initialize 握手之后不再单独开 GET 通知流。不在某次请求响应里的服务器通知——列表变化、资源更新、单独的日志——勾上之后就收不到。用来试一台服务器：initialize 能答，但之后每个请求都超时，是不是因为同时开不了第二个请求；也能先连上看看。新版连接本来就不开这条流，不受影响。下次连接时生效。"
                 checked={settings.suppressNotificationStream ?? false}
                 onChange={(e) =>
                   onSuppressNotificationStreamChange(e.currentTarget.checked)
@@ -807,23 +809,23 @@ export function ServerSettingsForm({
             ) : null}
             {showCookieJar ? (
               <Checkbox
-                label="Enable HTTP Cookie Jar (sticky sessions)"
-                description="When checked, cookies the server sets are stored for this connection and sent back on later requests to the same origin. Use it for a server running as several replicas behind a load balancer that routes by cookie affinity, where requests after initialize otherwise land on a replica without the session and fail with 404 Session not found. Cookies are kept in memory for one connection only, never saved, and never sent to another origin. Takes effect on the next connect."
+                label="启用 HTTP Cookie（粘住同一台机器）"
+                description="勾上后，服务器设的 cookie 会记在这次连接里，之后发给同一个来源。用在多副本、靠 cookie 把请求粘在同一台上的负载均衡：initialize 之后的请求如果落到没有会话的副本，会 404 Session not found。cookie 只放在这次连接的内存里，不保存，也不发给别的来源。下次连接时生效。"
                 checked={settings.cookieJar ?? false}
                 onChange={(e) => onCookieJarChange(e.currentTarget.checked)}
               />
             ) : null}
             <LogSizeInput
-              label="Network Log Size"
-              description="Maximum number of HTTP requests kept in the Network log for this server. Older entries rotate out past this limit; a response body that arrives after its entry rotated out is dropped. Use 0 for unlimited (not recommended). Applies immediately to the active connection."
+              label="网络日志条数"
+              description="这台服务器的网络日志最多留多少条 HTTP 请求。超出后旧的会挤掉；挤掉之后才到的响应体也会丢掉。填 0 表示不限（不建议）。对当前连接马上生效。"
               value={settings.maxFetchRequests}
               onChange={handleMaxFetchRequestsChange}
             />
             {isStdio ? (
               <ClearableTextInput
-                label="Working Directory"
-                description="Directory the stdio server process is launched in. Leave empty to inherit the Inspector's working directory."
-                placeholder="(inherit)"
+                label="工作目录"
+                description="本地进程（stdio）从哪个目录启动。留空就沿用 Inspector 的工作目录。"
+                placeholder="（沿用）"
                 value={settings.cwd ?? ""}
                 onChange={(e) => onCwdChange(e.currentTarget.value)}
                 rightSection={
@@ -838,14 +840,11 @@ export function ServerSettingsForm({
       </Accordion.Item>
 
       <Accordion.Item value="extensions">
-        <Accordion.Control>Advertised Extensions</Accordion.Control>
+        <Accordion.Control>对外声明的扩展</Accordion.Control>
         <Accordion.Panel>
           <Stack gap="xs">
             <ExtensionsHint>
-              Which extensions the Inspector declares to this server in its
-              client capabilities. A server may register different tools
-              depending on what the client advertises — toggle these to debug
-              that. Takes effect on the next connect.
+              Inspector 在客户端能力里向这台服务器声明哪些扩展。服务器可能按客户端声明的内容注册不同的工具，拨这些开关就是为了调试这个。下次连接时生效。
             </ExtensionsHint>
             {ADVERTISABLE_EXTENSIONS.map((ext) => (
               <Checkbox
@@ -863,23 +862,21 @@ export function ServerSettingsForm({
 
       {isStdio ? (
         <Accordion.Item value="environment">
-          <Accordion.Control>Environment Variables</Accordion.Control>
+          <Accordion.Control>环境变量</Accordion.Control>
           <Accordion.Panel>
             <Stack gap="md">
               <Group justify="space-between">
                 <HintText>
-                  Environment variables passed to the stdio server process.
+                  传给本地进程（stdio）的环境变量。
                 </HintText>
-                <AddButton onClick={onAddEnv}>
-                  + Add Environment Variable
-                </AddButton>
+                <AddButton onClick={onAddEnv}>添加环境变量</AddButton>
               </Group>
               {settings.env.length === 0 ? (
-                <EmptyHint>No environment variables configured</EmptyHint>
+                <EmptyHint>还没有环境变量</EmptyHint>
               ) : (
                 <KeyValueRows
                   items={settings.env}
-                  entityLabel="environment variable"
+                  entityLabel="环境变量"
                   onChange={onEnvChange}
                   onRemove={onRemoveEnv}
                 />
@@ -890,24 +887,23 @@ export function ServerSettingsForm({
       ) : null}
 
       <Accordion.Item value="headers">
-        <Accordion.Control>Custom Headers</Accordion.Control>
+        <Accordion.Control>自定义请求头</Accordion.Control>
         <Accordion.Panel>
           <Stack gap="md">
             <Group justify="space-between">
               <HintText>
-                Headers sent with every HTTP request to this server. Changes
-                take effect on the next connect. A custom `Authorization` header
-                is sent only until OAuth has an access token — once the flow
-                obtains one, the SDK transports send the token in its place.
+                发给这台服务器的每个 HTTP 请求都会带上这些头。下次连接时生效。自定义的
+                Authorization 头只在 OAuth 还没有 access token
+                时发送；拿到 token 之后，SDK 会改发 token。
               </HintText>
-              <AddButton onClick={onAddHeader}>+ Add Header</AddButton>
+              <AddButton onClick={onAddHeader}>添加请求头</AddButton>
             </Group>
             {settings.headers.length === 0 ? (
-              <EmptyHint>No custom headers configured</EmptyHint>
+              <EmptyHint>还没有自定义请求头</EmptyHint>
             ) : (
               <KeyValueRows
                 items={settings.headers}
-                entityLabel="header"
+                entityLabel="请求头"
                 onChange={onHeaderChange}
                 onRemove={onRemoveHeader}
               />
@@ -917,23 +913,23 @@ export function ServerSettingsForm({
       </Accordion.Item>
 
       <Accordion.Item value="metadata">
-        <Accordion.Control>Request Metadata</Accordion.Control>
+        <Accordion.Control>请求附带信息</Accordion.Control>
         <Accordion.Panel>
           <Stack gap="md">
             <HintText>
-              Metadata merged into the <Code>_meta</Code> field of every MCP
-              request to this server, as a JSON object. Values may be any JSON —
-              objects, arrays, numbers, booleans, <Code>null</Code> — not just
-              strings. Leave it as <Code>{"{}"}</Code> to send none. The keys
-              the protocol reserves keep their own shape:{" "}
-              <Code>progressToken</Code> must be a string or a safe integer (one
-              JavaScript can represent exactly), and{" "}
-              <Code>io.modelcontextprotocol/related-task</Code> an object with a
-              string <Code>taskId</Code>. A reserved key that does not match is
-              dropped from the request rather than sent.
+              合并进发给这台服务器的每个 MCP 请求的 <Code>_meta</Code>
+              ，是一段 JSON。值可以是任意 JSON：对象、数组、数字、布尔、
+              <Code>null</Code>
+              ，不限于字符串。保持 <Code>{"{}"}</Code>{" "}
+              就不发送。协议留用的键有自己的形状：
+              <Code>progressToken</Code>{" "}
+              必须是字符串，或 JavaScript 能精确表示的整数；
+              <Code>io.modelcontextprotocol/related-task</Code>{" "}
+              必须是带字符串 <Code>taskId</Code>{" "}
+              的对象。形状不对的留用键会从请求里丢掉，不会发出去。
             </HintText>
             <JsonObjectInput
-              ariaLabel="Request metadata JSON"
+              ariaLabel="请求附带的 JSON"
               value={settings.metadata}
               onChange={onMetadataChange}
             />
@@ -942,21 +938,21 @@ export function ServerSettingsForm({
       </Accordion.Item>
 
       <Accordion.Item value="timeouts">
-        <Accordion.Control>Timeouts</Accordion.Control>
+        <Accordion.Control>超时</Accordion.Control>
         <Accordion.Panel>
           <Group>
             <TimeoutInput
-              label="Connection Timeout"
+              label="连接超时"
               value={settings.connectionTimeout}
               onChange={handleTimeoutChange("connectionTimeout")}
             />
             <TimeoutInput
-              label="Request Timeout"
+              label="请求超时"
               value={settings.requestTimeout}
               onChange={handleTimeoutChange("requestTimeout")}
             />
             <TimeoutInput
-              label="Task TTL"
+              label="任务 TTL"
               min={1}
               value={settings.taskTtl}
               onChange={handleTimeoutChange("taskTtl")}
@@ -966,12 +962,12 @@ export function ServerSettingsForm({
       </Accordion.Item>
 
       <Accordion.Item value="skills">
-        <Accordion.Control>Skills</Accordion.Control>
+        <Accordion.Control>技能</Accordion.Control>
         <Accordion.Panel>
           <Stack gap="xs">
             <SkillCountInput
-              label="Maximum Number of Skills"
-              description="The maximum number of skills whose files are read in one verification run (the CLI's --verify, or the TUI's Skills pane). Skills past the limit are still listed, and reported as incomplete rather than checked."
+              label="技能数量上限"
+              description="一次核对最多读多少个技能的文件（CLI 的 --verify，或 TUI 的技能面板）。超出的仍然列出来，标成没核对完，不再检查。"
               value={skillCatalogBudget.maxSkills}
               onChange={handleSkillCatalogLimitChange(
                 "skillCatalogMaxSkills",
@@ -979,8 +975,8 @@ export function ServerSettingsForm({
               )}
             />
             <SkillBytesInput
-              label="Maximum Catalog Size"
-              description="The maximum number of bytes read across all skills in one verification run. Once it is reached, no further skills are read, and the remaining ones are reported as incomplete."
+              label="目录大小上限"
+              description="一次核对里，所有技能加起来最多读多少字节。到了上限就不再读，剩下的标成没核对完。"
               value={skillCatalogBudget.maxBytes}
               onChange={handleSkillCatalogLimitChange(
                 "skillCatalogMaxBytes",
@@ -992,18 +988,17 @@ export function ServerSettingsForm({
       </Accordion.Item>
 
       <Accordion.Item value="roots">
-        <Accordion.Control>Roots</Accordion.Control>
+        <Accordion.Control>根目录</Accordion.Control>
         <Accordion.Panel>
           <Stack gap="md">
             <Group justify="space-between">
               <HintText>
-                Configure the root directories that the server can access. Each
-                root needs a URI; the name is optional.
+                设置服务器能访问的根目录。每个都要有 URI，名字可以不填。
               </HintText>
-              <AddButton onClick={onAddRoot}>+ Add Root</AddButton>
+              <AddButton onClick={onAddRoot}>添加根目录</AddButton>
             </Group>
             {settings.roots.length === 0 ? (
-              <EmptyHint>No roots configured</EmptyHint>
+              <EmptyHint>还没有根目录</EmptyHint>
             ) : (
               <RootRows
                 roots={settings.roots}
@@ -1017,12 +1012,12 @@ export function ServerSettingsForm({
 
       {oauthCapable ? (
         <Accordion.Item value="oauth">
-          <Accordion.Control>OAuth Settings</Accordion.Control>
+          <Accordion.Control>OAuth 设置</Accordion.Control>
           <Accordion.Panel>
             <Stack gap="md">
               <Checkbox
-                label="Enterprise-managed authorization"
-                description="Connect via the configured enterprise IdP instead of interactive OAuth to the MCP authorization server. OAuth fields below are resource authorization server credentials."
+                label="企业统一授权"
+                description="走配好的企业 IdP 登录，而不是跟 MCP 授权服务器做交互式 OAuth。下面的 OAuth 字段是资源授权服务器的凭证。"
                 checked={enterpriseManaged}
                 onChange={(e) =>
                   onOAuthChange({
@@ -1031,10 +1026,7 @@ export function ServerSettingsForm({
                   })
                 }
               />
-              <HintText>
-                Pre-configure OAuth credentials for servers requiring
-                authentication
-              </HintText>
+              <HintText>给需要登录的服务器预先填好 OAuth 凭证</HintText>
               <ClearableTextInput
                 label={clientIdLabel}
                 description={resourceAsDescription}
@@ -1079,9 +1071,9 @@ export function ServerSettingsForm({
               {/* #2989 — used only at EMA leg 3, so shown only while EMA is on. */}
               {enterpriseManaged ? (
                 <ClearableTextInput
-                  label="Resource AS Client Private Key"
+                  label="资源授权服务器客户端私钥"
                   description={RESOURCE_AS_PRIVATE_KEY_DESCRIPTION}
-                  placeholder="-----BEGIN PRIVATE KEY----- … or a private JWK"
+                  placeholder="-----BEGIN PRIVATE KEY----- … 或一段私钥 JWK"
                   value={settings.oauthClientPrivateKey ?? ""}
                   type="password"
                   onChange={(e) =>
@@ -1093,7 +1085,7 @@ export function ServerSettingsForm({
                   rightSection={
                     settings.oauthClientPrivateKey ? (
                       <ClearButton
-                        aria-label="Clear Resource AS Client Private Key"
+                        aria-label="清除资源授权服务器客户端私钥"
                         onClick={() =>
                           onOAuthChange({
                             ...currentOAuth(),
@@ -1106,16 +1098,16 @@ export function ServerSettingsForm({
                 />
               ) : null}
               <RedirectUriInput
-                label="Redirect URI"
+                label="回调 URI"
                 description={redirectUriDescription}
                 value={oauthRedirectUri}
                 rightSection={
-                  <CopyButton value={oauthRedirectUri} label="Redirect URI" />
+                  <CopyButton value={oauthRedirectUri} label="回调 URI" />
                 }
               />
               <ClearableTextInput
-                label="Scopes"
-                description="Space-separated OAuth scopes (RFC 6749). Do not use commas — a comma-separated entry is sent as one invalid token and rejected by the authorization server."
+                label="权限范围"
+                description="用空格分开的 OAuth scope（RFC 6749）。不要用逗号。用逗号写成一项的话，会当成一个无效 token 发给授权服务器，被拒绝。"
                 placeholder="mcp tools:read env:read"
                 value={settings.oauthScopes ?? ""}
                 onChange={(e) =>
@@ -1135,51 +1127,46 @@ export function ServerSettingsForm({
                 }
               />
               <Checkbox
-                label="Request refresh token"
-                description={`Declares the refresh_token grant, so the authorization server may issue a refresh token and renew access tokens without a new sign-in. Uncheck it for authorization servers that reject the offline_access scope and forced consent prompt the grant brings with it. Applies on the next connect.${refreshTokenEmaNote}`}
+                label="申请刷新 token"
+                description={`声明 refresh_token 授权，授权服务器可以发刷新 token，不用重新登录就能换新的 access token。有的授权服务器会拒绝 offline_access 和这个授权附带的强制同意提示，那种情况就取消勾选。下次连接时生效。${refreshTokenEmaNote}`}
                 checked={settings.oauthRequestRefreshToken ?? true}
                 onChange={handleRequestRefreshTokenChange}
               />
               <Checkbox
-                label="Send scope on token refresh"
-                description="Includes the granted scope on the refresh-token request. Check it for authorization servers that reject a refresh without one, such as Microsoft Entra ID answering AADSTS90009 when the client and the resource are the same app registration. Leave it unchecked otherwise: some authorization servers narrow or alter the grant when a refresh carries a scope. Applies on the next connect."
+                label="刷新 token 时带上 scope"
+                description="刷新请求里带上已授予的 scope。有的授权服务器不带 scope 就拒绝刷新，比如 Microsoft Entra ID 在客户端和资源是同一个应用登记时会回 AADSTS90009。其他情况不要勾：有的授权服务器看到刷新请求带了 scope，会收窄或改掉原来的授权。下次连接时生效。"
                 checked={settings.oauthScopeOnRefresh ?? false}
                 onChange={handleScopeOnRefreshChange}
               />
               <Checkbox
-                label="Skip issuer metadata validation"
-                description="Weakens security: accepts authorization server metadata whose issuer does not match the URL it was fetched from, skipping the RFC 8414 check that guards against a document naming a different authorization server. Check it only for an authorization server you trust that is known to publish a non-matching issuer, such as Microsoft Entra ID's multi-tenant endpoints (/organizations/v2.0, /common/v2.0). Leave it unchecked otherwise. Applies on the next connect."
+                label="跳过 issuer 元数据校验"
+                description="这会减弱安全：授权服务器元数据里的 issuer 和取文档的 URL 对不上时也接受，跳过 RFC 8414 里防止文档指向另一台授权服务器的检查。只在你信任、并且已知会发布对不上的 issuer 时勾上，比如 Microsoft Entra ID 的多租户端点（/organizations/v2.0、/common/v2.0）。其他情况不要勾。下次连接时生效。"
                 checked={settings.oauthSkipIssuerMetadataValidation ?? false}
                 onChange={handleSkipIssuerMetadataValidationChange}
               />
               <Checkbox
-                label="Revoke tokens on clear"
-                description="Calls the authorization server's RFC 7009 revocation endpoint when the stored OAuth state is cleared, so the grant ends when the session does instead of staying valid until it expires. Servers that advertise no revocation_endpoint are unaffected. Uncheck it to reproduce a client that disconnects still holding live tokens."
+                label="清除时撤销 token"
+                description="清除存着的 OAuth 状态时，调用授权服务器的 RFC 7009 撤销端点，授权跟着这次会话结束，而不是一直有效到过期。没公布 revocation_endpoint 的服务器不受影响。取消勾选可以复现「断开后 token 还活着」的客户端。"
                 checked={settings.oauthRevokeOnClear ?? true}
                 onChange={handleRevokeOnClearChange}
               />
               {refreshTokenOptedOut && scopesIncludeOfflineAccess ? (
-                <Alert color="yellow" title="offline_access is still requested">
-                  The Scopes field above lists offline_access, and
-                  prompt=consent is added whenever that scope is requested —
-                  regardless of this setting. Remove it from Scopes as well, or
-                  the consent prompt this checkbox is meant to avoid still goes
-                  out.
+                <Alert color="yellow" title="offline_access 还是会带上">
+                  上面的权限范围里写了 offline_access。只要请求了这个
+                  scope，就会加上 prompt=consent，跟这个勾选无关。也要从权限范围里删掉，不然这个勾选想避开的同意提示还是会发出去。
                 </Alert>
               ) : null}
               <Stack gap="xs">
-                <FieldLabel>Additional authorization parameters</FieldLabel>
+                <FieldLabel>额外授权参数</FieldLabel>
                 <FieldDescription>
-                  Extra query parameters appended to the authorization request
-                  only — never the token request. Use them for provider-specific
-                  hints such as kc_idp_hint, login_hint, prompt, acr_values, or
-                  audience.
+                  只附加到授权请求的查询参数上，不会加到换 token
+                  的请求。用来放各家特有的提示，比如 kc_idp_hint、login_hint、prompt、acr_values、audience。
                   {settings.enterpriseManaged
-                    ? " Not sent while Enterprise-managed authorization is on: that flow authorizes against the enterprise IdP, a different authorization server."
+                    ? " 开着企业统一授权时不会发送：那条流程找的是企业 IdP，是另一台授权服务器。"
                     : ""}
                 </FieldDescription>
                 {authorizationParams.length === 0 ? (
-                  <EmptyHint>No additional parameters configured</EmptyHint>
+                  <EmptyHint>还没有额外参数</EmptyHint>
                 ) : (
                   <AuthorizationParamRows
                     params={authorizationParams}
@@ -1188,23 +1175,19 @@ export function ServerSettingsForm({
                   />
                 )}
                 {rejectedParamKeys.length > 0 ? (
-                  <Alert color="red" title="Reserved parameters ignored">
-                    {`${rejectedParamKeys.join(", ")} ${
-                      rejectedParamKeys.length === 1 ? "is" : "are"
-                    } set by the authorization flow and will not be sent. Overriding ${
-                      rejectedParamKeys.length === 1 ? "it" : "them"
-                    } would break PKCE, the CSRF state binding, or the resource indicator. Reserved: ${RESERVED_AUTHORIZATION_PARAMS.join(
+                  <Alert color="red" title="留用参数已忽略">
+                    {`${rejectedParamKeys.join(", ")} 由授权流程填写，不会发出去。改掉会弄坏 PKCE、CSRF 的 state 绑定，或资源指示。留用的有：${RESERVED_AUTHORIZATION_PARAMS.join(
                       ", ",
-                    )}.`}
+                    )}。`}
                   </Alert>
                 ) : null}
                 <AddButton onClick={handleAddAuthorizationParam}>
-                  + Add Parameter
+                  添加参数
                 </AddButton>
               </Stack>
               <ClearableTextInput
-                label="Authorization URL override"
-                description={`Leave blank to use the authorization_endpoint the authorization server's metadata advertises. Set it to point this server at a development or staging authorization server instead. Endpoints only — the discovered issuer is unchanged, so an authorization server advertising a different issuer is rejected on callback (RFC 9207).${endpointOverrideEmaNote}`}
+                label="授权 URL 覆盖"
+                description={`留空就用授权服务器元数据里的 authorization_endpoint。填上可以把这台服务器指到开发或预发的授权服务器。只换端点，发现到的 issuer 不变，所以回调时如果授权服务器公布的 issuer 不一样，会被拒绝（RFC 9207）。${endpointOverrideEmaNote}`}
                 placeholder="https://staging.auth.example.com/authorize"
                 value={settings.oauthAuthorizationUrl ?? ""}
                 error={oauthEndpointUrlError(
@@ -1230,8 +1213,8 @@ export function ServerSettingsForm({
                 }
               />
               <ClearableTextInput
-                label="Token URL override"
-                description={`Leave blank to use the token_endpoint the authorization server's metadata advertises. Independent of the authorization URL — either can be overridden alone.${endpointOverrideEmaNote}`}
+                label="token URL 覆盖"
+                description={`留空就用元数据里的 token_endpoint。和授权 URL 互不影响，可以只改其中一个。${endpointOverrideEmaNote}`}
                 placeholder="https://staging.auth.example.com/token"
                 value={settings.oauthTokenUrl ?? ""}
                 error={oauthEndpointUrlError(settings.oauthTokenUrl ?? "")}
@@ -1252,14 +1235,14 @@ export function ServerSettingsForm({
                 }
               />
               <Select
-                label="Insufficient-scope response"
-                description="On a 403 insufficient_scope challenge (SEP-2350): re-authorize with the accumulated scope union, or surface the error to you."
+                label="权限不够时"
+                description="遇到 403 insufficient_scope（SEP-2350）时：用累计的 scope 重新授权，或者把错误直接显示出来。"
                 data={[
                   {
                     value: "reauthorize",
-                    label: "Re-authorize (union scopes)",
+                    label: "重新授权（合并 scope）",
                   },
-                  { value: "throw", label: "Throw (surface the error)" },
+                  { value: "throw", label: "直接显示错误" },
                 ]}
                 value={settings.oauthOnInsufficientScope ?? "reauthorize"}
                 onChange={(value) =>
@@ -1274,11 +1257,10 @@ export function ServerSettingsForm({
               {onClearStoredOAuth ? (
                 <ClearOAuthRow>
                   <ClearStoredOAuthButton onClick={onClearStoredOAuth}>
-                    Clear stored OAuth state
+                    清除登录状态
                   </ClearStoredOAuthButton>
                   <ClearStoredOAuthHint>
-                    Removes stored tokens and client registration for this
-                    server. Disconnects if this server is currently connected.
+                    删掉这台服务器存着的 token 和客户端注册。如果当前连着，会断开。
                   </ClearStoredOAuthHint>
                 </ClearOAuthRow>
               ) : null}

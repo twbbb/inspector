@@ -6,14 +6,14 @@ import { EnlargeButton } from "./EnlargeButton";
 describe("EnlargeButton", () => {
   it('renders with the "Enlarge" accessible name', () => {
     renderWithMantine(<EnlargeButton onClick={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Enlarge" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "放大" })).toBeInTheDocument();
   });
 
   // Out of the tab order like ClearButton (#2138) — a form's string fields each
   // carry one, so leaving them in doubled the stops between adjacent fields.
   it("is out of the keyboard tab order", () => {
     renderWithMantine(<EnlargeButton onClick={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Enlarge" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "放大" })).toHaveAttribute(
       "tabindex",
       "-1",
     );
@@ -40,7 +40,7 @@ describe("EnlargeButton", () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
     renderWithMantine(<EnlargeButton onClick={onClick} />);
-    await user.click(screen.getByRole("button", { name: "Enlarge" }));
+    await user.click(screen.getByRole("button", { name: "放大" }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
@@ -57,7 +57,7 @@ describe("EnlargeButton", () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
     renderWithMantine(<EnlargeButton onClick={onClick} disabled />);
-    const button = screen.getByRole("button", { name: "Enlarge" });
+    const button = screen.getByRole("button", { name: "放大" });
     expect(button).toBeDisabled();
     await user.click(button);
     expect(onClick).not.toHaveBeenCalled();

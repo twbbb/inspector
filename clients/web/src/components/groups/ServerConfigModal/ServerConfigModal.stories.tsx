@@ -75,17 +75,17 @@ export const AddEmpty: Story = {
   args: { mode: "add" },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    const dialog = within(await findDialog(body, "Add server"));
-    const idInput = dialog.getByLabelText(/Server ID/i) as HTMLInputElement;
+    const dialog = within(await findDialog(body, "添加服务器"));
+    const idInput = dialog.getByLabelText(/服务器 ID/) as HTMLInputElement;
     await expect(idInput).toBeInTheDocument();
-    await expect(dialog.getByLabelText(/Command/i)).toBeInTheDocument();
+    await expect(dialog.getByLabelText(/命令/)).toBeInTheDocument();
     // Regression guard for the synthetic-event currentTarget bug — happy-dom
     // doesn't null currentTarget after the handler returns, so unit tests
     // sail past it. Real Chromium (here) does, so any future onChange that
     // reads e.currentTarget inside a setState updater will throw here.
     await userEvent.type(idInput, "my-server");
     await expect(idInput.value).toBe("my-server");
-    const cmdInput = dialog.getByLabelText(/Command/i) as HTMLInputElement;
+    const cmdInput = dialog.getByLabelText(/命令/) as HTMLInputElement;
     await userEvent.type(cmdInput, "node");
     await expect(cmdInput.value).toBe("node");
   },
@@ -100,8 +100,8 @@ export const EditStdio: Story = {
   },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    const dialog = within(await findDialog(body, "Edit server"));
-    const idInput = dialog.getByLabelText(/Server ID/i) as HTMLInputElement;
+    const dialog = within(await findDialog(body, "编辑服务器"));
+    const idInput = dialog.getByLabelText(/服务器 ID/) as HTMLInputElement;
     await expect(idInput.value).toBe("filesystem-server-default");
   },
 };
@@ -116,9 +116,9 @@ export const CloneStdio: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     const dialog = within(await findDialog(body, "Clone server"));
-    const idInput = dialog.getByLabelText(/Server ID/i) as HTMLInputElement;
+    const idInput = dialog.getByLabelText(/服务器 ID/) as HTMLInputElement;
     await expect(idInput.value).toBe("");
-    const cmdInput = dialog.getByLabelText(/Command/i) as HTMLInputElement;
+    const cmdInput = dialog.getByLabelText(/命令/) as HTMLInputElement;
     await expect(cmdInput.value).toBe("npx");
   },
 };
@@ -132,7 +132,7 @@ export const EditSse: Story = {
   },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    const dialog = within(await findDialog(body, "Edit server"));
+    const dialog = within(await findDialog(body, "编辑服务器"));
     await expect(await dialog.findByLabelText(/^URL/)).toBeInTheDocument();
     // Headers are no longer entered here — they live in ServerSettingsForm.
     await expect(dialog.queryByLabelText(/Headers/i)).toBeNull();

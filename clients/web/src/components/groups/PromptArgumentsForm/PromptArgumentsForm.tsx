@@ -54,7 +54,7 @@ const DescriptionText = Text.withProps({
 });
 
 function formatPlaceholder(name: string): string {
-  return `Enter ${name}...`;
+  return `输入 ${name}…`;
 }
 
 export function PromptArgumentsForm({
@@ -197,7 +197,7 @@ export function PromptArgumentsForm({
       {description && <DescriptionText>{description}</DescriptionText>}
       {promptArguments && promptArguments.length > 0 && (
         <>
-          <PanelHeading>Arguments</PanelHeading>
+          <PanelHeading>参数</PanelHeading>
           <Stack gap="sm">
             {promptArguments.map((arg) =>
               useAutocomplete ? (
@@ -243,7 +243,7 @@ export function PromptArgumentsForm({
           form fields above — shortest pointer travel. */}
       <Group justify="flex-start">
         <Button size="sm" disabled={!canSubmit} onClick={onGetPrompt}>
-          Get Prompt
+          获取提示词
         </Button>
       </Group>
     </Stack>

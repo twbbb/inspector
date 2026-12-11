@@ -78,13 +78,13 @@ const baseProps = {
 describe("ProtocolListPanel", () => {
   it("renders the title and Export button", () => {
     renderWithMantine(<ProtocolListPanel {...baseProps} entries={[]} />);
-    expect(screen.getByText("Messages")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Export" })).toBeInTheDocument();
+    expect(screen.getByText("消息")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "导出" })).toBeInTheDocument();
   });
 
   it("renders the empty state when there are no entries", () => {
     renderWithMantine(<ProtocolListPanel {...baseProps} entries={[]} />);
-    expect(screen.getByText("No request history")).toBeInTheDocument();
+    expect(screen.getByText("没有请求历史")).toBeInTheDocument();
   });
 
   it("renders the empty state when entries exist but none match the filter", () => {
@@ -95,7 +95,7 @@ describe("ProtocolListPanel", () => {
         searchText="zzznotfound"
       />,
     );
-    expect(screen.getByText("No request history")).toBeInTheDocument();
+    expect(screen.getByText("没有请求历史")).toBeInTheDocument();
   });
 
   it("hides the History header when there are no pinned entries", () => {
@@ -103,7 +103,7 @@ describe("ProtocolListPanel", () => {
       <ProtocolListPanel {...baseProps} entries={sampleEntries} />,
     );
     // With no pinned section to distinguish it from, the header is dropped...
-    expect(screen.queryByText("History (3)")).toBeNull();
+    expect(screen.queryByText("历史（3）")).toBeNull();
     // ...but the entries themselves are still shown.
     expect(screen.getByText("resources/read")).toBeInTheDocument();
   });
@@ -116,8 +116,8 @@ describe("ProtocolListPanel", () => {
         pinnedIds={new Set(["req-1"])}
       />,
     );
-    expect(screen.getByText("Pinned Messages (1)")).toBeInTheDocument();
-    expect(screen.getByText("History (2)")).toBeInTheDocument();
+    expect(screen.getByText("固定的消息（1）")).toBeInTheDocument();
+    expect(screen.getByText("历史（2）")).toBeInTheDocument();
   });
 
   it("toggles a section's expanded state when its header is clicked", async () => {
@@ -130,7 +130,7 @@ describe("ProtocolListPanel", () => {
         pinnedIds={new Set(["req-1"])}
       />,
     );
-    const header = screen.getByRole("button", { name: "History (2)" });
+    const header = screen.getByRole("button", { name: "历史（2）" });
     expect(header).toHaveAttribute("aria-expanded", "true");
     await user.click(header);
     expect(header).toHaveAttribute("aria-expanded", "false");
@@ -144,9 +144,9 @@ describe("ProtocolListPanel", () => {
     renderWithMantine(
       <ProtocolListPanel {...baseProps} entries={sampleEntries} />,
     );
-    expect(screen.queryByText("History (3)")).toBeNull();
+    expect(screen.queryByText("历史（3）")).toBeNull();
     expect(
-      screen.queryByRole("button", { name: "History (3)" }),
+      screen.queryByRole("button", { name: "历史（3）" }),
     ).not.toBeInTheDocument();
     // An entry's method badge is visible (content shown, not collapsed).
     expect(screen.getByText("resources/read")).toBeInTheDocument();
@@ -162,8 +162,8 @@ describe("ProtocolListPanel", () => {
       />,
     );
     // Collapse the History section while both sections are present.
-    await user.click(screen.getByRole("button", { name: "History (2)" }));
-    expect(screen.getByRole("button", { name: "History (2)" })).toHaveAttribute(
+    await user.click(screen.getByRole("button", { name: "历史（2）" }));
+    expect(screen.getByRole("button", { name: "历史（2）" })).toHaveAttribute(
       "aria-expanded",
       "false",
     );
@@ -171,7 +171,7 @@ describe("ProtocolListPanel", () => {
     // must show despite the stale collapsed state, and the header is plain.
     rerender(<ProtocolListPanel {...baseProps} entries={sampleEntries} />);
     expect(
-      screen.queryByRole("button", { name: "History (3)" }),
+      screen.queryByRole("button", { name: "历史（3）" }),
     ).not.toBeInTheDocument();
     expect(screen.getByText("resources/read")).toBeInTheDocument();
   });
@@ -186,9 +186,9 @@ describe("ProtocolListPanel", () => {
       />,
     );
     const pinned = screen.getByRole("button", {
-      name: "Pinned Messages (1)",
+      name: "固定的消息（1）",
     });
-    const history = screen.getByRole("button", { name: "History (2)" });
+    const history = screen.getByRole("button", { name: "历史（2）" });
     await user.click(pinned);
     expect(pinned).toHaveAttribute("aria-expanded", "false");
     // Collapsing Pinned leaves History untouched.
@@ -200,8 +200,8 @@ describe("ProtocolListPanel", () => {
     const { unmount } = renderWithMantine(
       <ProtocolListPanel {...baseProps} entries={sampleEntries} />,
     );
-    expect(screen.getAllByRole("button", { name: "Clear" })).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: "Export" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "清空" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "导出" })).toHaveLength(1);
     unmount();
 
     // Both sections → panel-level plus one Clear/Export per section.
@@ -212,8 +212,8 @@ describe("ProtocolListPanel", () => {
         pinnedIds={new Set(["req-1"])}
       />,
     );
-    expect(screen.getAllByRole("button", { name: "Clear" })).toHaveLength(3);
-    expect(screen.getAllByRole("button", { name: "Export" })).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: "清空" })).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: "导出" })).toHaveLength(3);
   });
 
   it("invokes onClearSection/onExportSection for the clicked section", async () => {
@@ -230,8 +230,8 @@ describe("ProtocolListPanel", () => {
       />,
     );
     // [0] = panel-level, [1] = Pinned section, [2] = History section.
-    const clears = screen.getAllByRole("button", { name: "Clear" });
-    const exports = screen.getAllByRole("button", { name: "Export" });
+    const clears = screen.getAllByRole("button", { name: "清空" });
+    const exports = screen.getAllByRole("button", { name: "导出" });
     await user.click(clears[1]);
     expect(onClearSection).toHaveBeenCalledWith("pinned");
     await user.click(exports[2]);
@@ -292,7 +292,7 @@ describe("ProtocolListPanel", () => {
         onExport={onExport}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Export" }));
+    await user.click(screen.getByRole("button", { name: "导出" }));
     expect(onExport).toHaveBeenCalledTimes(1);
   });
 
@@ -306,7 +306,7 @@ describe("ProtocolListPanel", () => {
         onClearAll={onClearAll}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onClearAll).toHaveBeenCalledTimes(1);
   });
 
@@ -320,7 +320,7 @@ describe("ProtocolListPanel", () => {
         onReplay={onReplay}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Replay" }));
+    await user.click(screen.getByRole("button", { name: "重放" }));
     // The second argument is the Edit-and-replay override, absent here (#2151).
     expect(onReplay).toHaveBeenCalledWith("req-1", undefined);
   });
@@ -335,7 +335,7 @@ describe("ProtocolListPanel", () => {
         onTogglePin={onTogglePin}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Pin" }));
+    await user.click(screen.getByRole("button", { name: "固定" }));
     expect(onTogglePin).toHaveBeenCalledWith("req-1");
   });
 
@@ -347,7 +347,7 @@ describe("ProtocolListPanel", () => {
         pinnedIds={new Set(["req-1"])}
       />,
     );
-    expect(screen.getByText("Pinned Messages (1)")).toBeInTheDocument();
+    expect(screen.getByText("固定的消息（1）")).toBeInTheDocument();
     expect(screen.queryByText(/^History \(/)).not.toBeInTheDocument();
   });
 
@@ -364,9 +364,9 @@ describe("ProtocolListPanel", () => {
         onTogglePin={onTogglePin}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Replay" }));
+    await user.click(screen.getByRole("button", { name: "重放" }));
     expect(onReplay).toHaveBeenCalledWith("req-1", undefined);
-    await user.click(screen.getByRole("button", { name: "Unpin" }));
+    await user.click(screen.getByRole("button", { name: "取消固定" }));
     expect(onTogglePin).toHaveBeenCalledWith("req-1");
   });
 
@@ -407,9 +407,9 @@ describe("ProtocolListPanel", () => {
       />,
     );
     await user.click(
-      screen.getByRole("textbox", { name: "History sort direction" }),
+      screen.getByRole("textbox", { name: "历史排序" }),
     );
-    await user.click(await screen.findByText("Oldest First"));
+    await user.click(await screen.findByText("最早在前"));
     expect(onSortChange).toHaveBeenCalledWith("oldest-first");
   });
 
@@ -418,7 +418,7 @@ describe("ProtocolListPanel", () => {
       <ProtocolListPanel {...baseProps} entries={sampleEntries} compact />,
     );
     expect(
-      screen.getAllByRole("button", { name: "Expand" }).length,
+      screen.getAllByRole("button", { name: "展开" }).length,
     ).toBeGreaterThan(0);
   });
 
@@ -431,7 +431,7 @@ describe("ProtocolListPanel", () => {
       />,
     );
     expect(
-      screen.getAllByRole("button", { name: "Collapse" }).length,
+      screen.getAllByRole("button", { name: "收起" }).length,
     ).toBeGreaterThan(0);
   });
 
@@ -445,7 +445,7 @@ describe("ProtocolListPanel", () => {
         onToggleCompact={onToggleCompact}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
     expect(onToggleCompact).toHaveBeenCalledTimes(1);
   });
 
@@ -457,15 +457,15 @@ describe("ProtocolListPanel", () => {
         protocolEra="modern"
       />,
     );
-    expect(screen.getByText("Modern")).toBeInTheDocument();
+    expect(screen.getByText("新版")).toBeInTheDocument();
   });
 
   it("omits the era badge when no era is provided", () => {
     renderWithMantine(
       <ProtocolListPanel {...baseProps} entries={sampleEntries} />,
     );
-    expect(screen.queryByText("Modern")).not.toBeInTheDocument();
-    expect(screen.queryByText("Legacy")).not.toBeInTheDocument();
+    expect(screen.queryByText("新版")).not.toBeInTheDocument();
+    expect(screen.queryByText("旧版")).not.toBeInTheDocument();
   });
 
   it("groups contiguous MRTR rounds into one expandable conversation", () => {
@@ -513,7 +513,7 @@ describe("ProtocolListPanel", () => {
     // One MRTR conversation wrapper labeling the two rounds as a unit.
     expect(screen.getByText("MRTR")).toBeInTheDocument();
     expect(screen.getByText("2 rounds")).toBeInTheDocument();
-    expect(screen.getByTestId("mrtr-status")).toHaveTextContent("Complete");
+    expect(screen.getByTestId("mrtr-status")).toHaveTextContent("已完成");
   });
 
   it("wires the reveal link for a revealable spec-error entry", async () => {
@@ -542,7 +542,7 @@ describe("ProtocolListPanel", () => {
     );
     await user.click(
       screen.getByRole("button", {
-        name: /View the HTTP request in the Network tab/,
+        name: /在网络页查看这条 HTTP 请求/,
       }),
     );
     expect(onRevealInNetwork).toHaveBeenCalledWith("err-1");
@@ -570,7 +570,7 @@ describe("ProtocolListPanel", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Replay" }));
+    await user.click(screen.getByRole("button", { name: "重放" }));
     expect(latest).toHaveBeenCalledWith("req-1", undefined);
     expect(first).not.toHaveBeenCalled();
   });
@@ -584,10 +584,10 @@ describe("ProtocolListPanel", () => {
     const { rerender } = renderWithMantine(
       <ProtocolListPanel {...baseProps} entries={[pending]} />,
     );
-    expect(screen.getByText("Pending")).toBeInTheDocument();
+    expect(screen.getByText("等待中")).toBeInTheDocument();
 
     rerender(<ProtocolListPanel {...baseProps} entries={[sampleEntries[0]]} />);
-    expect(screen.queryByText("Pending")).not.toBeInTheDocument();
-    expect(screen.getByText("OK")).toBeInTheDocument();
+    expect(screen.queryByText("等待中")).not.toBeInTheDocument();
+    expect(screen.getByText("成功")).toBeInTheDocument();
   });
 });

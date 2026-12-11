@@ -112,22 +112,22 @@ function statusColor(status: ConversationStatus): string {
 function statusLabel(status: ConversationStatus): string {
   switch (status) {
     case "complete":
-      return "Complete";
+      return "已完成";
     case "error":
-      return "Error";
+      return "出错";
     case "awaiting":
-      return "Awaiting input";
+      return "等待输入";
     default:
-      return "Pending";
+      return "等待中";
   }
 }
 
 function formatRoundsLabel(count: number): string {
-  return count === 1 ? "1 round" : `${count} rounds`;
+  return count === 1 ? "1 轮" : `${count} 轮`;
 }
 
 function formatRoundLabel(index: number): string {
-  return `Round ${index + 1}`;
+  return `第 ${index + 1} 轮`;
 }
 
 export function MrtrConversation({
@@ -158,7 +158,7 @@ export function MrtrConversation({
   const status = conversationStatus(ordered[ordered.length - 1]);
 
   return (
-    <ConversationContainer aria-label={`MRTR conversation ${requestState}`}>
+    <ConversationContainer aria-label={`MRTR 对话 ${requestState}`}>
       <Stack gap="sm">
         <HeaderRow>
           <HeaderLeft>
@@ -178,7 +178,7 @@ export function MrtrConversation({
             </Badge>
             <ExpandToggle
               expanded={isExpanded}
-              ariaLabel={`${isExpanded ? "Collapse" : "Expand"} MRTR conversation`}
+              ariaLabel={`${isExpanded ? "收起" : "展开"} MRTR 对话`}
               onToggle={() => setIsExpanded((v) => !v)}
             />
           </HeaderRight>

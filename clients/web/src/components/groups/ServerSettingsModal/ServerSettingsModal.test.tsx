@@ -42,7 +42,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.queryByText("Server Settings")).not.toBeInTheDocument();
+    expect(screen.queryByText("服务器设置")).not.toBeInTheDocument();
   });
 
   it("renders the modal title and form when opened", () => {
@@ -56,8 +56,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.getByText("Server Settings")).toBeInTheDocument();
-    expect(screen.getByText("Custom Headers")).toBeInTheDocument();
+    expect(screen.getByText("服务器设置")).toBeInTheDocument();
+    expect(screen.getByText("自定义请求头")).toBeInTheDocument();
   });
 
   it("hides the OAuth Settings section for stdio servers", () => {
@@ -71,7 +71,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.queryByText("OAuth Settings")).not.toBeInTheDocument();
+    expect(screen.queryByText("OAuth 设置")).not.toBeInTheDocument();
   });
 
   it("invokes onClose when the CloseButton is clicked", async () => {
@@ -109,11 +109,11 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /OAuth Settings/i }));
+    await user.click(screen.getByRole("button", { name: /OAuth 设置/ }));
     await user.click(
-      screen.getByRole("textbox", { name: /Insufficient-scope/i }),
+      screen.getByRole("textbox", { name: /权限不够时/ }),
     );
-    await user.click(screen.getByText("Throw (surface the error)"));
+    await user.click(screen.getByText("直接显示错误"));
     expect(onSettingsChange).toHaveBeenCalledWith(
       expect.objectContaining({ oauthOnInsufficientScope: "throw" }),
     );
@@ -134,8 +134,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /OAuth Settings/i }));
-    await user.click(screen.getByLabelText("Request refresh token"));
+    await user.click(screen.getByRole("button", { name: /OAuth 设置/ }));
+    await user.click(screen.getByLabelText("申请刷新 token"));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ oauthRequestRefreshToken: false }),
     );
@@ -150,7 +150,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByLabelText("Request refresh token"));
+    await user.click(screen.getByLabelText("申请刷新 token"));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ oauthRequestRefreshToken: undefined }),
     );
@@ -171,8 +171,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /OAuth Settings/i }));
-    await user.click(screen.getByLabelText("Send scope on token refresh"));
+    await user.click(screen.getByRole("button", { name: /OAuth 设置/ }));
+    await user.click(screen.getByLabelText("刷新 token 时带上 scope"));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ oauthScopeOnRefresh: true }),
     );
@@ -187,7 +187,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByLabelText("Send scope on token refresh"));
+    await user.click(screen.getByLabelText("刷新 token 时带上 scope"));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ oauthScopeOnRefresh: undefined }),
     );
@@ -207,8 +207,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /OAuth Settings/i }));
-    await user.click(screen.getByLabelText("Skip issuer metadata validation"));
+    await user.click(screen.getByRole("button", { name: /OAuth 设置/ }));
+    await user.click(screen.getByLabelText("跳过 issuer 元数据校验"));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ oauthSkipIssuerMetadataValidation: true }),
     );
@@ -226,7 +226,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByLabelText("Skip issuer metadata validation"));
+    await user.click(screen.getByLabelText("跳过 issuer 元数据校验"));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
         oauthSkipIssuerMetadataValidation: undefined,
@@ -248,7 +248,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    const name = /Suppress Notification Stream/;
+    const name = /关掉通知流/;
     await user.click(screen.getByRole("checkbox", { name }));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ suppressNotificationStream: true }),
@@ -284,7 +284,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    const name = /Enable HTTP Cookie Jar/;
+    const name = /启用 HTTP Cookie/;
     await user.click(screen.getByRole("checkbox", { name }));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ cookieJar: true }),
@@ -320,8 +320,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /OAuth Settings/i }));
-    await user.click(screen.getByLabelText("Revoke tokens on clear"));
+    await user.click(screen.getByRole("button", { name: /OAuth 设置/ }));
+    await user.click(screen.getByLabelText("清除时撤销 token"));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ oauthRevokeOnClear: false }),
     );
@@ -336,7 +336,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByLabelText("Revoke tokens on clear"));
+    await user.click(screen.getByLabelText("清除时撤销 token"));
     expect(onSettingsChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ oauthRevokeOnClear: undefined }),
     );
@@ -356,8 +356,8 @@ describe("ServerSettingsModal", () => {
       />,
     );
     // The Options section (with Protocol Era) is expanded by default.
-    await user.click(screen.getByDisplayValue("Legacy (2025-11-25 handshake)"));
-    await user.click(screen.getByText("Modern (2026-07-28, sessionless)"));
+    await user.click(screen.getByDisplayValue("旧版（2025-11-25 握手）"));
+    await user.click(screen.getByText("新版（2026-07-28，无会话）"));
     expect(onSettingsChange).toHaveBeenCalledWith(
       expect.objectContaining({ protocolEra: "modern" }),
     );
@@ -380,7 +380,7 @@ describe("ServerSettingsModal", () => {
     // The Options section (with Log Level per Request) is expanded by default;
     // it defaults to "debug".
     await user.click(screen.getAllByDisplayValue("debug")[0]);
-    await user.click(screen.getByText("Off (no logs)"));
+    await user.click(screen.getByText("关闭（不记日志）"));
     expect(onSettingsChange).toHaveBeenCalledWith(
       expect.objectContaining({ modernLogLevel: "off" }),
     );
@@ -402,7 +402,7 @@ describe("ServerSettingsModal", () => {
     // Advertised Extensions is its own accordion section (#1747), collapsed by
     // default — open it, then toggle Tasks (checked by the registry default) off.
     await user.click(
-      screen.getByRole("button", { name: "Advertised Extensions" }),
+      screen.getByRole("button", { name: "对外声明的扩展" }),
     );
     await user.click(
       screen.getByRole("checkbox", {
@@ -436,7 +436,7 @@ describe("ServerSettingsModal", () => {
     );
     // Open the Advertised Extensions section (#1747), then re-check Tasks.
     await user.click(
-      screen.getByRole("button", { name: "Advertised Extensions" }),
+      screen.getByRole("button", { name: "对外声明的扩展" }),
     );
     await user.click(
       screen.getByRole("checkbox", {
@@ -467,7 +467,7 @@ describe("ServerSettingsModal", () => {
       />,
     );
     await user.click(
-      screen.getByRole("button", { name: "Advertised Extensions" }),
+      screen.getByRole("button", { name: "对外声明的扩展" }),
     );
     await user.click(
       screen.getByRole("checkbox", {
@@ -493,7 +493,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.queryByText("Log Level per Request")).toBeNull();
+    expect(screen.queryByText("每次请求的日志级别")).toBeNull();
   });
 
   it("calls onSettingsChange when adding a header after expanding the section", async () => {
@@ -509,8 +509,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Custom Headers" }));
-    await user.click(screen.getByRole("button", { name: "+ Add Header" }));
+    await user.click(screen.getByRole("button", { name: "自定义请求头" }));
+    await user.click(screen.getByRole("button", { name: "添加请求头" }));
     expect(onSettingsChange).toHaveBeenCalledWith({
       ...emptySettings,
       headers: [{ key: "", value: "" }],
@@ -530,10 +530,10 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Custom Headers" }));
+    await user.click(screen.getByRole("button", { name: "自定义请求头" }));
     await user.click(
       screen.getByRole("button", {
-        name: "Remove header, Authorization, row 1",
+        name: "删除请求头，Authorization，第 1 行",
       }),
     );
     expect(onSettingsChange).toHaveBeenCalledWith({
@@ -555,7 +555,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Custom Headers" }));
+    await user.click(screen.getByRole("button", { name: "自定义请求头" }));
     const valueInput = screen.getByDisplayValue("Bearer abc");
     await user.type(valueInput, "1");
     expect(onSettingsChange).toHaveBeenCalled();
@@ -578,8 +578,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Timeouts" }));
-    const connInput = screen.getByLabelText(/Connection Timeout/);
+    await user.click(screen.getByRole("button", { name: "超时" }));
+    const connInput = screen.getByLabelText(/连接超时/);
     await user.type(connInput, "5");
     expect(onSettingsChange).toHaveBeenCalled();
     const call = onSettingsChange.mock.calls[0][0];
@@ -599,8 +599,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "OAuth Settings" }));
-    const clientIdInput = screen.getByLabelText("Client ID");
+    await user.click(screen.getByRole("button", { name: "OAuth 设置" }));
+    const clientIdInput = screen.getByLabelText("客户端 ID");
     await user.type(clientIdInput, "a");
     expect(onSettingsChange).toHaveBeenCalled();
     const call = onSettingsChange.mock.calls[0][0];
@@ -620,10 +620,10 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "OAuth Settings" }));
+    await user.click(screen.getByRole("button", { name: "OAuth 设置" }));
     await user.click(
       screen.getByRole("checkbox", {
-        name: "Enterprise-managed authorization",
+        name: "企业统一授权",
       }),
     );
     expect(onSettingsChange).toHaveBeenCalledWith({
@@ -653,9 +653,9 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "OAuth Settings" }));
+    await user.click(screen.getByRole("button", { name: "OAuth 设置" }));
     await user.type(
-      screen.getByRole("textbox", { name: /Token URL override/i }),
+      screen.getByRole("textbox", { name: /token URL 覆盖/ }),
       "h",
     );
     expect(onSettingsChange).toHaveBeenCalledWith(
@@ -676,7 +676,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    const clearButtons = screen.getAllByRole("button", { name: /clear/i });
+    const clearButtons = screen.getAllByRole("button", { name: "清空" });
     await user.click(clearButtons[clearButtons.length - 1]);
     expect(onSettingsChange).toHaveBeenCalledWith(
       expect.objectContaining({ oauthTokenUrl: undefined }),
@@ -698,8 +698,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "OAuth Settings" }));
-    await user.click(screen.getByRole("button", { name: "+ Add Parameter" }));
+    await user.click(screen.getByRole("button", { name: "OAuth 设置" }));
+    await user.click(screen.getByRole("button", { name: "添加参数" }));
     expect(onSettingsChange).toHaveBeenCalledWith(
       expect.objectContaining({
         oauthAuthorizationParams: [{ key: "", value: "" }],
@@ -720,8 +720,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Roots" }));
-    await user.click(screen.getByRole("button", { name: "+ Add Root" }));
+    await user.click(screen.getByRole("button", { name: "根目录" }));
+    await user.click(screen.getByRole("button", { name: "添加根目录" }));
     expect(onSettingsChange).toHaveBeenCalledWith({
       ...emptySettings,
       roots: [{ uri: "", name: "" }],
@@ -741,7 +741,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Roots" }));
+    await user.click(screen.getByRole("button", { name: "根目录" }));
     const removeButtons = screen.getAllByRole("button", { name: "X" });
     // The roots X is the last one (headers section is also expanded).
     await user.click(removeButtons[removeButtons.length - 1]);
@@ -764,7 +764,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Roots" }));
+    await user.click(screen.getByRole("button", { name: "根目录" }));
     const uriInput = screen.getByDisplayValue("file:///project");
     await user.type(uriInput, "/src");
     expect(onSettingsChange).toHaveBeenCalled();
@@ -786,24 +786,24 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    const optionsControl = screen.getByRole("button", { name: "Options" });
+    const optionsControl = screen.getByRole("button", { name: "选项" });
     const headersControl = screen.getByRole("button", {
-      name: "Custom Headers",
+      name: "自定义请求头",
     });
     const metadataControl = screen.getByRole("button", {
-      name: "Request Metadata",
+      name: "请求附带信息",
     });
-    const timeoutsControl = screen.getByRole("button", { name: "Timeouts" });
-    const oauthControl = screen.getByRole("button", { name: "OAuth Settings" });
-    const rootsControl = screen.getByRole("button", { name: "Roots" });
+    const timeoutsControl = screen.getByRole("button", { name: "超时" });
+    const oauthControl = screen.getByRole("button", { name: "OAuth 设置" });
+    const rootsControl = screen.getByRole("button", { name: "根目录" });
 
     // Initially only "options" is expanded.
     expect(optionsControl.getAttribute("aria-expanded")).toBe("true");
     expect(headersControl.getAttribute("aria-expanded")).toBe("false");
 
     // Not every section is expanded → ListToggle starts in compact mode
-    // and exposes "Expand all" as its aria-label.
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    // and exposes "全部展开" as its aria-label.
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
 
     expect(headersControl.getAttribute("aria-expanded")).toBe("true");
     expect(metadataControl.getAttribute("aria-expanded")).toBe("true");
@@ -811,8 +811,8 @@ describe("ServerSettingsModal", () => {
     expect(oauthControl.getAttribute("aria-expanded")).toBe("true");
     expect(rootsControl.getAttribute("aria-expanded")).toBe("true");
 
-    // After expanding every section the toggle flips to "Collapse all".
-    await user.click(screen.getByRole("button", { name: "Collapse all" }));
+    // After expanding every section the toggle flips to "全部收起".
+    await user.click(screen.getByRole("button", { name: "全部收起" }));
     expect(optionsControl.getAttribute("aria-expanded")).toBe("false");
     expect(headersControl.getAttribute("aria-expanded")).toBe("false");
   });
@@ -833,7 +833,7 @@ describe("ServerSettingsModal", () => {
     // The Options section is expanded on open, so the checkbox is visible.
     await user.click(
       screen.getByRole("checkbox", {
-        name: /Auto Refresh on List Changed Notifications/,
+        name: /列表变化时自动刷新/,
       }),
     );
     expect(onSettingsChange).toHaveBeenCalledWith({
@@ -855,7 +855,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.type(screen.getByLabelText(/Network Log Size/), "2");
+    await user.type(screen.getByLabelText(/网络日志条数/), "2");
     expect(onSettingsChange).toHaveBeenCalled();
     const call = onSettingsChange.mock.calls.at(-1)?.[0];
     expect(typeof call.maxFetchRequests).toBe("number");
@@ -874,8 +874,8 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Skills" }));
-    await user.type(screen.getByLabelText(/Maximum Number of Skills/), "0");
+    await user.click(screen.getByRole("button", { name: "技能" }));
+    await user.type(screen.getByLabelText(/技能数量上限/), "0");
     expect(onSettingsChange).toHaveBeenLastCalledWith({
       ...emptySettings,
       skillCatalogMaxSkills: 30,
@@ -902,7 +902,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Custom Headers" }));
+    await user.click(screen.getByRole("button", { name: "自定义请求头" }));
     // Editing the first header's value must leave the second row untouched
     // (the `i === index ? … : h` non-matching branch).
     await user.type(screen.getByDisplayValue("1"), "0");
@@ -923,7 +923,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Request Metadata" }));
+    await user.click(screen.getByRole("button", { name: "请求附带信息" }));
     await setAceText('{"trace":{"id":"abc"}}');
     const lastCall = onSettingsChange.mock.calls.at(-1)?.[0];
     // The nested object arrives as an object, not a stringified one — the
@@ -953,7 +953,7 @@ describe("ServerSettingsModal", () => {
         onSettingsChange={onSettingsChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Roots" }));
+    await user.click(screen.getByRole("button", { name: "根目录" }));
     await user.type(screen.getByDisplayValue("file:///a"), "1");
     const lastCall = onSettingsChange.mock.calls.at(-1)?.[0];
     expect(lastCall.roots[1]).toEqual({ uri: "file:///b", name: "B" });
@@ -974,7 +974,7 @@ describe("ServerSettingsModal", () => {
         />,
       );
       expect(
-        screen.queryByLabelText(/Working Directory/),
+        screen.queryByLabelText(/工作目录/),
       ).not.toBeInTheDocument();
     });
 
@@ -993,10 +993,10 @@ describe("ServerSettingsModal", () => {
       );
       // The Environment Variables section is collapsed on open — expand it.
       await user.click(
-        screen.getByRole("button", { name: "Environment Variables" }),
+        screen.getByRole("button", { name: "环境变量" }),
       );
       await user.click(
-        screen.getByRole("button", { name: "+ Add Environment Variable" }),
+        screen.getByRole("button", { name: "添加环境变量" }),
       );
       expect(onSettingsChange).toHaveBeenCalledWith({
         ...emptySettings,
@@ -1018,11 +1018,11 @@ describe("ServerSettingsModal", () => {
         />,
       );
       await user.click(
-        screen.getByRole("button", { name: "Environment Variables" }),
+        screen.getByRole("button", { name: "环境变量" }),
       );
       await user.click(
         screen.getByRole("button", {
-          name: "Remove environment variable, A, row 1",
+          name: "删除环境变量，A，第 1 行",
         }),
       );
       expect(onSettingsChange).toHaveBeenCalledWith({
@@ -1045,7 +1045,7 @@ describe("ServerSettingsModal", () => {
         />,
       );
       await user.click(
-        screen.getByRole("button", { name: "Environment Variables" }),
+        screen.getByRole("button", { name: "环境变量" }),
       );
       await user.type(screen.getByDisplayValue("1"), "2");
       const lastCall = onSettingsChange.mock.calls.at(-1)?.[0];
@@ -1072,7 +1072,7 @@ describe("ServerSettingsModal", () => {
         />,
       );
       await user.click(
-        screen.getByRole("button", { name: "Environment Variables" }),
+        screen.getByRole("button", { name: "环境变量" }),
       );
       await user.type(screen.getByDisplayValue("1"), "0");
       const lastCall = onSettingsChange.mock.calls.at(-1)?.[0];
@@ -1096,7 +1096,7 @@ describe("ServerSettingsModal", () => {
       );
       // Controlled input: the value prop stays "/srv" (the parent vi.fn does not
       // feed edits back), so a single keystroke appends to that base.
-      await user.type(screen.getByLabelText(/Working Directory/), "X");
+      await user.type(screen.getByLabelText(/工作目录/), "X");
       expect(onSettingsChange).toHaveBeenLastCalledWith({
         ...emptySettings,
         cwd: "/srvX",
@@ -1127,7 +1127,7 @@ describe("ServerSettingsModal", () => {
       // Full-text assertion: the "Secrets:" prefix is its own `<span>`, which
       // `getByText`'s direct-text-node matching would not see as one string.
       expect(screen.getByTestId("secret-storage-footer")).toHaveTextContent(
-        "Secrets: Memory (this session only)",
+        "密钥： Memory (this session only)",
       );
     });
 

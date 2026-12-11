@@ -38,23 +38,23 @@ function formatLabel(
 ): string {
   switch (facet) {
     case "audience":
-      return `audience: ${(value as Role[]).join(", ")}`;
+      return `受众：${(value as Role[]).join("、")}`;
     case "priority": {
       const n = value as number;
-      if (n >= 0.7) return "priority: high";
-      if (n >= 0.4) return "priority: medium";
-      return "priority: low";
+      if (n >= 0.7) return "优先级：高";
+      if (n >= 0.4) return "优先级：中";
+      return "优先级：低";
     }
     case "readOnlyHint":
-      return "read-only";
+      return "只读";
     case "destructiveHint":
-      return "destructive";
+      return "有破坏性";
     case "idempotentHint":
-      return "idempotent";
+      return "可重复";
     case "openWorldHint":
-      return "open-world";
+      return "会访问外部";
     case "longRunHint":
-      return "long-running";
+      return "耗时较长";
   }
 }
 

@@ -75,8 +75,8 @@ export function ConnectionInfoModal({
           <ModalHeaderRow>
             {/* `Modal.Title` (not a bare `Title`) registers the modal's
                 accessible name — it wires the dialog's `aria-labelledby`. */}
-            <Modal.Title flex={1}>Connection Info</Modal.Title>
-            <CloseButton aria-label="Close" onClick={onClose} />
+            <Modal.Title flex={1}>连接信息</Modal.Title>
+            <CloseButton aria-label="关闭" onClick={onClose} />
           </ModalHeaderRow>
         </Modal.Header>
         <Modal.Body>

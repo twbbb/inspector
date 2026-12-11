@@ -41,7 +41,7 @@ describe("ProtocolScreen", () => {
   it("renders the controls and panel", () => {
     renderWithMantine(<ProtocolScreen {...baseProps} />);
     expect(screen.getByText("Protocol")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("搜索…")).toBeInTheDocument();
   });
 
   it("renders empty state when there are no entries", () => {
@@ -66,7 +66,7 @@ describe("ProtocolScreen", () => {
     renderWithMantine(
       <ProtocolScreen {...baseProps} onUiChange={onUiChange} />,
     );
-    await user.type(screen.getByPlaceholderText("Search..."), "t");
+    await user.type(screen.getByPlaceholderText("搜索…"), "t");
     expect(onUiChange).toHaveBeenCalledWith(
       expect.objectContaining({ search: "t" }),
     );
@@ -124,7 +124,7 @@ describe("ProtocolScreen", () => {
     renderWithMantine(<ProtocolScreen {...baseProps} embedded />);
     expect(screen.getByText("Messages")).toBeInTheDocument();
     // The sidebar (ProtocolControls, with its Search box) is not rendered.
-    expect(screen.queryByPlaceholderText("Search...")).toBeNull();
+    expect(screen.queryByPlaceholderText("搜索…")).toBeNull();
   });
 
   it("applies the search text but ignores the method filter when embedded", () => {

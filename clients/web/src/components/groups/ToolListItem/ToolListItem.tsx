@@ -71,6 +71,13 @@ const SchemaFlagIcon = ThemeIcon.withProps({
   role: "img",
 });
 
+function localizeFindingSummary(summary: string): string {
+  return summary
+    .replace(/(\d+) errors?/g, "$1 个错误")
+    .replace(/(\d+) warnings?/g, "$1 个警告")
+    .replace(/, /g, "，");
+}
+
 export function ToolListItem({ tool, selected, onClick }: ToolListItemProps) {
   const { name, title, icons } = tool;
   const iconSrc = icons?.[0]?.src;
@@ -78,7 +85,7 @@ export function ToolListItem({ tool, selected, onClick }: ToolListItemProps) {
   const hasError = findings.some((f) => f.severity === "error");
   // "1 error, 3 warnings" — the breakdown, not the total labelled with the
   // worst severity, which would announce a mixed tool as "4 errors".
-  const summary = summarizeToolFindings(findings);
+  const summary = localizeFindingSummary(summarizeToolFindings(findings));
 
   return (
     <ListItemButton
@@ -93,7 +100,7 @@ export function ToolListItem({ tool, selected, onClick }: ToolListItemProps) {
         </ItemBody>
         {findings.length > 0 && (
           <Tooltip
-            label={`Schema portability: ${summary} — select the tool for detail`}
+            label={`schema 兼容：${summary}，点开这个工具看详情`}
             withArrow
           >
             <SchemaFlagIcon
@@ -102,7 +109,7 @@ export function ToolListItem({ tool, selected, onClick }: ToolListItemProps) {
                   ? "var(--inspector-danger-text)"
                   : "var(--inspector-warning-text)"
               }
-              aria-label={`Schema portability: ${summary}`}
+              aria-label={`schema 兼容：${summary}`}
             >
               {/* Distinct SHAPES, not just distinct colours: an octagon for an
                   error and a triangle for a warning, so the severity survives

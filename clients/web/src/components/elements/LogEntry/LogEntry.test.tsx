@@ -17,7 +17,7 @@ describe("LogEntry", () => {
 
   it("renders the level badge", () => {
     renderWithMantine(<LogEntry entry={baseEntry({ level: "error" })} />);
-    expect(screen.getByText("error")).toBeInTheDocument();
+    expect(screen.getByText("出错")).toBeInTheDocument();
   });
 
   it("renders the logger name when present", () => {
@@ -49,7 +49,7 @@ describe("LogEntry", () => {
       />,
     );
     // All four pieces still render in the compact variant.
-    expect(screen.getByText("warning")).toBeInTheDocument();
+    expect(screen.getByText("警告")).toBeInTheDocument();
     expect(screen.getByText("[transport]")).toBeInTheDocument();
     expect(screen.getByText("compact message")).toBeInTheDocument();
   });

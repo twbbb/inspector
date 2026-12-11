@@ -166,7 +166,7 @@ export const AppRunningMaximized: Story = {
     const cityField = await canvas.findByRole("textbox", { name: /city/i });
     await userEvent.type(cityField, "Reykjavik");
     await clickByName(canvasElement, /open app/i);
-    await userEvent.click(await canvas.findByLabelText("Maximize"));
+    await userEvent.click(await canvas.findByLabelText("最大化"));
   },
 };
 
@@ -278,6 +278,6 @@ export const Unavailable: Story = {
   args: { tools: sampleApps, sandboxPath: undefined },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await canvas.findByText(/MCP Apps are unavailable/i);
+    await canvas.findByText(/沙箱没连上/);
   },
 };

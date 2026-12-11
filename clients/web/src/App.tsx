@@ -332,8 +332,8 @@ function App() {
         setClientConfigSettled(true);
         notifications.show({
           id: CLIENT_CONFIG_LOAD_ERROR_NOTIFICATION_ID,
-          title: "Could not load Client Settings",
-          message: `${formatClientConfigLoadError(err)}\n\nCheck ~/.mcp-inspector/storage/client.json or re-enter settings in Client Settings.`,
+          title: "客户端设置没加载出来",
+          message: `${formatClientConfigLoadError(err)}\n\n看看 ~/.mcp-inspector/storage/client.json，或者到客户端设置里重新填。`,
           color: "red",
           autoClose: false,
         });
@@ -763,7 +763,7 @@ function App() {
       headersReconnectToastRef.current = id;
       notifications.show({
         id,
-        title: "Reconnect to apply header changes",
+        title: "请求头改了，要重新连接才生效",
         color: "yellow",
         autoClose: false,
         message: (
@@ -772,7 +772,7 @@ function App() {
               notifications.hide(id);
               onReconnectRef
                 .current(serverId)
-                .catch(reportDispatchFailure("Failed to reconnect"));
+                .catch(reportDispatchFailure("重新连接没成功"));
             }}
           />
         ),
@@ -805,7 +805,7 @@ function App() {
     ) => {
       notifications.show({
         id: bodyDroppedToastId(activeServerId),
-        title: "Network log: response body dropped",
+        title: "网络日志：响应正文被丢掉了",
         color: "yellow",
         // Stays until dismissed (or the user opens settings via the link) so a
         // single toast represents an ongoing condition rather than flashing per
@@ -844,8 +844,8 @@ function App() {
     onUnroutedRejection: (event) => {
       notifications.show({
         id: WEBHOOK_REJECTED_NOTIFICATION_ID,
-        title: "Webhook delivery refused",
-        message: `The Inspector's webhook receiver answered ${event.status}: ${event.reason}.`,
+        title: "Webhook 被拒了",
+        message: `调试器的 webhook 接收端返回了 ${event.status}：${event.reason}。`,
         color: "red",
       });
     },
@@ -922,7 +922,7 @@ function App() {
     if (!lastError) return;
     const name = sessionRef.current.activeServerName;
     notifications.show({
-      title: name ? `Connection to "${name}" lost` : "Connection lost",
+      title: name ? `和「${name}」的连接断了` : "连接断了",
       message: errorMessage(lastError),
       color: "red",
     });
@@ -1075,7 +1075,7 @@ function App() {
   // otherwise leave a silently blank app iframe.
   const onAppError = useCallback((err: Error) => {
     notifications.show({
-      title: "MCP App error",
+      title: "MCP 应用出错了",
       message: errorMessage(err),
       color: "red",
     });
@@ -1126,7 +1126,7 @@ function App() {
             // Don't auto-dismiss: the message is advisory and the details modal
             // is one click away — let the user close it when they've read it.
             autoClose: false,
-            title: "App output doesn't match its schema",
+            title: "应用输出和 schema 对不上",
             color: "yellow",
             message: (
               <OutputValidationToastMessage
@@ -1145,7 +1145,7 @@ function App() {
             if (!satisfied) {
               onAppError(
                 new Error(
-                  "Authorization required. Complete sign-in, then reopen the app.",
+                  "需要登录。先登录，再重新打开这个应用。",
                 ),
               );
             }
@@ -1501,8 +1501,8 @@ function App() {
         // closed by the time a flush rejects (#1914 r3).
         title:
           err instanceof ServerListReloadError
-            ? `Saved settings for "${id}", but the server list did not reload`
-            : `Failed to save settings for "${id}"`,
+            ? `「${id}」的设置已保存，但服务器列表没刷新出来`
+            : `「${id}」的设置没保存成功`,
         message: errorMessage(err),
         color: "red",
       });
@@ -1534,7 +1534,7 @@ function App() {
     }, refreshInitialConfig),
     onError: (err) => {
       notifications.show({
-        title: "Failed to save client settings",
+        title: "客户端设置没保存成功",
         message: formatClientConfigLoadError(err),
         color: "red",
       });
@@ -1624,7 +1624,7 @@ function App() {
         })
         .catch((err: unknown) => {
           notifications.show({
-            title: "Could not clear the stored OAuth state",
+            title: "登录状态没清掉",
             message: errorMessage(err),
             color: "red",
             // The tokens may still be on disk and the session may still be up,
@@ -1856,7 +1856,7 @@ function App() {
   // queued. The modal always shows the head, so a "1 of N" position would be
   // misleading — the leading "1" never changes.
   const queueLabel =
-    totalPendingRequests > 1 ? `${totalPendingRequests} pending` : "";
+    totalPendingRequests > 1 ? `${totalPendingRequests} 个还在等` : "";
 
   const onSamplingRespond = useCallback(
     (result: CreateMessageResult) => {
@@ -1942,7 +1942,7 @@ function App() {
       // back — matching the toast pattern every other mutation here uses.
       reorderServers(orderedIds).catch((err: unknown) => {
         notifications.show({
-          title: "Failed to reorder servers",
+          title: "服务器顺序没改成",
           message: errorMessage(err),
           color: "red",
         });
@@ -1997,18 +1997,18 @@ function App() {
   const dispatchToggleConnection = useCallback(
     (id: string) => {
       onToggleConnection(id).catch(
-        reportDispatchFailure("Failed to change the connection"),
+        reportDispatchFailure("连接没切换成功"),
       );
     },
     [onToggleConnection],
   );
   const dispatchDisconnect = useCallback(() => {
-    onDisconnect().catch(reportDispatchFailure("Failed to disconnect"));
+    onDisconnect().catch(reportDispatchFailure("断开没成功"));
   }, [onDisconnect]);
   const dispatchCallTool = useCallback(
     (name: string, args: Record<string, unknown>, runAsTask?: boolean) => {
       onCallTool(name, args, runAsTask).catch(
-        reportDispatchFailure("Tool call failed"),
+        reportDispatchFailure("工具调用没成功"),
       );
     },
     [onCallTool],
@@ -2025,7 +2025,7 @@ function App() {
   const dispatchGetPrompt = useCallback(
     (name: string, args: Record<string, string>) => {
       onGetPrompt(name, args).catch(
-        reportDispatchFailure("Failed to get prompt"),
+        reportDispatchFailure("提示词没加载出来"),
       );
     },
     [onGetPrompt],
@@ -2033,7 +2033,7 @@ function App() {
   const dispatchReadResource = useCallback(
     (uri: string) => {
       onReadResource(uri).catch(
-        reportDispatchFailure("Failed to read resource"),
+        reportDispatchFailure("资源没读出来"),
       );
     },
     [onReadResource],
@@ -2041,14 +2041,14 @@ function App() {
   const dispatchCancelTask = useCallback(
     (taskId: string) => {
       onCancelTask(taskId).catch(
-        reportDispatchFailure("Failed to cancel task"),
+        reportDispatchFailure("任务没取消掉"),
       );
     },
     [onCancelTask],
   );
   const dispatchOpenApp = useCallback(
     (name: string, args: Record<string, unknown>) => {
-      onOpenApp(name, args).catch(reportDispatchFailure("Failed to open app"));
+      onOpenApp(name, args).catch(reportDispatchFailure("应用没打开"));
     },
     [onOpenApp],
   );
@@ -2230,7 +2230,7 @@ function App() {
     onRefreshEvents,
     onSubscribeEvent: (eventType, options) => {
       const state = eventSubscriptionsState;
-      if (!state) throw new Error("Not connected.");
+      if (!state) throw new Error("还没连上。");
       return withWebhookSecret(
         options.mode === "webhook" ? options.webhook?.secret : undefined,
         state.previousWebhookId(eventType.name, options),

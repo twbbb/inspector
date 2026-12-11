@@ -59,14 +59,14 @@ describe("SchemaFindingsList", () => {
         outputSchema: { type: "object", properties: { data: true } },
       } as Partial<Tool>),
     );
-    expect(screen.getByText("Schema portability")).toBeInTheDocument();
-    expect(screen.getByText("1 error(s), 0 warning(s)")).toBeInTheDocument();
-    expect(screen.getByText("error")).toBeInTheDocument();
+    expect(screen.getByText("schema 可移植性")).toBeInTheDocument();
+    expect(screen.getByText("1 处出错，0 处警告")).toBeInTheDocument();
+    expect(screen.getByText("出错")).toBeInTheDocument();
     expect(
       screen.getByText("outputSchema.properties.data"),
     ).toBeInTheDocument();
     expect(screen.getByText(/Bare `true`/)).toBeInTheDocument();
-    expect(screen.getByText(/^Fix: /)).toBeInTheDocument();
+    expect(screen.getByText(/^改法：/)).toBeInTheDocument();
   });
 
   it("labels a warning finding as such", () => {
@@ -78,8 +78,8 @@ describe("SchemaFindingsList", () => {
         },
       } as Partial<Tool>),
     );
-    expect(screen.getByText("warning")).toBeInTheDocument();
-    expect(screen.queryByText("error")).not.toBeInTheDocument();
+    expect(screen.getByText("警告")).toBeInTheDocument();
+    expect(screen.queryByText("出错")).not.toBeInTheDocument();
   });
 
   it("renders one block per finding", () => {
@@ -88,7 +88,7 @@ describe("SchemaFindingsList", () => {
         inputSchema: { type: "object", properties: { a: true, b: true } },
       } as Partial<Tool>),
     );
-    expect(screen.getByText("2 error(s), 0 warning(s)")).toBeInTheDocument();
+    expect(screen.getByText("2 处出错，0 处警告")).toBeInTheDocument();
     expect(screen.getAllByText("error")).toHaveLength(2);
   });
 
@@ -107,8 +107,8 @@ describe("SchemaFindingsList", () => {
         onExpandedChange={vi.fn()}
       />,
     );
-    expect(screen.getByText("Schema portability")).toBeVisible();
-    expect(screen.getByText("1 error(s), 1 warning(s)")).toBeVisible();
+    expect(screen.getByText("schema 可移植性")).toBeVisible();
+    expect(screen.getByText("1 处出错，1 处警告")).toBeVisible();
     expect(screen.getByText(/Bare `true`/)).not.toBeVisible();
   });
 
@@ -123,7 +123,7 @@ describe("SchemaFindingsList", () => {
       />,
     );
 
-    const toggle = screen.getByRole("button", { name: /Schema portability/ });
+    const toggle = screen.getByRole("button", { name: /schema 可移植性/ });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByText(/Bare `true`/)).not.toBeVisible();
 
@@ -144,7 +144,7 @@ describe("SchemaFindingsList", () => {
       />,
     );
 
-    const toggle = screen.getByRole("button", { name: /Schema portability/ });
+    const toggle = screen.getByRole("button", { name: /schema 可移植性/ });
     expect(toggle).toHaveAttribute("aria-expanded", "true");
 
     await user.click(toggle);
@@ -158,7 +158,7 @@ describe("SchemaFindingsList", () => {
         outputSchema: { type: "object", properties: { data: true } },
       } as Partial<Tool>),
     );
-    const toggle = screen.getByRole("button", { name: /Schema portability/ });
+    const toggle = screen.getByRole("button", { name: /schema 可移植性/ });
     const regionId = toggle.getAttribute("aria-controls");
     expect(regionId).toBeTruthy();
     expect(document.getElementById(regionId as string)).toBeInTheDocument();

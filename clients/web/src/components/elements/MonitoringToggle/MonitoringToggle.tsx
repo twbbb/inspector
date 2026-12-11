@@ -29,7 +29,7 @@ const MonitoringActionIcon = ActionIcon.withProps({
  */
 export function MonitoringToggle({ open, onToggle }: MonitoringToggleProps) {
   const Icon = open ? TbLayoutSidebarRightCollapse : TbLayoutSidebarRightExpand;
-  const label = open ? "Close monitoring sidebar" : "Open monitoring sidebar";
+  const label = open ? "关闭监控侧栏" : "打开监控侧栏";
 
   return (
     <Tooltip label={label}>

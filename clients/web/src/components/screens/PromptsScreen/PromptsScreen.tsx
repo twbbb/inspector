@@ -126,7 +126,7 @@ const CenteredStatus = Stack.withProps({
 const PromptErrorAlert = Alert.withProps({
   color: "red",
   variant: "light",
-  title: "Prompt Error",
+  title: "提示词没加载出来",
 });
 
 const SCROLL_MAX_HEIGHT =
@@ -230,13 +230,13 @@ export function PromptsScreen({
           <Stack gap="md">
             <Group justify="flex-start">
               <CloseButton
-                aria-label="Close messages"
+                aria-label="关闭"
                 onClick={handleClosePreview}
               />
             </Group>
             <CenteredStatus>
               <Loader size="sm" />
-              <Text c="dimmed">Loading prompt...</Text>
+              <Text c="dimmed">正在加载提示词…</Text>
             </CenteredStatus>
           </Stack>
         </PreviewCard>
@@ -248,12 +248,12 @@ export function PromptsScreen({
           <Stack gap="md">
             <Group justify="flex-start">
               <CloseButton
-                aria-label="Close messages"
+                aria-label="关闭"
                 onClick={handleClosePreview}
               />
             </Group>
             <PromptErrorAlert>
-              {getPromptState.error ?? "Failed to get prompt"}
+              {getPromptState.error ?? "这次没拿到提示词。"}
             </PromptErrorAlert>
           </Stack>
         </PreviewCard>
@@ -335,7 +335,7 @@ export function PromptsScreen({
         </PreviewPane>
       ) : (
         <DetailCard flex={1}>
-          <EmptyState>Select a prompt to view details</EmptyState>
+          <EmptyState>先在左边选一个提示词</EmptyState>
         </DetailCard>
       )}
     </ScreenLayout>

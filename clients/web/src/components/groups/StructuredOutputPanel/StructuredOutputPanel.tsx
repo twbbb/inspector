@@ -78,11 +78,11 @@ export function StructuredOutputPanel({
     <StructuredBox data-testid="structured-output">
       <StructuredInner>
         <HeaderRow>
-          <StructuredHeader>Structured Output</StructuredHeader>
+          <StructuredHeader>结构化输出</StructuredHeader>
           <ExpandToggle
             expanded={expanded}
             onToggle={() => setExpanded((value) => !value)}
-            ariaLabel={`${expanded ? "Collapse" : "Expand"} structured output`}
+            ariaLabel={`${expanded ? "收起" : "展开"}结构化输出`}
           />
         </HeaderRow>
         {/* Content stays mounted across a collapse (Mantine `Collapse`), so the

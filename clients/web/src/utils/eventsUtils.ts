@@ -125,11 +125,11 @@ export function callbackUrlError(url: string | undefined): string | undefined {
   try {
     parsed = new URL(trimmed);
   } catch {
-    return "Not a valid URL.";
+    return "这不是有效的网址。";
   }
   return parsed.protocol === "https:"
     ? undefined
-    : "The callback URL must use https:// (the server rejects anything else).";
+    : "回调地址必须用 https://，别的协议服务器不收。";
 }
 
 /**
@@ -246,14 +246,14 @@ export function filterEventTypes(
  * own ("start from now" / nothing to resume from), not an empty string.
  */
 export function formatCursor(cursor: string | null): string {
-  return cursor === null ? "none (from now)" : cursor;
+  return cursor === null ? "没有（从现在开始）" : cursor;
 }
 
 /** A millisecond interval for a status line: `750 ms`, `30 s`, `1.5 min`. */
 export function formatInterval(ms: number): string {
-  if (ms < 1000) return `${ms} ms`;
-  if (ms < 60_000) return `${Number((ms / 1000).toFixed(1))} s`;
-  return `${Number((ms / 60_000).toFixed(1))} min`;
+  if (ms < 1000) return `${ms} 毫秒`;
+  if (ms < 60_000) return `${Number((ms / 1000).toFixed(1))} 秒`;
+  return `${Number((ms / 60_000).toFixed(1))} 分钟`;
 }
 
 /**
@@ -268,10 +268,10 @@ export function subscriptionInterval(
     subscription.mode === "push" &&
     subscription.grantedHeartbeatMs !== undefined
   ) {
-    return { label: "Heartbeat", ms: subscription.grantedHeartbeatMs };
+    return { label: "心跳", ms: subscription.grantedHeartbeatMs };
   }
   if (subscription.mode === "poll" && subscription.nextPollMs !== undefined) {
-    return { label: "Next poll", ms: subscription.nextPollMs };
+    return { label: "下次拉取", ms: subscription.nextPollMs };
   }
   return undefined;
 }
@@ -338,7 +338,7 @@ export function canResumeSubscription(
 export function formatSubscriptionArguments(
   args: Record<string, unknown>,
 ): string {
-  return Object.keys(args).length === 0 ? "no arguments" : JSON.stringify(args);
+  return Object.keys(args).length === 0 ? "没有参数" : JSON.stringify(args);
 }
 
 /**
@@ -375,15 +375,13 @@ export function describeEventsError(error: EventsErrorInfo): string {
  * response), so the sentence says what to check.
  */
 export const WEBHOOK_FAILURE_MESSAGES: Readonly<Record<string, string>> = {
-  connection_refused:
-    "the endpoint refused the connection; check that something is listening at that URL",
-  timeout: "the endpoint did not answer in time",
-  tls_error:
-    "the TLS handshake failed; check the endpoint's certificate and hostname",
-  http_4xx: "the endpoint answered with a 4xx status",
-  http_5xx: "the endpoint answered with a 5xx status",
+  connection_refused: "这个地址拒绝了连接。看看那个网址上有没有东西在听。",
+  timeout: "这个地址没有及时回应。",
+  tls_error: "TLS 握手没成功。查一下证书和域名。",
+  http_4xx: "这个地址回了 4xx。",
+  http_5xx: "这个地址回了 5xx。",
   challenge_failed:
-    'the endpoint did not echo the verification challenge; it must verify the signature with this secret and answer {"challenge": "<nonce>"} in a 2xx body',
+    '这个地址没有把验证口令原样回过来。要用这个密钥验签，并在 2xx 的正文里回 {"challenge": "<nonce>"}。',
 };
 
 /** A failure category as a sentence; an unknown one is shown verbatim. */
@@ -408,11 +406,11 @@ export function describeWebhookError(error: EventsErrorInfo): string {
   if (error.code === EVENTS_ERROR_CODES.CallbackEndpointError) {
     const reason = reasonOf(error.data);
     return reason === undefined
-      ? `${describeEventsError(error)}. The server could not verify the callback endpoint.`
-      : `The server could not verify the callback endpoint (${reason}): ${describeWebhookFailure(reason)}.`;
+      ? `${describeEventsError(error)}。服务器没能核实这个回调地址。`
+      : `服务器没能核实这个回调地址（${reason}）：${describeWebhookFailure(reason)}`;
   }
   if (error.code === EVENTS_ERROR_CODES.Forbidden) {
-    return `${describeEventsError(error)}. Webhook subscriptions need an authenticated principal: connect with OAuth or a bearer token. A server may refuse webhook delivery to an unauthenticated caller while still offering poll and push.`;
+    return `${describeEventsError(error)}。Webhook 订阅要先登录：用 OAuth 或 bearer token 连上。没登录时，服务器可以不给 webhook，但轮询和推送还能用。`;
   }
   return describeEventsError(error);
 }
@@ -421,14 +419,14 @@ export function describeWebhookError(error: EventsErrorInfo): string {
 export function formatRefreshBefore(
   refreshBefore: string | null | undefined,
 ): string {
-  if (refreshBefore === undefined) return "not granted yet";
-  return refreshBefore === null ? "never (no expiry)" : refreshBefore;
+  if (refreshBefore === undefined) return "还没批下来";
+  return refreshBefore === null ? "永不过期" : refreshBefore;
 }
 
 /** The suggested TTL a webhook subscription was sent with. */
 export function formatTtlSuggestion(ttlMs: number | null | undefined): string {
-  if (ttlMs === undefined) return "server default";
-  return ttlMs === null ? "no expiry" : formatInterval(ttlMs);
+  if (ttlMs === undefined) return "用服务器默认";
+  return ttlMs === null ? "不过期" : formatInterval(ttlMs);
 }
 
 /**
@@ -439,23 +437,23 @@ export function formatTtlSuggestion(ttlMs: number | null | undefined): string {
 export function describeDeliveryStatus(status: DeliveryStatus): string[] {
   const lines = [
     status.active
-      ? "Delivering"
-      : "Suspended after repeated failures (this refresh reactivated it)",
+      ? "正在投递"
+      : "连续失败后暂停了（这次刷新又重新打开）",
   ];
   if (status.lastError) {
     lines.push(
-      `Last error: ${status.lastError} — ${describeWebhookFailure(status.lastError)}`,
+      `上次出错：${status.lastError} — ${describeWebhookFailure(status.lastError)}`,
     );
   }
-  if (status.failedSince) lines.push(`Failing since ${status.failedSince}`);
+  if (status.failedSince) lines.push(`从 ${status.failedSince} 起一直失败`);
   if (status.lastDeliveryAt) {
-    lines.push(`Last delivery ${status.lastDeliveryAt}`);
+    lines.push(`上次投递 ${status.lastDeliveryAt}`);
   }
   if (status.throttled) {
     lines.push(
       status.retryAfterMs !== undefined
-        ? `Throttled: deliveries delayed, not failing (about ${formatInterval(status.retryAfterMs)})`
-        : "Throttled: deliveries delayed, not failing",
+        ? `被限速了：投递变慢，但不是失败（大约 ${formatInterval(status.retryAfterMs)}）`
+        : "被限速了：投递变慢，但不是失败",
     );
   }
   return lines;

@@ -55,9 +55,9 @@ export function EnlargeButton({
   disabled,
 }: EnlargeButtonProps) {
   return (
-    <Tooltip label="Enlarge">
+    <Tooltip label="放大">
       <EnlargeActionIcon
-        aria-label={ariaLabel ?? "Enlarge"}
+        aria-label={ariaLabel ?? "放大"}
         disabled={disabled}
         onClick={onClick}
       >

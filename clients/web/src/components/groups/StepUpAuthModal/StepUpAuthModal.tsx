@@ -78,11 +78,10 @@ export function StepUpAuthModal({
         </Text>
         {showUnion ? (
           <Stack gap="xs">
-            <SectionLabel>Scopes to authorize</SectionLabel>
+            <SectionLabel>要授权的范围</SectionLabel>
             <DimText>
-              Re-authorizing with the union of your previously granted scopes
-              and the ones this operation requires, so the new token keeps every
-              grant (SEP-2350).
+              重新授权时会带上以前授予的 scope，再加上这次操作需要的，新 token
+              仍保留每一项授权（SEP-2350）。
             </DimText>
             <ScopeList>
               {unionScopes.map((scope) => (
@@ -92,7 +91,7 @@ export function StepUpAuthModal({
                     <ScopeBadge
                       color={additionalSet.has(scope) ? "blue" : "gray"}
                     >
-                      {additionalSet.has(scope) ? "new" : "already granted"}
+                      {additionalSet.has(scope) ? "新增" : "已有"}
                     </ScopeBadge>
                   </ScopeRow>
                 </List.Item>
@@ -102,9 +101,7 @@ export function StepUpAuthModal({
         ) : additionalScopes.length > 0 ? (
           <Stack gap="xs">
             <SectionLabel>
-              {ema
-                ? "Additional permissions needed"
-                : "Additional scopes needed"}
+              {ema ? "还要这些权限" : "还要这些 scope"}
             </SectionLabel>
             <ScopeListPlain>
               {additionalScopes.map((scope) => (
@@ -117,9 +114,9 @@ export function StepUpAuthModal({
         ) : null}
         <Actions>
           <Button variant="default" onClick={onCancel}>
-            Cancel
+            取消
           </Button>
-          <Button onClick={handleAuthorize}>Authorize</Button>
+          <Button onClick={handleAuthorize}>授权</Button>
         </Actions>
       </Stack>
     </AppModalMd>

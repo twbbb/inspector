@@ -156,7 +156,7 @@ export const AuthSuccess: Story = {
     // Both bodies carry secrets: the form request (`code=…`) and the JSON
     // response (`access_token`). Both are masked by default — the raw values
     // must not be visible until explicitly revealed.
-    const hidden = canvas.getAllByText("Secrets hidden");
+    const hidden = canvas.getAllByText("密钥已隐藏");
     await expect(hidden.length).toBeGreaterThanOrEqual(2);
     await expect(renderedBodyText(canvasElement)).not.toContain(
       "eyJhbGciOiJSUzI1",
@@ -167,13 +167,13 @@ export const AuthSuccess: Story = {
 
     // Reveal every masked body and confirm the raw response token appears.
     const revealButtons = canvas.getAllByRole("button", {
-      name: "Reveal secrets in body",
+      name: "显示正文里的密钥",
     });
     for (const button of revealButtons) {
       await userEvent.click(button);
     }
     await expect(
-      canvas.getAllByText("Secrets revealed").length,
+      canvas.getAllByText("密钥已显示").length,
     ).toBeGreaterThanOrEqual(revealButtons.length);
     await waitFor(async () => {
       await expect(renderedBodyText(canvasElement)).toContain(
@@ -207,11 +207,11 @@ export const CredentialHeaders: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.queryByText("gw_live_51Hb3kQ9")).toBeNull();
     await userEvent.click(
-      canvas.getByRole("button", { name: "Reveal secrets in headers" }),
+      canvas.getByRole("button", { name: "显示请求头里的密钥" }),
     );
     await expect(canvas.getByText("gw_live_51Hb3kQ9")).toBeInTheDocument();
     await userEvent.click(
-      canvas.getByRole("button", { name: "Hide secrets in headers" }),
+      canvas.getByRole("button", { name: "隐藏请求头里的密钥" }),
     );
     await expect(canvas.queryByText("gw_live_51Hb3kQ9")).toBeNull();
   },
@@ -356,7 +356,7 @@ export const Cancelled: Story = {
   args: { entry: cancelledEntry, isListExpanded: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Cancelled")).toBeInTheDocument();
-    await expect(canvas.getByText("Request cancelled")).toBeInTheDocument();
+    await expect(canvas.getByText("已取消")).toBeInTheDocument();
+    await expect(canvas.getByText("请求已取消")).toBeInTheDocument();
   },
 };

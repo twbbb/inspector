@@ -158,11 +158,11 @@ export function revocationSuffix(
   outcome: TokenRevocationOutcome | undefined,
 ): string {
   if (outcome?.status === "revoked") {
-    return " The grant was also revoked at the authorization server.";
+    return " 授权服务器那边的许可也撤掉了。";
   }
   if (outcome?.status === "failed") {
     // The detail is a caught revocation/network error's text (#2490).
-    return ` Revoking the grant at the authorization server failed (${redactUrlsInText(outcome.detail)}), so it may still be valid there.`;
+    return ` 在授权服务器上撤许可没成功（${redactUrlsInText(outcome.detail)}），那边可能还有效。`;
   }
   return "";
 }
@@ -380,9 +380,9 @@ export function useOAuthRecovery({
     ): boolean => {
       if (sessionRef.current.pendingStepUp !== null) {
         notifications.show({
-          title: "Step-up authorization in progress",
+          title: "正在做额外授权",
           message:
-            "Complete or cancel the current step-up prompt before starting another.",
+          "先把当前这个额外授权做完或取消，再开下一个。",
           color: "yellow",
           autoClose: 5000,
         });
@@ -447,7 +447,7 @@ export function useOAuthRecovery({
       const reason = options?.reason;
       if (reason !== undefined && !isReAuthBannerReason(reason)) {
         notifications.show({
-          title: "Authorization required",
+          title: "需要先登录",
           message,
           color: "yellow",
           autoClose: false,
@@ -534,10 +534,8 @@ export function useOAuthRecovery({
     const onAmbientAuthChallenge = (): void => {
       const name = sessionRef.current.activeServerName;
       notifications.show({
-        title: name
-          ? `Refreshing authorization for "${name}"`
-          : "Refreshing authorization",
-        message: "Refreshing authorization…",
+        title: name ? `正在刷新「${name}」的登录` : "正在刷新登录",
+        message: "正在刷新登录…",
         color: "blue",
         autoClose: 4000,
       });
@@ -707,7 +705,7 @@ export function useOAuthRecovery({
       }
       await client.pushRemoteAuthState();
       notifications.show({
-        title: "Authorization restored",
+          title: "登录已恢复",
         message: authRecoveryRestoredMessage({ recoverySource }),
         color: "green",
         autoClose: 4000,
@@ -759,16 +757,15 @@ export function useOAuthRecovery({
     (pending: PendingReauth) => {
       if (sessionRef.current.pendingReauth) {
         notifications.show({
-          title: "Authorization update pending",
-          message:
-            "A new authorization request replaced the previous deferred recovery.",
+          title: "还有一次登录没做完",
+          message: "新的登录请求把上一次推迟的恢复换掉了。",
           color: "yellow",
           autoClose: 5000,
         });
       } else {
         notifications.show({
-          title: "Authorization pending",
-          message: "Return to this tab to continue authorization.",
+          title: "登录还没做完",
+          message: "回到这个页面继续登录。",
           color: "blue",
           autoClose: 5000,
         });
@@ -983,7 +980,7 @@ export function useOAuthRecovery({
         if (outcome.kind === "satisfied") {
           await client.pushRemoteAuthState();
           notifications.show({
-            title: "Authorization restored",
+              title: "登录已恢复",
             message: authRecoveryRestoredMessage({
               recoverySource: pending.source,
             }),
@@ -1054,7 +1051,7 @@ export function useOAuthRecovery({
         }
         const detail = errorMessage(err);
         notifications.show({
-          title: "Could not continue authorization",
+          title: "登录没能继续",
           // The copy has to match what actually happens. When the session is
           // gone nothing was restored and no retry is coming, so promising one
           // would leave the user waiting on it. When it survives, something is
@@ -1299,9 +1296,9 @@ export function useOAuthRecovery({
 
     if (stateRejected) {
       notifications.show({
-        title: "OAuth callback rejected",
+        title: "登录回调被拒了",
         message:
-          "OAuth callback carried an unrecognized state parameter that did not originate from this session. Please try connecting again.",
+          "这次回调带的 state 不是本页面发出的。请重新连接。",
         color: "red",
       });
       return;
@@ -1345,7 +1342,7 @@ export function useOAuthRecovery({
         });
       } else {
         notifications.show({
-          title: "OAuth authorization failed",
+          title: "登录没成功",
           message: generateOAuthErrorDescription(params),
           color: "red",
         });
@@ -1359,9 +1356,8 @@ export function useOAuthRecovery({
       : undefined;
     if (!server) {
       notifications.show({
-        title: "OAuth callback could not be matched",
-        message:
-          "Could not determine which server started the OAuth flow. Please try connecting again.",
+        title: "对不上是哪台服务器发起的登录",
+        message: "看不出是哪台服务器发起的登录。请重新连接。",
         color: "red",
       });
       return;
@@ -1418,7 +1414,7 @@ export function useOAuthRecovery({
         // them — the one thing that recovery exists to do.
         if (isEmaClientNotConfiguredError(err)) {
           notifications.show({
-            title: `Cannot connect to "${server.name}"`,
+            title: `连不上「${server.name}」`,
             message: err.message,
             color: "red",
             autoClose: false,
@@ -1497,7 +1493,7 @@ export function useOAuthRecovery({
 
         if (stepUpChallenge && !stepUpScopesGranted) {
           notifications.show({
-            title: "Additional permissions not granted",
+            title: "额外权限没给",
             message: oauthResumeInsufficientScopeMessage(stepUpChallenge),
             color: "yellow",
             autoClose: false,
@@ -1506,7 +1502,7 @@ export function useOAuthRecovery({
         }
 
         notifications.show({
-          title: "Authorization complete",
+          title: "登录完成",
           message: oauthResumeToastMessage(resumeSnapshot.authKind, {
             recoverySource: resumeSnapshot.recoverySource,
           }),
@@ -1613,7 +1609,7 @@ export function useOAuthRecovery({
           // state", which is false. Reported as what it is, and the
           // cleared-successfully toast below still goes out.
           notifications.show({
-            title: "Cleared, but the session did not disconnect cleanly",
+            title: "登录状态清掉了，但这次连接没正常断开",
             message: errorMessage(err),
             color: "yellow",
           });
@@ -1635,17 +1631,12 @@ export function useOAuthRecovery({
       }
 
       notifications.show({
-        title: "OAuth state cleared",
+        title: "登录状态已清除",
         message: isActive
-          ? `Stored tokens and client registration were removed. Reconnect to run a fresh authorization flow.${revocationSuffix(revocation)}`
+          ? `保存的令牌和客户端登记都删了。重新连接会再走一遍登录。${revocationSuffix(revocation)}`
           : sharesActiveOAuthKey
-            ? // States the credential impact, which is certain, rather than
-              // the disconnect, which is not: the stale-session guard skips it
-              // after a switch, and `disconnect()` can reject (that failure
-              // gets its own toast above). Either way the shared state is gone,
-              // so the session must reconnect (Copilot).
-              `Stored OAuth state was removed for "${server.name}". The active session authorizes against the same URL, so its stored tokens went too — reconnect to run a fresh authorization flow.${revocationSuffix(revocation)}`
-            : `Stored OAuth state was removed for "${server.name}". Connect to authorize again.${revocationSuffix(revocation)}`,
+            ? `「${server.name}」保存的登录状态删了。当前连接用的是同一个地址，它的令牌也一起删了。重新连接会再走一遍登录。${revocationSuffix(revocation)}`
+            : `「${server.name}」保存的登录状态删了。要再用就重新连接。${revocationSuffix(revocation)}`,
         color: "blue",
       });
     },
@@ -1684,7 +1675,7 @@ export function useOAuthRecovery({
       const retry = pendingStepUpRetryRef.current;
       pendingStepUpRetryRef.current = null;
       notifications.show({
-        title: "Organization permissions",
+        title: "组织权限",
         message: emaStepUpInProgressMessage(),
         color: "blue",
         autoClose: 4000,
@@ -1696,7 +1687,7 @@ export function useOAuthRecovery({
         if (outcome.kind === "satisfied") {
           await client.pushRemoteAuthState();
           notifications.show({
-            title: "Permissions updated",
+            title: "权限已更新",
             message: emaStepUpSuccessMessage({
               recoverySource: stepUp.source,
             }),
@@ -1714,7 +1705,7 @@ export function useOAuthRecovery({
               // failure (#2165).
               const message = errorMessage(err);
               notifications.show({
-                title: "Retry failed",
+                title: "重试没成功",
                 message,
                 color: "red",
                 autoClose: 6000,
@@ -1745,7 +1736,7 @@ export function useOAuthRecovery({
             errorMessage(outcome.error),
           );
           notifications.show({
-            title: "Organization permissions",
+            title: "组织权限",
             message: failureMessage,
             color: "red",
             autoClose: 6000,
@@ -1760,7 +1751,7 @@ export function useOAuthRecovery({
         // the `failed` outcome above is, so the two cannot disagree.
         const failureMessage = emaStepUpFailureMessage(errorMessage(err));
         notifications.show({
-          title: "Organization permissions",
+          title: "组织权限",
           message: failureMessage,
           color: "red",
           autoClose: 6000,
@@ -1798,11 +1789,11 @@ export function useOAuthRecovery({
     if (!stepUp) {
       return;
     }
-    const cancelled = "Authorization cancelled.";
+    const cancelled = "登录取消了。";
     setSourceScopedError(stepUp.source, cancelled);
     if (stepUp.source === "app") {
       notifications.show({
-        title: "Authorization cancelled",
+        title: "登录已取消",
         message: cancelled,
         color: "gray",
         autoClose: 4000,

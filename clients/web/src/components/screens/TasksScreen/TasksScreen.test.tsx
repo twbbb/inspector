@@ -48,7 +48,7 @@ describe("TasksScreen", () => {
     const user = userEvent.setup();
     const onUiChange = vi.fn();
     renderWithMantine(<TasksScreen {...baseProps} onUiChange={onUiChange} />);
-    await user.type(screen.getByPlaceholderText("Search..."), "x");
+    await user.type(screen.getByPlaceholderText("搜索…"), "x");
     expect(onUiChange).toHaveBeenCalledWith(
       expect.objectContaining({ search: "x" }),
     );
@@ -60,7 +60,7 @@ describe("TasksScreen", () => {
     expect(screen.getAllByText("Tasks").length).toBeGreaterThan(0);
     // ...but the controls sidebar (Refresh + Search) is not rendered.
     expect(screen.queryByRole("button", { name: "Refresh" })).toBeNull();
-    expect(screen.queryByPlaceholderText("Search...")).toBeNull();
+    expect(screen.queryByPlaceholderText("搜索…")).toBeNull();
   });
 
   it("emits the cleared status filter through onUiChange", async () => {

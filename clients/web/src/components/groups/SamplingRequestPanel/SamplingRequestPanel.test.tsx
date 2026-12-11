@@ -64,9 +64,9 @@ describe("SamplingRequestPanel", () => {
       />,
     );
     expect(
-      screen.getByText("The server is requesting an LLM completion."),
+      screen.getByText("服务端在要一段模型补全。"),
     ).toBeInTheDocument();
-    expect(screen.getByText("Messages:")).toBeInTheDocument();
+    expect(screen.getByText("消息：")).toBeInTheDocument();
     expect(
       screen.getByText("What is the capital of France?"),
     ).toBeInTheDocument();
@@ -80,11 +80,11 @@ describe("SamplingRequestPanel", () => {
         draftResult={blankDraft}
       />,
     );
-    expect(screen.getByText("Max Tokens: not specified")).toBeInTheDocument();
+    expect(screen.getByText("最大 token： 未指定")).toBeInTheDocument();
     expect(
-      screen.getByText("Stop Sequences: not specified"),
+      screen.getByText("停止词： 未指定"),
     ).toBeInTheDocument();
-    expect(screen.getByText("Temperature: not specified")).toBeInTheDocument();
+    expect(screen.getByText("温度： 未指定")).toBeInTheDocument();
   });
 
   it("renders model preferences with hints, priorities, and includeContext", () => {
@@ -95,20 +95,20 @@ describe("SamplingRequestPanel", () => {
         draftResult={blankDraft}
       />,
     );
-    expect(screen.getByText("Model Preferences:")).toBeInTheDocument();
+    expect(screen.getByText("模型偏好：")).toBeInTheDocument();
     expect(screen.getByText("claude-sonnet-4")).toBeInTheDocument();
     expect(screen.getByText("gpt-4")).toBeInTheDocument();
-    expect(screen.getByText("Cost Priority: low (0.2)")).toBeInTheDocument();
+    expect(screen.getByText("费用优先级： 低（0.2）")).toBeInTheDocument();
     expect(
-      screen.getByText("Speed Priority: medium (0.5)"),
+      screen.getByText("速度优先级： 中（0.5）"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Intelligence Priority: high (0.9)"),
+      screen.getByText("智能优先级： 高（0.9）"),
     ).toBeInTheDocument();
-    expect(screen.getByText("Max Tokens: 2048")).toBeInTheDocument();
-    expect(screen.getByText('Stop Sequences: ["END"]')).toBeInTheDocument();
-    expect(screen.getByText("Temperature: 0.7")).toBeInTheDocument();
-    expect(screen.getByText("Include Context:")).toBeInTheDocument();
+    expect(screen.getByText("最大 token： 2048")).toBeInTheDocument();
+    expect(screen.getByText('停止词： ["END"]')).toBeInTheDocument();
+    expect(screen.getByText("温度： 0.7")).toBeInTheDocument();
+    expect(screen.getByText("附带上下文：")).toBeInTheDocument();
     expect(screen.getByText("thisServer")).toBeInTheDocument();
   });
 
@@ -120,7 +120,7 @@ describe("SamplingRequestPanel", () => {
         draftResult={blankDraft}
       />,
     );
-    expect(screen.queryByText("Model Preferences:")).not.toBeInTheDocument();
+    expect(screen.queryByText("模型偏好：")).not.toBeInTheDocument();
   });
 
   it("does not render Hints row when hints are absent", () => {
@@ -134,8 +134,8 @@ describe("SamplingRequestPanel", () => {
         draftResult={blankDraft}
       />,
     );
-    expect(screen.getByText("Model Preferences:")).toBeInTheDocument();
-    expect(screen.queryByText("Hints:")).not.toBeInTheDocument();
+    expect(screen.getByText("模型偏好：")).toBeInTheDocument();
+    expect(screen.queryByText("提示：")).not.toBeInTheDocument();
   });
 
   it("renders the response textarea pre-populated for text drafts", () => {
@@ -162,7 +162,7 @@ describe("SamplingRequestPanel", () => {
       />,
     );
     const textarea = screen.getByRole("textbox", {
-      name: "Response",
+      name: "回复",
     }) as HTMLTextAreaElement;
     expect(textarea.value).toBe("");
   });
@@ -196,7 +196,7 @@ describe("SamplingRequestPanel", () => {
         onResultChange={onResultChange}
       />,
     );
-    await user.type(screen.getByLabelText("Model Used"), "x");
+    await user.type(screen.getByLabelText("使用的模型"), "x");
     expect(onResultChange).toHaveBeenCalled();
   });
 
@@ -213,8 +213,8 @@ describe("SamplingRequestPanel", () => {
         onReject={onReject}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Send Response" }));
-    await user.click(screen.getByRole("button", { name: "Reject" }));
+    await user.click(screen.getByRole("button", { name: "发送回复" }));
+    await user.click(screen.getByRole("button", { name: "拒绝" }));
     expect(onSend).toHaveBeenCalledTimes(1);
     expect(onReject).toHaveBeenCalledTimes(1);
   });
@@ -236,7 +236,7 @@ describe("SamplingRequestPanel", () => {
       />,
     );
     // Only the textarea is populated, so there is a single Clear button.
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onResultChange).toHaveBeenCalledWith({
       ...filledDraft,
       content: { type: "text", text: "" },
@@ -255,7 +255,7 @@ describe("SamplingRequestPanel", () => {
         onResultChange={onResultChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onResultChange).toHaveBeenCalledWith({ ...blankDraft, model: "" });
   });
 

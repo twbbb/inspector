@@ -77,7 +77,7 @@ const IndentedStack = Stack.withProps({ gap: "sm", pl: "md" });
 // default filter, a case-insensitive substring match on the option label. The
 // typed text only narrows the list: `onChange` still reports nothing but the
 // schema's own options, so it can never reach the submitted arguments.
-const NO_MATCHING_OPTIONS = "No matching options";
+const NO_MATCHING_OPTIONS = "没有匹配项";
 const EnumSelect = Select.withProps({
   searchable: true,
   nothingFoundMessage: NO_MATCHING_OPTIONS,
@@ -90,8 +90,8 @@ const EnumMultiSelect = MultiSelect.withProps({
 // The picker for a root `oneOf`/`anyOf` (#2123). Not clearable: one branch is
 // always in effect, so "no branch" is not a state the arguments can be in.
 const BranchSelect = Select.withProps({
-  label: "Variant",
-  description: "This tool accepts one of several argument shapes.",
+  label: "变体",
+  description: "这个工具接受几种参数形状中的一种。",
   allowDeselect: false,
 });
 
@@ -99,7 +99,7 @@ const BranchSelect = Select.withProps({
 // on its own row so it reads as a mode for the form rather than as its first
 // field.
 const RawJsonSwitch = Switch.withProps({
-  label: "Edit as JSON",
+  label: "用 JSON 编辑",
   size: "sm",
   labelPosition: "left",
 });
@@ -350,18 +350,18 @@ function describeJsonDraftProblem(text: string): string | null {
   try {
     parsed = JSON.parse(text);
   } catch {
-    return "Not valid JSON — this field will be omitted";
+    return "不是合法 JSON，这项会略过";
   }
   if (!isSerializableJson(parsed)) {
-    return "Numbers must be finite — this field will be omitted";
+    return "数字必须是有限值，这项会略过";
   }
   const unsendable = findUnsendableNumberLiteral(text);
   if (unsendable !== null) {
-    return `${unsendableNumberError(unsendable)} — this field will be omitted`;
+    return `${unsendableNumberError(unsendable)}，这项会略过`;
   }
   const duplicate = findDuplicateObjectKey(text);
   if (duplicate !== null) {
-    return `${duplicateKeyError(duplicate)} — this field will be omitted`;
+    return `${duplicateKeyError(duplicate)}，这项会略过`;
   }
   return null;
 }
@@ -627,7 +627,7 @@ function SchemaNumberInput({
       {...inputProps}
       value={draft}
       error={
-        invalidDraft ? "Not a number — this field will be omitted" : undefined
+        invalidDraft ? "不是数字，这项会略过" : undefined
       }
       onChange={(next) => {
         setDraft(next);
@@ -852,7 +852,7 @@ function ObjectArrayField({
       labelElement="div"
     >
       <ItemList>
-        {items.length === 0 && <FieldDescription>No items</FieldDescription>}
+        {items.length === 0 && <FieldDescription>没有项目</FieldDescription>}
         {seededItems.map((item, index) => {
           // Undefined only in a render React is about to discard, between an
           // external length change and the re-fit above.
@@ -863,13 +863,13 @@ function ObjectArrayField({
             <ItemCard key={rowKey} role="group" aria-labelledby={titleId}>
               <Stack gap="xs">
                 <ItemHeader>
-                  <ItemTitle id={titleId}>Item {index + 1}</ItemTitle>
+                  <ItemTitle id={titleId}>第 {index + 1} 项</ItemTitle>
                   <RemoveItemButton
-                    aria-label={`Remove item ${index + 1} from ${label}`}
+                    aria-label={`从${label}移除第 ${index + 1} 项`}
                     disabled={disabled || !canRemove}
                     onClick={() => removeItem(index)}
                   >
-                    Remove
+                    移除
                   </RemoveItemButton>
                 </ItemHeader>
                 <SchemaForm
@@ -890,11 +890,11 @@ function ObjectArrayField({
         })}
         <Group>
           <AddItemButton
-            aria-label={`Add item to ${label}`}
+            aria-label={`给${label}添加一项`}
             disabled={disabled || !canAdd}
             onClick={addItem}
           >
-            Add item
+            添加一项
           </AddItemButton>
         </Group>
       </ItemList>
@@ -922,12 +922,12 @@ function parseRawArgumentsDraft(
   try {
     parsed = JSON.parse(text);
   } catch {
-    return { ok: false, error: "Not valid JSON — this cannot be submitted" };
+    return { ok: false, error: "不是合法 JSON，不能提交" };
   }
   if (!isJsonObject(parsed)) {
     return {
       ok: false,
-      error: "Arguments must be a JSON object (`{ … }`)",
+      error: "参数必须是 JSON 对象（`{ … }`）",
     };
   }
   // `JSON.parse` accepts numeric literals it cannot represent: `1e400` parses to
@@ -938,7 +938,7 @@ function parseRawArgumentsDraft(
     return {
       ok: false,
       error:
-        "Numbers must be finite — a value like `1e400` overflows and would be sent as null",
+        "数字必须是有限值。像 `1e400` 这样会溢出，发出去会变成 null",
     };
   }
   // The quieter half of the same defect: a whole number past 2^53−1 parses to
@@ -1036,7 +1036,7 @@ function RawArgumentsField({
 
   return (
     <JsonEditor
-      ariaLabel="Arguments JSON"
+      ariaLabel="参数 JSON"
       value={draft}
       disabled={disabled}
       error={parsed.ok ? undefined : parsed.error}
@@ -1689,7 +1689,7 @@ export function SchemaForm({
           rightSection={
             <FieldActions>
               <EnlargeButton
-                ariaLabel={`Enlarge ${label}`}
+                ariaLabel={`放大${label}`}
                 disabled={disabled}
                 onClick={enlarge}
               />

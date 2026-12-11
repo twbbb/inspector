@@ -1374,7 +1374,7 @@ describe("App network-log body-dropped toast", () => {
 
     expect(notificationsMock.show).toHaveBeenCalledTimes(1);
     const shown = notificationsMock.show.mock.calls[0][0];
-    expect(shown.title).toBe("Network log: response body dropped");
+    expect(shown.title).toBe("网络日志：响应正文被丢掉了");
     // Stable per-server id + no auto-close so a storm dedupes into one toast.
     expect(typeof shown.id).toBe("string");
     expect(shown.autoClose).toBe(false);
@@ -1437,7 +1437,7 @@ describe("App mid-session error toast", () => {
 
     expect(notificationsMock.show).toHaveBeenCalledTimes(1);
     const shown = notificationsMock.show.mock.calls[0][0];
-    expect(shown.title).toBe("Connection lost");
+    expect(shown.title).toBe("连接断了");
     expect(shown.message).toBe("stdio subprocess crashed");
     expect(shown.color).toBe("red");
   });
@@ -1463,7 +1463,7 @@ describe("App mid-session error toast", () => {
 
     await waitFor(() => expect(notificationsMock.show).toHaveBeenCalled());
     const shown = notificationsMock.show.mock.calls.at(-1)?.[0];
-    expect(shown.title).toBe('Connection to "PlotRocket" lost');
+    expect(shown.title).toBe("和「PlotRocket」的连接断了");
     expect(shown.message).toBe("SSE stream dropped");
     expect(shown.color).toBe("red");
   });
@@ -1595,7 +1595,7 @@ describe("App task wiring", () => {
     await waitFor(() =>
       expect(notificationsMock.show).toHaveBeenCalledWith(
         expect.objectContaining({
-          title: "Failed to cancel task",
+          title: "任务没取消掉",
           color: "red",
         }),
       ),
@@ -2123,7 +2123,7 @@ describe("App roots live-apply on settings-dialog close", () => {
       expect(notificationsMock.show).toHaveBeenCalledWith(
         expect.objectContaining({
           id: "headers-reconnect-A",
-          title: "Reconnect to apply header changes",
+          title: "请求头改了，要重新连接才生效",
         }),
       ),
     );
@@ -3955,7 +3955,7 @@ describe("App config submit with a failed list reload (#1914)", () => {
     });
     expect(notificationsMock.show).toHaveBeenCalledWith(
       expect.objectContaining({
-        title: 'Saved settings for "A", but the server list did not reload',
+        title: "「A」的设置已保存，但服务器列表没刷新出来",
         message: expect.stringContaining("disk full"),
       }),
     );
@@ -3965,7 +3965,7 @@ describe("App config submit with a failed list reload (#1914)", () => {
       onError!("A", new Error("disk full"));
     });
     expect(notificationsMock.show).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'Failed to save settings for "A"' }),
+      expect.objectContaining({ title: "「A」的设置没保存成功" }),
     );
   });
 
@@ -4204,7 +4204,7 @@ describe("App background command rejections (#2049)", () => {
       await waitFor(() =>
         expect(notificationsMock.show).toHaveBeenCalledWith(
           expect.objectContaining({
-            title: "Failed to change the connection",
+            title: "连接没切换成功",
             message: "close boom",
             color: "red",
           }),
@@ -4244,7 +4244,7 @@ describe("App background command rejections (#2049)", () => {
       await waitFor(() =>
         expect(notificationsMock.show).toHaveBeenCalledWith(
           expect.objectContaining({
-            title: "Tool call failed",
+            title: "工具调用没成功",
             message: "challenge check failed",
             color: "red",
           }),
@@ -4290,7 +4290,7 @@ describe("App background command rejections (#2049)", () => {
       await waitFor(() =>
         expect(notificationsMock.show).toHaveBeenCalledWith(
           expect.objectContaining({
-            title: "Failed to reorder servers",
+            title: "服务器顺序没改成",
             message: "stale server list",
             color: "red",
           }),
@@ -4317,7 +4317,7 @@ describe("App background command rejections (#2049)", () => {
       await waitFor(() =>
         expect(notificationsMock.show).toHaveBeenCalledWith(
           expect.objectContaining({
-            title: "Failed to disconnect",
+            title: "断开没成功",
             message: "close boom",
             color: "red",
           }),

@@ -11,7 +11,7 @@ export interface StreamPresentation {
 }
 
 const STREAM_INTRO =
-  "On modern (2026-07-28) servers, resource subscriptions are a filter over one long-lived subscriptions/listen stream.";
+  "在新版（2026-07-28）服务端上，资源订阅是一条长期 subscriptions/listen 流上的筛选。";
 
 // Keyed by status so it's exhaustive at compile time: a new
 // `ResourceSubscriptionStreamStatus` that isn't handled here is a type error
@@ -22,33 +22,33 @@ const PRESENTATION: Record<
 > = {
   connecting: {
     color: "blue",
-    label: "Connecting…",
-    tooltip: `${STREAM_INTRO} Opening the stream — waiting for the server to acknowledge the subscription.`,
+    label: "连接中…",
+    tooltip: `${STREAM_INTRO}正在打开流，等服务端确认订阅。`,
   },
   acknowledged: {
     color: "green",
-    label: "Listening",
-    tooltip: `${STREAM_INTRO} The server acknowledged the subscription and the stream is open, carrying resources/updated notifications.`,
+    label: "监听中",
+    tooltip: `${STREAM_INTRO}服务端已确认订阅，流开着，会带上 resources/updated 通知。`,
   },
   reconnecting: {
     color: "yellow",
-    label: "Reconnecting…",
-    tooltip: `${STREAM_INTRO} The stream dropped unexpectedly; re-listening to re-establish it (there is no resumability, so the full filter is re-sent).`,
+    label: "重连中…",
+    tooltip: `${STREAM_INTRO}流意外断了，正在重新监听（不能断点续传，会把完整筛选再发一遍）。`,
   },
   ended: {
     color: "gray",
-    label: "Stream ended",
-    tooltip: `${STREAM_INTRO} The stream is closed and won't reconnect on its own — either the server ended it (for example, on shutdown) or reconnection was abandoned after repeated failures. Re-subscribe to try again.`,
+    label: "流已结束",
+    tooltip: `${STREAM_INTRO}流已关闭，不会自己重连。可能是服务端结束了（比如关闭时），也可能是多次失败后不再重连。可以重新订阅再试。`,
   },
   "never-acknowledged": {
     color: "orange",
-    label: "Not acknowledged",
-    tooltip: `${STREAM_INTRO} ${NEVER_ACKNOWLEDGED_SUBSCRIPTION_MESSAGE} Re-subscribe to try again.`,
+    label: "未确认",
+    tooltip: `${STREAM_INTRO}${NEVER_ACKNOWLEDGED_SUBSCRIPTION_MESSAGE} 可以重新订阅再试。`,
   },
   refused: {
     color: "red",
-    label: "Refused",
-    tooltip: `${STREAM_INTRO} The server refused the subscriptions/listen request over HTTP, so the stream never opened. Not retrying — the server would answer the same way again. The HTTP status is in the Subscriptions panel. Re-subscribe to try again.`,
+    label: "已拒绝",
+    tooltip: `${STREAM_INTRO}服务端拒绝了 HTTP 上的 subscriptions/listen 请求，流没打开。不再重试，服务端还会同样拒绝。HTTP 状态在订阅面板里。可以重新订阅再试。`,
   },
 };
 

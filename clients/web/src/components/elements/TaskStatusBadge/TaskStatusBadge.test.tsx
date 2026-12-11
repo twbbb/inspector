@@ -18,11 +18,11 @@ vi.mock("@mantine/core", async () => {
 
 describe("TaskStatusBadge", () => {
   const cases: Array<[TaskStatus, string]> = [
-    ["working", "working"],
-    ["input_required", "input required"],
-    ["completed", "completed"],
-    ["failed", "failed"],
-    ["cancelled", "cancelled"],
+    ["working", "处理中"],
+    ["input_required", "需要输入"],
+    ["completed", "已完成"],
+    ["failed", "失败"],
+    ["cancelled", "已取消"],
   ];
 
   it.each(cases)("renders the label for %s", (status, label) => {
@@ -36,7 +36,7 @@ describe("TaskStatusBadge", () => {
     renderWithMantine(<TaskStatusBadge status="working" />);
     // Rendering under the mocked dark scheme exercises the dark arm of the
     // text-color ternary (line 26); the badge still renders its label.
-    expect(screen.getByText("working")).toBeInTheDocument();
+    expect(screen.getByText("处理中")).toBeInTheDocument();
     colorSchemeMock.value = "light";
   });
 });

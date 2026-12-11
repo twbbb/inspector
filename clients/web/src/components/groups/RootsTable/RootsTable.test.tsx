@@ -21,11 +21,11 @@ const baseProps = {
 describe("RootsTable", () => {
   it("renders the title, hint, and warning alert", () => {
     renderWithMantine(<RootsTable {...baseProps} />);
-    expect(screen.getByText("Roots Configuration")).toBeInTheDocument();
+    expect(screen.getByText("根目录")).toBeInTheDocument();
     expect(
-      screen.getByText("Filesystem roots exposed to the connected server:"),
+      screen.getByText("连上的服务器能看到这些目录："),
     ).toBeInTheDocument();
-    expect(screen.getByText("Warning")).toBeInTheDocument();
+    expect(screen.getByText("注意")).toBeInTheDocument();
   });
 
   it("renders the roots table with provided roots", () => {
@@ -57,7 +57,7 @@ describe("RootsTable", () => {
     const user = userEvent.setup();
     const onAddRoot = vi.fn();
     renderWithMantine(<RootsTable {...baseProps} onAddRoot={onAddRoot} />);
-    await user.click(screen.getByRole("button", { name: "+ Add Root" }));
+    await user.click(screen.getByRole("button", { name: "添加根目录" }));
     expect(onAddRoot).toHaveBeenCalledTimes(1);
   });
 
@@ -65,7 +65,7 @@ describe("RootsTable", () => {
     const user = userEvent.setup();
     const onAddRoot = vi.fn();
     renderWithMantine(<RootsTable {...baseProps} onAddRoot={onAddRoot} />);
-    await user.click(screen.getByRole("button", { name: "Add" }));
+    await user.click(screen.getByRole("button", { name: "添加" }));
     expect(onAddRoot).toHaveBeenCalledTimes(1);
   });
 
@@ -73,7 +73,7 @@ describe("RootsTable", () => {
     const user = userEvent.setup();
     const onBrowse = vi.fn();
     renderWithMantine(<RootsTable {...baseProps} onBrowse={onBrowse} />);
-    await user.click(screen.getByRole("button", { name: "Browse" }));
+    await user.click(screen.getByRole("button", { name: "浏览" }));
     expect(onBrowse).toHaveBeenCalledTimes(1);
   });
 
@@ -83,7 +83,7 @@ describe("RootsTable", () => {
     renderWithMantine(
       <RootsTable {...baseProps} onNewRootDraftChange={onNewRootDraftChange} />,
     );
-    await user.type(screen.getByLabelText("Name"), "x");
+    await user.type(screen.getByLabelText("名字"), "x");
     expect(onNewRootDraftChange).toHaveBeenCalledWith({ name: "x", uri: "" });
   });
 

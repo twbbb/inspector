@@ -65,15 +65,15 @@ describe("ActiveSessionsModal", () => {
 
   it("lists each session with its server, status, ages and queue", () => {
     renderModal({ currentSessionId: "sess-attached" });
-    expect(screen.getByText("Active Sessions")).toBeInTheDocument();
+    expect(screen.getByText("正在开着的连接")).toBeInTheDocument();
     expect(screen.getByText("Everything")).toBeInTheDocument();
-    expect(screen.getByText("Unnamed server")).toBeInTheDocument();
+    expect(screen.getByText("未命名服务器")).toBeInTheDocument();
     expect(screen.getByText("sess-detached")).toBeInTheDocument();
-    expect(screen.getByText("This tab")).toBeInTheDocument();
-    expect(screen.getByText("Attached")).toBeInTheDocument();
-    expect(screen.getByText("Detached")).toBeInTheDocument();
-    expect(screen.getByText("Closed")).toBeInTheDocument();
-    expect(screen.getByText("now")).toBeInTheDocument();
+    expect(screen.getByText("当前标签页")).toBeInTheDocument();
+    expect(screen.getByText("有人在用")).toBeInTheDocument();
+    expect(screen.getByText("没人在用")).toBeInTheDocument();
+    expect(screen.getByText("已关闭")).toBeInTheDocument();
+    expect(screen.getByText("正在用")).toBeInTheDocument();
     expect(screen.getByText("5m00s ago")).toBeInTheDocument();
     expect(screen.getByText("never")).toBeInTheDocument();
     expect(screen.getByText("1h00m ago")).toBeInTheDocument();
@@ -82,12 +82,12 @@ describe("ActiveSessionsModal", () => {
 
   it("says so when there are no sessions", () => {
     renderModal({ sessions: [] });
-    expect(screen.getByText("No active sessions.")).toBeInTheDocument();
+    expect(screen.getByText("还没有正在开着的连接。")).toBeInTheDocument();
   });
 
   it("shows a loading hint before any session is known", () => {
     renderModal({ sessions: [], loading: true });
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(screen.getByText("加载中…")).toBeInTheDocument();
   });
 
   it("shows the error", () => {
@@ -101,7 +101,7 @@ describe("ActiveSessionsModal", () => {
     const user = userEvent.setup();
     const props = renderModal();
     await user.click(
-      screen.getByRole("button", { name: "Terminate session sess-detached" }),
+      screen.getByRole("button", { name: "断开 sess-detached" }),
     );
     expect(props.onTerminate).toHaveBeenCalledWith("sess-detached");
   });
@@ -109,20 +109,20 @@ describe("ActiveSessionsModal", () => {
   it("disables the other rows while one terminate is in flight", () => {
     renderModal({ terminatingId: "sess-detached" });
     expect(
-      screen.getByRole("button", { name: "Terminate session sess-attached" }),
+      screen.getByRole("button", { name: "断开 sess-attached" }),
     ).toBeDisabled();
   });
 
   it("refreshes on demand", async () => {
     const user = userEvent.setup();
     const props = renderModal();
-    await user.click(screen.getByRole("button", { name: "Refresh sessions" }));
+    await user.click(screen.getByRole("button", { name: "刷新" }));
     expect(props.onRefresh).toHaveBeenCalled();
   });
 
   it("opens a new Inspector tab from the header", async () => {
     const props = renderModal();
-    await userEvent.click(screen.getByRole("button", { name: "New tab" }));
+    await userEvent.click(screen.getByRole("button", { name: "新标签页" }));
     expect(props.onOpenNewTab).toHaveBeenCalledTimes(1);
   });
 
@@ -136,10 +136,10 @@ describe("ActiveSessionsModal", () => {
   it("shows the connection-limit warning when flagged", () => {
     renderModal({ connectionLimitReached: true });
     expect(
-      screen.getByText("Browser connection limit reached"),
+      screen.getByText("浏览器连接数满了"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/until another Inspector tab is closed/),
+      screen.getByText(/先关掉别的 Inspector/),
     ).toBeInTheDocument();
   });
 });

@@ -95,7 +95,7 @@ describe("ResourceSubscribedItem", () => {
         onUnsubscribe={onUnsubscribe}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Unsubscribe" }));
+    await user.click(screen.getByRole("button", { name: "取消订阅" }));
     expect(onUnsubscribe).toHaveBeenCalledTimes(1);
   });
 });

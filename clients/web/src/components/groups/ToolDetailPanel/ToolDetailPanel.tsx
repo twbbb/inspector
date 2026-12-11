@@ -173,7 +173,7 @@ const TaskToggleRow = Group.withProps({
 
 const RunAsTaskSwitch = Switch.withProps({
   size: "sm",
-  label: "Run as task",
+  label: "作为任务运行",
 });
 
 // Header-mirroring section (SEP-2243): lists which args mirror their value into
@@ -301,7 +301,7 @@ export function ToolDetailPanel({
           {description && (
             <DescriptionToggle
               aria-label={
-                descriptionOpen ? "Hide description" : "Show description"
+                descriptionOpen ? "收起说明" : "展开说明"
               }
               aria-expanded={descriptionOpen}
               aria-controls={descriptionRegionId}
@@ -342,7 +342,7 @@ export function ToolDetailPanel({
           {mirroredParams.length > 0 && (
             <HeaderParamsSection>
               <HeaderParamsTitle>
-                Mirrored request headers (SEP-2243)
+                镜像的请求头（SEP-2243）
               </HeaderParamsTitle>
               {mirroredParams.map((param) => (
                 <HeaderParamRow key={param.path}>
@@ -352,9 +352,8 @@ export function ToolDetailPanel({
                 </HeaderParamRow>
               ))}
               <HeaderParamsNote>
-                These argument values are mirrored into HTTP headers on the
-                call. In the web client the <Code>Mcp-Param-*</Code> headers are
-                applied by the Node backend that issues the upstream request.
+                这些参数值会在调用时写进 HTTP 头。网页端里，
+                <Code>Mcp-Param-*</Code> 头由发出上游请求的 Node 后端加上。
               </HeaderParamsNote>
             </HeaderParamsSection>
           )}
@@ -402,15 +401,15 @@ export function ToolDetailPanel({
           disabled={executeDisabled}
           loading={isExecuting}
         >
-          Execute Tool
+          运行
         </Button>
-        {isExecuting && <CancelButton onClick={onCancel}>Cancel</CancelButton>}
+        {isExecuting && <CancelButton onClick={onCancel}>取消</CancelButton>}
         {onLoadTest && (
           <LoadTestButton
             onClick={() => onLoadTest(!executeDisabled)}
             disabled={isExecuting}
           >
-            Load test
+            压测
           </LoadTestButton>
         )}
       </FooterRow>

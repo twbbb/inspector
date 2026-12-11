@@ -44,7 +44,7 @@ describe("TaskCard", () => {
     renderWithMantine(
       <TaskCard task={workingTask} isListExpanded={false} onCancel={vi.fn()} />,
     );
-    expect(screen.getByText("ID: task-working-1")).toBeInTheDocument();
+    expect(screen.getByText("编号：task-working-1")).toBeInTheDocument();
     expect(screen.getByText("working")).toBeInTheDocument();
     expect(screen.getByText("2026-03-29T20:18:20Z")).toBeInTheDocument();
     expect(screen.getByText("2026-03-29T20:18:22Z")).toBeInTheDocument();
@@ -62,11 +62,11 @@ describe("TaskCard", () => {
         embedded
       />,
     );
-    expect(screen.getByText("ID: task-working-1")).toBeInTheDocument();
+    expect(screen.getByText("编号：task-working-1")).toBeInTheDocument();
     // The status badge and Cancel Task control are still present on the header.
     expect(screen.getByText("working")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Cancel Task" }),
+      screen.getByRole("button", { name: "取消任务" }),
     ).toBeInTheDocument();
   });
 
@@ -75,7 +75,7 @@ describe("TaskCard", () => {
       <TaskCard task={workingTask} isListExpanded={false} onCancel={vi.fn()} />,
     );
     expect(
-      screen.getByRole("button", { name: "Cancel Task" }),
+      screen.getByRole("button", { name: "取消任务" }),
     ).toBeInTheDocument();
   });
 
@@ -88,7 +88,7 @@ describe("TaskCard", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Cancel Task" }),
+      screen.getByRole("button", { name: "取消任务" }),
     ).toBeInTheDocument();
     expect(screen.getByText("input required")).toBeInTheDocument();
   });
@@ -102,7 +102,7 @@ describe("TaskCard", () => {
       />,
     );
     expect(
-      screen.queryByRole("button", { name: "Cancel Task" }),
+      screen.queryByRole("button", { name: "取消任务" }),
     ).not.toBeInTheDocument();
     expect(screen.getByText("completed")).toBeInTheDocument();
   });
@@ -117,7 +117,7 @@ describe("TaskCard", () => {
         onCancel={onCancel}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Cancel Task" }));
+    await user.click(screen.getByRole("button", { name: "取消任务" }));
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
@@ -184,7 +184,7 @@ describe("TaskCard", () => {
     renderWithMantine(
       <TaskCard task={workingTask} isListExpanded={true} onCancel={vi.fn()} />,
     );
-    expect(screen.getByText("Full Task Object")).toBeInTheDocument();
+    expect(screen.getByText("完整任务对象")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Collapse" }),
     ).toBeInTheDocument();

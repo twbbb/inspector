@@ -1148,7 +1148,7 @@ function App({
             setOauthMessage("Authorization updated. Retry your action.");
           } else if (oauthResult === "skipped") {
             setOauthStatus("idle");
-            setOauthMessage("OAuth already in progress.");
+            setOauthMessage("登录已经在进行了。");
           }
         } catch (authErr) {
           const authMsg = errorMessage(authErr);
@@ -1219,7 +1219,7 @@ function App({
             await finishConnect();
           } else if (oauthResult === "skipped") {
             setOauthStatus("idle");
-            setOauthMessage("OAuth already in progress.");
+            setOauthMessage("登录已经在进行了。");
           }
         } catch (authErr) {
           if (authErr instanceof AuthRecoveryRequiredError) {
@@ -2313,7 +2313,7 @@ function App({
                           await connectInspector();
                           setOauthStatus("idle");
                           setOauthMessage(
-                            "Step-up authorization succeeded. Retry your action.",
+                            "额外授权成功了。再做一次刚才的操作。",
                           );
                           setOauthRevision((n) => n + 1);
                           return;
@@ -2329,11 +2329,11 @@ function App({
                           ) {
                             setOauthStatus("idle");
                             setOauthMessage(
-                              "Step-up authorization succeeded. Retry your action.",
+                              "额外授权成功了。再做一次刚才的操作。",
                             );
                           } else if (oauthResult === "skipped") {
                             setOauthStatus("idle");
-                            setOauthMessage("OAuth already in progress.");
+                            setOauthMessage("登录已经在进行了。");
                           }
                           return;
                         }
@@ -2348,7 +2348,7 @@ function App({
                         }
                         setOauthStatus("idle");
                         setOauthMessage(
-                          "Step-up authorization succeeded. Retry your action.",
+                          "额外授权成功了。再做一次刚才的操作。",
                         );
                         return;
                       }
@@ -2362,11 +2362,11 @@ function App({
                       ) {
                         setOauthStatus("idle");
                         setOauthMessage(
-                          "Step-up authorization succeeded. Retry your action.",
+                          "额外授权成功了。再做一次刚才的操作。",
                         );
                       } else if (oauthResult === "skipped") {
                         setOauthStatus("idle");
-                        setOauthMessage("OAuth already in progress.");
+                        setOauthMessage("登录已经在进行了。");
                       }
                     } catch (authErr) {
                       const authMsg = errorMessage(authErr);

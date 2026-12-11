@@ -79,14 +79,14 @@ export const WithConnectionActivity: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Connection Activity")).toBeInTheDocument();
+    await expect(canvas.getByText("连接动态")).toBeInTheDocument();
     // Ticking: the rows may have advanced a second or two since the fixture
     // was stamped, so match the shape rather than the exact second.
     await expect(
-      canvas.getByText(/^tools\/list — sent 1m0\ds ago$/),
+      canvas.getByText(/^tools\/list — 1m0\ds前发出$/),
     ).toBeInTheDocument();
     await expect(
-      canvas.getByText(/^GET \/mcp — open for 4m1\ds, 0 events delivered$/),
+      canvas.getByText(/^GET \/mcp — 已开 4m1\ds，送达 0 条$/),
     ).toBeInTheDocument();
   },
 };
@@ -242,10 +242,10 @@ export const WithOAuthIdToken: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("ID Token")).toBeInTheDocument();
+    await expect(canvas.getByText("ID token")).toBeInTheDocument();
     // Only the ID token is a JWT here, so exactly one decode toggle is offered.
     await userEvent.click(
-      canvas.getByRole("button", { name: "Decode JWT for ID Token" }),
+      canvas.getByRole("button", { name: "解码 JWT：ID token" }),
     );
     await expect(canvas.getByText(/"sub": "user-42"/)).toBeInTheDocument();
   },

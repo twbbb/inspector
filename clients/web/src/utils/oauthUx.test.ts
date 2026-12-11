@@ -38,16 +38,16 @@ describe("oauthUx", () => {
         enterpriseManaged: true,
       }),
     ).toEqual({
-      title: 'Re-authenticating "srv"',
-      message: "Re-authenticating…",
+      title: "正在重新登录「srv」",
+      message: "正在重新登录…",
     });
   });
 
   it("returns pre-redirect toast for step-up", () => {
     expect(oauthPreRedirectToastCopy("step_up", { serverName: "srv" })).toEqual(
       {
-        title: 'Step-up authorization for "srv"',
-        message: "Redirecting to authorize additional permissions…",
+        title: "正在为「srv」做额外授权",
+        message: "正在打开页面，申请更多权限…",
       },
     );
   });
@@ -62,19 +62,19 @@ describe("oauthUx", () => {
   it("builds re-auth banner message", () => {
     expect(
       reAuthBannerMessage({ serverName: "demo", detail: "Sign in again." }),
-    ).toBe('Authentication for "demo" needs attention. Sign in again.');
+    ).toBe("「demo」的登录需要处理。 Sign in again.");
   });
 
   it("returns success toast copy only for action-triggered recovery", () => {
     expect(
       oauthResumeSuccessMessage("reauth", { recoverySource: "tool" }),
-    ).toMatch(/Retry your action/);
+    ).toMatch(/再做一次刚才的操作/);
     expect(oauthResumeSuccessMessage("reauth")).not.toMatch(
-      /Retry your action/,
+      /再做一次刚才的操作/,
     );
     expect(authRecoveryRestoredMessage({ recoverySource: "prompt" })).toMatch(
-      /Retry your action/,
+      /再做一次刚才的操作/,
     );
-    expect(authRecoveryRestoredMessage()).not.toMatch(/Retry your action/);
+    expect(authRecoveryRestoredMessage()).not.toMatch(/再做一次刚才的操作/);
   });
 });

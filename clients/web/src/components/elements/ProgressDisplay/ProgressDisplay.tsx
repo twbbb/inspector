@@ -42,7 +42,7 @@ export function ProgressDisplay({ params, elapsed }: ProgressDisplayProps) {
       <Progress
         value={percent}
         size="sm"
-        aria-label={params.message ? `${params.message} progress` : "Progress"}
+        aria-label={params.message ? `${params.message}进度` : "进度"}
       />
       {elapsed && <ElapsedText>{elapsed}</ElapsedText>}
     </Stack>

@@ -310,7 +310,7 @@ describe("InspectorView", () => {
   it("renders the empty-server-list placeholder when no servers are configured", () => {
     renderWithMantine(<StatefulInspectorViewHost {...makeProps()} />);
     expect(
-      screen.getByText("No servers configured. Add a server to get started."),
+      screen.getByText("还没有服务器。先加一个。"),
     ).toBeInTheDocument();
   });
 
@@ -339,7 +339,7 @@ describe("InspectorView", () => {
     );
     expect(screen.getByText("v9.9.9")).toBeInTheDocument();
     expect(
-      screen.getByText(/Model Context Protocol.*Series of LF Projects, LLC\./),
+      screen.getByText(/版权所有 © Model Context Protocol/),
     ).toBeInTheDocument();
   });
 
@@ -439,7 +439,7 @@ describe("InspectorView", () => {
     );
     const home = screen.getAllByRole("heading", { level: 1 });
     expect(home).toHaveLength(1);
-    expect(home[0]).toHaveTextContent("MCP Inspector: Servers");
+    expect(home[0]).toHaveTextContent("MCP 调试器：服务器");
     unmount();
 
     renderWithMantine(
@@ -457,7 +457,7 @@ describe("InspectorView", () => {
     );
     const connected = screen.getAllByRole("heading", { level: 1 });
     expect(connected).toHaveLength(1);
-    expect(connected[0]).toHaveTextContent("MCP Inspector: Tools");
+    expect(connected[0]).toHaveTextContent("MCP 调试器：工具");
   });
 
   it("falls back to the catalog name in the header when the reported serverInfo name is empty (#1774)", () => {
@@ -567,7 +567,7 @@ describe("InspectorView", () => {
     );
     const header = screen.getByRole("banner");
     expect(
-      within(header).getByRole("button", { name: "Disconnect from server" }),
+      within(header).getByRole("button", { name: "断开连接" }),
     ).toBeInTheDocument();
     // No reported name and nothing to borrow, so the header shows no catalog name.
     expect(within(header).queryByText("ghost")).not.toBeInTheDocument();
@@ -659,7 +659,7 @@ describe("InspectorView", () => {
     const user = userEvent.setup({ delay: null });
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Tools"));
+    await user.click(await screen.findByText("工具"));
     await waitFor(() =>
       expect(screen.queryByDisplayValue("Tools")).toBeInTheDocument(),
     );
@@ -692,7 +692,7 @@ describe("InspectorView", () => {
     // enough; a follow-up could deepen this once the disconnected header
     // grows additional affordances.
     expect(
-      screen.getByText("No servers configured. Add a server to get started."),
+      screen.getByText("还没有服务器。先加一个。"),
     ).toBeInTheDocument();
   });
 
@@ -926,8 +926,8 @@ describe("InspectorView", () => {
     );
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Apps"));
-    expect(screen.getByText("MCP Apps (1)")).toBeInTheDocument();
+    await user.click(await screen.findByText("应用"));
+    expect(screen.getByText("MCP 应用 (1)")).toBeInTheDocument();
     await user.click(screen.getByText("Ops Dashboard"));
     expect(screen.getByTitle("Ops Dashboard")).toBeInTheDocument();
   });
@@ -1071,7 +1071,7 @@ describe("InspectorView", () => {
       />,
     );
     // No click: the effect flips the lifted tab to Apps and seeds the selection.
-    expect(await screen.findByText("MCP Apps (1)")).toBeInTheDocument();
+    expect(await screen.findByText("MCP 应用 (1)")).toBeInTheDocument();
     await waitFor(() => expect(onSelectApp).toHaveBeenCalledWith("ops"));
   });
 
@@ -1229,7 +1229,7 @@ describe("InspectorView", () => {
     // Apps screen is never activated even though the Apps tab is available.
     const radios = await screen.findAllByRole("radio");
     expect(radios.map((r) => r.getAttribute("value"))).toContain("Apps");
-    expect(screen.queryByText("MCP Apps (1)")).not.toBeInTheDocument();
+    expect(screen.queryByText("MCP 应用 (1)")).not.toBeInTheDocument();
   });
 
   it("snaps activeTab back to Servers when the Apps tab disappears after a refresh", async () => {
@@ -1253,7 +1253,7 @@ describe("InspectorView", () => {
     );
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Apps"));
+    await user.click(await screen.findByText("应用"));
     await waitFor(() =>
       expect(screen.queryByDisplayValue("Apps")).toBeInTheDocument(),
     );
@@ -1621,7 +1621,7 @@ describe("InspectorView", () => {
     );
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Logs"));
+    await user.click(await screen.findByText("日志"));
     // LogControls renders Mantine's Select with the current level — picking
     // a value in the dropdown dispatches onSetLevel directly. (Mantine
     // renders the visible search input and a hidden combobox input, both
@@ -1629,7 +1629,7 @@ describe("InspectorView", () => {
     const levelInputs = screen.getAllByDisplayValue("info");
     await user.click(levelInputs[0]!);
     const warningOption = await screen.findByRole("option", {
-      name: "warning",
+      name: "警告",
       hidden: true,
     });
     await user.click(warningOption);
@@ -1655,14 +1655,14 @@ describe("InspectorView", () => {
     );
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Logs"));
+    await user.click(await screen.findByText("日志"));
 
     const sortSelect = await screen.findByRole("textbox", {
-      name: "Logs sort direction",
+      name: "日志排序",
     });
-    expect(sortSelect).toHaveValue("Newest First");
+    expect(sortSelect).toHaveValue("最新在前");
     await user.click(sortSelect);
-    await user.click(await screen.findByText("Oldest First"));
+    await user.click(await screen.findByText("最早在前"));
 
     await waitFor(() =>
       expect(window.localStorage.getItem("inspector.sortDirection.logs")).toBe(
@@ -1688,11 +1688,11 @@ describe("InspectorView", () => {
     );
     const tabSelect2 = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect2);
-    await user.click(await screen.findByText("Logs"));
+    await user.click(await screen.findByText("日志"));
     const sortSelect2 = await screen.findByRole("textbox", {
-      name: "Logs sort direction",
+      name: "日志排序",
     });
-    await waitFor(() => expect(sortSelect2).toHaveValue("Oldest First"));
+    await waitFor(() => expect(sortSelect2).toHaveValue("最早在前"));
   });
 
   it("falls back to newest-first when a corrupted sort value is stored", async () => {
@@ -1715,11 +1715,11 @@ describe("InspectorView", () => {
     );
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Protocol"));
+    await user.click(await screen.findByText("协议"));
     const sortSelect = await screen.findByRole("textbox", {
-      name: "History sort direction",
+      name: "历史排序",
     });
-    await waitFor(() => expect(sortSelect).toHaveValue("Newest First"));
+    await waitFor(() => expect(sortSelect).toHaveValue("最新在前"));
   });
 
   it("persists Protocol list compact state to localStorage and restores it on remount", async () => {
@@ -1754,9 +1754,9 @@ describe("InspectorView", () => {
     );
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Protocol"));
-    // Default is collapsed — ListToggle reads "Expand all".
-    await user.click(await screen.findByRole("button", { name: "Expand all" }));
+    await user.click(await screen.findByText("协议"));
+    // Default is collapsed — ListToggle reads "全部展开".
+    await user.click(await screen.findByRole("button", { name: "全部展开" }));
 
     await waitFor(() =>
       expect(
@@ -1785,10 +1785,10 @@ describe("InspectorView", () => {
     );
     const tabSelect2 = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect2);
-    await user.click(await screen.findByText("Protocol"));
-    // After restore the list is expanded, so the ListToggle reads "Collapse all".
+    await user.click(await screen.findByText("协议"));
+    // After restore the list is expanded, so the ListToggle reads "全部收起".
     expect(
-      await screen.findByRole("button", { name: "Collapse all" }),
+      await screen.findByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
   });
 
@@ -1825,9 +1825,9 @@ describe("InspectorView", () => {
     );
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Protocol"));
+    await user.click(await screen.findByText("协议"));
     expect(
-      await screen.findByRole("button", { name: "Expand all" }),
+      await screen.findByRole("button", { name: "全部展开" }),
     ).toBeInTheDocument();
   });
 
@@ -1925,11 +1925,11 @@ describe("InspectorView", () => {
       />,
     );
     // Servers default to expanded (compact=false), so the toggle reads
-    // "Collapse all"; clicking it flips serversCompact via the inline callback.
-    const toggle = await screen.findByRole("button", { name: "Collapse all" });
+    // "全部收起"; clicking it flips serversCompact via the inline callback.
+    const toggle = await screen.findByRole("button", { name: "全部收起" });
     await user.click(toggle);
     expect(
-      await screen.findByRole("button", { name: "Expand all" }),
+      await screen.findByRole("button", { name: "全部展开" }),
     ).toBeInTheDocument();
   });
 
@@ -1972,12 +1972,12 @@ describe("InspectorView", () => {
     );
     const tabSelect = await screen.findByDisplayValue("Servers");
     await user.click(tabSelect);
-    await user.click(await screen.findByText("Network"));
-    // Network defaults to compact=true → "Expand all"; clicking flips it.
-    const toggle = await screen.findByRole("button", { name: "Expand all" });
+    await user.click(await screen.findByText("网络"));
+    // Network defaults to compact=true → "全部展开"; clicking flips it.
+    const toggle = await screen.findByRole("button", { name: "全部展开" });
     await user.click(toggle);
     expect(
-      await screen.findByRole("button", { name: "Collapse all" }),
+      await screen.findByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
   });
 
@@ -2011,12 +2011,26 @@ describe("InspectorView", () => {
 
   describe("listChanged indicator wiring (#1402)", () => {
     // The indicator only mounts on the active screen, so each case connects,
-    // navigates to the target tab, and asserts the "List updated" affordance.
+    // navigates to the target tab, and asserts the "列表有更新" affordance.
     async function gotoTab(tab: string) {
       const user = userEvent.setup({ delay: null });
       const tabSelect = await screen.findByDisplayValue("Servers");
       await user.click(tabSelect);
-      await user.click(await screen.findByText(tab));
+      const tabLabels: Record<string, string> = {
+        Servers: "服务器",
+        Apps: "应用",
+        Tools: "工具",
+        Prompts: "提示词",
+        Resources: "资源",
+        Skills: "技能",
+        Events: "事件",
+        Tasks: "任务",
+        Logs: "日志",
+        Protocol: "协议",
+        Network: "网络",
+        Console: "控制台",
+      };
+      await user.click(await screen.findByText(tabLabels[tab] ?? tab));
       return user;
     }
 
@@ -2039,7 +2053,7 @@ describe("InspectorView", () => {
         />,
       );
       await gotoTab("Tools");
-      expect(await screen.findByText("List updated")).toBeInTheDocument();
+      expect(await screen.findByText("列表有更新")).toBeInTheDocument();
     });
 
     it("shares the tools flag with the Apps screen (apps are filtered tools)", async () => {
@@ -2064,7 +2078,7 @@ describe("InspectorView", () => {
         />,
       );
       await gotoTab("Apps");
-      expect(await screen.findByText("List updated")).toBeInTheDocument();
+      expect(await screen.findByText("列表有更新")).toBeInTheDocument();
     });
 
     it("routes promptsListChanged to the Prompts screen indicator", async () => {
@@ -2089,7 +2103,7 @@ describe("InspectorView", () => {
         />,
       );
       await gotoTab("Prompts");
-      expect(await screen.findByText("List updated")).toBeInTheDocument();
+      expect(await screen.findByText("列表有更新")).toBeInTheDocument();
     });
 
     it("routes resourcesListChanged to the Resources screen indicator", async () => {
@@ -2114,7 +2128,7 @@ describe("InspectorView", () => {
         />,
       );
       await gotoTab("Resources");
-      expect(await screen.findByText("List updated")).toBeInTheDocument();
+      expect(await screen.findByText("列表有更新")).toBeInTheDocument();
     });
 
     it("does not show the indicator on a screen whose flag is false (no cross-wiring)", async () => {
@@ -2145,10 +2159,10 @@ describe("InspectorView", () => {
       await gotoTab("Prompts");
       // The Prompts screen has mounted (its heading is present)...
       expect(
-        await screen.findByRole("heading", { name: "Prompts (1)" }),
+        await screen.findByRole("heading", { name: "提示词 (1)" }),
       ).toBeInTheDocument();
       // ...but the indicator is not, since promptsListChanged is false.
-      expect(screen.queryByText("List updated")).not.toBeInTheDocument();
+      expect(screen.queryByText("列表有更新")).not.toBeInTheDocument();
     });
   });
 
@@ -2181,14 +2195,28 @@ describe("InspectorView", () => {
       const user = userEvent.setup();
       const tabSelect = await screen.findByDisplayValue("Servers");
       await user.click(tabSelect);
-      await user.click(await screen.findByText(tab));
+      const tabLabels: Record<string, string> = {
+        Servers: "服务器",
+        Apps: "应用",
+        Tools: "工具",
+        Prompts: "提示词",
+        Resources: "资源",
+        Skills: "技能",
+        Events: "事件",
+        Tasks: "任务",
+        Logs: "日志",
+        Protocol: "协议",
+        Network: "网络",
+        Console: "控制台",
+      };
+      await user.click(await screen.findByText(tabLabels[tab] ?? tab));
       return user;
     }
 
     it("shows the header monitoring toggle when connected with monitor tabs", async () => {
       renderWithMantine(<StatefulInspectorViewHost {...connectedHttp()} />);
       expect(
-        await screen.findByRole("button", { name: "Open monitoring sidebar" }),
+        await screen.findByRole("button", { name: "打开监控侧栏" }),
       ).toBeInTheDocument();
     });
 
@@ -2208,10 +2236,10 @@ describe("InspectorView", () => {
         />,
       );
       expect(
-        screen.queryByRole("button", { name: "Open monitoring sidebar" }),
+        screen.queryByRole("button", { name: "打开监控侧栏" }),
       ).toBeNull();
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
     });
 
@@ -2231,13 +2259,13 @@ describe("InspectorView", () => {
       );
       // Disconnected: the column is closed.
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
 
       // Connecting opens it (the disconnected → connected transition).
       rerender(<StatefulInspectorViewHost {...connectedHttp()} />);
       expect(
-        await screen.findByRole("button", { name: "Close monitoring sidebar" }),
+        await screen.findByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
     });
 
@@ -2246,7 +2274,7 @@ describe("InspectorView", () => {
       // column stays closed (a user who closed it isn't fought on remount).
       renderWithMantine(<StatefulInspectorViewHost {...connectedHttp()} />);
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
     });
 
@@ -2287,7 +2315,7 @@ describe("InspectorView", () => {
       );
       // Disconnected: the column is closed.
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
 
       // A connection failure (→ error) opens it to surface the diagnostics. The
@@ -2312,7 +2340,7 @@ describe("InspectorView", () => {
         />,
       );
       expect(
-        await screen.findByRole("button", { name: "Close monitoring sidebar" }),
+        await screen.findByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
 
       // The failure column leads with Network (the captured request) — the only
@@ -2320,9 +2348,9 @@ describe("InspectorView", () => {
       // message log clears on the error transition), so it isn't offered; nor is
       // Logs (no logging capability was negotiated) or Console (HTTP has no
       // child-process stderr).
-      expect(screen.getByRole("radio", { name: "Network" })).toBeChecked();
-      expect(screen.queryByRole("radio", { name: "Protocol" })).toBeNull();
-      expect(screen.queryByRole("radio", { name: "Logs" })).toBeNull();
+      expect(screen.getByRole("radio", { name: "网络" })).toBeChecked();
+      expect(screen.queryByRole("radio", { name: "协议" })).toBeNull();
+      expect(screen.queryByRole("radio", { name: "日志" })).toBeNull();
       expect(screen.queryByRole("radio", { name: "Console" })).toBeNull();
     });
 
@@ -2345,7 +2373,7 @@ describe("InspectorView", () => {
         />,
       );
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
 
       rerender(
@@ -2381,9 +2409,9 @@ describe("InspectorView", () => {
       );
 
       expect(
-        await screen.findByRole("button", { name: "Close monitoring sidebar" }),
+        await screen.findByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
-      expect(screen.getByRole("radio", { name: "Network" })).toBeChecked();
+      expect(screen.getByRole("radio", { name: "网络" })).toBeChecked();
     });
 
     it("does not re-open the sidebar on a mount that starts already flagged (#2108)", () => {
@@ -2419,7 +2447,7 @@ describe("InspectorView", () => {
         />,
       );
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
     });
 
@@ -2470,8 +2498,8 @@ describe("InspectorView", () => {
       expect(
         await screen.findByRole("radio", { name: "Console" }),
       ).toBeChecked();
-      expect(screen.queryByRole("radio", { name: "Protocol" })).toBeNull();
-      expect(screen.queryByRole("radio", { name: "Network" })).toBeNull();
+      expect(screen.queryByRole("radio", { name: "协议" })).toBeNull();
+      expect(screen.queryByRole("radio", { name: "网络" })).toBeNull();
       expect(screen.getByText("ModuleNotFoundError: boom")).toBeInTheDocument();
     });
 
@@ -2519,7 +2547,7 @@ describe("InspectorView", () => {
       expect(
         await screen.findByRole("radio", { name: "Console" }),
       ).toBeChecked();
-      expect(screen.queryByRole("radio", { name: "Protocol" })).toBeNull();
+      expect(screen.queryByRole("radio", { name: "协议" })).toBeNull();
     });
 
     it("keeps the failure column closed until a diagnostic has content (#1621)", () => {
@@ -2555,7 +2583,7 @@ describe("InspectorView", () => {
         />,
       );
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
     });
 
@@ -2605,10 +2633,10 @@ describe("InspectorView", () => {
         />,
       );
       expect(
-        await screen.findByRole("radio", { name: "Network" }),
+        await screen.findByRole("radio", { name: "网络" }),
       ).toBeChecked();
       expect(
-        screen.getByRole("radio", { name: "Protocol" }),
+        screen.getByRole("radio", { name: "协议" }),
       ).toBeInTheDocument();
     });
 
@@ -2617,7 +2645,7 @@ describe("InspectorView", () => {
       // closed — a user who closed it isn't fought on remount.
       renderWithMantine(<StatefulInspectorViewHost {...failedHttp()} />);
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
     });
 
@@ -2633,7 +2661,7 @@ describe("InspectorView", () => {
       );
       // Connected + pinned: the column is open with the live monitor tabs.
       expect(
-        await screen.findByRole("button", { name: "Close monitoring sidebar" }),
+        await screen.findByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
 
       // Crash: connected → error, activeServer cleared, NO erroredServerId.
@@ -2654,7 +2682,7 @@ describe("InspectorView", () => {
       // failure tabs.
       await waitFor(() =>
         expect(
-          screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+          screen.queryByRole("button", { name: "关闭监控侧栏" }),
         ).toBeNull(),
       );
     });
@@ -2693,9 +2721,9 @@ describe("InspectorView", () => {
         await screen.findByRole("radio", { name: "Console" }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("radio", { name: "Protocol" }),
+        screen.getByRole("radio", { name: "协议" }),
       ).toBeInTheDocument();
-      expect(screen.queryByRole("radio", { name: "Network" })).toBeNull();
+      expect(screen.queryByRole("radio", { name: "网络" })).toBeNull();
     });
 
     it("lists Console in the header tab menu for a connected stdio server when unpinned (#1621)", async () => {
@@ -2718,11 +2746,11 @@ describe("InspectorView", () => {
       );
       const header = screen.getByRole("banner");
       expect(
-        within(header).getByRole("radio", { name: "Console" }),
+        within(header).getByRole("radio", { name: "控制台" }),
       ).toBeInTheDocument();
       // stdio: Network is not in the header menu.
       expect(
-        within(header).queryByRole("radio", { name: "Network" }),
+        within(header).queryByRole("radio", { name: "网络" }),
       ).toBeNull();
     });
 
@@ -2730,35 +2758,35 @@ describe("InspectorView", () => {
       const user = userEvent.setup();
       renderWithMantine(<StatefulInspectorViewHost {...connectedHttp()} />);
       await user.click(
-        await screen.findByRole("button", { name: "Open monitoring sidebar" }),
+        await screen.findByRole("button", { name: "打开监控侧栏" }),
       );
 
       // Column is open (its close control is present).
       expect(
-        await screen.findByRole("button", { name: "Close monitoring sidebar" }),
+        await screen.findByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
 
       // The monitor group is gone from the header tab bar...
       const header = screen.getByRole("banner");
-      expect(within(header).queryByRole("radio", { name: "Logs" })).toBeNull();
+      expect(within(header).queryByRole("radio", { name: "日志" })).toBeNull();
       expect(
-        within(header).queryByRole("radio", { name: "Protocol" }),
+        within(header).queryByRole("radio", { name: "协议" }),
       ).toBeNull();
       expect(
-        within(header).queryByRole("radio", { name: "Network" }),
+        within(header).queryByRole("radio", { name: "网络" }),
       ).toBeNull();
       // Tasks (#1680) joins the monitor group, so it also leaves the header
       // (the server advertises the `tasks` capability via allCapabilities).
-      expect(within(header).queryByRole("radio", { name: "Tasks" })).toBeNull();
+      expect(within(header).queryByRole("radio", { name: "任务" })).toBeNull();
       // ...and a non-monitor tab still sits in the header.
       expect(
-        within(header).getByRole("radio", { name: "Tools" }),
+        within(header).getByRole("radio", { name: "工具" }),
       ).toBeInTheDocument();
 
       // The column hosts the monitor tabs, defaulting to the pinned one.
-      expect(screen.getByRole("radio", { name: "Logs" })).toBeChecked();
+      expect(screen.getByRole("radio", { name: "日志" })).toBeChecked();
       expect(
-        screen.getByRole("radio", { name: "Network" }),
+        screen.getByRole("radio", { name: "网络" }),
       ).toBeInTheDocument();
       // Tasks is available as a column panel.
       expect(screen.getByRole("radio", { name: "Tasks" })).toBeInTheDocument();
@@ -2768,21 +2796,21 @@ describe("InspectorView", () => {
       const user = userEvent.setup();
       renderWithMantine(<StatefulInspectorViewHost {...connectedHttp()} />);
       await user.click(
-        await screen.findByRole("button", { name: "Open monitoring sidebar" }),
+        await screen.findByRole("button", { name: "打开监控侧栏" }),
       );
       await user.click(
-        await screen.findByRole("button", { name: "Close monitoring sidebar" }),
+        await screen.findByRole("button", { name: "关闭监控侧栏" }),
       );
 
       // The column plays its slide-out animation before unmounting.
       await waitFor(() =>
         expect(
-          screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+          screen.queryByRole("button", { name: "关闭监控侧栏" }),
         ).toBeNull(),
       );
       const header = screen.getByRole("banner");
       expect(
-        within(header).getByRole("radio", { name: "Logs" }),
+        within(header).getByRole("radio", { name: "日志" }),
       ).toBeInTheDocument();
     });
 
@@ -2793,32 +2821,32 @@ describe("InspectorView", () => {
       // clamps to the first non-Servers header tab (Tools).
       const user = await gotoTab("Logs");
       await user.click(
-        await screen.findByRole("button", { name: "Open monitoring sidebar" }),
+        await screen.findByRole("button", { name: "打开监控侧栏" }),
       );
       // Pinning moved the primary to the first non-Servers header tab (Tools).
       const header = screen.getByRole("banner");
       expect(
-        within(header).getByRole("radio", { name: "Tools" }),
+        within(header).getByRole("radio", { name: "工具" }),
       ).toBeChecked();
 
       // Switch the column to Protocol, then close it.
-      await user.click(await screen.findByRole("radio", { name: "Protocol" }));
+      await user.click(await screen.findByRole("radio", { name: "协议" }));
       await user.click(
-        await screen.findByRole("button", { name: "Close monitoring sidebar" }),
+        await screen.findByRole("button", { name: "关闭监控侧栏" }),
       );
 
       // The primary stays on the header's current screen (Tools), not the
       // column's Protocol, and the monitor group returns to the header.
       await waitFor(() =>
         expect(
-          screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+          screen.queryByRole("button", { name: "关闭监控侧栏" }),
         ).toBeNull(),
       );
       expect(
-        within(header).getByRole("radio", { name: "Tools" }),
+        within(header).getByRole("radio", { name: "工具" }),
       ).toBeChecked();
       expect(
-        within(header).getByRole("radio", { name: "Protocol" }),
+        within(header).getByRole("radio", { name: "协议" }),
       ).toBeInTheDocument();
     });
 
@@ -2827,7 +2855,7 @@ describe("InspectorView", () => {
       window.localStorage.setItem("inspector.monitor.pinned", "true");
       renderWithMantine(<StatefulInspectorViewHost {...connectedHttp()} />);
       expect(
-        screen.getByRole("button", { name: "Close monitoring sidebar" }),
+        screen.getByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
     });
 
@@ -2835,7 +2863,7 @@ describe("InspectorView", () => {
       window.localStorage.setItem("inspector.monitor.pinned", "false");
       renderWithMantine(<StatefulInspectorViewHost {...connectedHttp()} />);
       expect(
-        screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+        screen.queryByRole("button", { name: "关闭监控侧栏" }),
       ).toBeNull();
     });
 
@@ -2845,7 +2873,7 @@ describe("InspectorView", () => {
         <StatefulInspectorViewHost {...connectedHttp()} />,
       );
       expect(
-        screen.getByRole("button", { name: "Close monitoring sidebar" }),
+        screen.getByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
 
       rerender(
@@ -2864,7 +2892,7 @@ describe("InspectorView", () => {
       // The column plays its slide-out animation before unmounting.
       await waitFor(() =>
         expect(
-          screen.queryByRole("button", { name: "Close monitoring sidebar" }),
+          screen.queryByRole("button", { name: "关闭监控侧栏" }),
         ).toBeNull(),
       );
       // Preference is untouched — only the column's close button clears it.
@@ -2891,10 +2919,10 @@ describe("InspectorView", () => {
       );
       // Column open, but Network is unavailable over stdio.
       expect(
-        screen.getByRole("button", { name: "Close monitoring sidebar" }),
+        screen.getByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
-      expect(screen.getByRole("radio", { name: "Logs" })).toBeInTheDocument();
-      expect(screen.queryByRole("radio", { name: "Network" })).toBeNull();
+      expect(screen.getByRole("radio", { name: "日志" })).toBeInTheDocument();
+      expect(screen.queryByRole("radio", { name: "网络" })).toBeNull();
     });
 
     it("falls back to an available tab when the stored monitor tab is unavailable", () => {
@@ -2916,8 +2944,8 @@ describe("InspectorView", () => {
         />,
       );
       // Column active tab clamps to the first available monitor tab (Logs).
-      expect(screen.getByRole("radio", { name: "Logs" })).toBeChecked();
-      expect(screen.queryByRole("radio", { name: "Network" })).toBeNull();
+      expect(screen.getByRole("radio", { name: "日志" })).toBeChecked();
+      expect(screen.queryByRole("radio", { name: "网络" })).toBeNull();
     });
 
     it("clamps the primary tab to Servers when the header has no other tab", () => {
@@ -2945,7 +2973,7 @@ describe("InspectorView", () => {
           .map((r) => r.getAttribute("value")),
       ).toEqual(["Servers"]);
       expect(
-        screen.getByRole("button", { name: "Close monitoring sidebar" }),
+        screen.getByRole("button", { name: "关闭监控侧栏" }),
       ).toBeInTheDocument();
     });
 
@@ -2953,7 +2981,7 @@ describe("InspectorView", () => {
       window.localStorage.setItem("inspector.monitor.pinned", "true");
       const user = userEvent.setup();
       renderWithMantine(<StatefulInspectorViewHost {...connectedHttp()} />);
-      await user.click(await screen.findByRole("radio", { name: "Protocol" }));
+      await user.click(await screen.findByRole("radio", { name: "协议" }));
       await waitFor(() =>
         expect(window.localStorage.getItem("inspector.monitor.tab")).toBe(
           "Protocol",
@@ -2992,14 +3020,14 @@ describe("InspectorView", () => {
       expect(await screen.findByText("loghello")).toBeInTheDocument();
 
       // A search matching nothing filters the Logs stream...
-      const searchBox = screen.getByRole("textbox", { name: "Search" });
+      const searchBox = screen.getByRole("textbox", { name: "搜索" });
       await user.type(searchBox, "zzz");
       expect(screen.queryByText("loghello")).toBeNull();
 
       // ...and the same term carries over to Protocol (still filtered → empty).
-      await user.click(screen.getByRole("radio", { name: "Protocol" }));
-      expect(screen.getByText("No request history")).toBeInTheDocument();
-      expect(screen.getByRole("textbox", { name: "Search" })).toHaveValue(
+      await user.click(screen.getByRole("radio", { name: "协议" }));
+      expect(screen.getByText("没有请求历史")).toBeInTheDocument();
+      expect(screen.getByRole("textbox", { name: "搜索" })).toHaveValue(
         "zzz",
       );
     });
@@ -3009,7 +3037,7 @@ describe("InspectorView", () => {
       window.localStorage.setItem("inspector.monitor.width", "420");
       renderWithMantine(<StatefulInspectorViewHost {...connectedHttp()} />);
       const handle = await screen.findByRole("separator", {
-        name: "Resize monitoring sidebar",
+        name: "调整监测侧栏宽度",
       });
       // ArrowLeft widens by the 16px step (panel is on the right).
       fireEvent.keyDown(handle, { key: "ArrowLeft" });

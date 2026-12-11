@@ -18,7 +18,7 @@ function clearButtonFor(input: HTMLElement): HTMLElement {
   const root =
     input.closest('[class*="mantine-TextInput-root"]') ??
     input.closest('[class*="Input-wrapper"]');
-  return within(root as HTMLElement).getByRole("button", { name: /^Clear/ });
+  return within(root as HTMLElement).getByRole("button", { name: /^(Clear|清除)/ });
 }
 
 const emptySettings: InspectorServerSettings = {
@@ -91,11 +91,11 @@ describe("ServerSettingsForm", () => {
         expandedSections={[]}
       />,
     );
-    expect(screen.getByText("Custom Headers")).toBeInTheDocument();
-    expect(screen.getByText("Request Metadata")).toBeInTheDocument();
-    expect(screen.getByText("Timeouts")).toBeInTheDocument();
-    expect(screen.getByText("OAuth Settings")).toBeInTheDocument();
-    expect(screen.getByText("Roots")).toBeInTheDocument();
+    expect(screen.getByText("自定义请求头")).toBeInTheDocument();
+    expect(screen.getByText("请求附带信息")).toBeInTheDocument();
+    expect(screen.getByText("超时")).toBeInTheDocument();
+    expect(screen.getByText("OAuth 设置")).toBeInTheDocument();
+    expect(screen.getByText("根目录")).toBeInTheDocument();
   });
 
   it("defaults the Protocol Era select to Legacy when unset", () => {
@@ -107,7 +107,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByDisplayValue("Legacy (2025-11-25 handshake)"),
+      screen.getByDisplayValue("旧版（2025-11-25 握手）"),
     ).toBeInTheDocument();
   });
 
@@ -120,8 +120,8 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    await user.click(screen.getByDisplayValue("Legacy (2025-11-25 handshake)"));
-    await user.click(screen.getByText("Modern (2026-07-28, sessionless)"));
+    await user.click(screen.getByDisplayValue("旧版（2025-11-25 握手）"));
+    await user.click(screen.getByText("新版（2026-07-28，无会话）"));
     expect(baseHandlers.onProtocolEraChange).toHaveBeenCalledWith("modern");
   });
 
@@ -152,7 +152,7 @@ describe("ServerSettingsForm", () => {
     );
     // Two selects can display "debug" (the value plus its hidden input), so
     // assert at least one and that the control's label is present.
-    expect(screen.getByText("Log Level per Request")).toBeInTheDocument();
+    expect(screen.getByText("每次请求的日志级别")).toBeInTheDocument();
     expect(screen.getAllByDisplayValue("debug").length).toBeGreaterThan(0);
   });
 
@@ -180,7 +180,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     await user.click(screen.getAllByDisplayValue("debug")[0]);
-    await user.click(screen.getByText("Off (no logs)"));
+    await user.click(screen.getByText("关闭（不记日志）"));
     expect(baseHandlers.onModernLogLevelChange).toHaveBeenCalledWith("off");
   });
 
@@ -192,7 +192,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    expect(screen.getByDisplayValue("Off (no logs)")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("关闭（不记日志）")).toBeInTheDocument();
   });
 
   it("hides the Log Level per Request control when the era is legacy (#1629)", () => {
@@ -204,7 +204,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    expect(screen.queryByText("Log Level per Request")).toBeNull();
+    expect(screen.queryByText("每次请求的日志级别")).toBeNull();
   });
 
   it("hides the control for an 'auto' server that negotiated legacy (#1629)", () => {
@@ -216,7 +216,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    expect(screen.queryByText("Log Level per Request")).toBeNull();
+    expect(screen.queryByText("每次请求的日志级别")).toBeNull();
   });
 
   it("shows the control for an 'auto' server not yet connected (era unknown) (#1629)", () => {
@@ -227,7 +227,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    expect(screen.getByText("Log Level per Request")).toBeInTheDocument();
+    expect(screen.getByText("每次请求的日志级别")).toBeInTheDocument();
   });
 
   it("shows the control for an 'auto' server that negotiated modern (#1629)", () => {
@@ -239,7 +239,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    expect(screen.getByText("Log Level per Request")).toBeInTheDocument();
+    expect(screen.getByText("每次请求的日志级别")).toBeInTheDocument();
   });
 
   it("shows the empty hint for headers, and an empty JSON object for metadata", () => {
@@ -251,7 +251,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByText("No custom headers configured"),
+      screen.getByText("还没有自定义请求头"),
     ).toBeInTheDocument();
     // Metadata has no rows to be absent — the editor is always present, and
     // "none configured" is spelled `{}` in it.
@@ -269,7 +269,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["headers"]}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "+ Add Header" }));
+    await user.click(screen.getByRole("button", { name: "添加请求头" }));
     expect(onAddHeader).toHaveBeenCalledTimes(1);
   });
 
@@ -322,7 +322,7 @@ describe("ServerSettingsForm", () => {
     );
     await user.click(
       screen.getByRole("button", {
-        name: "Remove header, Authorization, row 1",
+        name: "删除请求头，Authorization，第 1 行",
       }),
     );
     expect(onRemoveHeader).toHaveBeenCalledWith(0);
@@ -369,7 +369,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["timeouts"]}
       />,
     );
-    const connInput = screen.getByLabelText(/Connection Timeout/);
+    const connInput = screen.getByLabelText(/连接超时/);
     await user.type(connInput, "5");
     expect(onTimeoutChange).toHaveBeenCalled();
     const call = onTimeoutChange.mock.calls[0];
@@ -388,7 +388,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["timeouts"]}
       />,
     );
-    const ttlInput = screen.getByLabelText(/Task TTL/);
+    const ttlInput = screen.getByLabelText(/任务 TTL/);
     await user.type(ttlInput, "9");
     expect(onTimeoutChange).toHaveBeenCalled();
     const call = onTimeoutChange.mock.calls[0];
@@ -404,7 +404,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["timeouts"]}
       />,
     );
-    expect(screen.getByLabelText(/Task TTL/)).toHaveValue("45000 ms");
+    expect(screen.getByLabelText(/任务 TTL/)).toHaveValue("45000 毫秒");
   });
 
   it("renders the Options section with the Auto Refresh checkbox unchecked by default", () => {
@@ -416,7 +416,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     const checkbox = screen.getByRole("checkbox", {
-      name: /Auto Refresh on List Changed Notifications/,
+      name: /列表变化时自动刷新/,
     });
     expect(checkbox).not.toBeChecked();
   });
@@ -431,7 +431,7 @@ describe("ServerSettingsForm", () => {
     );
     expect(
       screen.getByRole("checkbox", {
-        name: /Auto Refresh on List Changed Notifications/,
+        name: /列表变化时自动刷新/,
       }),
     ).toBeChecked();
   });
@@ -449,14 +449,14 @@ describe("ServerSettingsForm", () => {
     );
     await user.click(
       screen.getByRole("checkbox", {
-        name: /Auto Refresh on List Changed Notifications/,
+        name: /列表变化时自动刷新/,
       }),
     );
     expect(onAutoRefreshChange).toHaveBeenCalledWith(true);
   });
 
   describe("Suppress Notification Stream (#2317)", () => {
-    const name = /Suppress Notification Stream/;
+    const name = /关掉通知流/;
 
     it("is unchecked by default and reflects an explicit true", () => {
       const { rerender } = renderWithMantine(
@@ -536,7 +536,7 @@ describe("ServerSettingsForm", () => {
   });
 
   describe("HTTP Cookie Jar (#2936)", () => {
-    const name = /Enable HTTP Cookie Jar/;
+    const name = /启用 HTTP Cookie/;
 
     it("is unchecked by default and reflects an explicit true", () => {
       const { rerender } = renderWithMantine(
@@ -608,7 +608,7 @@ describe("ServerSettingsForm", () => {
     );
     // Advertised Extensions is now its own accordion section (#1747).
     expect(
-      screen.getByRole("button", { name: "Advertised Extensions" }),
+      screen.getByRole("button", { name: "对外声明的扩展" }),
     ).toBeInTheDocument();
     const tasks = screen.getByRole("checkbox", {
       name: /Tasks \(io\.modelcontextprotocol\/tasks\)/,
@@ -709,7 +709,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    expect(screen.getByLabelText(/Network Log Size/)).toHaveValue("2500");
+    expect(screen.getByLabelText(/网络日志条数/)).toHaveValue("2500");
   });
 
   it("invokes onMaxFetchRequestsChange when the Network Log Size value changes", async () => {
@@ -723,7 +723,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    const input = screen.getByLabelText(/Network Log Size/);
+    const input = screen.getByLabelText(/网络日志条数/);
     await user.type(input, "5");
     // Appends to the existing value via the NumberInput; the handler receives a
     // number, not the raw string.
@@ -745,7 +745,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["options"]}
       />,
     );
-    await user.clear(screen.getByLabelText(/Network Log Size/));
+    await user.clear(screen.getByLabelText(/网络日志条数/));
     expect(onMaxFetchRequestsChange).toHaveBeenLastCalledWith(2500);
   });
 
@@ -758,12 +758,12 @@ describe("ServerSettingsForm", () => {
           expandedSections={["skills"]}
         />,
       );
-      expect(screen.getByText("Skills")).toBeInTheDocument();
-      expect(screen.getByLabelText(/Maximum Number of Skills/)).toHaveValue(
+      expect(screen.getByText("技能")).toBeInTheDocument();
+      expect(screen.getByLabelText(/技能数量上限/)).toHaveValue(
         "256",
       );
-      expect(screen.getByLabelText(/Maximum Catalog Size/)).toHaveValue(
-        "67,108,864 bytes",
+      expect(screen.getByLabelText(/目录大小上限/)).toHaveValue(
+        "67,108,864 字节",
       );
     });
 
@@ -779,11 +779,11 @@ describe("ServerSettingsForm", () => {
           expandedSections={["skills"]}
         />,
       );
-      expect(screen.getByLabelText(/Maximum Number of Skills/)).toHaveValue(
+      expect(screen.getByLabelText(/技能数量上限/)).toHaveValue(
         "10",
       );
-      expect(screen.getByLabelText(/Maximum Catalog Size/)).toHaveValue(
-        "2,048 bytes",
+      expect(screen.getByLabelText(/目录大小上限/)).toHaveValue(
+        "2,048 字节",
       );
     });
 
@@ -802,12 +802,12 @@ describe("ServerSettingsForm", () => {
           expandedSections={["skills"]}
         />,
       );
-      await user.type(screen.getByLabelText(/Maximum Number of Skills/), "2");
+      await user.type(screen.getByLabelText(/技能数量上限/), "2");
       expect(onSkillCatalogLimitChange).toHaveBeenLastCalledWith(
         "skillCatalogMaxSkills",
         12,
       );
-      await user.type(screen.getByLabelText(/Maximum Catalog Size/), "5");
+      await user.type(screen.getByLabelText(/目录大小上限/), "5");
       expect(onSkillCatalogLimitChange).toHaveBeenLastCalledWith(
         "skillCatalogMaxBytes",
         15,
@@ -826,12 +826,12 @@ describe("ServerSettingsForm", () => {
           expandedSections={["skills"]}
         />,
       );
-      await user.clear(screen.getByLabelText(/Maximum Number of Skills/));
+      await user.clear(screen.getByLabelText(/技能数量上限/));
       expect(onSkillCatalogLimitChange).toHaveBeenLastCalledWith(
         "skillCatalogMaxSkills",
         256,
       );
-      await user.clear(screen.getByLabelText(/Maximum Catalog Size/));
+      await user.clear(screen.getByLabelText(/目录大小上限/));
       expect(onSkillCatalogLimitChange).toHaveBeenLastCalledWith(
         "skillCatalogMaxBytes",
         4096,
@@ -850,14 +850,14 @@ describe("ServerSettingsForm", () => {
         />,
       );
       expect(
-        screen.queryByLabelText(/Working Directory/),
+        screen.queryByLabelText(/工作目录/),
       ).not.toBeInTheDocument();
       // The whole Environment Variables accordion section is absent.
       expect(
-        screen.queryByRole("button", { name: "Environment Variables" }),
+        screen.queryByRole("button", { name: "环境变量" }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByText(/No environment variables configured/),
+        screen.queryByText(/还没有环境变量/),
       ).not.toBeInTheDocument();
     });
 
@@ -870,12 +870,12 @@ describe("ServerSettingsForm", () => {
           expandedSections={["options", "environment"]}
         />,
       );
-      expect(screen.getByLabelText(/Working Directory/)).toBeInTheDocument();
+      expect(screen.getByLabelText(/工作目录/)).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Environment Variables" }),
+        screen.getByRole("button", { name: "环境变量" }),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/No environment variables configured/),
+        screen.getByText(/还没有环境变量/),
       ).toBeInTheDocument();
     });
 
@@ -891,7 +891,7 @@ describe("ServerSettingsForm", () => {
           expandedSections={["options"]}
         />,
       );
-      const input = screen.getByLabelText(/Working Directory/);
+      const input = screen.getByLabelText(/工作目录/);
       expect(input).toHaveValue("/srv");
       await user.type(input, "X");
       expect(onCwdChange).toHaveBeenLastCalledWith("/srvX");
@@ -910,7 +910,7 @@ describe("ServerSettingsForm", () => {
         />,
       );
       await user.click(
-        clearButtonFor(screen.getByLabelText(/Working Directory/)),
+        clearButtonFor(screen.getByLabelText(/工作目录/)),
       );
       expect(onCwdChange).toHaveBeenCalledWith("");
     });
@@ -928,7 +928,7 @@ describe("ServerSettingsForm", () => {
         />,
       );
       await user.click(
-        screen.getByRole("button", { name: /Add Environment Variable/ }),
+        screen.getByRole("button", { name: /添加环境变量/ }),
       );
       expect(onAddEnv).toHaveBeenCalledTimes(1);
     });
@@ -958,7 +958,7 @@ describe("ServerSettingsForm", () => {
       // accessible name identifies which row it belongs to.
       await user.click(
         screen.getByRole("button", {
-          name: "Remove environment variable, API_KEY, row 1",
+          name: "删除环境变量，API_KEY，第 1 行",
         }),
       );
       expect(onRemoveEnv).toHaveBeenCalledWith(0);
@@ -976,7 +976,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    const clientIdInput = screen.getByLabelText("Client ID");
+    const clientIdInput = screen.getByLabelText("客户端 ID");
     await user.type(clientIdInput, "a");
     expect(onOAuthChange).toHaveBeenCalledWith({
       clientId: "a",
@@ -1004,7 +1004,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByLabelText("Request refresh token")).toBeChecked();
+    expect(screen.getByLabelText("申请刷新 token")).toBeChecked();
   });
 
   it("renders Request refresh token unchecked when the server opted out", () => {
@@ -1015,7 +1015,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByLabelText("Request refresh token")).not.toBeChecked();
+    expect(screen.getByLabelText("申请刷新 token")).not.toBeChecked();
   });
 
   it("toggles Request refresh token through onOAuthChange", async () => {
@@ -1029,7 +1029,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    await user.click(screen.getByLabelText("Request refresh token"));
+    await user.click(screen.getByLabelText("申请刷新 token"));
     expect(onOAuthChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ requestRefreshToken: false }),
     );
@@ -1046,7 +1046,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByLabelText("Send scope on token refresh"),
+      screen.getByLabelText("刷新 token 时带上 scope"),
     ).not.toBeChecked();
   });
 
@@ -1058,7 +1058,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByLabelText("Send scope on token refresh")).toBeChecked();
+    expect(screen.getByLabelText("刷新 token 时带上 scope")).toBeChecked();
   });
 
   it("toggles Send scope on token refresh through onOAuthChange", async () => {
@@ -1072,7 +1072,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    await user.click(screen.getByLabelText("Send scope on token refresh"));
+    await user.click(screen.getByLabelText("刷新 token 时带上 scope"));
     expect(onOAuthChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ scopeOnRefresh: true }),
     );
@@ -1089,10 +1089,10 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByLabelText("Skip issuer metadata validation"),
+      screen.getByLabelText("跳过 issuer 元数据校验"),
     ).not.toBeChecked();
     // The cost is stated where the choice is made.
-    expect(screen.getByText(/^Weakens security:/)).toBeInTheDocument();
+    expect(screen.getByText(/这会减弱安全/)).toBeInTheDocument();
   });
 
   it("renders Skip issuer metadata validation checked when the server opted in", () => {
@@ -1107,7 +1107,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByLabelText("Skip issuer metadata validation"),
+      screen.getByLabelText("跳过 issuer 元数据校验"),
     ).toBeChecked();
   });
 
@@ -1122,7 +1122,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    await user.click(screen.getByLabelText("Skip issuer metadata validation"));
+    await user.click(screen.getByLabelText("跳过 issuer 元数据校验"));
     expect(onOAuthChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ skipIssuerMetadataValidation: true }),
     );
@@ -1138,7 +1138,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByLabelText("Revoke tokens on clear")).toBeChecked();
+    expect(screen.getByLabelText("清除时撤销 token")).toBeChecked();
   });
 
   it("renders Revoke tokens on clear unchecked when the server opted out", () => {
@@ -1149,7 +1149,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByLabelText("Revoke tokens on clear")).not.toBeChecked();
+    expect(screen.getByLabelText("清除时撤销 token")).not.toBeChecked();
   });
 
   it("toggles Revoke tokens on clear through onOAuthChange", async () => {
@@ -1163,7 +1163,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    await user.click(screen.getByLabelText("Revoke tokens on clear"));
+    await user.click(screen.getByLabelText("清除时撤销 token"));
     expect(onOAuthChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ revokeOnClear: false }),
     );
@@ -1182,7 +1182,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByText("offline_access is still requested"),
+      screen.getByText("offline_access 还是会带上"),
     ).toBeInTheDocument();
   });
 
@@ -1199,7 +1199,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.queryByText("offline_access is still requested"),
+      screen.queryByText("offline_access 还是会带上"),
     ).not.toBeInTheDocument();
   });
 
@@ -1214,7 +1214,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.queryByText("offline_access is still requested"),
+      screen.queryByText("offline_access 还是会带上"),
     ).not.toBeInTheDocument();
   });
 
@@ -1232,7 +1232,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.queryByText("offline_access is still requested"),
+      screen.queryByText("offline_access 还是会带上"),
     ).not.toBeInTheDocument();
   });
 
@@ -1250,7 +1250,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByText(/which this setting cannot change/),
+      screen.getByText(/这个设置改不了/),
     ).toBeInTheDocument();
 
     rerender(
@@ -1261,7 +1261,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.queryByText(/which this setting cannot change/),
+      screen.queryByText(/这个设置改不了/),
     ).not.toBeInTheDocument();
   });
 
@@ -1275,10 +1275,10 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByText("Additional authorization parameters"),
+      screen.getByText("额外授权参数"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("No additional parameters configured"),
+      screen.getByText("还没有额外参数"),
     ).toBeInTheDocument();
   });
 
@@ -1293,7 +1293,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "+ Add Parameter" }));
+    await user.click(screen.getByRole("button", { name: "添加参数" }));
     expect(onOAuthChange).toHaveBeenCalledWith(
       expect.objectContaining({
         authorizationParams: [{ key: "", value: "" }],
@@ -1379,7 +1379,7 @@ describe("ServerSettingsForm", () => {
         '"state" is set by the authorization flow and cannot be overridden.',
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText("Reserved parameters ignored")).toBeInTheDocument();
+    expect(screen.getByText("留用参数已忽略")).toBeInTheDocument();
     expect(screen.getByDisplayValue("state")).toHaveAttribute(
       "aria-invalid",
       "true",
@@ -1403,17 +1403,17 @@ describe("ServerSettingsForm", () => {
     );
     expect(
       screen.getByRole("textbox", {
-        name: "Authorization parameter name, kc_idp_hint",
+        name: "授权参数名，kc_idp_hint",
       }),
     ).toHaveValue("kc_idp_hint");
     expect(
       screen.getByRole("textbox", {
-        name: "Authorization parameter value, kc_idp_hint",
+        name: "授权参数值，kc_idp_hint",
       }),
     ).toHaveValue("corp");
     expect(
       screen.getByRole("button", {
-        name: "Remove authorization parameter kc_idp_hint",
+        name: "删除授权参数 kc_idp_hint",
       }),
     ).toBeInTheDocument();
   });
@@ -1431,7 +1431,7 @@ describe("ServerSettingsForm", () => {
     );
     expect(
       screen.getByRole("textbox", {
-        name: "Authorization parameter name, row 1",
+        name: "授权参数名，第 1 行",
       }),
     ).toBeInTheDocument();
   });
@@ -1450,7 +1450,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     const keyInput = screen.getByRole("textbox", {
-      name: "Authorization parameter name, state",
+      name: "授权参数名，state",
     });
     const describedBy = keyInput.getAttribute("aria-describedby");
     expect(describedBy).toBeTruthy();
@@ -1476,7 +1476,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByText(/Not sent while Enterprise-managed authorization is on/),
+      screen.getByText(/开着企业统一授权时不会发送/),
     ).toBeInTheDocument();
 
     rerender(
@@ -1488,7 +1488,7 @@ describe("ServerSettingsForm", () => {
     );
     expect(
       screen.queryByText(
-        /Not sent while Enterprise-managed authorization is on/,
+        /开着企业统一授权时不会发送/,
       ),
     ).not.toBeInTheDocument();
   });
@@ -1505,7 +1505,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.queryByText("Reserved parameters ignored"),
+      screen.queryByText("留用参数已忽略"),
     ).not.toBeInTheDocument();
   });
 
@@ -1523,7 +1523,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByText(/state, scope are set/)).toBeInTheDocument();
+    expect(screen.getByText(/state, scope 由授权流程填写/)).toBeInTheDocument();
   });
 
   // #1906 — the endpoint overrides ride the same `onOAuthChange` callback as
@@ -1540,7 +1540,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     await user.type(
-      screen.getByRole("textbox", { name: /Authorization URL override/i }),
+      screen.getByRole("textbox", { name: /授权 URL 覆盖/ }),
       "h",
     );
     expect(onOAuthChange).toHaveBeenCalledWith(
@@ -1549,7 +1549,7 @@ describe("ServerSettingsForm", () => {
 
     onOAuthChange.mockClear();
     await user.type(
-      screen.getByRole("textbox", { name: /Token URL override/i }),
+      screen.getByRole("textbox", { name: /token URL 覆盖/ }),
       "h",
     );
     expect(onOAuthChange).toHaveBeenCalledWith(
@@ -1571,7 +1571,7 @@ describe("ServerSettingsForm", () => {
     // that never starts — is caught here.
     expect(
       screen.getAllByText(
-        /Not applied while Enterprise-managed authorization is on/,
+        /开着企业统一授权时不生效/,
       ),
     ).toHaveLength(3);
 
@@ -1584,7 +1584,7 @@ describe("ServerSettingsForm", () => {
     );
     expect(
       screen.queryByText(
-        /Not applied while Enterprise-managed authorization is on/,
+        /开着企业统一授权时不生效/,
       ),
     ).not.toBeInTheDocument();
   });
@@ -1640,9 +1640,9 @@ describe("ServerSettingsForm", () => {
       />,
     );
     await user.click(
-      screen.getByRole("textbox", { name: /Insufficient-scope/i }),
+      screen.getByRole("textbox", { name: /权限不够时/ }),
     );
-    await user.click(screen.getByText("Throw (surface the error)"));
+    await user.click(screen.getByText("直接显示错误"));
     expect(onOAuthChange).toHaveBeenCalledWith(
       expect.objectContaining({ onInsufficientScope: "throw" }),
     );
@@ -1661,7 +1661,7 @@ describe("ServerSettingsForm", () => {
     );
     await user.click(
       screen.getByRole("checkbox", {
-        name: /Enterprise-managed authorization/i,
+        name: /企业统一授权/,
       }),
     );
     expect(onOAuthChange).toHaveBeenCalledWith({
@@ -1688,9 +1688,9 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByLabelText("Client ID")).toBeInTheDocument();
-    expect(screen.getByLabelText("Client Secret")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Resource AS Client ID")).toBeNull();
+    expect(screen.getByLabelText("客户端 ID")).toBeInTheDocument();
+    expect(screen.getByLabelText("客户端密钥")).toBeInTheDocument();
+    expect(screen.queryByLabelText("资源授权服务器客户端 ID")).toBeNull();
   });
 
   it("relabels the OAuth fields to Resource AS credentials when EMA is on (#1692)", () => {
@@ -1701,11 +1701,11 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByLabelText("Resource AS Client ID")).toBeInTheDocument();
+    expect(screen.getByLabelText("资源授权服务器客户端 ID")).toBeInTheDocument();
     expect(
-      screen.getByLabelText("Resource AS Client Secret"),
+      screen.getByLabelText("资源授权服务器客户端密钥"),
     ).toBeInTheDocument();
-    expect(screen.queryByLabelText("Client ID")).toBeNull();
+    expect(screen.queryByLabelText("客户端 ID")).toBeNull();
     // The resource-authorization-server description is present (rendered twice —
     // once per field).
     expect(
@@ -1729,7 +1729,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.queryByLabelText("Resource AS Client Private Key"),
+      screen.queryByLabelText("资源授权服务器客户端私钥"),
     ).toBeNull();
   });
 
@@ -1744,16 +1744,16 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    const input = screen.getByLabelText("Resource AS Client Private Key");
+    const input = screen.getByLabelText("资源授权服务器客户端私钥");
     // Masked like the secret it sits beside.
     expect(input).toHaveAttribute("type", "password");
     expect(
-      screen.getByText(/authenticates with private_key_jwt/i),
+      screen.getByText(/private_key_jwt 证明身份/),
     ).toBeVisible();
     // No clear button while the field is empty.
     expect(
       screen.queryByRole("button", {
-        name: "Clear Resource AS Client Private Key",
+        name: "清除资源授权服务器客户端私钥",
       }),
     ).toBeNull();
     await user.type(input, "k");
@@ -1782,7 +1782,7 @@ describe("ServerSettingsForm", () => {
     );
     await user.click(
       screen.getByRole("button", {
-        name: "Clear Resource AS Client Private Key",
+        name: "清除资源授权服务器客户端私钥",
       }),
     );
     expect(onOAuthChange).toHaveBeenLastCalledWith(
@@ -1799,7 +1799,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     expect(
-      screen.getByText(/Space-separated OAuth scopes/i),
+      screen.getByText(/用空格分开的 OAuth scope/),
     ).toBeInTheDocument();
     expect(
       screen.getByPlaceholderText("mcp tools:read env:read"),
@@ -1824,16 +1824,16 @@ describe("ServerSettingsForm", () => {
     );
     const expected = redirectUrlProvider.getRedirectUrl();
     expect(expected).toBe(`${window.location.origin}/oauth/callback`);
-    const input = screen.getByLabelText("Redirect URI");
+    const input = screen.getByLabelText("回调 URI");
     expect(input).toHaveValue(expected);
     expect(input).toHaveAttribute("readonly");
     expect(
-      screen.getByText(/depends on the origin the Inspector is opened from/i),
+      screen.getByText(/它跟着打开 Inspector 的地址走/),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/when using a pre-registered client ID/i),
+      screen.getByText(/用预先登记的客户端 ID 时/),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Copy Redirect URI" }));
+    await user.click(screen.getByRole("button", { name: "Copy 回调 URI" }));
     expect(writeText).toHaveBeenCalledWith(expected);
   });
 
@@ -1845,12 +1845,12 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    expect(screen.getByLabelText("Redirect URI")).toHaveValue(
+    expect(screen.getByLabelText("回调 URI")).toHaveValue(
       redirectUrlProvider.getRedirectUrl(),
     );
     // Under EMA the URI is registered on the IdP client, not the Resource AS.
     expect(
-      screen.getByText(/enterprise IdP client configured in Client Settings/i),
+      screen.getByText(/「客户端设置」里的企业 IdP/),
     ).toBeInTheDocument();
   });
 
@@ -1863,8 +1863,8 @@ describe("ServerSettingsForm", () => {
         expandedSections={[]}
       />,
     );
-    expect(screen.queryByText("OAuth Settings")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Client ID")).not.toBeInTheDocument();
+    expect(screen.queryByText("OAuth 设置")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("客户端 ID")).not.toBeInTheDocument();
   });
 
   it("invokes onOAuthChange when typing in scopes (uses existing oauth values)", async () => {
@@ -1878,7 +1878,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    const scopesInput = screen.getByLabelText("Scopes");
+    const scopesInput = screen.getByLabelText("权限范围");
     await user.type(scopesInput, "X");
     expect(onOAuthChange).toHaveBeenCalled();
     const call = onOAuthChange.mock.calls[0][0];
@@ -1897,7 +1897,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    const secretInput = screen.getByLabelText("Client Secret");
+    const secretInput = screen.getByLabelText("客户端密钥");
     await user.type(secretInput, "z");
     expect(onOAuthChange).toHaveBeenCalledWith({
       clientId: "",
@@ -1923,7 +1923,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["roots"]}
       />,
     );
-    expect(screen.getByText("No roots configured")).toBeInTheDocument();
+    expect(screen.getByText("还没有根目录")).toBeInTheDocument();
   });
 
   it("invokes onAddRoot when + Add Root is clicked", async () => {
@@ -1937,7 +1937,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["roots"]}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "+ Add Root" }));
+    await user.click(screen.getByRole("button", { name: "添加根目录" }));
     expect(onAddRoot).toHaveBeenCalledTimes(1);
   });
 
@@ -1991,7 +1991,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={[]}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Custom Headers" }));
+    await user.click(screen.getByRole("button", { name: "自定义请求头" }));
     expect(onExpandedSectionsChange).toHaveBeenCalled();
     const lastCall = onExpandedSectionsChange.mock.calls[0][0];
     expect(lastCall).toContain("headers");
@@ -2005,8 +2005,8 @@ describe("ServerSettingsForm", () => {
         expandedSections={allSections}
       />,
     );
-    expect(screen.getByLabelText("Client ID")).toBeInTheDocument();
-    expect(screen.getByLabelText(/Connection Timeout/)).toBeInTheDocument();
+    expect(screen.getByLabelText("客户端 ID")).toBeInTheDocument();
+    expect(screen.getByLabelText(/连接超时/)).toBeInTheDocument();
   });
 
   it("clears a header value via its Clear button (onHeaderChange with empty value)", async () => {
@@ -2070,7 +2070,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    const clientIdInput = screen.getByLabelText("Client ID");
+    const clientIdInput = screen.getByLabelText("客户端 ID");
     await user.click(clearButtonFor(clientIdInput));
     expect(onOAuthChange).toHaveBeenCalledTimes(1);
     const arg = onOAuthChange.mock.calls[0][0];
@@ -2090,7 +2090,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    const scopesInput = screen.getByLabelText("Scopes");
+    const scopesInput = screen.getByLabelText("权限范围");
     await user.click(clearButtonFor(scopesInput));
     expect(onOAuthChange).toHaveBeenCalledTimes(1);
     const arg = onOAuthChange.mock.calls[0][0];
@@ -2126,7 +2126,7 @@ describe("ServerSettingsForm", () => {
         expandedSections={["oauth"]}
       />,
     );
-    const secretInput = screen.getByLabelText("Client Secret");
+    const secretInput = screen.getByLabelText("客户端密钥");
     await user.click(clearButtonFor(secretInput));
     expect(onOAuthChange).toHaveBeenCalledTimes(1);
     const arg = onOAuthChange.mock.calls[0][0];
@@ -2147,7 +2147,7 @@ describe("ServerSettingsForm", () => {
       />,
     );
     await user.click(
-      screen.getByRole("button", { name: "Clear stored OAuth state" }),
+      screen.getByRole("button", { name: "清除登录状态" }),
     );
     expect(onClearStoredOAuth).toHaveBeenCalledTimes(1);
   });
@@ -2162,8 +2162,8 @@ describe("ServerSettingsForm", () => {
         expandedSections={["headers"]}
       />,
     );
-    const keyInput = screen.getByPlaceholderText("Key");
-    const valueInput = screen.getByPlaceholderText("Value");
+    const keyInput = screen.getByPlaceholderText("键");
+    const valueInput = screen.getByPlaceholderText("值");
     expect(
       within(
         keyInput.closest('[class*="Input-wrapper"]') as HTMLElement,
@@ -2189,8 +2189,8 @@ describe("ServerSettingsForm", () => {
         expandedSections={["roots"]}
       />,
     );
-    const uriInput = screen.getByPlaceholderText("URI (e.g. file:///path)");
-    const nameInput = screen.getByPlaceholderText("Name (optional)");
+    const uriInput = screen.getByPlaceholderText("URI（例如 file:///path）");
+    const nameInput = screen.getByPlaceholderText("名字（可不填）");
     expect((nameInput as HTMLInputElement).value).toBe("");
     expect(
       within(
@@ -2220,7 +2220,7 @@ describe("ServerSettingsForm", () => {
     );
     // Clearing the NumberInput emits "" which the handler coerces to 0 via the
     // `parseInt(value, 10) || 0` fallback.
-    await user.clear(screen.getByLabelText(/Connection Timeout/));
+    await user.clear(screen.getByLabelText(/连接超时/));
     expect(onTimeoutChange).toHaveBeenLastCalledWith("connectionTimeout", 0);
   });
 
@@ -2241,6 +2241,6 @@ describe("ServerSettingsForm", () => {
       />,
     );
     // No assertion-by-typing here; just verify no error renders.
-    expect(screen.getByLabelText(/Connection Timeout/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/连接超时/)).toBeInTheDocument();
   });
 });

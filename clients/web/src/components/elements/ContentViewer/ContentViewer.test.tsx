@@ -132,9 +132,9 @@ describe("ContentViewer", () => {
     expect(screen.getByText("Cool App")).toBeInTheDocument();
     expect(screen.getByText("text/html")).toBeInTheDocument();
     // The URI copy button is present, but there's no expand control.
-    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "复制" })).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /^Expand resource/ }),
+      screen.queryByRole("button", { name: /^展开 resource/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -290,7 +290,7 @@ describe("ContentViewer", () => {
   it("falls back to a generic name when no label is given", () => {
     const block: ContentBlock = { type: "text", text: '{"a":1}' };
     renderWithMantine(<ContentViewer block={block} />);
-    expect(screen.getByLabelText(/JSON content/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/JSON 内容/)).toBeInTheDocument();
   });
 
   it("keeps the copy overlay above the JSON editor", () => {
@@ -298,7 +298,7 @@ describe("ContentViewer", () => {
     renderWithMantine(
       <ContentViewer block={block} mimeType="application/json" copyable />,
     );
-    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "复制" })).toBeInTheDocument();
   });
 
   // The `resource` block branch used to render every embedded resource in a
@@ -467,7 +467,7 @@ describe("ContentViewer (resource contents)", () => {
       />,
     );
     expect(
-      screen.getByText("[Binary content (text/csv) — preview not supported]"),
+      screen.getByText("[二进制内容（text/csv），不能预览]"),
     ).toBeInTheDocument();
   });
 
@@ -503,7 +503,7 @@ describe("ContentViewer (resource contents)", () => {
     );
     expect(
       screen.getByText(
-        "[Binary content (application/zip) — preview not supported]",
+        "[二进制内容（application/zip），不能预览]",
       ),
     ).toBeInTheDocument();
   });
@@ -512,7 +512,7 @@ describe("ContentViewer (resource contents)", () => {
     renderWithMantine(<ContentViewer contents={blob({ blob: "AAAA" })} />);
     expect(
       screen.getByText(
-        "[Binary content (application/octet-stream) — preview not supported]",
+        "[二进制内容（application/octet-stream），不能预览]",
       ),
     ).toBeInTheDocument();
   });
@@ -550,7 +550,7 @@ describe("ContentViewer (resource contents)", () => {
       );
       const iframe = container.querySelector("iframe");
       expect(iframe).toHaveAttribute("src", "blob:url#view=FitH");
-      expect(iframe).toHaveAttribute("title", "PDF preview");
+      expect(iframe).toHaveAttribute("title", "PDF 预览");
     });
 
     it("renders an HTML resource in a sandboxed iframe", () => {

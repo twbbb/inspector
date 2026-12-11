@@ -148,7 +148,7 @@ export const LongDescription: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      await canvas.findByRole("button", { name: "Hide description" }),
+      await canvas.findByRole("button", { name: "收起说明" }),
     ).toBeInTheDocument();
   },
 };
@@ -161,10 +161,10 @@ export const LongDescriptionHidden: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      await canvas.findByRole("button", { name: "Hide description" }),
+      await canvas.findByRole("button", { name: "收起说明" }),
     );
     await expect(
-      await canvas.findByRole("button", { name: "Show description" }),
+      await canvas.findByRole("button", { name: "展开说明" }),
     ).toBeInTheDocument();
   },
 };

@@ -32,7 +32,7 @@ export function ServerImportJsonModal({
     <AppModalLg
       opened={opened}
       onClose={onClose}
-      title={<ModalTitle>Import from registry config</ModalTitle>}
+      title={<ModalTitle>从注册表配置导入</ModalTitle>}
     >
       <ImportServerJsonPanel
         draft={vm.draft}

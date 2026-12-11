@@ -140,7 +140,7 @@ const CompareButton = Button.withProps({
 const CompareModal = Modal.withProps({
   size: "xl",
   centered: true,
-  title: "Compare runs",
+  title: "对比运行记录",
 });
 
 function runTime(run: ToolRun): string {
@@ -173,19 +173,19 @@ function RunEntry({
   onRerun: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const label = `Run #${run.sequence}`;
+  const label = `第 ${run.sequence} 次`;
   return (
     <RunCard data-testid="tool-run">
       <RunStack>
         <RunSummary>
           <Checkbox
-            aria-label={`Compare ${label}`}
+            aria-label={`对比${label}`}
             checked={compared}
             onChange={onToggleCompare}
           />
           <RunLabel>{label}</RunLabel>
           <StatusBadge color={run.status === "ok" ? "green" : "red"}>
-            {run.status === "ok" ? "OK" : "Error"}
+            {run.status === "ok" ? "成功" : "没成功"}
           </StatusBadge>
         </RunSummary>
         <RunDetails>
@@ -194,16 +194,16 @@ function RunEntry({
           </RunMeta>
           <RunActions>
             <RerunButton
-              aria-label={`Re-run ${label}`}
+              aria-label={`再运行${label}`}
               disabled={isExecuting}
               onClick={onRerun}
             >
-              Re-run
+              再运行
             </RerunButton>
             <ExpandToggle
               expanded={expanded}
               onToggle={() => setExpanded((value) => !value)}
-              ariaLabel={`${expanded ? "Collapse" : "Expand"} ${label}`}
+              ariaLabel={`${expanded ? "收起" : "展开"}${label}`}
             />
           </RunActions>
         </RunDetails>
@@ -248,18 +248,18 @@ export function ToolRunHistoryPanel({
     <PanelStack>
       <HeaderRow>
         <HeaderStack>
-          <HistoryTitle>History</HistoryTitle>
+          <HistoryTitle>历史</HistoryTitle>
           <HintText>
             {before && after
-              ? `Run #${before.sequence} and Run #${after.sequence} selected`
-              : "Tick two runs to compare them"}
+              ? `已选第 ${before.sequence} 次和第 ${after.sequence} 次`
+              : "勾选两次运行来对比"}
           </HintText>
         </HeaderStack>
         <CompareButton
           disabled={!comparable}
           onClick={() => setCompareOpen(true)}
         >
-          Compare
+          对比
         </CompareButton>
       </HeaderRow>
       <RunListScroll>

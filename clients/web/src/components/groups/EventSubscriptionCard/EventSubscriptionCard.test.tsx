@@ -42,18 +42,18 @@ describe("EventSubscriptionCard", () => {
     const p = props();
     renderWithMantine(<EventSubscriptionCard {...p} />);
     expect(screen.getByText("email.received")).toBeInTheDocument();
-    expect(screen.getByText("poll")).toBeInTheDocument();
-    expect(screen.getByText("active")).toBeInTheDocument();
-    expect(screen.getByText("no arguments")).toBeInTheDocument();
+    expect(screen.getByText("拉取")).toBeInTheDocument();
+    expect(screen.getByText("活动中")).toBeInTheDocument();
+    expect(screen.getByText("没有参数")).toBeInTheDocument();
     expect(screen.getByText("c-42")).toBeInTheDocument();
-    expect(screen.getByText("Next poll")).toBeInTheDocument();
-    expect(screen.getByText("5 s")).toBeInTheDocument();
-    expect(tally("events")).toBe("3");
-    expect(tally("gaps")).toBe("1");
+    expect(screen.getByText("下次拉取")).toBeInTheDocument();
+    expect(screen.getByText("5 秒")).toBeInTheDocument();
+    expect(tally("事件")).toBe("3");
+    expect(tally("缺口")).toBe("1");
     expect(
-      screen.queryByRole("button", { name: "Resume" }),
+      screen.queryByRole("button", { name: "继续" }),
     ).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Stop" }));
+    await userEvent.click(screen.getByRole("button", { name: "停止" }));
     expect(p.onStop).toHaveBeenCalled();
   });
 
@@ -61,13 +61,13 @@ describe("EventSubscriptionCard", () => {
     renderWithMantine(
       <EventSubscriptionCard {...props({ subscription: reconnectingPush })} />,
     );
-    expect(screen.getByText("reconnecting")).toBeInTheDocument();
+    expect(screen.getByText("重连中")).toBeInTheDocument();
     expect(screen.getByText('{"severity":"P1"}')).toBeInTheDocument();
-    expect(screen.getByText("none (from now)")).toBeInTheDocument();
-    expect(screen.getByText("Heartbeat")).toBeInTheDocument();
-    expect(screen.getByText("30 s")).toBeInTheDocument();
+    expect(screen.getByText("没有（从现在开始）")).toBeInTheDocument();
+    expect(screen.getByText("心跳")).toBeInTheDocument();
+    expect(screen.getByText("30 秒")).toBeInTheDocument();
     expect(
-      screen.getByText("Last error: -32603: stream dropped"),
+      screen.getByText("上次出错：-32603: stream dropped"),
     ).toBeInTheDocument();
   });
 
@@ -76,14 +76,14 @@ describe("EventSubscriptionCard", () => {
     renderWithMantine(<EventSubscriptionCard {...p} />);
     expect(
       screen.getByText(
-        /Terminated \(removed, event types re-listed\): -32023 NotFound: Event type removed/,
+        /已结束（removed，已重新拉取事件类型）：-32023 NotFound: Event type removed/,
       ),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Stop" }),
+      screen.queryByRole("button", { name: "停止" }),
     ).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Resume" }));
-    await userEvent.click(screen.getByRole("button", { name: "Remove" }));
+    await userEvent.click(screen.getByRole("button", { name: "继续" }));
+    await userEvent.click(screen.getByRole("button", { name: "删除" }));
     expect(p.onResume).toHaveBeenCalled();
     expect(p.onRemove).toHaveBeenCalled();
   });
@@ -92,21 +92,21 @@ describe("EventSubscriptionCard", () => {
     renderWithMantine(
       <EventSubscriptionCard {...props({ subscription: forbiddenPoll })} />,
     );
-    expect(screen.getByText(/forbidden, no re-list/)).toBeInTheDocument();
+    expect(screen.getByText(/forbidden，没有重新拉取/)).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Resume" }),
+      screen.queryByRole("button", { name: "继续" }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Remove" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "删除" })).toBeInTheDocument();
   });
 
   it("toggles the log filter and says which way it points", async () => {
     const p = props();
     const { rerender } = renderWithMantine(<EventSubscriptionCard {...p} />);
-    await userEvent.click(screen.getByRole("button", { name: "Filter Log" }));
+    await userEvent.click(screen.getByRole("button", { name: "筛选记录" }));
     expect(p.onToggleLogFilter).toHaveBeenCalled();
     rerender(<EventSubscriptionCard {...p} logFiltered />);
     expect(
-      screen.getByRole("button", { name: "Show all events" }),
+      screen.getByRole("button", { name: "显示全部事件" }),
     ).toHaveAttribute("aria-pressed", "true");
   });
 
@@ -121,33 +121,33 @@ describe("EventSubscriptionCard", () => {
       const { container } = renderWithMantine(<EventSubscriptionCard {...p} />);
       expect(screen.getByText("https://hooks.example.com/in")).toBeVisible();
       expect(screen.getByText("sub_a3f1c8e2b0d49f7e")).toBeVisible();
-      expect(screen.getByText("60 min")).toBeVisible();
+      expect(screen.getByText("60 分钟")).toBeVisible();
       expect(screen.getByText("2026-11-24T11:30:00.000Z")).toBeVisible();
       expect(screen.getByText("2026-11-24T11:25:00.000Z")).toBeVisible();
-      expect(screen.getByText("2 successful subscribes")).toBeVisible();
+      expect(screen.getByText("2 次订阅成功")).toBeVisible();
       expect(
-        screen.getByText(/^Suspended after repeated failures/),
+        screen.getByText(/^连续失败后暂停了/),
       ).toBeVisible();
       expect(
-        screen.getByText(/Last error: http_5xx — the endpoint answered/),
+        screen.getByText(/上次出错：http_5xx — 这个地址回了 5xx/),
       ).toBeVisible();
-      expect(tally("gaps")).toBe("0");
-      expect(tally("errors")).toBe("0");
-      expect(tally("retries")).toBe("0");
-      expect(screen.queryByText("events")).not.toBeInTheDocument();
-      expect(screen.queryByText(/duplicates/)).not.toBeInTheDocument();
+      expect(tally("缺口")).toBe("0");
+      expect(tally("出错")).toBe("0");
+      expect(tally("重试")).toBe("0");
+      expect(screen.queryByText("事件")).not.toBeInTheDocument();
+      expect(screen.queryByText(/重复/)).not.toBeInTheDocument();
       // Masked, with a copy control; the value is never in the DOM.
       expect(container.innerHTML).not.toContain(WEBHOOK_SECRET.slice(6));
       expect(
-        screen.getByRole("button", { name: "Copy webhook secret" }),
+        screen.getByRole("button", { name: "复制 Webhook 密钥" }),
       ).toBeInTheDocument();
 
       await userEvent.click(
-        screen.getByRole("button", { name: "Refresh now" }),
+        screen.getByRole("button", { name: "马上刷新" }),
       );
       expect(onRefresh).toHaveBeenCalledOnce();
       await userEvent.click(
-        screen.getByRole("button", { name: "Unsubscribe" }),
+        screen.getByRole("button", { name: "取消订阅" }),
       );
       expect(p.onStop).toHaveBeenCalledOnce();
     });
@@ -158,21 +158,21 @@ describe("EventSubscriptionCard", () => {
           {...props({ subscription: throttledWebhook })}
         />,
       );
-      expect(screen.getByText("no expiry")).toBeVisible();
-      expect(screen.getByText("never (no expiry)")).toBeVisible();
-      expect(screen.queryByText("Next refresh")).not.toBeInTheDocument();
+      expect(screen.getByText("不过期")).toBeVisible();
+      expect(screen.getByText("永不过期")).toBeVisible();
+      expect(screen.queryByText("下次刷新")).not.toBeInTheDocument();
       expect(
         screen.getByText(
-          "1 successful subscribe · last response truncated (gap)",
+          "1 次订阅成功 · 上次响应被截断（有缺口）",
         ),
       ).toBeVisible();
-      expect(screen.getByText(/^Throttled: deliveries delayed/)).toBeVisible();
+      expect(screen.getByText(/^被限速了：投递变慢/)).toBeVisible();
       // No secret was handed over, so no copy control and no refresh offered.
       expect(
         screen.queryByRole("button", { name: /Copy/ }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: "Refresh now" }),
+        screen.queryByRole("button", { name: "马上刷新" }),
       ).not.toBeInTheDocument();
     });
 
@@ -180,28 +180,28 @@ describe("EventSubscriptionCard", () => {
       renderWithMantine(
         <EventSubscriptionCard {...props({ subscription: stoppedWebhook })} />,
       );
-      expect(screen.getByText("not granted yet")).toBeVisible();
-      expect(screen.getByText("server default")).toBeVisible();
-      expect(screen.getByText(/No delivery status reported/)).toBeVisible();
+      expect(screen.getByText("还没批下来")).toBeVisible();
+      expect(screen.getByText("用服务器默认")).toBeVisible();
+      expect(screen.getByText(/还没有投递状态/)).toBeVisible();
       expect(
-        screen.getByText("Unsubscribe failed: -32603: network down"),
+        screen.getByText("取消订阅没成功: -32603: network down"),
       ).toBeVisible();
-      expect(screen.getByRole("button", { name: "Resume" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "继续" })).toBeVisible();
     });
 
     it("offers to retry a failed unsubscribe", async () => {
       const p = props({ subscription: stoppedWebhook });
       renderWithMantine(<EventSubscriptionCard {...p} />);
       await userEvent.click(
-        screen.getByRole("button", { name: "Retry unsubscribe" }),
+        screen.getByRole("button", { name: "再试取消订阅" }),
       );
       expect(p.onStop).toHaveBeenCalledOnce();
     });
 
     it.each([
-      ["pending", "Unsubscribing…"],
-      ["done", "Unsubscribed on the server."],
-      ["gone", /Already gone on the server/],
+      ["pending", "正在取消订阅…"],
+      ["done", "已在服务端取消订阅。"],
+      ["gone", /服务端上已经没有了/],
     ] as const)("labels an unsubscribe that is %s", (status, label) => {
       renderWithMantine(
         <EventSubscriptionCard
@@ -230,7 +230,7 @@ describe("EventSubscriptionCard", () => {
           })}
         />,
       );
-      expect(screen.getByText("Unsubscribe failed")).toBeVisible();
+      expect(screen.getByText("取消订阅没成功")).toBeVisible();
     });
 
     it("explains a CallbackEndpointError termination", () => {
@@ -239,11 +239,11 @@ describe("EventSubscriptionCard", () => {
       );
       expect(
         screen.getByText(
-          /could not verify the callback endpoint \(challenge_failed\)/,
+          /没能核实这个回调地址（challenge_failed）/,
         ),
       ).toBeVisible();
       expect(
-        screen.queryByRole("button", { name: "Resume" }),
+        screen.queryByRole("button", { name: "继续" }),
       ).not.toBeInTheDocument();
     });
 
@@ -258,7 +258,7 @@ describe("EventSubscriptionCard", () => {
           })}
         />,
       );
-      expect(screen.getByText(/need an authenticated principal/)).toBeVisible();
+      expect(screen.getByText(/Webhook 订阅要先登录/)).toBeVisible();
     });
   });
 });

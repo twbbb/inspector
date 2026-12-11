@@ -44,10 +44,10 @@ export const Empty: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await expect(
-      await body.findByText("Import from registry config"),
+      await body.findByText("从注册表配置导入"),
     ).toBeInTheDocument();
     await expect(
-      body.getByRole("button", { name: "Add Server" }),
+      body.getByRole("button", { name: "添加服务器" }),
     ).toBeInTheDocument();
   },
 };

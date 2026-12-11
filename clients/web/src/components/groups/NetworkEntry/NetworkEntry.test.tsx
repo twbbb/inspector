@@ -34,7 +34,7 @@ describe("NetworkEntry", () => {
     expect(screen.getByText("https://example.com/mcp")).toBeInTheDocument();
     expect(screen.getByText("200 OK")).toBeInTheDocument();
     expect(screen.getByText("45ms")).toBeInTheDocument();
-    expect(screen.getByText("transport")).toBeInTheDocument();
+    expect(screen.getByText("传输")).toBeInTheDocument();
   });
 
   it("renders the compact two-line layout (line 1 meta, line 2 URL) when embedded", () => {
@@ -47,12 +47,12 @@ describe("NetworkEntry", () => {
       screen.queryByText("2026-03-17T10:00:00.000Z"),
     ).not.toBeInTheDocument();
     expect(screen.getByText("POST")).toBeInTheDocument();
-    expect(screen.getByText("transport")).toBeInTheDocument();
+    expect(screen.getByText("传输")).toBeInTheDocument();
     expect(screen.getByText("45ms")).toBeInTheDocument();
     expect(screen.getByText("200 OK")).toBeInTheDocument();
     // Line 2: the URL (in its scroll area) and the expand toggle.
     expect(screen.getByText("https://example.com/mcp")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Expand" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "展开" })).toBeInTheDocument();
   });
 
   // #2928: the detail body mounts on first expand rather than with the row.
@@ -61,13 +61,13 @@ describe("NetworkEntry", () => {
     renderWithMantine(
       <NetworkEntry entry={baseEntry} isListExpanded={false} />,
     );
-    expect(screen.queryByText("Request Headers")).not.toBeInTheDocument();
+    expect(screen.queryByText("请求头")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Expand" }));
-    expect(screen.getByText("Request Headers")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "展开" }));
+    expect(screen.getByText("请求头")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Collapse" }));
-    expect(screen.getByText("Request Headers")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "收起" }));
+    expect(screen.getByText("请求头")).toBeInTheDocument();
   });
 
   it("shows body / header detail when expanded", async () => {
@@ -75,13 +75,13 @@ describe("NetworkEntry", () => {
     renderWithMantine(
       <NetworkEntry entry={baseEntry} isListExpanded={false} />,
     );
-    await user.click(screen.getByRole("button", { name: "Expand" }));
-    expect(screen.getByText("Request Headers")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "展开" }));
+    expect(screen.getByText("请求头")).toBeInTheDocument();
     expect(screen.getByText("x-test")).toBeInTheDocument();
     expect(screen.getByText("hello")).toBeInTheDocument();
-    expect(screen.getByText("Request Body")).toBeInTheDocument();
-    expect(screen.getByText("Response Headers")).toBeInTheDocument();
-    expect(screen.getByText("Response Body")).toBeInTheDocument();
+    expect(screen.getByText("请求正文")).toBeInTheDocument();
+    expect(screen.getByText("响应头")).toBeInTheDocument();
+    expect(screen.getByText("响应正文")).toBeInTheDocument();
   });
 
   it("renders without response when status is missing (pending)", () => {
@@ -94,7 +94,7 @@ describe("NetworkEntry", () => {
       duration: undefined,
     };
     renderWithMantine(<NetworkEntry entry={pending} isListExpanded={false} />);
-    expect(screen.getByText("Pending")).toBeInTheDocument();
+    expect(screen.getByText("等待中")).toBeInTheDocument();
   });
 
   it("renders Error label and surfaces the error message when expanded", () => {
@@ -107,7 +107,7 @@ describe("NetworkEntry", () => {
       error: "ECONNRESET",
     };
     renderWithMantine(<NetworkEntry entry={errored} isListExpanded={true} />);
-    expect(screen.getAllByText("Error").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("出错").length).toBeGreaterThan(0);
     expect(screen.getByText("ECONNRESET")).toBeInTheDocument();
   });
 
@@ -145,8 +145,8 @@ describe("NetworkEntry", () => {
     renderWithMantine(
       <NetworkEntry entry={noHeaders} isListExpanded={false} />,
     );
-    await user.click(screen.getByRole("button", { name: "Expand" }));
-    expect(screen.getAllByText("(none)").length).toBe(2);
+    await user.click(screen.getByRole("button", { name: "展开" }));
+    expect(screen.getAllByText("（无）").length).toBe(2);
   });
 
   it("shows a 'long-lived stream' placeholder when a GET SSE response has no body", async () => {
@@ -158,8 +158,8 @@ describe("NetworkEntry", () => {
       responseBody: undefined,
     };
     renderWithMantine(<NetworkEntry entry={sse} isListExpanded={false} />);
-    await user.click(screen.getByRole("button", { name: "Expand" }));
-    expect(screen.getByText("Response Body")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "展开" }));
+    expect(screen.getByText("响应正文")).toBeInTheDocument();
     expect(
       screen.getByText(/Long-lived stream — body not captured/),
     ).toBeInTheDocument();
@@ -175,7 +175,7 @@ describe("NetworkEntry", () => {
       stream: { eventCount: 3 },
     };
     renderWithMantine(<NetworkEntry entry={open} isListExpanded={false} />);
-    await user.click(screen.getByRole("button", { name: "Expand" }));
+    await user.click(screen.getByRole("button", { name: "展开" }));
     expect(
       screen.getByText(
         "Long-lived stream — 3 events delivered, still open; body not captured",
@@ -210,7 +210,7 @@ describe("NetworkEntry", () => {
       responseBody: undefined,
     };
     renderWithMantine(<NetworkEntry entry={sse} isListExpanded={false} />);
-    await user.click(screen.getByRole("button", { name: "Expand" }));
+    await user.click(screen.getByRole("button", { name: "展开" }));
     expect(screen.getByText("(empty)")).toBeInTheDocument();
   });
 
@@ -222,8 +222,8 @@ describe("NetworkEntry", () => {
       responseBody: undefined,
     };
     renderWithMantine(<NetworkEntry entry={empty} isListExpanded={false} />);
-    await user.click(screen.getByRole("button", { name: "Expand" }));
-    expect(screen.getByText("Response Body")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "展开" }));
+    expect(screen.getByText("响应正文")).toBeInTheDocument();
     expect(screen.getByText("(empty)")).toBeInTheDocument();
   });
 
@@ -238,8 +238,8 @@ describe("NetworkEntry", () => {
       duration: undefined,
     };
     renderWithMantine(<NetworkEntry entry={pending} isListExpanded={false} />);
-    await user.click(screen.getByRole("button", { name: "Expand" }));
-    expect(screen.queryByText("Response Body")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "展开" }));
+    expect(screen.queryByText("响应正文")).not.toBeInTheDocument();
   });
 
   // The declared content type reaches `ContentViewer`, so a body the server
@@ -279,8 +279,8 @@ describe("NetworkEntry", () => {
       requestBody: huge,
     };
     renderWithMantine(<NetworkEntry entry={big} isListExpanded={false} />);
-    await user.click(screen.getByRole("button", { name: "Expand" }));
-    expect(screen.getByText(/Body too large to preview/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "展开" }));
+    expect(screen.getByText(/正文太大，不能预览/)).toBeInTheDocument();
   });
 
   it("masks token-response secrets until revealed, then shows the raw value", async () => {
@@ -301,21 +301,21 @@ describe("NetworkEntry", () => {
     // through the JSON editor rather than the DOM — Ace virtualizes its lines,
     // so what the document holds is a function of a viewport happy-dom has no
     // layout to give it.
-    expect(screen.getByText("Secrets hidden")).toBeInTheDocument();
+    expect(screen.getByText("密钥已隐藏")).toBeInTheDocument();
     expect(getAceText()).not.toContain("super-secret-token");
     expect(getAceText()).toContain("••••••••");
     expect(getAceText()).toContain("Bearer");
 
     await user.click(
-      screen.getByRole("button", { name: "Reveal secrets in body" }),
+      screen.getByRole("button", { name: "显示正文里的密钥" }),
     );
 
-    expect(screen.getByText("Secrets revealed")).toBeInTheDocument();
+    expect(screen.getByText("密钥已显示")).toBeInTheDocument();
     expect(getAceText()).toContain("super-secret-token");
 
     // Toggling back re-masks.
     await user.click(
-      screen.getByRole("button", { name: "Hide secrets in body" }),
+      screen.getByRole("button", { name: "隐藏正文里的密钥" }),
     );
     expect(getAceText()).not.toContain("super-secret-token");
   });
@@ -343,17 +343,17 @@ describe("NetworkEntry", () => {
     expect(screen.getByText("hello")).toBeInTheDocument();
     expect(screen.getByText(/resource_metadata/)).toBeInTheDocument();
     expect(
-      screen.getAllByRole("button", { name: "Reveal secrets in headers" }),
+      screen.getAllByRole("button", { name: "显示请求头里的密钥" }),
     ).toHaveLength(1);
 
     await user.click(
-      screen.getByRole("button", { name: "Reveal secrets in headers" }),
+      screen.getByRole("button", { name: "显示请求头里的密钥" }),
     );
     expect(screen.getByText("Bearer live-bearer")).toBeInTheDocument();
     expect(screen.getByText("live-gateway-key")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: "Hide secrets in headers" }),
+      screen.getByRole("button", { name: "隐藏请求头里的密钥" }),
     );
     expect(screen.queryByText("live-gateway-key")).not.toBeInTheDocument();
   });
@@ -365,8 +365,8 @@ describe("NetworkEntry", () => {
       responseBody: JSON.stringify({ access_token: "[REDACTED]" }),
     };
     renderWithMantine(<NetworkEntry entry={entry} isListExpanded={true} />);
-    expect(screen.queryByText("Secrets hidden")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Reveal secrets/ })).toBeNull();
+    expect(screen.queryByText("密钥已隐藏")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /显示 secrets/ })).toBeNull();
   });
 
   it("does not show a secret hidden behind a duplicate JSON key", () => {
@@ -407,7 +407,7 @@ describe("NetworkEntry", () => {
     const { container } = renderWithMantine(
       <NetworkEntry entry={authEntry} isListExpanded={true} />,
     );
-    expect(screen.getByText("Secrets hidden")).toBeInTheDocument();
+    expect(screen.getByText("密钥已隐藏")).toBeInTheDocument();
     expect(container.textContent).not.toContain("SECRETCODE");
     expect(container.textContent).not.toContain("SECRETVERIFIER");
     expect(container.textContent).toContain("••••••••");
@@ -415,7 +415,7 @@ describe("NetworkEntry", () => {
     expect(container.textContent).toContain("grant_type=authorization_code");
 
     await user.click(
-      screen.getByRole("button", { name: "Reveal secrets in body" }),
+      screen.getByRole("button", { name: "显示正文里的密钥" }),
     );
     expect(container.textContent).toContain("SECRETCODE");
     expect(container.textContent).toContain("SECRETVERIFIER");
@@ -423,9 +423,9 @@ describe("NetworkEntry", () => {
 
   it("does not add a reveal toggle for non-secret bodies", () => {
     renderWithMantine(<NetworkEntry entry={baseEntry} isListExpanded={true} />);
-    expect(screen.queryByText("Secrets hidden")).not.toBeInTheDocument();
+    expect(screen.queryByText("密钥已隐藏")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Reveal secrets in body" }),
+      screen.queryByRole("button", { name: "显示正文里的密钥" }),
     ).not.toBeInTheDocument();
   });
 
@@ -507,7 +507,7 @@ describe("NetworkEntry", () => {
       expect(
         screen.queryByText("-32020 HeaderMismatch"),
       ).not.toBeInTheDocument();
-      expect(screen.queryByText(/Server supports:/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/服务端支持：/)).not.toBeInTheDocument();
     });
 
     it("when revealed, force-expands, scrolls into view, and clears the signal", async () => {
@@ -524,7 +524,7 @@ describe("NetworkEntry", () => {
         />,
       );
       // Force-expanded even though isListExpanded is false.
-      expect(screen.getByText("Request Headers")).toBeInTheDocument();
+      expect(screen.getByText("请求头")).toBeInTheDocument();
       // The scroll runs in a rAF, and the signal clears *after* it (inside the
       // same frame) — not synchronously — so a re-render can't cancel the scroll.
       await waitFor(() => expect(scrollIntoView).toHaveBeenCalled());
@@ -565,8 +565,8 @@ describe("NetworkEntry", () => {
       renderWithMantine(
         <NetworkEntry entry={cancelled} isListExpanded={true} />,
       );
-      expect(screen.getByText("Cancelled")).toBeInTheDocument();
-      expect(screen.getByText("Request cancelled")).toBeInTheDocument();
+      expect(screen.getByText("已取消")).toBeInTheDocument();
+      expect(screen.getByText("请求已取消")).toBeInTheDocument();
       expect(screen.getByText(/notifications\/cancelled/)).toBeInTheDocument();
     });
   });

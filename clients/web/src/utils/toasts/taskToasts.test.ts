@@ -63,6 +63,6 @@ describe("formatTaskToastMessage", () => {
   });
 
   it("falls back to naming the status", () => {
-    expect(formatTaskToastMessage({ status: "failed" })).toBe("Task failed");
+    expect(formatTaskToastMessage({ status: "failed" })).toBe("任务失败了");
   });
 });

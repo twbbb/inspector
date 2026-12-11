@@ -63,9 +63,9 @@ const DetailError = Text.withProps({
 });
 const ImportErrorAlert = Alert.withProps({
   color: "red",
-  title: "Import error",
+  title: "导入没成功",
 });
-const ClientSelect = NativeSelect.withProps({ label: "Client", flex: 1 });
+const ClientSelect = NativeSelect.withProps({ label: "客户端", flex: 1 });
 
 /**
  * Source-picker dropdown options, derived from the strategy registry. A leading
@@ -73,19 +73,19 @@ const ClientSelect = NativeSelect.withProps({ label: "Client", flex: 1 });
  * disabled until a real client is chosen).
  */
 const SOURCE_OPTIONS = [
-  { value: "", label: "Select a client…" },
+  { value: "", label: "选一个客户端…" },
   ...IMPORT_STRATEGY_LIST.map((s) => ({ value: s.id, label: s.label })),
 ];
 
 const RESOLUTION_DATA = [
-  { value: "overwrite", label: "Overwrite" },
-  { value: "skip", label: "Skip" },
-  { value: "rename", label: "Rename" },
+  { value: "overwrite", label: "覆盖" },
+  { value: "skip", label: "跳过" },
+  { value: "rename", label: "改名" },
 ];
 
 const ADDITION_DATA = [
-  { value: "import", label: "Import" },
-  { value: "skip", label: "Skip" },
+  { value: "import", label: "导入" },
+  { value: "skip", label: "跳过" },
 ];
 
 /** Display label + badge color for each per-server import outcome. */
@@ -93,11 +93,11 @@ const OUTCOME_META: Record<
   ImportOutcome["status"],
   { label: string; color: string }
 > = {
-  added: { label: "Imported", color: "green" },
-  overwritten: { label: "Overwritten", color: "blue" },
-  renamed: { label: "Renamed", color: "blue" },
-  skipped: { label: "Skipped", color: "gray" },
-  failed: { label: "Failed", color: "red" },
+  added: { label: "已导入", color: "green" },
+  overwritten: { label: "已覆盖", color: "blue" },
+  renamed: { label: "已改名", color: "blue" },
+  skipped: { label: "已跳过", color: "gray" },
+  failed: { label: "没成功", color: "red" },
 };
 
 /**
@@ -126,7 +126,7 @@ export function ServerImportConfigModal({
     <AppModalLg
       opened={opened}
       onClose={onClose}
-      title={<ModalTitle>Import from client config</ModalTitle>}
+      title={<ModalTitle>从客户端配置导入</ModalTitle>}
     >
       <SectionStack>
         {vm.error ? <ImportErrorAlert>{vm.error}</ImportErrorAlert> : null}
@@ -135,8 +135,7 @@ export function ServerImportConfigModal({
         {vm.phase === "select" ? (
           <SectionStack>
             <DimText>
-              Import MCP servers from another client. Choose a known client
-              (read on this machine) or upload its config file.
+              从别的客户端导入 MCP 服务器。选一个已知客户端（在这台机器上读），或上传它的配置文件。
             </DimText>
             <SourceRow>
               <ClientSelect
@@ -152,7 +151,7 @@ export function ServerImportConfigModal({
                   if (vm.selectedType) void vm.pickSource(vm.selectedType);
                 }}
               >
-                Import
+                导入
               </Button>
               <FileButton
                 accept="application/json,.json"
@@ -160,7 +159,7 @@ export function ServerImportConfigModal({
               >
                 {(props) => (
                   <Button {...props} variant="default">
-                    From file…
+                    从文件…
                   </Button>
                 )}
               </FileButton>
@@ -171,7 +170,7 @@ export function ServerImportConfigModal({
         {vm.phase === "loading" ? (
           <Group gap="sm">
             <Loader size="sm" />
-            <Text size="sm">Working…</Text>
+            <Text size="sm">处理中…</Text>
           </Group>
         ) : null}
 
@@ -180,7 +179,7 @@ export function ServerImportConfigModal({
             {plan.additions.length > 0 ? (
               <Stack gap="xs">
                 <GroupHeading>
-                  New servers ({plan.additions.length})
+                  新服务器（{plan.additions.length}）
                 </GroupHeading>
                 {plan.additions.map((a) => (
                   <RowGroup key={a.id}>
@@ -205,7 +204,7 @@ export function ServerImportConfigModal({
             {plan.conflicts.length > 0 ? (
               <Stack gap="xs">
                 <GroupHeading>
-                  Already exists ({plan.conflicts.length})
+                  已经有了（{plan.conflicts.length}）
                 </GroupHeading>
                 {plan.conflicts.map((conflict) => {
                   const res = vm.resolutions[conflict.id];
@@ -233,7 +232,7 @@ export function ServerImportConfigModal({
                       {res?.action === "rename" ? (
                         <TextInput
                           size="xs"
-                          aria-label={`New id for ${conflict.id}`}
+                          aria-label={`${conflict.id} 的新 id`}
                           value={res.renameTo}
                           error={vm.renameErrors[conflict.id]}
                           onChange={(e) =>
@@ -249,13 +248,13 @@ export function ServerImportConfigModal({
 
             <Actions>
               <Button variant="default" onClick={vm.back}>
-                Back
+                返回
               </Button>
               <Button
                 onClick={() => void vm.runImport()}
                 disabled={!vm.canImport}
               >
-                Import {vm.importCount} server{vm.importCount === 1 ? "" : "s"}
+                导入 {vm.importCount} 个服务器
               </Button>
             </Actions>
           </SectionStack>
@@ -263,7 +262,7 @@ export function ServerImportConfigModal({
 
         {vm.phase === "summary" ? (
           <SectionStack>
-            <GroupHeading>Import complete</GroupHeading>
+            <GroupHeading>导入完成</GroupHeading>
             {vm.outcomes.map((o) => {
               const meta = OUTCOME_META[o.status];
               return (
@@ -279,7 +278,7 @@ export function ServerImportConfigModal({
               );
             })}
             <Actions>
-              <Button onClick={onClose}>Done</Button>
+              <Button onClick={onClose}>完成</Button>
             </Actions>
           </SectionStack>
         ) : null}

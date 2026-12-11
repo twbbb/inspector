@@ -54,7 +54,7 @@ const SidebarStack = Stack.withProps({ gap: "sm", flex: 1, mih: 0 });
 const StreamNotice = Alert.withProps({
   color: "orange",
   variant: "light",
-  title: "Subscription not acknowledged",
+  title: "订阅没被确认",
 });
 
 // An HTTP refusal of the listen (#2722) is spelled out for the same reason, and
@@ -63,12 +63,12 @@ const StreamNotice = Alert.withProps({
 const RefusalNotice = Alert.withProps({
   color: "red",
   variant: "light",
-  title: "Subscription refused",
+  title: "订阅被拒绝",
 });
 
 const SearchInput = TextInput.withProps({
   flex: 1,
-  placeholder: "Search...",
+  placeholder: "搜索…",
   rightSectionPointerEvents: "auto",
 });
 
@@ -307,7 +307,7 @@ export function ResourceControls({
   return (
     <SidebarStack>
       <Group justify="space-between">
-        <PanelHeading>Resources</PanelHeading>
+        <PanelHeading>资源</PanelHeading>
         <ListChangedIndicator visible={listChanged} onRefresh={onRefreshList} />
       </Group>
       <TightRow>
@@ -325,18 +325,18 @@ export function ResourceControls({
       <ListPaginationControls {...pagination} />
       <ListLoadError
         error={loadError}
-        what="resources"
+        what="资源"
         onRetry={onRefreshList}
       />
       <MalformedItemsWarning
         items={malformedListItems}
         method="resources/list"
-        what="resources"
+        what="资源"
       />
       <MalformedItemsWarning
         items={malformedListItems}
         method="resources/templates/list"
-        what="resource templates"
+        what="资源模板"
       />
       {/* Stays inline: Accordion is a compound, `multiple`-discriminated generic,
           so `.withProps({ multiple: true, ... })` loses its JSX call signature
@@ -361,7 +361,7 @@ export function ResourceControls({
           )}
         >
           <Accordion.Control disabled={filteredResources.length === 0}>
-            {formatSectionCount("URIs", filteredResources.length)}
+            {formatSectionCount("URI", filteredResources.length)}
           </Accordion.Control>
           <Accordion.Panel>
             <Stack gap="xs">
@@ -387,7 +387,7 @@ export function ResourceControls({
           )}
         >
           <Accordion.Control disabled={filteredTemplates.length === 0}>
-            {formatSectionCount("Templates", filteredTemplates.length)}
+            {formatSectionCount("模板", filteredTemplates.length)}
           </Accordion.Control>
           <Accordion.Panel>
             <Stack gap="xs">
@@ -418,7 +418,7 @@ export function ResourceControls({
               <TightRow>
                 <Text span>
                   {formatSectionCount(
-                    "Subscriptions",
+                    "订阅",
                     filteredSubscriptions.length,
                   )}
                 </Text>

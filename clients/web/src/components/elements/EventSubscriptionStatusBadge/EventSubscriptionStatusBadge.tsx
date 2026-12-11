@@ -14,6 +14,14 @@ const statusColor: Record<EventSubscriptionStatus, string> = {
   stopped: "gray",
 };
 
+const statusLabel: Record<EventSubscriptionStatus, string> = {
+  starting: "启动中",
+  active: "活动中",
+  reconnecting: "重连中",
+  terminated: "已终止",
+  stopped: "已停止",
+};
+
 const FilledBadge = Badge.withProps({
   variant: "filled",
   autoContrast: true,
@@ -29,7 +37,7 @@ export function EventSubscriptionStatusBadge({
 }: EventSubscriptionStatusBadgeProps) {
   return (
     <FilledBadge color={filledBadgeColor(statusColor[status])}>
-      {status}
+      {statusLabel[status]}
     </FilledBadge>
   );
 }

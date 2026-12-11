@@ -16,7 +16,7 @@ export const Closed: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("button", { name: "Open monitoring sidebar" }),
+      canvas.getByRole("button", { name: "打开监控侧栏" }),
     ).toBeInTheDocument();
   },
 };
@@ -26,7 +26,7 @@ export const Open: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("button", { name: "Close monitoring sidebar" }),
+      canvas.getByRole("button", { name: "关闭监控侧栏" }),
     ).toBeInTheDocument();
   },
 };

@@ -16,15 +16,13 @@ export function ServerAddMenu({
   return (
     <Menu>
       <Menu.Target>
-        <Button rightSection={<Icon size={20} />}>Add Servers</Button>
+        <Button rightSection={<Icon size={20} />}>添加服务器</Button>
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Item onClick={onAddManually}>+ Add manually</Menu.Item>
-        <Menu.Item onClick={onImportConfig}>
-          Import from client config
-        </Menu.Item>
+        <Menu.Item onClick={onAddManually}>手动添加</Menu.Item>
+        <Menu.Item onClick={onImportConfig}>从客户端配置导入</Menu.Item>
         <Menu.Item onClick={onImportServerJson}>
-          Import from registry config
+          从注册表配置导入
         </Menu.Item>
       </Menu.Dropdown>
     </Menu>

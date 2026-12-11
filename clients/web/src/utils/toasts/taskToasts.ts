@@ -16,6 +16,18 @@ export function isTerminalTaskStatus(status: Task["status"]): boolean {
   return TERMINAL_TASK_STATUSES.has(status);
 }
 
+const TASK_STATUS_LABEL: Record<string, string> = {
+  working: "进行中",
+  input_required: "等你填写",
+  completed: "已完成",
+  failed: "失败了",
+  cancelled: "已取消",
+};
+
+export function taskStatusLabel(status: string): string {
+  return TASK_STATUS_LABEL[status] ?? status;
+}
+
 // Stable toast id per task so live status updates replace one toast rather than
 // stacking a fresh one per `notifications/tasks/status` tick.
 export function taskToastId(taskId: string): string {
@@ -47,5 +59,5 @@ export type TaskToastInput = Pick<Task, "status"> & { statusMessage?: string };
 // One-line toast body: the task's `statusMessage` when present, else a short
 // fallback naming the status. The title carries the status itself.
 export function formatTaskToastMessage(task: TaskToastInput): string {
-  return task.statusMessage ?? `Task ${task.status}`;
+  return task.statusMessage ?? `任务${taskStatusLabel(task.status)}`;
 }

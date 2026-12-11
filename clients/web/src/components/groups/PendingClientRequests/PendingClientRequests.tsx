@@ -7,7 +7,7 @@ export interface PendingClientRequestsProps {
 }
 
 function formatTitle(count: number): string {
-  return `Pending Client Requests (${count})`;
+  return `等待中的客户端请求（${count}）`;
 }
 
 const PendingAlert = Alert.withProps({

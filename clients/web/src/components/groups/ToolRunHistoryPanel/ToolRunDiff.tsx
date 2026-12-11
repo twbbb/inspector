@@ -4,7 +4,6 @@ import type { ToolRun } from "../../../utils/toolRunHistory";
 import { formatDuration, toolRunEnvelope } from "../../../utils/toolRunHistory";
 import {
   canonicalJson,
-  countLabel,
   diffLines,
   foldDiff,
 } from "../../../utils/lineDiff";
@@ -61,13 +60,13 @@ const FoldedText = Text.withProps({
 const NoDifferenceAlert = Alert.withProps({
   color: "gray",
   variant: "light",
-  title: "No differences",
+  title: "没有差别",
 });
 
 const TooLargeAlert = Alert.withProps({
   color: "yellow",
   variant: "light",
-  title: "Too large to compare",
+  title: "太大，比不了",
 });
 
 const DIFF_VARIANT: Record<DiffLine["kind"], string> = {
@@ -104,7 +103,7 @@ export function ToolRunDiff({ before, after }: ToolRunDiffProps) {
     <DiffStack data-testid="tool-run-diff">
       <DiffHeaderRow>
         <DiffTitle>
-          Run #{before.sequence} → Run #{after.sequence}
+          第 {before.sequence} 次 → 第 {after.sequence} 次
         </DiffTitle>
         <DiffDurations>
           {formatDuration(before.durationMs)} →{" "}
@@ -113,11 +112,11 @@ export function ToolRunDiff({ before, after }: ToolRunDiffProps) {
       </DiffHeaderRow>
       {lines === null ? (
         <TooLargeAlert>
-          These two runs differ over too many lines to compare here.
+          这两次运行差的行太多，这里比不了。
         </TooLargeAlert>
       ) : !changed ? (
         <NoDifferenceAlert>
-          Both runs sent the same arguments and received the same result.
+          两次运行的参数和结果都一样。
         </NoDifferenceAlert>
       ) : (
         <DiffScroll>
@@ -126,7 +125,7 @@ export function ToolRunDiff({ before, after }: ToolRunDiffProps) {
               row.kind === "folded" ? (
                 // Diff rows have no identity beyond their position.
                 <FoldedText key={index} data-diff="folded">
-                  ⋯ {countLabel(row.count, "unchanged line")}
+                  ⋯ {row.count} 行没变
                 </FoldedText>
               ) : (
                 <Text
@@ -141,7 +140,7 @@ export function ToolRunDiff({ before, after }: ToolRunDiffProps) {
             )}
             {folded.omitted > 0 && (
               <FoldedText data-diff="omitted">
-                ⋯ {countLabel(folded.omitted, "more line")} not shown
+                ⋯ 还有 {folded.omitted} 行没显示
               </FoldedText>
             )}
           </DiffLines>

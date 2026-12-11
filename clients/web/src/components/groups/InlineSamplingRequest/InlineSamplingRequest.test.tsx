@@ -156,7 +156,7 @@ describe("InlineSamplingRequest", () => {
         draftResult={imageDraft}
       />,
     );
-    expect(screen.getByText("[Image content]")).toBeInTheDocument();
+    expect(screen.getByText("[图片内容]")).toBeInTheDocument();
   });
 
   it("renders the audio draft preview when an audio draft result is provided", () => {
@@ -167,7 +167,7 @@ describe("InlineSamplingRequest", () => {
         draftResult={audioDraft}
       />,
     );
-    expect(screen.getByText("[Audio content]")).toBeInTheDocument();
+    expect(screen.getByText("[音频内容]")).toBeInTheDocument();
   });
 
   it("handles requests with array-shaped content", () => {
@@ -201,7 +201,7 @@ describe("InlineSamplingRequest", () => {
         onViewDetails={onViewDetails}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "View Details" }));
+    await user.click(screen.getByRole("button", { name: "查看详情" }));
     expect(onViewDetails).toHaveBeenCalledTimes(1);
   });
 
@@ -219,9 +219,9 @@ describe("InlineSamplingRequest", () => {
         onReject={onReject}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Auto-respond" }));
-    await user.click(screen.getByRole("button", { name: /Edit.*Send/ }));
-    await user.click(screen.getByRole("button", { name: "Reject" }));
+    await user.click(screen.getByRole("button", { name: "自动回复" }));
+    await user.click(screen.getByRole("button", { name: /Edit.*发送/ }));
+    await user.click(screen.getByRole("button", { name: "拒绝" }));
     expect(onAutoRespond).toHaveBeenCalledTimes(1);
     expect(onEditAndSend).toHaveBeenCalledTimes(1);
     expect(onReject).toHaveBeenCalledTimes(1);

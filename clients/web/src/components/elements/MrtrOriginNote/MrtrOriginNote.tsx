@@ -34,9 +34,9 @@ const OriginBadge = Badge.withProps({
 // so a user debugging the wire isn't told to expect the wrong follow-up frame.
 const NOTE_BY_ORIGIN: Partial<Record<PendingRequestOrigin, string>> = {
   "input-required":
-    "The server returned input_required; your answer is sent back as a retry of the original request (MRTR).",
+    "服务端返回了 input_required。你的回答会作为原请求的重试发回去（MRTR）。",
   "task-input-required":
-    "This task reached input_required; your answer is submitted via a tasks/update request (SEP-2663), not a retry.",
+    "这个任务到了 input_required。你的回答通过 tasks/update 请求提交（SEP-2663），不是重试。",
 };
 
 /**

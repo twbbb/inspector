@@ -10,7 +10,7 @@ function clearButtonFor(input: HTMLElement): HTMLElement {
   const root =
     input.closest('[class*="mantine-TextInput-root"]') ??
     input.closest('[class*="Input-wrapper"]');
-  return within(root as HTMLElement).getByRole("button", { name: "Clear" });
+  return within(root as HTMLElement).getByRole("button", { name: "清空" });
 }
 
 describe("ServerConfigModal", () => {
@@ -26,23 +26,23 @@ describe("ServerConfigModal", () => {
 
   it("does not render when opened is false", () => {
     renderWithMantine(<ServerConfigModal {...base()} opened={false} />);
-    expect(screen.queryByText("Add server")).not.toBeInTheDocument();
+    expect(screen.queryByText("添加服务器")).not.toBeInTheDocument();
   });
 
   it("renders the add title and stdio fields by default", () => {
     renderWithMantine(<ServerConfigModal {...base()} />);
-    expect(screen.getByText("Add server")).toBeInTheDocument();
-    expect(screen.getByLabelText(/Server ID/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Command/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Arguments/i)).toBeInTheDocument();
+    expect(screen.getByText("添加服务器")).toBeInTheDocument();
+    expect(screen.getByLabelText(/服务器 ID/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/命令/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/参数/)).toBeInTheDocument();
   });
 
   it("rejects an id containing illegal characters", async () => {
     const user = userEvent.setup({ delay: null });
     renderWithMantine(<ServerConfigModal {...base()} />);
-    await user.type(screen.getByLabelText(/Server ID/i), "bad id!");
+    await user.type(screen.getByLabelText(/服务器 ID/), "bad id!");
     expect(
-      screen.getByText(/letters, numbers, hyphens, and underscores/i),
+      screen.getByText(/字母、数字、连字符和下划线/),
     ).toBeInTheDocument();
   });
 
@@ -51,8 +51,8 @@ describe("ServerConfigModal", () => {
     renderWithMantine(
       <ServerConfigModal {...base({ existingIds: ["alpha"] })} />,
     );
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    expect(screen.getByText(/already exists/i)).toBeInTheDocument();
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    expect(screen.getByText(/已经有这个 id/)).toBeInTheDocument();
   });
 
   it("calls onSubmit with a valid stdio config", async () => {
@@ -60,10 +60,10 @@ describe("ServerConfigModal", () => {
     const props = base();
     renderWithMantine(<ServerConfigModal {...props} />);
 
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    await user.type(screen.getByLabelText(/Command/i), "node");
-    await user.type(screen.getByLabelText(/Arguments/i), "x.js\n--port=3000");
-    await user.click(screen.getByRole("button", { name: /^Add$/ }));
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    await user.type(screen.getByLabelText(/命令/), "node");
+    await user.type(screen.getByLabelText(/参数/), "x.js\n--port=3000");
+    await user.click(screen.getByRole("button", { name: /^添加$/ }));
 
     await waitFor(() => expect(props.onSubmit).toHaveBeenCalledOnce());
     expect(props.onSubmit).toHaveBeenCalledWith("alpha", {
@@ -78,10 +78,10 @@ describe("ServerConfigModal", () => {
     const props = base();
     renderWithMantine(<ServerConfigModal {...props} />);
 
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    await user.click(screen.getByRole("button", { name: /^Add$/ }));
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    await user.click(screen.getByRole("button", { name: /^添加$/ }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent(/Command is required/i);
+    expect(screen.getByRole("alert")).toHaveTextContent(/要填命令/);
     expect(props.onSubmit).not.toHaveBeenCalled();
   });
 
@@ -90,12 +90,12 @@ describe("ServerConfigModal", () => {
     const props = base();
     renderWithMantine(<ServerConfigModal {...props} />);
 
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    await user.type(screen.getByLabelText(/Command/i), "node");
-    await user.type(screen.getByLabelText(/Environment/i), "BAD_LINE");
-    await user.click(screen.getByRole("button", { name: /^Add$/ }));
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    await user.type(screen.getByLabelText(/命令/), "node");
+    await user.type(screen.getByLabelText(/环境变量/), "BAD_LINE");
+    await user.click(screen.getByRole("button", { name: /^添加$/ }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent(/Invalid env/i);
+    expect(screen.getByRole("alert")).toHaveTextContent(/环境变量这一行不对/);
     expect(props.onSubmit).not.toHaveBeenCalled();
   });
 
@@ -114,7 +114,7 @@ describe("ServerConfigModal", () => {
     );
     expect(screen.getByLabelText(/^URL/)).toBeInTheDocument();
     expect(screen.queryByLabelText(/Headers/i)).not.toBeInTheDocument();
-    expect(screen.queryByLabelText(/^Command/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/^命令/)).not.toBeInTheDocument();
   });
 
   it("submits an sse config with just the url (headers move to the settings form)", async () => {
@@ -130,7 +130,7 @@ describe("ServerConfigModal", () => {
     );
 
     await user.type(screen.getByLabelText(/^URL/), "https://x.test/sse");
-    await user.click(screen.getByRole("button", { name: /^Save$/ }));
+    await user.click(screen.getByRole("button", { name: /^保存$/ }));
 
     await waitFor(() => expect(props.onSubmit).toHaveBeenCalledOnce());
     expect(props.onSubmit).toHaveBeenCalledWith("remote", {
@@ -150,7 +150,7 @@ describe("ServerConfigModal", () => {
         initialConfig={{ type: "streamable-http", url: "https://x.test/mcp" }}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /^Save$/ }));
+    await user.click(screen.getByRole("button", { name: /^保存$/ }));
     await waitFor(() => expect(props.onSubmit).toHaveBeenCalledOnce());
     expect(props.onSubmit).toHaveBeenCalledWith("http-srv", {
       type: "streamable-http",
@@ -184,8 +184,8 @@ describe("ServerConfigModal", () => {
         initialConfig={{ type: "sse", url: "" }}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /^Save$/ }));
-    expect(screen.getByRole("alert")).toHaveTextContent(/URL is required/i);
+    await user.click(screen.getByRole("button", { name: /^保存$/ }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/要填 URL/);
     expect(props.onSubmit).not.toHaveBeenCalled();
   });
 
@@ -205,12 +205,12 @@ describe("ServerConfigModal", () => {
         initialConfig={initialConfig}
       />,
     );
-    expect(screen.getByText("Edit server")).toBeInTheDocument();
-    expect(screen.getByLabelText(/Server ID/i)).toHaveValue("alpha");
-    expect(screen.getByLabelText(/Command/i)).toHaveValue("node");
-    expect(screen.getByLabelText(/Arguments/i)).toHaveValue("server.js");
-    expect(screen.getByLabelText(/Environment/i)).toHaveValue("DEBUG=1");
-    expect(screen.getByLabelText(/Working directory/i)).toHaveValue(
+    expect(screen.getByText("编辑服务器")).toBeInTheDocument();
+    expect(screen.getByLabelText(/服务器 ID/)).toHaveValue("alpha");
+    expect(screen.getByLabelText(/命令/)).toHaveValue("node");
+    expect(screen.getByLabelText(/参数/)).toHaveValue("server.js");
+    expect(screen.getByLabelText(/环境变量/)).toHaveValue("DEBUG=1");
+    expect(screen.getByLabelText(/工作目录/)).toHaveValue(
       "/tmp/here",
     );
   });
@@ -228,9 +228,9 @@ describe("ServerConfigModal", () => {
         initialConfig={initialConfig}
       />,
     );
-    expect(screen.getByText("Clone server")).toBeInTheDocument();
-    expect(screen.getByLabelText(/Server ID/i)).toHaveValue("");
-    expect(screen.getByLabelText(/Command/i)).toHaveValue("node");
+    expect(screen.getByText("复制服务器")).toBeInTheDocument();
+    expect(screen.getByLabelText(/服务器 ID/)).toHaveValue("");
+    expect(screen.getByLabelText(/命令/)).toHaveValue("node");
   });
 
   it("shows the error message and stays open when onSubmit rejects", async () => {
@@ -241,9 +241,9 @@ describe("ServerConfigModal", () => {
     };
     renderWithMantine(<ServerConfigModal {...props} />);
 
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    await user.type(screen.getByLabelText(/Command/i), "node");
-    await user.click(screen.getByRole("button", { name: /^Add$/ }));
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    await user.type(screen.getByLabelText(/命令/), "node");
+    await user.click(screen.getByRole("button", { name: /^添加$/ }));
 
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(/server full/);
@@ -256,11 +256,11 @@ describe("ServerConfigModal", () => {
     const props = base({ existingIds: ["alpha"] });
     renderWithMantine(<ServerConfigModal {...props} />);
 
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    await user.type(screen.getByLabelText(/Command/i), "node");
-    await user.click(screen.getByRole("button", { name: /^Add$/ }));
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    await user.type(screen.getByLabelText(/命令/), "node");
+    await user.click(screen.getByRole("button", { name: /^添加$/ }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent(/already exists/i);
+    expect(screen.getByRole("alert")).toHaveTextContent(/已经有这个 id/);
     expect(props.onSubmit).not.toHaveBeenCalled();
   });
 
@@ -269,10 +269,10 @@ describe("ServerConfigModal", () => {
     const props = base();
     renderWithMantine(<ServerConfigModal {...props} />);
 
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    await user.type(screen.getByLabelText(/Command/i), "node");
-    await user.type(screen.getByLabelText(/Working directory/i), "/tmp/cwd");
-    await user.click(screen.getByRole("button", { name: /^Add$/ }));
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    await user.type(screen.getByLabelText(/命令/), "node");
+    await user.type(screen.getByLabelText(/工作目录/), "/tmp/cwd");
+    await user.click(screen.getByRole("button", { name: /^添加$/ }));
 
     await waitFor(() => expect(props.onSubmit).toHaveBeenCalledOnce());
     expect(props.onSubmit).toHaveBeenCalledWith("alpha", {
@@ -292,7 +292,7 @@ describe("ServerConfigModal", () => {
         initialConfig={{ type: "stdio", command: "node" }}
       />,
     );
-    const idInput = screen.getByLabelText(/Server ID/i);
+    const idInput = screen.getByLabelText(/服务器 ID/);
     expect(idInput).toHaveValue("alpha");
     await user.click(clearButtonFor(idInput));
     expect(idInput).toHaveValue("");
@@ -308,7 +308,7 @@ describe("ServerConfigModal", () => {
         initialConfig={{ type: "stdio", command: "node" }}
       />,
     );
-    const cmdInput = screen.getByLabelText(/Command/i);
+    const cmdInput = screen.getByLabelText(/命令/);
     expect(cmdInput).toHaveValue("node");
     await user.click(clearButtonFor(cmdInput));
     expect(cmdInput).toHaveValue("");
@@ -344,7 +344,7 @@ describe("ServerConfigModal", () => {
         }}
       />,
     );
-    const argsInput = screen.getByLabelText(/Arguments/i);
+    const argsInput = screen.getByLabelText(/参数/);
     expect(argsInput).toHaveValue("server.js\n--port=3000");
     await user.click(clearButtonFor(argsInput));
     expect(argsInput).toHaveValue("");
@@ -364,7 +364,7 @@ describe("ServerConfigModal", () => {
         }}
       />,
     );
-    const envInput = screen.getByLabelText(/Environment/i);
+    const envInput = screen.getByLabelText(/环境变量/);
     expect(envInput).toHaveValue("DEBUG=1");
     await user.click(clearButtonFor(envInput));
     expect(envInput).toHaveValue("");
@@ -384,7 +384,7 @@ describe("ServerConfigModal", () => {
         }}
       />,
     );
-    const cwdInput = screen.getByLabelText(/Working directory/i);
+    const cwdInput = screen.getByLabelText(/工作目录/);
     expect(cwdInput).toHaveValue("/tmp/here");
     await user.click(clearButtonFor(cwdInput));
     expect(cwdInput).toHaveValue("");
@@ -395,11 +395,11 @@ describe("ServerConfigModal", () => {
     renderWithMantine(<ServerConfigModal {...base()} />);
 
     // Starts on stdio — Command is shown, URL is not.
-    expect(screen.getByLabelText(/^Command/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^命令/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("textbox", { name: /Transport/i }));
+    await user.click(screen.getByRole("textbox", { name: /传输方式/ }));
     const option = await screen.findByRole("option", {
-      name: /sse \(Server-Sent Events\)/,
+      name: /SSE（旧版推送）/,
       hidden: true,
     });
     await user.click(option);
@@ -407,7 +407,7 @@ describe("ServerConfigModal", () => {
     // The onChange handler set transport to sse, so the URL field renders
     // and the stdio Command field is gone.
     expect(await screen.findByLabelText(/^URL/)).toBeInTheDocument();
-    expect(screen.queryByLabelText(/^Command/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/^命令/)).not.toBeInTheDocument();
   });
 
   it("requires a server id before submitting", async () => {
@@ -417,11 +417,11 @@ describe("ServerConfigModal", () => {
 
     // No id typed at all — handleSubmit short-circuits on the empty id
     // before it ever validates the transport config.
-    await user.type(screen.getByLabelText(/Command/i), "node");
-    await user.click(screen.getByRole("button", { name: /^Add$/ }));
+    await user.type(screen.getByLabelText(/命令/), "node");
+    await user.click(screen.getByRole("button", { name: /^添加$/ }));
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      /Server id is required/i,
+      /要填服务器 ID/,
     );
     expect(props.onSubmit).not.toHaveBeenCalled();
   });
@@ -431,13 +431,13 @@ describe("ServerConfigModal", () => {
     const props = base();
     renderWithMantine(<ServerConfigModal {...props} />);
 
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    await user.type(screen.getByLabelText(/Command/i), "node");
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    await user.type(screen.getByLabelText(/命令/), "node");
     // "=value" has the "=" at index 0 (eq === 0), the falsy-index guard.
-    await user.type(screen.getByLabelText(/Environment/i), "=value");
-    await user.click(screen.getByRole("button", { name: /^Add$/ }));
+    await user.type(screen.getByLabelText(/环境变量/), "=value");
+    await user.click(screen.getByRole("button", { name: /^添加$/ }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent(/Use KEY=VALUE/i);
+    expect(screen.getByRole("alert")).toHaveTextContent(/KEY=VALUE/);
     expect(props.onSubmit).not.toHaveBeenCalled();
   });
 
@@ -450,24 +450,24 @@ describe("ServerConfigModal", () => {
 
     // Open: the form is seeded from `initial`.
     rerender(<ServerConfigModal {...props} opened />);
-    await user.type(screen.getByLabelText(/Server ID/i), "alpha");
-    expect(screen.getByLabelText(/Server ID/i)).toHaveValue("alpha");
+    await user.type(screen.getByLabelText(/服务器 ID/), "alpha");
+    expect(screen.getByLabelText(/服务器 ID/)).toHaveValue("alpha");
 
     // Close: nothing is reset while the modal is closed (it is unmounted, so
     // there is nothing to observe) — this exercises the closed-path guard.
     rerender(<ServerConfigModal {...props} opened={false} />);
-    expect(screen.queryByText("Add server")).not.toBeInTheDocument();
+    expect(screen.queryByText("添加服务器")).not.toBeInTheDocument();
 
     // Reopen: the abandoned "alpha" is gone.
     rerender(<ServerConfigModal {...props} opened />);
-    expect(screen.getByLabelText(/Server ID/i)).toHaveValue("");
+    expect(screen.getByLabelText(/服务器 ID/)).toHaveValue("");
   });
 
   it("calls onClose when Cancel is clicked", async () => {
     const user = userEvent.setup({ delay: null });
     const props = base();
     renderWithMantine(<ServerConfigModal {...props} />);
-    await user.click(screen.getByRole("button", { name: /Cancel/ }));
+    await user.click(screen.getByRole("button", { name: /取消/ }));
     expect(props.onClose).toHaveBeenCalledOnce();
   });
 });
@@ -493,7 +493,7 @@ describe("secret-storage footer (#1950 review r20)", () => {
       />,
     );
     expect(screen.getByTestId("secret-storage-footer")).toHaveTextContent(
-      "Secrets: Memory (this session only)",
+      "密钥： Memory (this session only)",
     );
   });
 

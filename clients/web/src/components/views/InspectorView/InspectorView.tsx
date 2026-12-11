@@ -134,8 +134,23 @@ const SERVERS_TAB = INSPECTOR_SERVERS_TAB;
  * axe's `page-has-heading-one`) navigates by. Before this only the Servers
  * screen had any heading above its panels, and it was an `h2`.
  */
+const SCREEN_HEADING_LABELS: Record<string, string> = {
+  Servers: "服务器",
+  Apps: "应用",
+  Tools: "工具",
+  Prompts: "提示词",
+  Resources: "资源",
+  Skills: "技能",
+  Events: "事件",
+  Tasks: "任务",
+  Logs: "日志",
+  Protocol: "协议",
+  Network: "网络",
+  Console: "控制台",
+};
+
 function screenHeadingText(activeTab: string): string {
-  return `MCP Inspector: ${activeTab}`;
+  return `MCP 调试器：${SCREEN_HEADING_LABELS[activeTab] ?? activeTab}`;
 }
 const SKILLS_TAB = "Skills";
 const EVENTS_TAB = "Events";
@@ -1397,7 +1412,7 @@ export function InspectorView({
                   step={MONITOR_WIDTH_STEP}
                   onChange={setDragWidth}
                   onCommit={commitMonitorWidth}
-                  aria-label="Resize monitoring sidebar"
+                  aria-label="调整监测侧栏宽度"
                 />
                 <MonitoringColumn w={columnWidth}>
                   <MonitoringScreen

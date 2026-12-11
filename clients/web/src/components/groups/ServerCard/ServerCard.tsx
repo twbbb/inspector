@@ -173,9 +173,9 @@ function getTransport(config: MCPServerConfig): ServerType {
 }
 
 const TRANSPORT_DESCRIPTION: Record<ServerType, string> = {
-  stdio: "Standard I/O",
-  sse: "SSE (Server Sent Events) [deprecated]",
-  "streamable-http": "Streamable HTTP",
+  stdio: "本地进程（stdio）",
+  sse: "SSE（旧版推送）",
+  "streamable-http": "可流式 HTTP",
 };
 
 function getCommandOrUrl(config: MCPServerConfig): string {
@@ -328,7 +328,7 @@ export function ServerCard({
               status={connection.status}
               disabled={isDimmed}
               onToggle={() => onToggleConnection(id)}
-              aria-label={`Connect or disconnect "${name}"`}
+              aria-label={`连接或断开「${name}」`}
             />
           </HeaderRight>
         </HeaderRow>
@@ -361,11 +361,11 @@ export function ServerCard({
                 {writable && (
                   <>
                     <SubtleButton onClick={() => onClone(id)}>
-                      Clone
+                      复制
                     </SubtleButton>
-                    <SubtleButton onClick={() => onEdit(id)}>Edit</SubtleButton>
+                    <SubtleButton onClick={() => onEdit(id)}>编辑</SubtleButton>
                     <RemoveButton onClick={() => onRemove(id)}>
-                      Remove
+                      删除
                     </RemoveButton>
                   </>
                 )}
@@ -373,17 +373,17 @@ export function ServerCard({
               <ActionsRow>
                 {onClearOAuth && (
                   <SubtleButton onClick={() => onClearOAuth(id)}>
-                    Clear OAuth
+                    清除登录状态
                   </SubtleButton>
                 )}
                 {connection.status === "connected" && (
                   <SubtleButton onClick={() => onConnectionInfo(id)}>
-                    Connection Info
+                    连接信息
                   </SubtleButton>
                 )}
                 {writable && (
                   <SubtleButton onClick={() => onSettings(id)}>
-                    Settings
+                    设置
                   </SubtleButton>
                 )}
               </ActionsRow>

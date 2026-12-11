@@ -60,13 +60,13 @@ describe("buildReorderAnnouncements", () => {
 
   it("narrates pick-up with name and 1-based position", () => {
     expect(a.onDragStart({ active: ref("b") } as never)).toBe(
-      "Picked up server Beta. It is in position 2 of 3.",
+      "拿起了服务器 Beta。它在第 2 个，一共 3 个。",
     );
   });
 
   it("narrates a move over a target", () => {
     expect(a.onDragOver?.({ active: ref("a"), over: ref("c") } as never)).toBe(
-      "Server Alpha moved to position 3 of 3.",
+      "服务器 Alpha 移到了第 3 个，一共 3 个。",
     );
   });
 
@@ -78,25 +78,25 @@ describe("buildReorderAnnouncements", () => {
 
   it("narrates a drop on a target", () => {
     expect(a.onDragEnd?.({ active: ref("a"), over: ref("b") } as never)).toBe(
-      "Server Alpha dropped at position 2 of 3.",
+      "服务器 Alpha 放在了第 2 个，一共 3 个。",
     );
   });
 
   it("narrates a drop with no target", () => {
     expect(a.onDragEnd?.({ active: ref("a"), over: null } as never)).toBe(
-      "Server Alpha dropped.",
+      "服务器 Alpha 已放下。",
     );
   });
 
   it("narrates a cancellation", () => {
     expect(a.onDragCancel?.({ active: ref("c") } as never)).toBe(
-      "Reorder cancelled. Server Gamma returned to its original position.",
+      "排序取消了。服务器 Gamma 回到了原来的位置。",
     );
   });
 
   it("falls back to the id when the server is unknown", () => {
     expect(a.onDragStart({ active: ref("missing") } as never)).toBe(
-      "Picked up server missing. It is in position 0 of 3.",
+      "拿起了服务器 missing。它在第 0 个，一共 3 个。",
     );
   });
 });

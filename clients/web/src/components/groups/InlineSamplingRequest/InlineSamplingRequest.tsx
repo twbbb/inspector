@@ -80,9 +80,9 @@ function extractDraftPreview(draft: CreateMessageResult): string {
     case "text":
       return draft.content.text;
     case "image":
-      return "[Image content]";
+      return "[图片内容]";
     case "audio":
-      return "[Audio content]";
+      return "[音频内容]";
   }
 }
 
@@ -95,7 +95,7 @@ function extractModelHints(
 }
 
 function formatModelHints(hints: string[]): string {
-  return `Model hints: ${hints.join(", ")}`;
+  return `模型提示：${hints.join("、")}`;
 }
 
 export function InlineSamplingRequest({
@@ -126,14 +126,14 @@ export function InlineSamplingRequest({
 
         <PreviewText>{messagePreview}</PreviewText>
 
-        <DetailButton onClick={onViewDetails}>View Details</DetailButton>
+        <DetailButton onClick={onViewDetails}>查看详情</DetailButton>
 
         {draftPreview !== null && <DraftPreview>{draftPreview}</DraftPreview>}
 
         <ActionsRow>
-          <CompactButton onClick={onAutoRespond}>Auto-respond</CompactButton>
-          <CompactButton onClick={onEditAndSend}>Edit &amp; Send</CompactButton>
-          <RejectButton onClick={onReject}>Reject</RejectButton>
+          <CompactButton onClick={onAutoRespond}>自动回复</CompactButton>
+          <CompactButton onClick={onEditAndSend}>编辑并发送</CompactButton>
+          <RejectButton onClick={onReject}>拒绝</RejectButton>
         </ActionsRow>
       </Stack>
     </RequestContainer>

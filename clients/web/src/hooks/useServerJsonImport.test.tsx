@@ -223,7 +223,7 @@ describe("useServerJsonImport", () => {
     expect(result.current.draft.rawText).toBe("");
     expect(result.current.canAdd).toBe(false);
     expect(result.current.validation).toEqual([
-      { type: "info", message: "Paste server.json content to validate." },
+      { type: "info", message: "把 server.json 的内容贴进来，先检查对不对。" },
     ]);
     expect(result.current.packages).toBeUndefined();
     expect(result.current.envVars).toEqual([]);
@@ -291,7 +291,7 @@ describe("useServerJsonImport", () => {
     expect(result.current.canAdd).toBe(false);
     expect(
       result.current.validation.some(
-        (v) => v.type === "error" && v.message.includes("Server id"),
+        (v) => v.type === "error" && v.message.includes("服务器 id"),
       ),
     ).toBe(true);
   });
@@ -413,7 +413,7 @@ describe("useServerJsonImport", () => {
     expect(onAddServer).not.toHaveBeenCalled();
     expect(
       result.current.validation.some((v) =>
-        v.message.includes("Fix the validation errors"),
+        v.message.includes("先改掉检查出来的问题"),
       ),
     ).toBe(true);
   });
@@ -459,7 +459,7 @@ describe("useServerJsonImport", () => {
     expect(onAddServer).not.toHaveBeenCalled();
     expect(
       result.current.validation.some((v) =>
-        v.message.includes("Wait for validation to finish"),
+        v.message.includes("等检查完再添加"),
       ),
     ).toBe(true);
     // Once the debounce settles the new launch is shown and Add re-enables.
@@ -707,7 +707,7 @@ describe("useServerJsonImport", () => {
       expect(onAddServer).not.toHaveBeenCalled();
       expect(
         result.current.validation.some((v) =>
-          v.message.includes("Confirm the runtime-control environment"),
+          v.message.includes("先确认运行时要带的环境变量"),
         ),
       ).toBe(true);
 
@@ -715,7 +715,7 @@ describe("useServerJsonImport", () => {
       // Confirming clears the refusal message.
       expect(
         result.current.validation.some((v) =>
-          v.message.includes("Confirm the runtime-control environment"),
+          v.message.includes("先确认运行时要带的环境变量"),
         ),
       ).toBe(false);
       await act(async () => {

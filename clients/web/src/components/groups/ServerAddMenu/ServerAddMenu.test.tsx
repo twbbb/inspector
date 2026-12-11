@@ -13,7 +13,7 @@ describe("ServerAddMenu", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: /Add Servers/ }),
+      screen.getByRole("button", { name: /添加服务器/ }),
     ).toBeInTheDocument();
   });
 
@@ -27,9 +27,9 @@ describe("ServerAddMenu", () => {
         onImportServerJson={() => {}}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Add Servers/ }));
+    await user.click(screen.getByRole("button", { name: /添加服务器/ }));
     const item = screen.getByRole("menuitem", {
-      name: /Add manually/,
+      name: /手动添加/,
       hidden: true,
     });
     await user.click(item);
@@ -46,9 +46,9 @@ describe("ServerAddMenu", () => {
         onImportServerJson={() => {}}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Add Servers/ }));
+    await user.click(screen.getByRole("button", { name: /添加服务器/ }));
     const item = screen.getByRole("menuitem", {
-      name: /Import from client config/,
+      name: /从客户端配置导入/,
       hidden: true,
     });
     await user.click(item);
@@ -65,9 +65,9 @@ describe("ServerAddMenu", () => {
         onImportServerJson={onImportServerJson}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Add Servers/ }));
+    await user.click(screen.getByRole("button", { name: /添加服务器/ }));
     const item = screen.getByRole("menuitem", {
-      name: /Import from registry config/,
+      name: /从注册表配置导入/,
       hidden: true,
     });
     await user.click(item);

@@ -119,7 +119,7 @@ describe("LoggingScreen", () => {
       },
     ];
     renderWithMantine(<ControlledLoggingScreen entries={entries} />);
-    await user.type(screen.getByPlaceholderText("Search..."), "alpha");
+    await user.type(screen.getByPlaceholderText("搜索…"), "alpha");
     expect(screen.getByText("alpha")).toBeInTheDocument();
     expect(screen.queryByText("beta")).not.toBeInTheDocument();
   });

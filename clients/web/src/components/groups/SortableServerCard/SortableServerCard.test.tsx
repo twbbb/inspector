@@ -52,7 +52,7 @@ describe("SortableServerCard", () => {
     renderWithMantine(<SortableServerCard {...baseProps} />);
     expect(screen.getByText("My MCP Server")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Reorder My MCP Server" }),
+      screen.getByRole("button", { name: "拖动排序 My MCP Server" }),
     ).toBeInTheDocument();
   });
 

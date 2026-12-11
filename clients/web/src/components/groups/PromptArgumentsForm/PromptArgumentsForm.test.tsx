@@ -111,7 +111,7 @@ describe("PromptArgumentsForm", () => {
         onGetPrompt={vi.fn()}
       />,
     );
-    expect(screen.queryByText("Arguments")).not.toBeInTheDocument();
+    expect(screen.queryByText("参数")).not.toBeInTheDocument();
   });
 
   it("renders argument inputs and the Arguments title when arguments are present", () => {
@@ -123,7 +123,7 @@ describe("PromptArgumentsForm", () => {
         onGetPrompt={vi.fn()}
       />,
     );
-    expect(screen.getByText("Arguments")).toBeInTheDocument();
+    expect(screen.getByText("参数")).toBeInTheDocument();
     expect(screen.getByLabelText(/text/)).toBeInTheDocument();
     expect(screen.getByLabelText(/targetLanguage/)).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Enter text...")).toBeInTheDocument();
@@ -189,7 +189,7 @@ describe("PromptArgumentsForm", () => {
         onGetPrompt={onGetPrompt}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Get Prompt" }));
+    await user.click(screen.getByRole("button", { name: "获取提示词" }));
     expect(onGetPrompt).toHaveBeenCalledTimes(1);
   });
 
@@ -198,7 +198,7 @@ describe("PromptArgumentsForm", () => {
     renderWithMantine(
       <StatefulForm prompt={promptWithArgs} onGetPrompt={vi.fn()} />,
     );
-    const button = screen.getByRole("button", { name: "Get Prompt" });
+    const button = screen.getByRole("button", { name: "获取提示词" });
     expect(button).toBeDisabled();
     await user.type(screen.getByPlaceholderText("Enter text..."), "hi");
     expect(button).not.toBeDisabled();
@@ -216,7 +216,7 @@ describe("PromptArgumentsForm", () => {
     // targetLanguage is required: false, so leaving it blank should
     // not disable submission.
     expect(
-      screen.getByRole("button", { name: "Get Prompt" }),
+      screen.getByRole("button", { name: "获取提示词" }),
     ).not.toBeDisabled();
   });
 
@@ -230,7 +230,7 @@ describe("PromptArgumentsForm", () => {
       />,
     );
     expect(screen.getByText("code-review")).toBeInTheDocument();
-    expect(screen.getByText("Arguments")).toBeInTheDocument();
+    expect(screen.getByText("参数")).toBeInTheDocument();
   });
 
   describe("completions", () => {

@@ -18,7 +18,7 @@ export function BinaryNotice({ mimeType }: { mimeType: string }) {
     <Stack gap="xs">
       <ContentWrapper>
         <NoticeCode>
-          {`[Binary content (${mimeType}) — preview not supported]`}
+          {`[二进制内容（${mimeType}），不能预览]`}
         </NoticeCode>
       </ContentWrapper>
     </Stack>

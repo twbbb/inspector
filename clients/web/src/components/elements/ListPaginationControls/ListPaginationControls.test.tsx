@@ -16,9 +16,9 @@ describe("ListPaginationControls", () => {
     renderWithMantine(<ListPaginationControls {...baseProps} />);
     const toggle = screen.getByRole("switch");
     expect(toggle).not.toBeChecked();
-    expect(screen.getByText("Paginated")).toBeInTheDocument();
+    expect(screen.getByText("分页")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Load next page" }),
+      screen.queryByRole("button", { name: "加载下一页" }),
     ).not.toBeInTheDocument();
   });
 
@@ -46,9 +46,9 @@ describe("ListPaginationControls", () => {
     );
     expect(screen.getByRole("switch")).toBeChecked();
     expect(
-      screen.getByRole("button", { name: "Load next page" }),
+      screen.getByRole("button", { name: "加载下一页" }),
     ).toBeEnabled();
-    expect(screen.getByText("2 pages loaded")).toBeInTheDocument();
+    expect(screen.getByText("已加载 2 页")).toBeInTheDocument();
   });
 
   it("uses the singular label for one page (while more remain)", () => {
@@ -75,7 +75,7 @@ describe("ListPaginationControls", () => {
     );
     expect(screen.queryByRole("switch")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Load next page" }),
+      screen.queryByRole("button", { name: "加载下一页" }),
     ).not.toBeInTheDocument();
   });
 
@@ -102,9 +102,9 @@ describe("ListPaginationControls", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Load next page" }),
+      screen.getByRole("button", { name: "加载下一页" }),
     ).toBeDisabled();
-    expect(screen.getByText("3 pages loaded · end")).toBeInTheDocument();
+    expect(screen.getByText("已加载 3 页 · 到底")).toBeInTheDocument();
   });
 
   it("invokes onLoadMore when the button is clicked", async () => {
@@ -119,7 +119,7 @@ describe("ListPaginationControls", () => {
         onLoadMore={onLoadMore}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Load next page" }));
+    await user.click(screen.getByRole("button", { name: "加载下一页" }));
     expect(onLoadMore).toHaveBeenCalledTimes(1);
   });
 });

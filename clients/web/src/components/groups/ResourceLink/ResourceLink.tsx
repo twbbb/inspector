@@ -57,7 +57,7 @@ const LoadingText = Text.withProps({
 const ErrorAlert = Alert.withProps({
   color: "red",
   variant: "light",
-  title: "Failed to read resource",
+  title: "读取资源没成功",
 });
 
 /**
@@ -111,7 +111,7 @@ export function ResourceLink({
     <ExpandToggle
       expanded={expanded}
       onToggle={() => void toggle()}
-      ariaLabel={`${expanded ? "Collapse" : "Expand"} resource ${uri}`}
+      ariaLabel={`${expanded ? "收起" : "展开"}资源 ${uri}`}
     />
   ) : undefined;
 
@@ -130,7 +130,7 @@ export function ResourceLink({
         <Collapse in={expanded}>
           <ExpandedSection>
             {loading ? (
-              <LoadingText>Loading resource…</LoadingText>
+              <LoadingText>正在读取资源…</LoadingText>
             ) : error !== null ? (
               <ErrorAlert>{error}</ErrorAlert>
             ) : result !== null ? (

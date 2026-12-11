@@ -191,7 +191,7 @@ const WebhookStack = Stack.withProps({
 });
 
 const CallbackInput = TextInput.withProps({
-  label: "Callback URL",
+  label: "回调 URL",
   placeholder: "https://",
   size: "sm",
 });
@@ -225,8 +225,8 @@ const ReceiverUrlText = Text.withProps({
 });
 
 const MODE_LABELS: Record<EventSubscriptionMode, string> = {
-  poll: "Poll",
-  push: "Push",
+  poll: "轮询",
+  push: "推送",
   webhook: "Webhook",
 };
 
@@ -285,19 +285,19 @@ export function EventDetailPanel({
               generic whose `.withProps` loses its JSX signature (AGENTS.md). */}
           <Accordion multiple variant="contained">
             <Accordion.Item value="input">
-              <Accordion.Control>Input schema</Accordion.Control>
+              <Accordion.Control>输入 schema</Accordion.Control>
               <Accordion.Panel>
                 <SchemaBlock>{formatPayload(inputSchema)}</SchemaBlock>
               </Accordion.Panel>
             </Accordion.Item>
             <Accordion.Item value="payload">
-              <Accordion.Control>Payload schema</Accordion.Control>
+              <Accordion.Control>内容 schema</Accordion.Control>
               <Accordion.Panel>
                 {payloadSchema ? (
                   <SchemaBlock>{formatPayload(payloadSchema)}</SchemaBlock>
                 ) : (
                   <SectionNote>
-                    No payload schema: occurrences are not validated.
+                    没有内容 schema，出现的事件不会校验。
                   </SectionNote>
                 )}
               </Accordion.Panel>
@@ -305,7 +305,7 @@ export function EventDetailPanel({
           </Accordion>
 
           <HeaderSection>
-            <SectionTitle>Request headers</SectionTitle>
+            <SectionTitle>请求头</SectionTitle>
             <HeaderRow>
               <Code>Mcp-Name</Code>
               <HeaderArrow>=</HeaderArrow>
@@ -319,9 +319,8 @@ export function EventDetailPanel({
               </HeaderRow>
             ))}
             <SectionNote>
-              Sent on every poll, stream, subscribe and unsubscribe request for
-              this event type, so a Streamable HTTP server can route it without
-              reading the body.
+              这个事件类型的每次轮询、流、订阅和取消订阅请求都会带上这些头，这样
+              Streamable HTTP 服务端不用读请求体就能转发。
             </SectionNote>
           </HeaderSection>
 
@@ -343,7 +342,7 @@ export function EventDetailPanel({
           {mode !== undefined ? (
             <>
               <SegmentedControl
-                aria-label="Delivery mode"
+                aria-label="投递方式"
                 value={mode}
                 onChange={(value) => {
                   const picked = modes.find((m) => m === value);
@@ -355,7 +354,7 @@ export function EventDetailPanel({
               <TuningRow>
                 <TuningInput
                   label="maxAgeMs"
-                  description="Replay no further back than this"
+                  description="只回放这么近的"
                   value={tuning.maxAgeMs ?? ""}
                   onChange={(value) =>
                     onTuningChange({
@@ -367,7 +366,7 @@ export function EventDetailPanel({
                 {mode === "webhook" ? (
                   <TuningInput
                     label="ttlMs"
-                    description="Suggested lifetime; the server's grant wins"
+                    description="建议的有效期，以服务端给的为准"
                     disabled={tuning.noExpiry === true}
                     value={tuning.ttlMs ?? ""}
                     onChange={(value) =>
@@ -380,7 +379,7 @@ export function EventDetailPanel({
                 ) : mode === "poll" ? (
                   <PositiveTuningInput
                     label="maxEvents"
-                    description="Most events per poll"
+                    description="每次轮询最多几条"
                     value={tuning.maxEvents ?? ""}
                     onChange={(value) =>
                       onTuningChange({
@@ -392,7 +391,7 @@ export function EventDetailPanel({
                 ) : (
                   <PositiveTuningInput
                     label="heartbeatMs"
-                    description="Suggested; the server's grant wins"
+                    description="建议值，以服务端给的为准"
                     value={tuning.heartbeatMs ?? ""}
                     onChange={(value) =>
                       onTuningChange({
@@ -406,8 +405,8 @@ export function EventDetailPanel({
               {mode === "webhook" && (
                 <WebhookStack>
                   <Checkbox
-                    label="No expiry (ttlMs: null)"
-                    description="The server keeps it until you unsubscribe, even after you disconnect"
+                    label="不过期（ttlMs 为 null）"
+                    description="直到你取消订阅，服务端都会留着，断开连接也一样"
                     checked={tuning.noExpiry === true}
                     onChange={(event) =>
                       onTuningChange({
@@ -417,7 +416,7 @@ export function EventDetailPanel({
                     }
                   />
                   <CallbackInput
-                    description="Where the server POSTs deliveries: a receiver you run, such as a tunnel or a request bin"
+                    description="服务端 POST 投递到这里：你自己跑的接收端，比如隧道或请求收集器"
                     value={tuning.callbackUrl ?? ""}
                     error={callbackUrlError(tuning.callbackUrl)}
                     onChange={(event) =>
@@ -438,7 +437,7 @@ export function EventDetailPanel({
                           })
                         }
                       >
-                        Use the Inspector&apos;s receiver
+                        用 Inspector 的接收地址
                       </UseReceiverButton>
                       <ReceiverUrlText title={webhookReceiverUrl}>
                         {webhookReceiverUrl}
@@ -447,39 +446,35 @@ export function EventDetailPanel({
                   )}
                   {webhookSecret !== undefined && (
                     <Stack gap={4}>
-                      <SecretLabel>Signing secret</SecretLabel>
+                      <SecretLabel>签名密钥</SecretLabel>
                       <WebhookSecretField
                         secret={webhookSecret}
                         onRegenerate={onRegenerateWebhookSecret}
                       />
                       <SectionNote>
-                        Generated from a CSPRNG. Copy it into your receiver
-                        before subscribing: the server verifies the endpoint
-                        with it during the subscribe.
+                        随机生成。订阅前先复制到接收端：订阅时服务端会用它核对地址。
                       </SectionNote>
                     </Stack>
                   )}
                   <WebhookNote>
                     {webhookReceiverUrl !== undefined
-                      ? "The Inspector manages this subscription (subscribe, refresh before expiry, delivery status, unsubscribe). Deliveries to its own receiver are verified and shown in the occurrence log; the server must reach that URL over https, so run a tunnel to it and set its public address in Client Settings. "
-                      : "The Inspector manages this subscription (subscribe, refresh before expiry, delivery status, unsubscribe) but does not receive its deliveries. "}
-                    The server must verify the callback endpoint, and requires
-                    an authenticated connection for webhook delivery.
+                      ? "Inspector 会管这条订阅（订阅、到期前刷新、投递状态、取消订阅）。发到它自己接收地址的内容会校验，并显示在记录里。服务端必须能用 https 访问那个 URL，所以要开一条隧道，把公网地址填到客户端设置里。"
+                      : "Inspector 会管这条订阅（订阅、到期前刷新、投递状态、取消订阅），但收不到投递内容。"}
+                    服务端必须核对回调地址，而且 Webhook 投递需要已登录的连接。
                   </WebhookNote>
                 </WebhookStack>
               )}
             </>
           ) : (
             <NoModeNote>
-              This event type offers no delivery mode the Inspector can
-              subscribe with here ({delivery.join(", ")}).
+              这个事件类型没有能在这里订阅的投递方式（{delivery.join(", ")}）。
             </NoModeNote>
           )}
         </BodyStack>
       </BodyScroll>
 
       {subscribeError && (
-        <ErrorAlert title="Subscribe failed">{subscribeError}</ErrorAlert>
+        <ErrorAlert title="订阅没成功">{subscribeError}</ErrorAlert>
       )}
 
       <FooterRow>
@@ -488,11 +483,11 @@ export function EventDetailPanel({
           // valid value, so the match may be against arguments the form no
           // longer shows; stopping is refused until the draft parses.
           <UnsubscribeButton onClick={onUnsubscribe} disabled={hasInvalidDraft}>
-            Unsubscribe
+            取消订阅
           </UnsubscribeButton>
         ) : (
           <Button size="md" onClick={onSubscribe} disabled={subscribeDisabled}>
-            Subscribe
+            订阅
           </Button>
         )}
       </FooterRow>

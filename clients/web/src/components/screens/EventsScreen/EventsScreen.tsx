@@ -330,7 +330,7 @@ export function EventsScreen({
           </ContentCard>
         ) : (
           <ContentCard flex={1}>
-            <EmptyState>Select an event type to subscribe</EmptyState>
+            <EmptyState>先选一种事件再订阅</EmptyState>
           </ContentCard>
         )}
       </ContentPane>
@@ -340,10 +340,10 @@ export function EventsScreen({
           <SubscriptionsCard>
             <SubscriptionsStack>
               <SubscriptionsTitle>
-                Subscriptions ({subscriptions.length})
+                订阅（{subscriptions.length}）
               </SubscriptionsTitle>
               {subscriptions.length === 0 ? (
-                <EmptySubscriptions>No subscriptions yet.</EmptySubscriptions>
+                <EmptySubscriptions>还没订阅</EmptySubscriptions>
               ) : (
                 <SubscriptionsScroll>
                   <Stack gap="xs">

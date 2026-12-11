@@ -32,10 +32,10 @@ export const FlipsDirection: Story = {
   play: async ({ canvasElement, args }) => {
     const body = within(canvasElement.ownerDocument.body);
     const select = await body.findByRole("textbox", {
-      name: "Sort direction",
+      name: "排序方向",
     });
     await userEvent.click(select);
-    await userEvent.click(await body.findByText("Oldest First"));
+    await userEvent.click(await body.findByText("最早在前"));
     await expect(args.onChange).toHaveBeenCalledWith("oldest-first");
   },
 };

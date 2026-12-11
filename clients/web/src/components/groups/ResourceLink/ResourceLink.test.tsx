@@ -30,7 +30,7 @@ describe("ResourceLink", () => {
     // The URI copy button is always present, but there's no expand affordance.
     expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: `Expand resource ${URI}` }),
+      screen.queryByRole("button", { name: `展开资源 ${URI}` }),
     ).not.toBeInTheDocument();
   });
 
@@ -42,7 +42,7 @@ describe("ResourceLink", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
 
     expect(onReadResource).toHaveBeenCalledWith(URI);
@@ -52,7 +52,7 @@ describe("ResourceLink", () => {
     await waitFor(() => expect(getAceText()).toContain('"hello body"'));
     // The toggle flips to the collapse control once expanded.
     expect(
-      screen.getByRole("button", { name: `Collapse resource ${URI}` }),
+      screen.getByRole("button", { name: `收起资源 ${URI}` }),
     ).toBeInTheDocument();
   });
 
@@ -64,7 +64,7 @@ describe("ResourceLink", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
     // The body lands in the read-only JSON editor, whose lines are
     // virtualized — so it is read through the editor, not the DOM.
@@ -73,15 +73,15 @@ describe("ResourceLink", () => {
     // Collapse — the toggle flips back to the expand control. (The read result
     // stays mounted inside the animated Collapse, so it isn't re-read.)
     await user.click(
-      screen.getByRole("button", { name: `Collapse resource ${URI}` }),
+      screen.getByRole("button", { name: `收起资源 ${URI}` }),
     );
     expect(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     ).toBeInTheDocument();
 
     // Re-expand — content is still present without a second read.
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
     expect(getAceText()).toContain('"cached body"');
     expect(onReadResource).toHaveBeenCalledTimes(1);
@@ -95,10 +95,10 @@ describe("ResourceLink", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
     await waitFor(() =>
-      expect(screen.getByText("Failed to read resource")).toBeInTheDocument(),
+      expect(screen.getByText("读取资源没成功")).toBeInTheDocument(),
     );
     expect(screen.getByText("nope")).toBeInTheDocument();
   });
@@ -113,10 +113,10 @@ describe("ResourceLink", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
     await waitFor(() =>
-      expect(screen.getByText("Failed to read resource")).toBeInTheDocument(),
+      expect(screen.getByText("读取资源没成功")).toBeInTheDocument(),
     );
     expect(screen.getByText("boom-string")).toBeInTheDocument();
   });
@@ -133,25 +133,25 @@ describe("ResourceLink", () => {
 
     // First expand fails.
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
     await waitFor(() =>
-      expect(screen.getByText("Failed to read resource")).toBeInTheDocument(),
+      expect(screen.getByText("读取资源没成功")).toBeInTheDocument(),
     );
 
     // Collapse, then re-expand — the read is retried (error is not cached).
     await user.click(
-      screen.getByRole("button", { name: `Collapse resource ${URI}` }),
+      screen.getByRole("button", { name: `收起资源 ${URI}` }),
     );
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
 
     // The body lands in the read-only JSON editor, whose lines are
     // virtualized — so it is read through the editor, not the DOM.
     await waitFor(() => expect(getAceText()).toContain('"recovered body"'));
     expect(
-      screen.queryByText("Failed to read resource"),
+      screen.queryByText("读取资源没成功"),
     ).not.toBeInTheDocument();
     expect(onReadResource).toHaveBeenCalledTimes(2);
   });
@@ -171,13 +171,13 @@ describe("ResourceLink", () => {
 
     // Expand — read is in flight (loading), then collapse and re-expand.
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
     await user.click(
-      screen.getByRole("button", { name: `Collapse resource ${URI}` }),
+      screen.getByRole("button", { name: `收起资源 ${URI}` }),
     );
     await user.click(
-      screen.getByRole("button", { name: `Expand resource ${URI}` }),
+      screen.getByRole("button", { name: `展开资源 ${URI}` }),
     );
 
     // Still only the original in-flight read — no redundant fetch.

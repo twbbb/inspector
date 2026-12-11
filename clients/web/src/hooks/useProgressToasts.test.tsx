@@ -83,7 +83,7 @@ describe("useProgressToasts", () => {
     expect(notificationsMock.show).toHaveBeenCalledTimes(1);
     expect(notificationsMock.show.mock.calls[0][0]).toMatchObject({
       id: progressToastId("tok-1"),
-      title: "Tool progress",
+      title: "工具进度",
     });
   });
 

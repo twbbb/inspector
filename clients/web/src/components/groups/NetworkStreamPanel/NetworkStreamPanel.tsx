@@ -89,7 +89,7 @@ const HeaderRow = Group.withProps({
 });
 
 function formatTitle(count: number): string {
-  return `Requests (${count})`;
+  return `请求数（${count}）`;
 }
 
 // Stand-in height (px) for a row that has never rendered (#2932). The compact
@@ -186,13 +186,13 @@ export function NetworkStreamPanel({
           <SortToggle
             value={sortDirection}
             onChange={onSortChange}
-            aria-label="Network sort direction"
+            aria-label="网络排序"
           />
           <Button variant="default" onClick={onClear} disabled={!hasEntries}>
-            Clear
+            清空
           </Button>
           <Button variant="default" onClick={onExport} disabled={!hasEntries}>
-            Export
+            导出
           </Button>
           {hasResults && (
             <ListToggle compact={compact} onToggle={onToggleCompact} />
@@ -202,7 +202,7 @@ export function NetworkStreamPanel({
 
       {!hasResults ? (
         <EmptyCenter>
-          <EmptyState>No network requests</EmptyState>
+          <EmptyState>没有网络请求</EmptyState>
         </EmptyCenter>
       ) : (
         <EmbeddableScrollArea

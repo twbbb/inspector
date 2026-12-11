@@ -225,7 +225,7 @@ const ArgumentsScroll = ScrollArea.Autosize.withProps({
 const ErrorAlert = Alert.withProps({
   color: "red",
   variant: "light",
-  title: "Tool Error",
+  title: "工具出错",
 });
 
 // A completed call whose result renders nothing. `content: []` with no
@@ -235,7 +235,7 @@ const ErrorAlert = Alert.withProps({
 const EmptyResultAlert = Alert.withProps({
   color: "gray",
   variant: "light",
-  title: "Empty result",
+  title: "没有内容",
 });
 
 function ResourceLinksGroup({
@@ -248,7 +248,7 @@ function ResourceLinksGroup({
   return (
     <ResourceLinksBox>
       <ResourceLinksInner>
-        <ResourceLinksHeader>Resource Links</ResourceLinksHeader>
+        <ResourceLinksHeader>资源链接</ResourceLinksHeader>
         <ResourceLinksScroll>
           <ResourceLinksStack>
             {links.map(({ block, index }) => (
@@ -274,11 +274,11 @@ function CallArguments({ args }: { args: Record<string, unknown> }) {
   return (
     <ArgumentsBox>
       <ArgumentsHeaderRow>
-        <ArgumentsHeader>Arguments</ArgumentsHeader>
+        <ArgumentsHeader>参数</ArgumentsHeader>
         <ExpandToggle
           expanded={expanded}
           onToggle={() => setExpanded((value) => !value)}
-          ariaLabel={`${expanded ? "Collapse" : "Expand"} arguments`}
+          ariaLabel={`${expanded ? "收起" : "展开"}参数`}
         />
       </ArgumentsHeaderRow>
       <Collapse in={expanded}>
@@ -355,8 +355,8 @@ export function ToolResultPanel({
     <PanelStack>
       <HeaderRow>
         <HeaderLeft>
-          <CloseButton aria-label="Close results" onClick={onClear} />
-          <ResultsTitle>Results</ResultsTitle>
+          <CloseButton aria-label="关闭结果" onClick={onClear} />
+          <ResultsTitle>结果</ResultsTitle>
         </HeaderLeft>
         {durationMs !== undefined && (
           <DurationText>{formatDuration(durationMs)}</DurationText>
@@ -378,7 +378,7 @@ export function ToolResultPanel({
       ) : result.content.length === 0 && !structuredNode ? (
         <ResultScroll>
           <EmptyResultAlert>
-            The tool call completed successfully and returned no content.
+            这次工具调用成功了，但没有返回内容。
           </EmptyResultAlert>
         </ResultScroll>
       ) : hasLinks ? (

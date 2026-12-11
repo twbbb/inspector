@@ -35,7 +35,7 @@ export function ServerListControls({
   return (
     <ControlsRow>
       <Button variant="default" onClick={onExport} disabled={serverCount === 0}>
-        Export
+        导出
       </Button>
       {writable && (
         <ServerAddMenu

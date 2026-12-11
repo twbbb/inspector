@@ -70,7 +70,7 @@ describe("ToolListItem", () => {
       <ToolListItem tool={tool} selected={false} onClick={() => {}} />,
     );
     expect(
-      screen.queryByLabelText(/Schema portability/),
+      screen.queryByLabelText(/schema 兼容/),
     ).not.toBeInTheDocument();
   });
 
@@ -86,7 +86,7 @@ describe("ToolListItem", () => {
       />,
     );
     expect(
-      screen.getByLabelText("Schema portability: 1 error"),
+      screen.getByLabelText("schema 兼容：1 个错误"),
     ).toBeInTheDocument();
   });
 
@@ -107,7 +107,7 @@ describe("ToolListItem", () => {
       />,
     );
     expect(
-      screen.getByLabelText("Schema portability: 1 error, 1 warning"),
+      screen.getByLabelText("schema 兼容：1 个错误，1 个警告"),
     ).toBeInTheDocument();
   });
 
@@ -126,7 +126,7 @@ describe("ToolListItem", () => {
       />,
     );
     expect(
-      screen.getByLabelText("Schema portability: 1 warning"),
+      screen.getByLabelText("schema 兼容：1 个警告"),
     ).toBeInTheDocument();
   });
 });

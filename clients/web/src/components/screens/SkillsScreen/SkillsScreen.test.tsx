@@ -242,7 +242,7 @@ describe("SkillsScreen", () => {
   it("renders the empty state until a skill is selected", () => {
     renderWithMantine(<SkillsScreen {...baseProps} />);
     expect(
-      screen.getByText("Select a skill to view details"),
+      screen.getByText("先在左边选一个技能"),
     ).toBeInTheDocument();
   });
 
@@ -259,7 +259,7 @@ describe("SkillsScreen", () => {
     // fetchable by URI — so "No skills" would be the tool asserting something
     // the protocol explicitly does not.
     renderWithMantine(<SkillsScreen {...baseProps} skills={[]} />);
-    expect(screen.getByText("No skills listed")).toBeInTheDocument();
+    expect(screen.getByText("还没有技能")).toBeInTheDocument();
     expect(screen.queryByText("No skills")).not.toBeInTheDocument();
   });
 
@@ -267,14 +267,14 @@ describe("SkillsScreen", () => {
     renderWithMantine(
       <SkillsScreen {...baseProps} loadError={new Error("nope")} />,
     );
-    expect(screen.getByText("Could not load skills")).toBeInTheDocument();
+    expect(screen.getByText("技能没加载出来")).toBeInTheDocument();
     expect(screen.getByText("nope")).toBeInTheDocument();
   });
 
   it("filters the sidebar by name and by URI", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
-    await user.type(screen.getByLabelText("Search skills"), "wrong-folder");
+    await user.type(screen.getByLabelText("搜索技能"), "wrong-folder");
     // The matching skill's *name* is `right-name`, so a hit here proves the URI
     // is searched too and not just the display name.
     expect(screen.getByText("right-name")).toBeInTheDocument();
@@ -287,7 +287,7 @@ describe("SkillsScreen", () => {
     renderWithMantine(
       <SkillsScreen {...baseProps} onRefreshList={onRefreshList} />,
     );
-    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    await user.click(screen.getByRole("button", { name: "刷新" }));
     expect(onRefreshList).toHaveBeenCalled();
   });
 
@@ -298,12 +298,12 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("data-analysis"));
-    const control = screen.getByRole("button", { name: /Conformance/ });
+    const control = screen.getByRole("button", { name: /规范检查/ });
     expect(control).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByText("No structural issues")).not.toBeInTheDocument();
+    expect(screen.queryByText("结构没问题")).not.toBeInTheDocument();
 
     await user.click(control);
-    expect(screen.getByText("No structural issues")).toBeInTheDocument();
+    expect(screen.getByText("结构没问题")).toBeInTheDocument();
     expect(screen.queryByTestId("skill-issues")).not.toBeInTheDocument();
   });
 
@@ -320,7 +320,7 @@ describe("SkillsScreen", () => {
       />,
     );
     await settle();
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "false",
     );
@@ -334,7 +334,7 @@ describe("SkillsScreen", () => {
       />,
     );
     await settle();
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -344,7 +344,7 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("right-name"));
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -358,12 +358,12 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("data-analysis"));
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "false",
     );
     await user.click(screen.getByText("right-name"));
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -379,22 +379,22 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("tampered"));
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "false",
     );
     expect(screen.queryByText(/mismatch\(es\)/)).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
-    expect(await screen.findByText("Digest mismatch")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
+    expect(await screen.findByText("摘要对不上")).toBeInTheDocument();
 
-    const conformance = screen.getByRole("button", { name: /Conformance/ });
+    const conformance = screen.getByRole("button", { name: /规范检查/ });
     expect(conformance).toHaveAttribute("aria-expanded", "true");
     // The alert renders inside Conformance, not beside the manifest table.
     expect(conformance.closest(".mantine-Accordion-item")).toContainElement(
-      screen.getByText("Digest mismatch"),
+      screen.getByText("摘要对不上"),
     );
-    expect(badgeStyle(/1 mismatch\(es\)/)).toContain("red");
+    expect(badgeStyle(/1 处对不上/)).toContain("red");
   });
 
   it("a stale Verify all batch does not reopen Conformance on another skill", async () => {
@@ -435,7 +435,7 @@ describe("SkillsScreen", () => {
       />,
     );
     await user.click(screen.getByText("many"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
 
     // Switch to a clean skill and collapse Conformance deliberately.
     await user.click(
@@ -445,14 +445,14 @@ describe("SkillsScreen", () => {
     );
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: /Conformance/ }),
+        screen.getByRole("button", { name: /规范检查/ }),
       ).toHaveAttribute("aria-expanded", "false"),
     );
 
     // Let the abandoned batch's workers advance. They must not reopen it.
     for (const release of releases) release();
     await waitFor(() => expect(onReadSkillFile).toHaveBeenCalled());
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "false",
     );
@@ -509,7 +509,7 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("dynamic-report"));
     // `dynamic-resources` is a warning, and the only finding on this fixture.
-    const style = badgeStyle(/0 error\(s\), 1 warning\(s\)/);
+    const style = badgeStyle(/0 个错误，1 个警告/);
     expect(style).toContain("yellow");
     expect(style).not.toContain("green");
   });
@@ -518,10 +518,10 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("data-analysis"));
-    expect(badgeStyle(/0 error\(s\), 0 warning\(s\)/)).toContain("green");
+    expect(badgeStyle(/0 个错误，0 个警告/)).toContain("green");
 
     await user.click(screen.getByText("right-name"));
-    expect(badgeStyle(/1 error\(s\), 0 warning\(s\)/)).toContain("red");
+    expect(badgeStyle(/1 个错误，0 个警告/)).toContain("red");
   });
 
   it("shows the name/path mismatch as a distinct, named finding", async () => {
@@ -540,25 +540,25 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("dynamic-report"));
 
-    const conformance = screen.getByRole("button", { name: /Conformance/ });
+    const conformance = screen.getByRole("button", { name: /规范检查/ });
     expect(conformance.closest(".mantine-Accordion-item")).toContainElement(
-      screen.getByText("Dynamic resources"),
+      screen.getByText("动态资源"),
     );
     // The section, its header and its table are all gone — not merely empty.
     expect(
-      screen.queryByRole("button", { name: /Resources/ }),
+      screen.queryByRole("button", { name: /^资源/ }),
     ).not.toBeInTheDocument();
     expect(screen.queryByTestId("skill-manifest")).not.toBeInTheDocument();
     // And the terse finding is not repeated beside the prose banner.
     expect(screen.queryByText("dynamic-resources")).not.toBeInTheDocument();
     // It still counts toward the warning total, because it is still a finding.
     expect(
-      screen.getByText(/0 error\(s\), 1 warning\(s\)/),
+      screen.getByText(/0 个错误，1 个警告/),
     ).toBeInTheDocument();
 
     // "Verify all" has nothing to verify, so it is disabled rather than a
     // button that silently does nothing.
-    expect(screen.getByRole("button", { name: /Verify all/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /全部校验/ })).toBeDisabled();
   });
 
   it("expand-all stays satisfiable for a dynamic skill", async () => {
@@ -567,10 +567,10 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("dynamic-report"));
-    await user.click(screen.getByRole("button", { name: "Collapse all" }));
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    await user.click(screen.getByRole("button", { name: "全部收起" }));
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
     expect(
-      screen.getByRole("button", { name: "Collapse all" }),
+      screen.getByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
   });
 
@@ -578,9 +578,9 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
     await waitFor(() =>
-      expect(screen.getAllByText("verified")).toHaveLength(2),
+      expect(screen.getAllByText("已通过")).toHaveLength(2),
     );
   });
 
@@ -588,10 +588,10 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("tampered"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
-    expect(await screen.findByText("Digest mismatch")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
+    expect(await screen.findByText("摘要对不上")).toBeInTheDocument();
     expect(
-      screen.getByText(`expected sha256:${"b".repeat(64)}`),
+      screen.getByText(`预期 sha256:${"b".repeat(64)}`),
     ).toBeInTheDocument();
   });
 
@@ -604,10 +604,10 @@ describe("SkillsScreen", () => {
     // screen-reader user (and this test) which file the button checks.
     await user.click(
       screen.getByRole("button", {
-        name: "Verify skill://data-analysis/reference.md",
+        name: "校验 skill://data-analysis/reference.md",
       }),
     );
-    expect(await screen.findByText("verified")).toBeInTheDocument();
+    expect(await screen.findByText("已通过")).toBeInTheDocument();
   });
 
   it("reports a failed read as a read failure, not a mismatch", async () => {
@@ -617,10 +617,10 @@ describe("SkillsScreen", () => {
       <ControlledSkillsScreen onReadSkillFile={onReadSkillFile} />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
     // One alert per file in the manifest — both reads failed.
     await waitFor(() =>
-      expect(screen.getAllByText("Could not read file")).toHaveLength(2),
+      expect(screen.getAllByText("文件没读出来")).toHaveLength(2),
     );
     // Three, not two: the same rejecting read also serves the SKILL.md the
     // viewer loads on selection (#2263), so the message appears once per
@@ -635,7 +635,7 @@ describe("SkillsScreen", () => {
       <ControlledSkillsScreen onReadSkillFile={onReadSkillFile} />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
     // Three: one per manifest row, plus the viewer's own auto-loaded SKILL.md
     // read, which the same mock rejects (#2263).
     await waitFor(() =>
@@ -659,9 +659,9 @@ describe("SkillsScreen", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
-    expect(await screen.findByText("Size mismatch")).toBeInTheDocument();
-    expect(screen.queryByText("Digest mismatch")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
+    expect(await screen.findByText("大小对不上")).toBeInTheDocument();
+    expect(screen.queryByText("摘要对不上")).not.toBeInTheDocument();
     // The alert states both lengths; the manifest row also shows the declared
     // one, hence `getAllByText`.
     expect(screen.getAllByText(/9999 bytes/).length).toBeGreaterThan(0);
@@ -690,11 +690,11 @@ describe("SkillsScreen", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
     // One row verifies and the other does not — a shared key would have made
     // both show whichever landed last.
-    expect(await screen.findByText("verified")).toBeInTheDocument();
-    expect(screen.getByText("mismatch")).toBeInTheDocument();
+    expect(await screen.findByText("已通过")).toBeInTheDocument();
+    expect(screen.getByText("对不上")).toBeInTheDocument();
   });
 
   it("renders a base64 SKILL.md preview instead of a blank one", async () => {
@@ -748,7 +748,7 @@ describe("SkillsScreen", () => {
     // (#2263), so the two clicks below are the reads AFTER that one.
     const base = resolvers.length;
     const rowVerify = screen.getByRole("button", {
-      name: "Verify skill://data-analysis/SKILL.md",
+      name: "校验 skill://data-analysis/SKILL.md",
     });
     await user.click(rowVerify);
     await user.click(rowVerify);
@@ -757,11 +757,11 @@ describe("SkillsScreen", () => {
     // The SECOND read answers first with the matching bytes, then the first
     // read answers with bytes that would verify as a mismatch.
     resolvers[base + 1]({ text: SELF_TEXT });
-    expect(await screen.findByText("verified")).toBeInTheDocument();
+    expect(await screen.findByText("已通过")).toBeInTheDocument();
     resolvers[base]({ text: "stale bytes\n" });
     // Still the newer verdict.
-    expect(await screen.findByText("verified")).toBeInTheDocument();
-    expect(screen.queryByText("mismatch")).not.toBeInTheDocument();
+    expect(await screen.findByText("已通过")).toBeInTheDocument();
+    expect(screen.queryByText("对不上")).not.toBeInTheDocument();
   });
 
   it("disables Verify all while a batch is running", async () => {
@@ -779,7 +779,7 @@ describe("SkillsScreen", () => {
       <ControlledSkillsScreen onReadSkillFile={onReadSkillFile} />,
     );
     await user.click(screen.getByText("data-analysis"));
-    const verifyAll = screen.getByRole("button", { name: /Verify all/ });
+    const verifyAll = screen.getByRole("button", { name: /全部校验/ });
     await user.click(verifyAll);
     expect(verifyAll).toBeDisabled();
     // Release every read the batch started; the button frees only once the
@@ -819,16 +819,16 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     expect(onGetSkill).toHaveBeenCalledWith(CLEAN_SKILL.uri);
     expect(
-      await screen.findByText("skills/get matches skills/list"),
+      await screen.findByText("skills/get 和 skills/list 一致"),
     ).toBeInTheDocument();
     // The verdict is a conformance statement, so it renders inside the
     // Conformance section (#2263) — and that section auto-collapses for a clean
     // entry, so the fetch has to open it or the answer would be invisible.
-    const conformance = screen.getByRole("button", { name: /Conformance/ });
+    const conformance = screen.getByRole("button", { name: /规范检查/ });
     expect(conformance).toHaveAttribute("aria-expanded", "true");
     expect(conformance.closest(".mantine-Accordion-item")).toContainElement(
       screen.getByTestId("skills-get-result"),
@@ -854,7 +854,7 @@ describe("SkillsScreen", () => {
 
     served = "# second\n";
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     await waitFor(() => expect(viewer).toHaveTextContent("second"));
     expect(onReadSkillFile).toHaveBeenCalledTimes(2);
@@ -878,7 +878,7 @@ describe("SkillsScreen", () => {
     );
     await waitFor(() => expect(onReadSkillFile).toHaveBeenCalledTimes(2));
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     await waitFor(() => expect(onReadSkillFile).toHaveBeenCalledTimes(3));
     expect(onReadSkillFile).toHaveBeenLastCalledWith(
@@ -903,10 +903,10 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     expect(
-      await screen.findByText("skills/get matches skills/list"),
+      await screen.findByText("skills/get 和 skills/list 一致"),
     ).toBeInTheDocument();
   });
 
@@ -921,10 +921,10 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     expect(
-      await screen.findByText("skills/get returned a different snapshot"),
+      await screen.findByText("skills/get 拿到的是另一份快照"),
     ).toBeInTheDocument();
     // The fetched entry is rendered beside the verdict so the difference is
     // inspectable rather than merely asserted. (Its JSON goes through
@@ -945,7 +945,7 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     const result = await screen.findByTestId("skills-get-result");
     expect(result).toHaveAttribute("data-verdict", "invalid");
@@ -960,11 +960,11 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     const result = await screen.findByTestId("skills-get-result");
     expect(result).toHaveAttribute("data-verdict", "invalid");
-    expect(result).toHaveTextContent("different URI");
+    expect(result).toHaveTextContent("URI 和请求的不一样");
   });
 
   it("reports a failed skills/get", async () => {
@@ -973,9 +973,9 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
-    expect(await screen.findByText("skills/get failed")).toBeInTheDocument();
+    expect(await screen.findByText("skills/get 没成功")).toBeInTheDocument();
     expect(screen.getByText("-32602")).toBeInTheDocument();
   });
 
@@ -991,7 +991,7 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     await user.click(screen.getByText("tampered"));
     release?.(CLEAN_SKILL);
@@ -1009,11 +1009,11 @@ describe("SkillsScreen", () => {
       <ControlledSkillsScreen onReadSkillFile={onReadSkillFile} />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
-    expect(screen.getByRole("button", { name: /Verify all/ })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
+    expect(screen.getByRole("button", { name: /全部校验/ })).toBeDisabled();
     await user.click(screen.getByText("tampered"));
     expect(
-      screen.getByRole("button", { name: /Verify all/ }),
+      screen.getByRole("button", { name: /全部校验/ }),
     ).not.toBeDisabled();
   });
 
@@ -1061,7 +1061,7 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     const fetchButton = screen.getByRole("button", {
-      name: /Fetch with skills\/get/,
+      name: /用 skills\/get 拉取/,
     });
     await user.click(fetchButton);
     await user.click(fetchButton);
@@ -1071,14 +1071,14 @@ describe("SkillsScreen", () => {
     // overwrite it with a "different snapshot" verdict.
     resolvers[1](CLEAN_SKILL);
     expect(
-      await screen.findByText("skills/get matches skills/list"),
+      await screen.findByText("skills/get 和 skills/list 一致"),
     ).toBeInTheDocument();
     resolvers[0]({
       ...CLEAN_SKILL,
       frontmatter: { ...CLEAN_SKILL.frontmatter, description: "stale" },
     });
     expect(
-      screen.getByText("skills/get matches skills/list"),
+      screen.getByText("skills/get 和 skills/list 一致"),
     ).toBeInTheDocument();
   });
 
@@ -1097,10 +1097,10 @@ describe("SkillsScreen", () => {
       />,
     );
     await user.click(
-      screen.getByRole("button", { name: /Fetch with skills\/get/ }),
+      screen.getByRole("button", { name: /用 skills\/get 拉取/ }),
     );
     expect(
-      await screen.findByText("skills/get matches skills/list"),
+      await screen.findByText("skills/get 和 skills/list 一致"),
     ).toBeInTheDocument();
 
     rerender(
@@ -1136,7 +1136,7 @@ describe("SkillsScreen", () => {
     renderWithMantine(
       <ControlledSkillsScreen onReadSkillFile={onReadSkillFile} />,
     );
-    const verifyAll = () => screen.getByRole("button", { name: /Verify all/ });
+    const verifyAll = () => screen.getByRole("button", { name: /全部校验/ });
 
     await user.click(screen.getByText("data-analysis"));
     await user.click(verifyAll());
@@ -1175,7 +1175,7 @@ describe("SkillsScreen", () => {
         ui={{ ...EMPTY_SKILLS_UI, selectedSkillUri: CLEAN_SKILL.uri }}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
 
     // Same entry, different session.
     rerender(
@@ -1189,10 +1189,10 @@ describe("SkillsScreen", () => {
     );
     release?.({ text: SELF_TEXT });
     await settle();
-    expect(screen.queryByText("verified")).not.toBeInTheDocument();
+    expect(screen.queryByText("已通过")).not.toBeInTheDocument();
     // ...and the batch guard did not carry over either.
     expect(
-      screen.getByRole("button", { name: /Verify all/ }),
+      screen.getByRole("button", { name: /全部校验/ }),
     ).not.toBeDisabled();
   });
 
@@ -1212,7 +1212,7 @@ describe("SkillsScreen", () => {
     await settle();
     expect(screen.getByTestId("skill-detail")).toBeInTheDocument();
     expect(
-      screen.queryByText("Select a skill to view details"),
+      screen.queryByText("先在左边选一个技能"),
     ).not.toBeInTheDocument();
   });
 
@@ -1262,7 +1262,7 @@ describe("SkillsScreen", () => {
     renderWithMantine(<ControlledSkillsScreen onGetSkill={onGetSkill} />);
     await user.click(screen.getByText("data-analysis"));
     const fetchButton = screen.getByRole("button", {
-      name: /Fetch with skills\/get/,
+      name: /用 skills\/get 拉取/,
     });
     await user.click(fetchButton);
     await user.click(fetchButton);
@@ -1277,7 +1277,7 @@ describe("SkillsScreen", () => {
     expect(screen.queryByTestId("skills-get-result")).not.toBeInTheDocument();
     resolvers[1](CLEAN_SKILL);
     expect(
-      await screen.findByText("skills/get matches skills/list"),
+      await screen.findByText("skills/get 和 skills/list 一致"),
     ).toBeInTheDocument();
   });
 
@@ -1304,9 +1304,9 @@ describe("SkillsScreen", () => {
     // section's own header), so it is queried at screen level rather than
     // inside the panel.
     const control = within(
-      screen.getByRole("button", { name: /Skill Resource/ }),
+      screen.getByRole("button", { name: /技能文件/ }),
     );
-    expect(control.getByText("Skill Resource")).toBeInTheDocument();
+    expect(control.getByText("技能文件")).toBeInTheDocument();
     expect(control.getByText("SKILL.md")).toBeInTheDocument();
   });
 
@@ -1325,7 +1325,7 @@ describe("SkillsScreen", () => {
     await waitFor(() => expect(viewer).toHaveTextContent("Column rules"));
     // The section header follows the file, and the previous contents are gone.
     expect(
-      within(screen.getByRole("button", { name: /Skill Resource/ })).getByText(
+      within(screen.getByRole("button", { name: /技能文件/ })).getByText(
         "reference.md",
       ),
     ).toBeInTheDocument();
@@ -1350,7 +1350,7 @@ describe("SkillsScreen", () => {
     await waitFor(() => expect(viewer).toHaveTextContent("The body"));
     // Shown once, in its own section — not again in the viewer.
     expect(
-      screen.getByRole("button", { name: /Frontmatter/ }),
+      screen.getByRole("button", { name: /文首信息/ }),
     ).toBeInTheDocument();
     expect(viewer).not.toHaveTextContent("name: data-analysis");
 
@@ -1365,7 +1365,7 @@ describe("SkillsScreen", () => {
       expect(viewer).toHaveTextContent("No frontmatter here"),
     );
     expect(
-      screen.queryByRole("button", { name: /Frontmatter/ }),
+      screen.queryByRole("button", { name: /文首信息/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -1386,7 +1386,7 @@ describe("SkillsScreen", () => {
     const viewer = screen.getByTestId("skill-resource-viewer");
     await waitFor(() => expect(viewer).toHaveTextContent("The body"));
     expect(
-      screen.getByRole("button", { name: /Frontmatter/ }),
+      screen.getByRole("button", { name: /文首信息/ }),
     ).toBeInTheDocument();
     expect(viewer).not.toHaveTextContent("name: data-analysis");
   });
@@ -1405,7 +1405,7 @@ describe("SkillsScreen", () => {
     await user.click(screen.getByText("data-analysis"));
     await waitFor(() =>
       expect(
-        screen.queryByRole("button", { name: /Frontmatter/ }),
+        screen.queryByRole("button", { name: /文首信息/ }),
       ).not.toBeInTheDocument(),
     );
   });
@@ -1443,7 +1443,7 @@ describe("SkillsScreen", () => {
     // Not split, so no Frontmatter section is invented for it...
     await waitFor(() =>
       expect(
-        screen.queryByRole("button", { name: /Frontmatter/ }),
+        screen.queryByRole("button", { name: /文首信息/ }),
       ).not.toBeInTheDocument(),
     );
   });
@@ -1475,7 +1475,7 @@ describe("SkillsScreen", () => {
     );
     await user.click(screen.getByText("data-analysis"));
     expect(
-      await screen.findByText("Could not read this resource"),
+      await screen.findByText("这个资源没读出来"),
     ).toBeInTheDocument();
     expect(screen.getByText("gone")).toBeInTheDocument();
   });
@@ -1496,7 +1496,7 @@ describe("SkillsScreen", () => {
     // Everything starts open; `right-name` has a finding, so Conformance is
     // open here too rather than auto-collapsed.
     await user.click(screen.getByText("right-name"));
-    for (const name of [/Conformance/, /Resources/, /Frontmatter/]) {
+    for (const name of [/规范检查/, /^资源/, /文首信息/]) {
       expect(screen.getByRole("button", { name })).toHaveAttribute(
         "aria-expanded",
         "true",
@@ -1505,12 +1505,12 @@ describe("SkillsScreen", () => {
 
     // Collapsing one leaves the others alone — `multiple`, not a single-open
     // accordion.
-    await user.click(screen.getByRole("button", { name: /Conformance/ }));
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    await user.click(screen.getByRole("button", { name: /规范检查/ }));
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "false",
     );
-    expect(screen.getByRole("button", { name: /Resources/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /^资源/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -1530,15 +1530,15 @@ describe("SkillsScreen", () => {
     // known state rather than racing the section set.
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: /Collapse all|Expand all/ }),
+        screen.getByRole("button", { name: /全部收起|全部展开/ }),
       ).toBeInTheDocument(),
     );
     const toggle = () =>
-      screen.getByRole("button", { name: /Collapse all|Expand all/ });
-    if (toggle().getAttribute("aria-label") === "Collapse all") {
+      screen.getByRole("button", { name: /全部收起|全部展开/ });
+    if (toggle().getAttribute("aria-label") === "全部收起") {
       await user.click(toggle());
     }
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
 
     // Switch to a static skill WITH findings, so the clean-entry collapse rule
     // does not overlap with what this test is about. Scoped to the sidebar:
@@ -1548,29 +1548,29 @@ describe("SkillsScreen", () => {
       within(screen.getByTestId("skills-screen")).getAllByText("right-name")[0],
     );
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: /Resources/ })).toHaveAttribute(
+      expect(screen.getByRole("button", { name: /^资源/ })).toHaveAttribute(
         "aria-expanded",
         "true",
       ),
     );
-    expect(screen.getByRole("button", { name: /Frontmatter/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /文首信息/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
     // And the control agrees that everything is open.
     expect(
-      screen.getByRole("button", { name: "Collapse all" }),
+      screen.getByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
   });
 
   it("toggles every section at once from the header control", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
-    const ALL = [/Conformance/, /Resources/, /Frontmatter/, /Skill Resource/];
+    const ALL = [/规范检查/, /^资源/, /文首信息/, /技能文件/];
     await user.click(screen.getByText("right-name"));
-    // The shared `ListToggle` element, whose labels are "Expand all" /
-    // "Collapse all". Everything starts open, so it offers to collapse first.
-    await user.click(screen.getByRole("button", { name: "Collapse all" }));
+    // The shared `ListToggle` element, whose labels are "全部展开" /
+    // "全部收起". Everything starts open, so it offers to collapse first.
+    await user.click(screen.getByRole("button", { name: "全部收起" }));
     for (const name of ALL) {
       expect(screen.getByRole("button", { name })).toHaveAttribute(
         "aria-expanded",
@@ -1579,7 +1579,7 @@ describe("SkillsScreen", () => {
     }
 
     // And back the other way from the same control.
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
     for (const name of ALL) {
       expect(screen.getByRole("button", { name })).toHaveAttribute(
         "aria-expanded",
@@ -1592,15 +1592,15 @@ describe("SkillsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
     await waitFor(() =>
-      expect(screen.getAllByText("verified")).toHaveLength(2),
+      expect(screen.getAllByText("已通过")).toHaveLength(2),
     );
 
     // A verdict belongs to the skill it was computed for; carrying it across a
     // selection change would attribute one skill's result to another.
     await user.click(screen.getByText("tampered"));
-    expect(screen.queryByText("verified")).not.toBeInTheDocument();
+    expect(screen.queryByText("已通过")).not.toBeInTheDocument();
     expect(screen.getAllByText("—")).toHaveLength(2);
   });
 
@@ -1765,8 +1765,8 @@ describe("SkillsScreen", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
-    expect(await screen.findByText("unverifiable")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
+    expect(await screen.findByText("没法校验")).toBeInTheDocument();
   });
 
   it("drops verdicts when a refresh replaces the manifest for the same skill", async () => {
@@ -1781,9 +1781,9 @@ describe("SkillsScreen", () => {
         ui={{ ...EMPTY_SKILLS_UI, selectedSkillUri: CLEAN_SKILL.uri }}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
     await waitFor(() =>
-      expect(screen.getAllByText("verified")).toHaveLength(2),
+      expect(screen.getAllByText("已通过")).toHaveLength(2),
     );
 
     rerender(
@@ -1805,7 +1805,7 @@ describe("SkillsScreen", () => {
       />,
     );
     await settle();
-    expect(screen.queryByText("verified")).not.toBeInTheDocument();
+    expect(screen.queryByText("已通过")).not.toBeInTheDocument();
   });
 
   it("discards a verification that resolves after the selection moved on", async () => {
@@ -1823,13 +1823,13 @@ describe("SkillsScreen", () => {
       <ControlledSkillsScreen onReadSkillFile={onReadSkillFile} />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Verify all/ }));
+    await user.click(screen.getByRole("button", { name: /全部校验/ }));
     await user.click(screen.getByText("tampered"));
     release?.({ text: SELF_TEXT });
     await settle();
     // Nothing from the abandoned read reaches the new selection's rows.
-    expect(screen.queryByText("verified")).not.toBeInTheDocument();
-    expect(screen.queryByText("mismatch")).not.toBeInTheDocument();
+    expect(screen.queryByText("已通过")).not.toBeInTheDocument();
+    expect(screen.queryByText("对不上")).not.toBeInTheDocument();
   });
 
   it("discards a SKILL.md read that resolves after the selection moved on", async () => {
@@ -1924,12 +1924,12 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    expect(screen.getByRole("button", { name: /Directory/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /^目录$/ })).toHaveAttribute(
       "aria-expanded",
       "false",
     );
     // Still reachable, and the other sections are unaffected.
-    expect(screen.getByRole("button", { name: /Resources/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /^资源/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -1940,7 +1940,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("data-analysis"));
     expect(
-      screen.queryByRole("button", { name: /Directory/ }),
+      screen.queryByRole("button", { name: /^目录$/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -1959,8 +1959,8 @@ describe("SkillsScreen directory browsing (#2248)", () => {
     await user.click(screen.getByText("data-analysis"));
     expect(onReadResourceDirectory).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole("button", { name: /Directory/ }));
-    await user.click(screen.getByRole("button", { name: "Read directory" }));
+    await user.click(screen.getByRole("button", { name: /^目录$/ }));
+    await user.click(screen.getByRole("button", { name: "读取目录" }));
     await waitFor(() =>
       expect(screen.getByTestId("skill-directory")).toBeInTheDocument(),
     );
@@ -1989,8 +1989,8 @@ describe("SkillsScreen directory browsing (#2248)", () => {
     );
     await user.click(screen.getByText("data-analysis"));
     // Directory starts collapsed — see `DEFAULT_OPEN_SECTIONS`.
-    await user.click(screen.getByRole("button", { name: /Directory/ }));
-    await user.click(screen.getByRole("button", { name: "Read directory" }));
+    await user.click(screen.getByRole("button", { name: /^目录$/ }));
+    await user.click(screen.getByRole("button", { name: "读取目录" }));
     await waitFor(() =>
       expect(screen.getByTestId("skill-directory")).toBeInTheDocument(),
     );
@@ -2008,7 +2008,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
     // A directory child is labelled as one and descends rather than opening in
     // the viewer; the listing is not recursive, so this is a second call.
     await user.click(
-      screen.getByRole("button", { name: `Open directory ${CHILD_DIR.uri}` }),
+      screen.getByRole("button", { name: `打开目录 ${CHILD_DIR.uri}` }),
     );
     await waitFor(() =>
       expect(
@@ -2030,22 +2030,22 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       }),
     );
     expect(
-      screen.queryByRole("button", { name: "Up" }),
+      screen.queryByRole("button", { name: "上一级" }),
     ).not.toBeInTheDocument();
     await user.click(
-      screen.getByRole("button", { name: `Open directory ${CHILD_DIR.uri}` }),
+      screen.getByRole("button", { name: `打开目录 ${CHILD_DIR.uri}` }),
     );
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Up" })).toBeInTheDocument(),
+      expect(screen.getByRole("button", { name: "上一级" })).toBeInTheDocument(),
     );
-    await user.click(screen.getByRole("button", { name: "Up" }));
+    await user.click(screen.getByRole("button", { name: "上一级" }));
     await waitFor(() =>
       expect(
         within(screen.getByTestId("skill-directory")).getByText(CHILD_FILE.uri),
       ).toBeInTheDocument(),
     );
     expect(
-      screen.queryByRole("button", { name: "Up" }),
+      screen.queryByRole("button", { name: "上一级" }),
     ).not.toBeInTheDocument();
   });
 
@@ -2060,14 +2060,14 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Directory/ }));
-    await user.click(screen.getByRole("button", { name: "Read directory" }));
+    await user.click(screen.getByRole("button", { name: /^目录$/ }));
+    await user.click(screen.getByRole("button", { name: "读取目录" }));
     await waitFor(() =>
       expect(screen.getByTestId("skill-directory")).toBeInTheDocument(),
     );
     readFixtureFile.mockClear();
     await user.click(
-      screen.getByRole("button", { name: `View ${CHILD_FILE.uri}` }),
+      screen.getByRole("button", { name: `查看 ${CHILD_FILE.uri}` }),
     );
     await waitFor(() =>
       expect(readFixtureFile).toHaveBeenCalledWith(CHILD_FILE.uri),
@@ -2089,21 +2089,21 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Directory/ }));
-    await user.click(screen.getByRole("button", { name: "Read directory" }));
+    await user.click(screen.getByRole("button", { name: /^目录$/ }));
+    await user.click(screen.getByRole("button", { name: "读取目录" }));
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: "Load more" }),
+        screen.getByRole("button", { name: "加载更多" }),
       ).toBeInTheDocument(),
     );
-    await user.click(screen.getByRole("button", { name: "Load more" }));
+    await user.click(screen.getByRole("button", { name: "加载更多" }));
     await waitFor(() => {
       const table = within(screen.getByTestId("skill-directory"));
       expect(table.getByText(CHILD_FILE.uri)).toBeInTheDocument();
       expect(table.getByText(CHILD_DIR.uri)).toBeInTheDocument();
     });
     expect(
-      screen.queryByRole("button", { name: "Load more" }),
+      screen.queryByRole("button", { name: "加载更多" }),
     ).not.toBeInTheDocument();
   });
 
@@ -2114,7 +2114,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       directoryReader({ [ROOT]: { resources: [CHILD_FILE] } }),
     );
     const table = within(screen.getByTestId("skill-directory"));
-    expect(table.getByText("listed")).toBeInTheDocument();
+    expect(table.getByText("在清单里")).toBeInTheDocument();
     expect(
       screen.queryByTestId("skill-directory-unlisted"),
     ).not.toBeInTheDocument();
@@ -2136,10 +2136,10 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       directoryReader({ [ROOT]: { resources: [CHILD_FILE, STRAY] } }),
     );
     const table = within(screen.getByTestId("skill-directory"));
-    expect(table.getByText("listed")).toBeInTheDocument();
-    expect(table.getByText("not listed")).toBeInTheDocument();
+    expect(table.getByText("在清单里")).toBeInTheDocument();
+    expect(table.getByText("不在清单里")).toBeInTheDocument();
     const banner = screen.getByTestId("skill-directory-unlisted");
-    expect(banner).toHaveTextContent(/1 file here that the held/);
+    expect(banner).toHaveTextContent(/1 个文件/);
     // The recovery path the SEP names, rather than "read error".
     expect(banner).toHaveTextContent(/skills\/get/);
   });
@@ -2153,7 +2153,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       directoryReader({ [ROOT]: { resources: [CHILD_DIR] } }),
     );
     expect(
-      within(screen.getByTestId("skill-directory")).queryByText("not listed"),
+      within(screen.getByTestId("skill-directory")).queryByText("不在清单里"),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByTestId("skill-directory-unlisted"),
@@ -2180,13 +2180,13 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       <ControlledSkillsScreen onReadResourceDirectory={reader} />,
     );
     await user.click(screen.getByText("dynamic-report"));
-    await user.click(screen.getByRole("button", { name: /Directory/ }));
-    await user.click(screen.getByRole("button", { name: "Read directory" }));
+    await user.click(screen.getByRole("button", { name: /^目录$/ }));
+    await user.click(screen.getByRole("button", { name: "读取目录" }));
     await waitFor(() =>
       expect(screen.getByTestId("skill-directory")).toBeInTheDocument(),
     );
     expect(
-      within(screen.getByTestId("skill-directory")).queryByText("not listed"),
+      within(screen.getByTestId("skill-directory")).queryByText("不在清单里"),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByTestId("skill-directory-unlisted"),
@@ -2210,13 +2210,13 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       directoryReader({ [ROOT]: { resources: [CHILD_FILE, STRAY] } }),
     );
     const table = within(screen.getByTestId("skill-directory"));
-    expect(table.getByText(/outside this skill/)).toBeInTheDocument();
+    expect(table.getByText(/不在这个技能里/)).toBeInTheDocument();
     expect(
-      table.queryByRole("button", { name: `View ${STRAY.uri}` }),
+      table.queryByRole("button", { name: `查看 ${STRAY.uri}` }),
     ).not.toBeInTheDocument();
     // The legitimate sibling is unaffected.
     expect(
-      table.getByRole("button", { name: `View ${CHILD_FILE.uri}` }),
+      table.getByRole("button", { name: `查看 ${CHILD_FILE.uri}` }),
     ).toBeInTheDocument();
   });
 
@@ -2241,31 +2241,31 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       }),
     );
     const table = () => within(screen.getByTestId("skill-directory"));
-    expect(table().getByText(/not a direct child/)).toBeInTheDocument();
+    expect(table().getByText(/不是直接子项/)).toBeInTheDocument();
     // Named for what is wrong with it — it is inside the skill, so calling it
     // "outside this skill" would send the reader after the wrong defect.
-    expect(table().queryByText(/outside this skill/)).not.toBeInTheDocument();
+    expect(table().queryByText(/不在这个技能里/)).not.toBeInTheDocument();
     expect(
-      table().queryByRole("button", { name: `View ${GRANDCHILD.uri}` }),
+      table().queryByRole("button", { name: `查看 ${GRANDCHILD.uri}` }),
     ).not.toBeInTheDocument();
     // The real direct children are unaffected.
     expect(
-      table().getByRole("button", { name: `View ${CHILD_FILE.uri}` }),
+      table().getByRole("button", { name: `查看 ${CHILD_FILE.uri}` }),
     ).toBeInTheDocument();
 
     // …and the same holds one level down, where the offender is the directory
     // being read. Left navigable it would be a link back to the page you are
     // already on.
     await user.click(
-      screen.getByRole("button", { name: `Open directory ${CHILD_DIR.uri}` }),
+      screen.getByRole("button", { name: `打开目录 ${CHILD_DIR.uri}` }),
     );
     await waitFor(() =>
       expect(table().getByText(NESTED.uri)).toBeInTheDocument(),
     );
-    expect(table().getByText(/not a direct child/)).toBeInTheDocument();
+    expect(table().getByText(/不是直接子项/)).toBeInTheDocument();
     expect(
       table().queryByRole("button", {
-        name: `Open directory ${CHILD_DIR.uri}`,
+        name: `打开目录 ${CHILD_DIR.uri}`,
       }),
     ).not.toBeInTheDocument();
   });
@@ -2285,13 +2285,13 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       directoryReader({ [ROOT]: { resources: [CHILD_FILE, ROOT_SELF] } }),
     );
     const table = within(screen.getByTestId("skill-directory"));
-    expect(table.getByText(/not a direct child/)).toBeInTheDocument();
-    expect(table.queryByText(/outside this skill/)).not.toBeInTheDocument();
+    expect(table.getByText(/不是直接子项/)).toBeInTheDocument();
+    expect(table.queryByText(/不在这个技能里/)).not.toBeInTheDocument();
     expect(
-      table.queryByRole("button", { name: `Open directory ${ROOT}` }),
+      table.queryByRole("button", { name: `打开目录 ${ROOT}` }),
     ).not.toBeInTheDocument();
     expect(
-      table.getByRole("button", { name: `View ${CHILD_FILE.uri}` }),
+      table.getByRole("button", { name: `查看 ${CHILD_FILE.uri}` }),
     ).toBeInTheDocument();
   });
 
@@ -2313,7 +2313,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
     });
     await openRoot(user, reader);
     await user.click(
-      screen.getByRole("button", { name: `Open directory ${DOTTED_DIR.uri}` }),
+      screen.getByRole("button", { name: `打开目录 ${DOTTED_DIR.uri}` }),
     );
     await waitFor(() =>
       expect(reader).toHaveBeenCalledWith(
@@ -2321,7 +2321,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
         undefined,
       ),
     );
-    await user.click(screen.getByRole("button", { name: "Up" }));
+    await user.click(screen.getByRole("button", { name: "上一级" }));
     // One hop, straight back to the root — not to `skill://data-analysis/nested`.
     await waitFor(() => expect(reader).toHaveBeenCalledWith(ROOT, undefined));
     expect(reader.mock.calls.map((call) => call[0])).not.toContain(
@@ -2345,7 +2345,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
     );
     expect(
       within(screen.getByTestId("skill-directory")).getByText(
-        /outside this skill/,
+        /不在这个技能里/,
       ),
     ).toBeInTheDocument();
   });
@@ -2367,9 +2367,9 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       directoryReader({ [ROOT]: { resources: [RESOLVES_INSIDE] } }),
     );
     const table = within(screen.getByTestId("skill-directory"));
-    expect(table.queryByText(/outside this skill/)).not.toBeInTheDocument();
+    expect(table.queryByText(/不在这个技能里/)).not.toBeInTheDocument();
     expect(
-      table.getByRole("button", { name: `View ${RESOLVES_INSIDE.uri}` }),
+      table.getByRole("button", { name: `查看 ${RESOLVES_INSIDE.uri}` }),
     ).toBeInTheDocument();
   });
 
@@ -2381,10 +2381,10 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Directory/ }));
-    await user.click(screen.getByRole("button", { name: "Read directory" }));
+    await user.click(screen.getByRole("button", { name: /^目录$/ }));
+    await user.click(screen.getByRole("button", { name: "读取目录" }));
     await waitFor(() =>
-      expect(screen.getByText("This directory is empty.")).toBeInTheDocument(),
+      expect(screen.getByText("这个目录是空的。")).toBeInTheDocument(),
     );
   });
 
@@ -2401,13 +2401,13 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Directory/ }));
-    await user.click(screen.getByRole("button", { name: "Read directory" }));
+    await user.click(screen.getByRole("button", { name: /^目录$/ }));
+    await user.click(screen.getByRole("button", { name: "读取目录" }));
     await waitFor(() =>
       expect(screen.getByText(/Not a directory resource/)).toBeInTheDocument(),
     );
     expect(
-      screen.getByRole("button", { name: /Directory/ }),
+      screen.getByRole("button", { name: /^目录$/ }),
     ).toBeInTheDocument();
   });
 
@@ -2429,7 +2429,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       },
     );
     await openRoot(user, onReadResourceDirectory as never);
-    await user.click(screen.getByRole("button", { name: "Load more" }));
+    await user.click(screen.getByRole("button", { name: "加载更多" }));
     await waitFor(() =>
       expect(screen.getByText(/page two exploded/)).toBeInTheDocument(),
     );
@@ -2438,7 +2438,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       within(screen.getByTestId("skill-directory")).getByText(CHILD_FILE.uri),
     ).toBeInTheDocument();
     // …and the cursor survived, so the same page can be retried.
-    await user.click(screen.getByRole("button", { name: "Load more" }));
+    await user.click(screen.getByRole("button", { name: "加载更多" }));
     await waitFor(() => {
       const table = within(screen.getByTestId("skill-directory"));
       expect(table.getByText(CHILD_FILE.uri)).toBeInTheDocument();
@@ -2463,8 +2463,8 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Directory/ }));
-    await user.click(screen.getByRole("button", { name: "Read directory" }));
+    await user.click(screen.getByRole("button", { name: /^目录$/ }));
+    await user.click(screen.getByRole("button", { name: "读取目录" }));
     await user.click(screen.getByText("right-name"));
     release?.({ resources: [CHILD_FILE] });
     await waitFor(() =>
@@ -2497,7 +2497,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
       );
       await user.click(screen.getByText("odd"));
       expect(
-        screen.queryByRole("button", { name: /Directory/ }),
+        screen.queryByRole("button", { name: /^目录$/ }),
       ).not.toBeInTheDocument();
     },
   );
@@ -2519,7 +2519,7 @@ describe("SkillsScreen directory browsing (#2248)", () => {
     );
     await user.click(screen.getByText("odd"));
     expect(
-      screen.queryByRole("button", { name: /Directory/ }),
+      screen.queryByRole("button", { name: /^目录$/ }),
     ).not.toBeInTheDocument();
   });
 });
@@ -2557,9 +2557,9 @@ describe("SkillsScreen name collisions (#2248)", () => {
     // The count carries through the header badge like every other finding, and
     // the badge is yellow — green would read as "nothing to see" for something
     // meant to be noticed, red would call a conforming server broken.
-    const control = screen.getByRole("button", { name: /Conformance/ });
-    expect(control).toHaveTextContent("0 error(s), 1 warning(s)");
-    const style = badgeStyle(/warning\(s\)/);
+    const control = screen.getByRole("button", { name: /规范检查/ });
+    expect(control).toHaveTextContent("0 个错误，1 个警告");
+    const style = badgeStyle(/个警告/);
     expect(style).toContain("yellow");
     expect(style).not.toContain("red");
   });
@@ -2577,7 +2577,7 @@ describe("SkillsScreen name collisions (#2248)", () => {
       />,
     );
     await settle();
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -2622,8 +2622,8 @@ describe("SkillsScreen name collisions (#2248)", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Conformance/ }));
-    expect(screen.getByText("No structural issues")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /规范检查/ }));
+    expect(screen.getByText("结构没问题")).toBeInTheDocument();
   });
 });
 
@@ -2725,7 +2725,7 @@ describe("SkillsScreen frontmatter cross-check (#2248)", () => {
     await user.click(screen.getByText("data-analysis"));
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: /Conformance/ }),
+        screen.getByRole("button", { name: /规范检查/ }),
       ).toHaveAttribute("aria-expanded", "true"),
     );
     expect(screen.getByTestId("skill-frontmatter-issues")).toBeInTheDocument();
@@ -2740,7 +2740,7 @@ describe("SkillsScreen frontmatter cross-check (#2248)", () => {
     await waitFor(() =>
       expect(readFixtureFile).toHaveBeenCalledWith(CLEAN_SKILL.uri),
     );
-    expect(screen.getByRole("button", { name: /Conformance/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /规范检查/ })).toHaveAttribute(
       "aria-expanded",
       "false",
     );
@@ -2765,7 +2765,7 @@ describe("SkillsScreen frontmatter cross-check (#2248)", () => {
     await user.click(screen.getByText("data-analysis"));
     await user.click(
       screen.getByRole("button", {
-        name: "Verify skill://data-analysis/SKILL.md",
+        name: "校验 skill://data-analysis/SKILL.md",
       }),
     );
     await waitFor(() =>
@@ -2822,8 +2822,8 @@ describe("SkillsScreen frontmatter cross-check (#2248)", () => {
     );
     expect(screen.getByTestId("skill-frontmatter-issues")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Conformance/ }),
-    ).toHaveTextContent("1 error(s)");
+      screen.getByRole("button", { name: /规范检查/ }),
+    ).toHaveTextContent("1 个错误");
   });
 
   it("counts frontmatter findings in the Conformance badge", async () => {
@@ -2839,8 +2839,8 @@ describe("SkillsScreen frontmatter cross-check (#2248)", () => {
     await user.click(screen.getByText("data-analysis"));
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: /Conformance/ }),
-      ).toHaveTextContent("1 error(s), 0 warning(s)"),
+        screen.getByRole("button", { name: /规范检查/ }),
+      ).toHaveTextContent("1 个错误，0 个警告"),
     );
   });
 
@@ -2860,16 +2860,16 @@ describe("SkillsScreen frontmatter cross-check (#2248)", () => {
       <ControlledSkillsScreen onReadSkillFile={onReadSkillFile} />,
     );
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Conformance/ }));
+    await user.click(screen.getByRole("button", { name: /规范检查/ }));
     await waitFor(() =>
-      expect(screen.getByText("No structural issues")).toBeInTheDocument(),
+      expect(screen.getByText("结构没问题")).toBeInTheDocument(),
     );
 
     // …and then the server starts serving something else.
     served = skillMdFor({ ...CLEAN_FM, description: "Changed underneath" });
     await user.click(
       screen.getByRole("button", {
-        name: "Verify skill://data-analysis/SKILL.md",
+        name: "校验 skill://data-analysis/SKILL.md",
       }),
     );
     await waitFor(() =>
@@ -2888,9 +2888,9 @@ describe("SkillsScreen frontmatter cross-check (#2248)", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledSkillsScreen />);
     await user.click(screen.getByText("data-analysis"));
-    await user.click(screen.getByRole("button", { name: /Conformance/ }));
+    await user.click(screen.getByRole("button", { name: /规范检查/ }));
     await waitFor(() =>
-      expect(screen.getByText("No structural issues")).toBeInTheDocument(),
+      expect(screen.getByText("结构没问题")).toBeInTheDocument(),
     );
     expect(
       screen.queryByTestId("skill-frontmatter-issues"),

@@ -58,9 +58,9 @@ export const Finished: Story = {
   play: async ({ userEvent }) => {
     // Modals render in a portal, so the body is the canvas here.
     const body = within(document.body);
-    await userEvent.click(body.getByRole("button", { name: "Start" }));
+    await userEvent.click(body.getByRole("button", { name: "开始" }));
     await expect(
-      await body.findByRole("table", { name: "Overview" }),
+      await body.findByRole("table", { name: "总览" }),
     ).toBeInTheDocument();
   },
 };
@@ -70,9 +70,9 @@ export const Running: Story = {
   args: { onRun: fn(endlessRun) },
   play: async ({ userEvent }) => {
     const body = within(document.body);
-    await userEvent.click(body.getByRole("button", { name: "Start" }));
+    await userEvent.click(body.getByRole("button", { name: "开始" }));
     await expect(
-      await body.findByRole("button", { name: "Stop" }),
+      await body.findByRole("button", { name: "停止" }),
     ).toBeInTheDocument();
     await expect(body.getByText(/812 calls/)).toBeInTheDocument();
   },

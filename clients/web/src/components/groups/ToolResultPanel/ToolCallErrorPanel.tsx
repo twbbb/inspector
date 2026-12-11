@@ -53,9 +53,9 @@ const PanelTitle = Title.withProps({ order: 2, size: "h4" });
 const ErrorAlert = Alert.withProps({ color: "red", variant: "light" });
 
 const ERROR_TITLES: Record<string, string> = {
-  "unknown-tool": "Unknown Tool",
-  "invalid-params": "Invalid Parameters",
-  generic: "Tool Error",
+  "unknown-tool": "不认识这个工具",
+  "invalid-params": "参数不对",
+  generic: "工具出错",
 };
 
 /**
@@ -73,25 +73,22 @@ export function ToolCallErrorPanel({
   return (
     <PanelStack>
       <HeaderRow>
-        <CloseButton aria-label="Close error" onClick={onClear} />
-        <PanelTitle>Tool Call Failed</PanelTitle>
+        <CloseButton aria-label="关闭报错" onClick={onClear} />
+        <PanelTitle>工具调用没成功</PanelTitle>
       </HeaderRow>
       <ErrorAlert title={ERROR_TITLES[kind]}>
         <Stack gap="xs">
           <Text size="sm">{error}</Text>
           {kind === "unknown-tool" && (
             <HintText>
-              The server rejected this call with <Code>-32602</Code> (Invalid
-              params) — it does not recognize this tool. It may have been
-              excluded for an invalid <Code>x-mcp-header</Code> annotation or
-              removed since the list was last fetched. Try refreshing the tools
-              list.
+              服务端用 <Code>-32602</Code>（Invalid params）拒绝了这次调用，它不认识这个工具。可能是{" "}
+              <Code>x-mcp-header</Code>{" "}
+              标注不合法被排除了，或者上次拉列表之后被删了。试着刷新工具列表。
             </HintText>
           )}
           {kind === "invalid-params" && (
             <HintText>
-              The server rejected this call with <Code>-32602</Code> (Invalid
-              params). Check the argument values against the tool&apos;s schema.
+              服务端用 <Code>-32602</Code>（Invalid params）拒绝了这次调用。对照工具的 schema 检查参数。
             </HintText>
           )}
         </Stack>

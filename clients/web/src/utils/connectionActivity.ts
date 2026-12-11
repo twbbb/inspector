@@ -14,10 +14,10 @@ import {
 } from "@inspector/core/mcp/connectionDiagnostics.js";
 import type { ServerType } from "@inspector/core/mcp/types.js";
 
-export const NO_OUTSTANDING_REQUESTS_LABEL = "None";
-export const NO_RESPONSE_YET_LABEL = "None this session";
-export const NO_NOTIFICATION_STREAM_LABEL = "Not opened";
-export const NO_STREAM_ON_STDIO_LABEL = "N/A (stdio)";
+export const NO_OUTSTANDING_REQUESTS_LABEL = "没有";
+export const NO_RESPONSE_YET_LABEL = "这次还没有";
+export const NO_NOTIFICATION_STREAM_LABEL = "还没打开";
+export const NO_STREAM_ON_STDIO_LABEL = "本地进程没有这条流";
 
 /**
  * One line per unanswered request, oldest first — `tools/list — sent 60s
@@ -30,7 +30,7 @@ export function formatOutstandingRequests(
 ): string[] {
   return diagnostics.outstandingRequests.map(
     (request) =>
-      `${request.method} — sent ${formatDuration(now - request.sentAt)} ago`,
+      `${request.method} — ${formatDuration(now - request.sentAt)}前发出`,
   );
 }
 
@@ -40,7 +40,7 @@ export function formatLastResponse(
 ): string {
   const last = diagnostics.lastResponse;
   if (!last) return NO_RESPONSE_YET_LABEL;
-  return `${last.method} — ${formatDuration(now - last.receivedAt)} ago`;
+  return `${last.method} — ${formatDuration(now - last.receivedAt)}前收到`;
 }
 
 /**
@@ -55,9 +55,9 @@ export function formatNotificationStream(
   if (transport === "stdio") return NO_STREAM_ON_STDIO_LABEL;
   if (!stream) return NO_NOTIFICATION_STREAM_LABEL;
   const endpoint = describeStreamEndpoint(stream.url);
-  const events = `${stream.eventCount} event${stream.eventCount === 1 ? "" : "s"} delivered`;
+  const events = `送达 ${stream.eventCount} 条`;
   if (stream.closedAt !== undefined) {
-    return `${endpoint} — closed ${formatDuration(now - stream.closedAt)} ago after ${formatDuration(stream.closedAt - stream.openedAt)}, ${events}`;
+    return `${endpoint} — ${formatDuration(now - stream.closedAt)}前关掉，开了 ${formatDuration(stream.closedAt - stream.openedAt)}，${events}`;
   }
-  return `${endpoint} — open for ${formatDuration(now - stream.openedAt)}, ${events}`;
+  return `${endpoint} — 已开 ${formatDuration(now - stream.openedAt)}，${events}`;
 }

@@ -375,7 +375,7 @@ export function ToolsScreen({
         // Empty placeholder fills the full screen height (like Prompts/Resources)
         // rather than shrinking to its text.
         <DetailCard flex={1}>
-          <EmptyState>Select a tool to view details</EmptyState>
+          <EmptyState>先在左边选一个工具</EmptyState>
         </DetailCard>
       )}
       {onRunLoadTest && (

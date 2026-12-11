@@ -6,13 +6,13 @@ import { ExpandToggle } from "./ExpandToggle";
 describe("ExpandToggle", () => {
   it("labels itself Expand when collapsed", () => {
     renderWithMantine(<ExpandToggle expanded={false} onToggle={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Expand" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "展开" })).toBeInTheDocument();
   });
 
   it("labels itself Collapse when expanded", () => {
     renderWithMantine(<ExpandToggle expanded={true} onToggle={vi.fn()} />);
     expect(
-      screen.getByRole("button", { name: "Collapse" }),
+      screen.getByRole("button", { name: "收起" }),
     ).toBeInTheDocument();
   });
 
@@ -20,7 +20,7 @@ describe("ExpandToggle", () => {
     const user = userEvent.setup();
     const onToggle = vi.fn();
     renderWithMantine(<ExpandToggle expanded={false} onToggle={onToggle} />);
-    await user.click(screen.getByRole("button", { name: "Expand" }));
+    await user.click(screen.getByRole("button", { name: "展开" }));
     expect(onToggle).toHaveBeenCalledTimes(1);
   });
 

@@ -10,8 +10,8 @@ export interface MessageDirectionBadgeProps {
 }
 
 const LABEL: Record<MessageDirectionBadgeProps["direction"], string> = {
-  outgoing: "client → server",
-  incoming: "server → client",
+  outgoing: "客户端 → 服务端",
+  incoming: "服务端 → 客户端",
 };
 
 const BG: Record<MessageDirectionBadgeProps["direction"], string> = {

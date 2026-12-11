@@ -208,7 +208,7 @@ export function useExportActions({
         .then((reason) => {
           if (reason) {
             notifications.show({
-              title: "Can't replay",
+              title: "没法重放",
               message: reason,
               color: "yellow",
             });
@@ -216,7 +216,7 @@ export function useExportActions({
         })
         .catch((err: unknown) => {
           notifications.show({
-            title: "Replay failed",
+            title: "重放没成功",
             message: errorMessage(err),
             color: "red",
           });

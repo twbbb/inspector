@@ -303,7 +303,7 @@ export function ResourceTemplatePanel({
   return (
     <Stack gap="md">
       <HeaderRow>
-        <PanelHeading>{title ?? name} Template</PanelHeading>
+        <PanelHeading>{title ?? name} 模板</PanelHeading>
         <UriGroup>
           <UriText>{preview}</UriText>
           <CopyButton value={preview} />
@@ -338,18 +338,18 @@ export function ResourceTemplatePanel({
                 (names) => names.length > 1 && names.includes(varName),
               );
           const description = !required
-            ? "Optional"
+            ? "可选"
             : sharedGroups.length > 0
-              ? `Any one of${sharedGroups.length > 1 ? " each" : ""}: ${sharedGroups
+              ? `${sharedGroups.length > 1 ? "每组填一个" : "填其中一个"}：${sharedGroups
                   .map((names) => names.join(", "))
-                  .join("; ")}`
+                  .join("；")}`
               : undefined;
           return useAutocomplete ? (
             <Autocomplete
               key={varName}
               label={varName}
               description={description}
-              placeholder={`Enter ${varName}`}
+              placeholder={`输入 ${varName}`}
               value={fieldValue}
               data={completionsFor(completions, varName)}
               // The server already filtered the values for the typed
@@ -365,7 +365,7 @@ export function ResourceTemplatePanel({
               key={varName}
               label={varName}
               description={description}
-              placeholder={`Enter ${varName}`}
+              placeholder={`输入 ${varName}`}
               value={fieldValue}
               onChange={(e) =>
                 handleVariableChange(varName, e.currentTarget.value)
@@ -387,12 +387,12 @@ export function ResourceTemplatePanel({
       )}
       {expansion.error === undefined && unmet.length > 0 && (
         <RequirementText>
-          Still needed: {unmet.map((names) => names.join(" or ")).join("; ")}
+          还要填：{unmet.map((names) => names.join(" 或 ")).join("；")}
         </RequirementText>
       )}
       <FooterRow>
         <Button size="sm" disabled={!canSubmit} onClick={handleSubmit}>
-          Read Resource
+          读取资源
         </Button>
         <AnnotationGroup>
           {annotations?.audience && (

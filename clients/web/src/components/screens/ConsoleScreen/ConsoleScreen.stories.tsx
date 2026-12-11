@@ -74,7 +74,7 @@ export const FilterBySearch: Story = {
     ).toBeInTheDocument();
     // Searching for the error text hides the unrelated startup line.
     await userEvent.type(
-      canvas.getByPlaceholderText("Search..."),
+      canvas.getByPlaceholderText("搜索…"),
       "ModuleNotFound",
     );
     await expect(

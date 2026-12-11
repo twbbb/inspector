@@ -24,7 +24,7 @@ describe("formatOutstandingRequests", () => {
         },
         NOW,
       ),
-    ).toEqual(["tools/list — sent 1m00s ago", "ping — sent 12s ago"]);
+    ).toEqual(["tools/list — 1m00s前发出", "ping — 12s前发出"]);
   });
 
   it("renders nothing when nothing is outstanding", () => {
@@ -48,7 +48,7 @@ describe("formatLastResponse", () => {
         },
         NOW,
       ),
-    ).toBe("initialize — 500ms ago");
+    ).toBe("initialize — 500ms前收到");
   });
 
   it("says none yet before any response", () => {
@@ -68,10 +68,10 @@ describe("the clock argument", () => {
       lastResponse: { method: "initialize", receivedAt: NOW - seconds(6) },
     };
     expect(formatOutstandingRequests(diagnostics, NOW + seconds(55))).toEqual([
-      "tools/list — sent 1m00s ago",
+      "tools/list — 1m00s前发出",
     ]);
     expect(formatLastResponse(diagnostics, NOW + seconds(55))).toBe(
-      "initialize — 1m01s ago",
+      "initialize — 1m01s前收到",
     );
   });
 });
@@ -97,7 +97,7 @@ describe("formatNotificationStream", () => {
 
   it("describes an open stream by endpoint, age and event count", () => {
     expect(formatNotificationStream(open, "streamable-http", NOW)).toBe(
-      "GET /mcp — open for 4m12s, 1 event delivered",
+      "GET /mcp — 已开 4m12s，送达 1 条",
     );
   });
 
@@ -108,6 +108,6 @@ describe("formatNotificationStream", () => {
         "streamable-http",
         NOW,
       ),
-    ).toBe("GET /mcp — closed 5s ago after 4m07s, 2 events delivered");
+    ).toBe("GET /mcp — 5s前关掉，开了 4m07s，送达 2 条");
   });
 });

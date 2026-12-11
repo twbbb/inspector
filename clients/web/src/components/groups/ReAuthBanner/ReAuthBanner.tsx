@@ -1,7 +1,7 @@
 import { Alert, Button, Group, Stack, Text } from "@mantine/core";
 
-export const DEFAULT_REAUTH_BANNER_TITLE = "Re-authentication required";
-export const DEFAULT_REAUTH_BANNER_ACTION_LABEL = "Re-authenticate";
+export const DEFAULT_REAUTH_BANNER_TITLE = "需要重新登录";
+export const DEFAULT_REAUTH_BANNER_ACTION_LABEL = "重新登录";
 
 export interface ReAuthBannerProps {
   message: string;
@@ -21,7 +21,7 @@ const ReAuthAlert = Alert.withProps({
   withCloseButton: true,
   // Mantine's close button renders icon-only; without a label it has no
   // accessible name (axe `button-name`).
-  closeButtonLabel: "Dismiss",
+  closeButtonLabel: "关闭",
 });
 
 // Message above the action rather than beside it: this renders in a ~420px

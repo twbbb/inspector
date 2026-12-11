@@ -31,7 +31,7 @@ describe("CsvTable", () => {
     const { container } = renderWithMantine(<CsvTable text={csv} />);
     expect(container.querySelectorAll("tbody tr")).toHaveLength(MAX_ROWS);
     expect(
-      screen.getByText(`Showing first ${MAX_ROWS} of ${total} rows`),
+      screen.getByText(`只显示前 ${MAX_ROWS} 行，共 ${total} 行`),
     ).toBeInTheDocument();
   });
 

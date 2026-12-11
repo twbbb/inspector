@@ -11,7 +11,7 @@ describe("CopyrightBadge", () => {
   it("names the Model Context Protocol and LF Projects", () => {
     renderWithMantine(<CopyrightBadge />);
     expect(
-      screen.getByText(/Model Context Protocol.*Series of LF Projects, LLC\./),
+      screen.getByText(/Model Context 协议.*Series of LF Projects, LLC\./),
     ).toBeInTheDocument();
   });
 });

@@ -45,9 +45,9 @@ export const BareTrueProperty: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Schema portability")).toBeVisible();
-    await expect(canvas.getByText("1 error(s), 0 warning(s)")).toBeVisible();
-    await expect(canvas.getByText("error")).toBeVisible();
+    await expect(canvas.getByText("schema 可移植性")).toBeVisible();
+    await expect(canvas.getByText("1 处出错，0 处警告")).toBeVisible();
+    await expect(canvas.getByText("出错")).toBeVisible();
     await expect(
       canvas.getByText("outputSchema.properties.data"),
     ).toBeVisible();
@@ -67,8 +67,8 @@ export const TypeUnionWarning: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("warning")).toBeVisible();
-    await expect(canvas.queryByText("error")).toBeNull();
+    await expect(canvas.getByText("警告")).toBeVisible();
+    await expect(canvas.queryByText("出错")).toBeNull();
   },
 };
 
@@ -90,7 +90,7 @@ export const Mixed: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("1 error(s), 3 warning(s)")).toBeVisible();
+    await expect(canvas.getByText("1 处出错，3 处警告")).toBeVisible();
   },
 };
 
@@ -116,9 +116,9 @@ export const Collapsed: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("1 error(s), 3 warning(s)")).toBeVisible();
+    await expect(canvas.getByText("1 处出错，3 处警告")).toBeVisible();
 
-    const toggle = canvas.getByRole("button", { name: /Schema portability/ });
+    const toggle = canvas.getByRole("button", { name: /schema 可移植性/ });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
 
     await userEvent.click(toggle);

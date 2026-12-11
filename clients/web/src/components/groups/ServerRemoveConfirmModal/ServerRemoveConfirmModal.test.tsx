@@ -42,7 +42,7 @@ describe("ServerRemoveConfirmModal", () => {
         onConfirm={vi.fn()}
       />,
     );
-    expect(screen.queryByText(/Remove server\?/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/删除服务器？/)).not.toBeInTheDocument();
   });
 
   it("shows the target id and stdio command summary", () => {
@@ -70,7 +70,7 @@ describe("ServerRemoveConfirmModal", () => {
       />,
     );
     expect(
-      screen.getByText(/streamable-http · https:\/\/x\.test\/mcp/),
+      screen.getByText(/可流式 HTTP · https:\/\/x\.test\/mcp/),
     ).toBeInTheDocument();
   });
 
@@ -85,7 +85,7 @@ describe("ServerRemoveConfirmModal", () => {
         onConfirm={vi.fn()}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Cancel/ }));
+    await user.click(screen.getByRole("button", { name: /取消/ }));
     expect(onCancel).toHaveBeenCalledOnce();
   });
 
@@ -100,7 +100,7 @@ describe("ServerRemoveConfirmModal", () => {
         onConfirm={onConfirm}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /^Remove$/ }));
+    await user.click(screen.getByRole("button", { name: /^删除$/ }));
     await waitFor(() => expect(onConfirm).toHaveBeenCalledOnce());
   });
 
@@ -116,7 +116,7 @@ describe("ServerRemoveConfirmModal", () => {
         onConfirm={onConfirm}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /^Remove$/ }));
+    await user.click(screen.getByRole("button", { name: /^删除$/ }));
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(/disk full/);
     });
@@ -134,7 +134,7 @@ describe("ServerRemoveConfirmModal", () => {
     );
     // `type ?? "stdio"` falls back to "stdio"; summarize joins just the command
     // since `args` is undefined (`args ?? []`).
-    expect(screen.getByText(/stdio · run-it/)).toBeInTheDocument();
+    expect(screen.getByText(/本地进程（stdio） · run-it/)).toBeInTheDocument();
   });
 
   it("stringifies a non-Error rejection value in the alert", async () => {
@@ -149,7 +149,7 @@ describe("ServerRemoveConfirmModal", () => {
         onConfirm={onConfirm}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /^Remove$/ }));
+    await user.click(screen.getByRole("button", { name: /^删除$/ }));
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(
         /plain string failure/,
@@ -168,7 +168,7 @@ describe("ServerRemoveConfirmModal", () => {
         onConfirm={onConfirm}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /^Remove$/ }));
+    await user.click(screen.getByRole("button", { name: /^删除$/ }));
     expect(onConfirm).not.toHaveBeenCalled();
   });
 });

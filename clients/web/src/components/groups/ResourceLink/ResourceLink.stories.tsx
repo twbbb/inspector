@@ -51,7 +51,7 @@ export const Static: Story = {
       canvas.getByRole("button", { name: "Copy" }),
     ).toBeInTheDocument();
     await expect(
-      canvas.queryByRole("button", { name: /^Expand resource/ }),
+      canvas.queryByRole("button", { name: /^展开资源/ }),
     ).not.toBeInTheDocument();
   },
 };
@@ -66,7 +66,7 @@ export const Expandable: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole("button", { name: `Expand resource ${URI}` }),
+      canvas.getByRole("button", { name: `展开资源 ${URI}` }),
     );
     await waitFor(() =>
       expect(canvas.getByText(/Read on demand/)).toBeInTheDocument(),
@@ -86,7 +86,7 @@ export const LargeResult: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole("button", { name: `Expand resource ${BLOB_URI}` }),
+      canvas.getByRole("button", { name: `展开资源 ${BLOB_URI}` }),
     );
     // The `"blob"` key appears only in the expanded read result's JSON (not in
     // the metadata badge), so it confirms the inline result rendered.

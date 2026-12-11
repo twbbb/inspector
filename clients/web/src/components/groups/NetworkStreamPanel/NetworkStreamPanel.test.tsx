@@ -41,7 +41,7 @@ describe("NetworkStreamPanel", () => {
   it("renders entries when present", () => {
     renderWithMantine(<NetworkStreamPanel {...baseProps} />);
     expect(screen.getByText("https://example.com/mcp")).toBeInTheDocument();
-    expect(screen.getByText("Requests (1)")).toBeInTheDocument();
+    expect(screen.getByText("请求数（1）")).toBeInTheDocument();
   });
 
   it("renders the empty state when filters hide everything", () => {
@@ -51,12 +51,12 @@ describe("NetworkStreamPanel", () => {
         visibleCategories={{ auth: false, transport: false }}
       />,
     );
-    expect(screen.getByText("No network requests")).toBeInTheDocument();
+    expect(screen.getByText("没有网络请求")).toBeInTheDocument();
   });
 
   it("filters entries by search text", () => {
     renderWithMantine(<NetworkStreamPanel {...baseProps} filterText="oauth" />);
-    expect(screen.getByText("No network requests")).toBeInTheDocument();
+    expect(screen.getByText("没有网络请求")).toBeInTheDocument();
   });
 
   it("filters entries by URL match", () => {
@@ -99,7 +99,7 @@ describe("NetworkStreamPanel", () => {
     renderWithMantine(
       <NetworkStreamPanel {...baseProps} filterText="sthttps" />,
     );
-    expect(screen.getByText("No network requests")).toBeInTheDocument();
+    expect(screen.getByText("没有网络请求")).toBeInTheDocument();
   });
 
   it("is case-insensitive", () => {
@@ -120,27 +120,27 @@ describe("NetworkStreamPanel", () => {
         onExport={onExport}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Clear" }));
-    await user.click(screen.getByRole("button", { name: "Export" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
+    await user.click(screen.getByRole("button", { name: "导出" }));
     expect(onClear).toHaveBeenCalledTimes(1);
     expect(onExport).toHaveBeenCalledTimes(1);
   });
 
   it("disables Clear / Export when there are no entries at all", () => {
     renderWithMantine(<NetworkStreamPanel {...baseProps} entries={[]} />);
-    expect(screen.getByRole("button", { name: "Clear" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Export" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "清空" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "导出" })).toBeDisabled();
   });
 
   it("renders entries collapsed when compact is true", () => {
     renderWithMantine(<NetworkStreamPanel {...baseProps} compact />);
-    expect(screen.getByRole("button", { name: "Expand" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "展开" })).toBeInTheDocument();
   });
 
   it("renders entries expanded when compact is false", () => {
     renderWithMantine(<NetworkStreamPanel {...baseProps} compact={false} />);
     expect(
-      screen.getByRole("button", { name: "Collapse" }),
+      screen.getByRole("button", { name: "收起" }),
     ).toBeInTheDocument();
   });
 
@@ -150,7 +150,7 @@ describe("NetworkStreamPanel", () => {
     renderWithMantine(
       <NetworkStreamPanel {...baseProps} onToggleCompact={onToggleCompact} />,
     );
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
     expect(onToggleCompact).toHaveBeenCalledTimes(1);
   });
 
@@ -211,9 +211,9 @@ describe("NetworkStreamPanel", () => {
       <NetworkStreamPanel {...baseProps} onSortChange={onSortChange} />,
     );
     await user.click(
-      screen.getByRole("textbox", { name: "Network sort direction" }),
+      screen.getByRole("textbox", { name: "网络排序" }),
     );
-    await user.click(await screen.findByText("Oldest First"));
+    await user.click(await screen.findByText("最早在前"));
     expect(onSortChange).toHaveBeenCalledWith("oldest-first");
   });
 

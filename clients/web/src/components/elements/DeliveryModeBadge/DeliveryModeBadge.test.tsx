@@ -3,9 +3,13 @@ import { renderWithMantine, screen } from "../../../test/renderWithMantine";
 import { DeliveryModeBadge } from "./DeliveryModeBadge";
 
 describe("DeliveryModeBadge", () => {
-  it.each(["poll", "push", "webhook"])("renders the %s mode", (mode) => {
+  it.each([
+    ["poll", "拉取"],
+    ["push", "推送"],
+    ["webhook", "Webhook"],
+  ] as const)("renders the %s mode", (mode, text) => {
     renderWithMantine(<DeliveryModeBadge mode={mode} />);
-    expect(screen.getByText(mode)).toBeInTheDocument();
+    expect(screen.getByText(text)).toBeInTheDocument();
   });
 
   it("renders a mode named after an Object member as an unknown one", () => {

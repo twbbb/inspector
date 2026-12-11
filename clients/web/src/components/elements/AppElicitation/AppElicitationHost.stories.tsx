@@ -100,6 +100,6 @@ export const RenderFailure: Story = {
   args: { entries: [entry("req-1")], bridgeFactory: failingFactory },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await expect(await body.findByText(/App failed to render/)).toBeVisible();
+    await expect(await body.findByText(/应用渲染失败/)).toBeVisible();
   },
 };

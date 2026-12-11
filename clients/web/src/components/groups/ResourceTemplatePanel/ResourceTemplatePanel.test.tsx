@@ -53,7 +53,7 @@ describe("ResourceTemplatePanel", () => {
         onReadResource={vi.fn()}
       />,
     );
-    expect(screen.getByText("User Profile Template")).toBeInTheDocument();
+    expect(screen.getByText("User Profile 模板")).toBeInTheDocument();
     expect(screen.getByText("Fetch a user profile.")).toBeInTheDocument();
   });
 
@@ -64,7 +64,7 @@ describe("ResourceTemplatePanel", () => {
         onReadResource={vi.fn()}
       />,
     );
-    expect(screen.getByText("Database Row Template")).toBeInTheDocument();
+    expect(screen.getByText("Database Row 模板")).toBeInTheDocument();
   });
 
   it("renders an input per template variable", () => {
@@ -86,7 +86,7 @@ describe("ResourceTemplatePanel", () => {
         onReadResource={vi.fn()}
       />,
     );
-    const button = screen.getByRole("button", { name: "Read Resource" });
+    const button = screen.getByRole("button", { name: "读取资源" });
     expect(button).toBeDisabled();
     await user.type(screen.getByLabelText("tableName"), "users");
     expect(button).toBeDisabled();
@@ -104,7 +104,7 @@ describe("ResourceTemplatePanel", () => {
       />,
     );
     await user.type(screen.getByLabelText("userId"), "alice");
-    await user.click(screen.getByRole("button", { name: "Read Resource" }));
+    await user.click(screen.getByRole("button", { name: "读取资源" }));
     expect(onReadResource).toHaveBeenCalledWith("file:///users/alice/profile");
   });
 
@@ -168,7 +168,7 @@ describe("ResourceTemplatePanel", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Read Resource" }),
+      screen.getByRole("button", { name: "读取资源" }),
     ).not.toBeDisabled();
   });
 
@@ -193,7 +193,7 @@ describe("ResourceTemplatePanel", () => {
         />,
       );
       await user.type(screen.getByLabelText("userId"), "foo/bar");
-      await user.click(screen.getByRole("button", { name: "Read Resource" }));
+      await user.click(screen.getByRole("button", { name: "读取资源" }));
       expect(onReadResource).toHaveBeenCalledWith(
         "file:///users/foo%2Fbar/profile",
       );
@@ -209,7 +209,7 @@ describe("ResourceTemplatePanel", () => {
         />,
       );
       await user.type(screen.getByLabelText("topic"), "foo/bar");
-      await user.click(screen.getByRole("button", { name: "Read Resource" }));
+      await user.click(screen.getByRole("button", { name: "读取资源" }));
       expect(onReadResource).toHaveBeenCalledWith(
         "foobar://events?topic=foo%2Fbar",
       );
@@ -224,8 +224,8 @@ describe("ResourceTemplatePanel", () => {
           onReadResource={onReadResource}
         />,
       );
-      expect(screen.getByText("Optional")).toBeInTheDocument();
-      const button = screen.getByRole("button", { name: "Read Resource" });
+      expect(screen.getByText("可选")).toBeInTheDocument();
+      const button = screen.getByRole("button", { name: "读取资源" });
       expect(button).not.toBeDisabled();
       // Left blank, the whole expression drops out per RFC 6570.
       await user.click(button);
@@ -239,7 +239,7 @@ describe("ResourceTemplatePanel", () => {
           onReadResource={vi.fn()}
         />,
       );
-      expect(screen.queryByText("Optional")).not.toBeInTheDocument();
+      expect(screen.queryByText("可选")).not.toBeInTheDocument();
     });
 
     it("previews the query expression verbatim until it is filled", async () => {
@@ -273,7 +273,7 @@ describe("ResourceTemplatePanel", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "Read Resource" }),
+        screen.getByRole("button", { name: "读取资源" }),
       ).toBeDisabled();
       expect(screen.getByText(/Invalid RFC 6570 varspec/)).toBeInTheDocument();
       expect(onReadResource).not.toHaveBeenCalled();
@@ -290,20 +290,20 @@ describe("ResourceTemplatePanel", () => {
           onReadResource={vi.fn()}
         />,
       );
-      expect(screen.getByText(/Still needed:/)).toHaveTextContent(
-        "Still needed: a or b; b or c; a or c",
+      expect(screen.getByText(/还要填：/)).toHaveTextContent(
+        "还要填：a 或 b；b 或 c；a 或 c",
       );
       await user.type(screen.getByLabelText("b"), "1");
-      expect(screen.getByText(/Still needed:/)).toHaveTextContent(
-        "Still needed: a or c",
+      expect(screen.getByText(/还要填：/)).toHaveTextContent(
+        "还要填：a 或 c",
       );
       expect(
-        screen.getByRole("button", { name: "Read Resource" }),
+        screen.getByRole("button", { name: "读取资源" }),
       ).toBeDisabled();
       await user.type(screen.getByLabelText("a"), "2");
-      expect(screen.queryByText(/Still needed:/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/还要填：/)).not.toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Read Resource" }),
+        screen.getByRole("button", { name: "读取资源" }),
       ).toBeEnabled();
     });
 
@@ -315,7 +315,7 @@ describe("ResourceTemplatePanel", () => {
         />,
       );
       expect(
-        screen.getByText("Any one of each: a, b; a, c"),
+        screen.getByText("每组填一个：a, b；a, c"),
       ).toBeInTheDocument();
     });
 
@@ -327,8 +327,8 @@ describe("ResourceTemplatePanel", () => {
         />,
       );
       // Not "Any one of: a, a" -- it is one field, required.
-      expect(screen.queryByText(/Any one of/)).not.toBeInTheDocument();
-      expect(screen.getByText("Still needed: a")).toBeInTheDocument();
+      expect(screen.queryByText(/填一个/)).not.toBeInTheDocument();
+      expect(screen.getByText("还要填：a")).toBeInTheDocument();
     });
 
     it("renders an autocomplete field for a name that collides with Object.prototype", async () => {
@@ -351,7 +351,7 @@ describe("ResourceTemplatePanel", () => {
       const input = screen.getByRole("textbox", { name: "toString" });
       expect(input).toBeInTheDocument();
       await user.type(input, "v");
-      await user.click(screen.getByRole("button", { name: "Read Resource" }));
+      await user.click(screen.getByRole("button", { name: "读取资源" }));
       expect(onReadResource).toHaveBeenCalledWith("x://v");
     });
 

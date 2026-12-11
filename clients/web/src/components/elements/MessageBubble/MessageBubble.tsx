@@ -12,7 +12,7 @@ export interface MessageBubbleProps {
 }
 
 function formatRoleLabel(index: number, role: string): string {
-  return `[${index}] role: ${role}`;
+  return `[${index}] 角色：${role}`;
 }
 
 // PromptMessage/SamplingMessage content unions in the SDK are wider than

@@ -36,7 +36,7 @@ export interface ClearOAuthConfirmModalProps {
 const ConfirmModal = Modal.withProps({
   size: "md",
   centered: true,
-  title: "Clear OAuth",
+  title: "清除登录状态",
 });
 const Actions = Group.withProps({ justify: "flex-end", gap: "sm", mt: "md" });
 const BoldInline = Text.withProps({ component: "span", fw: 600 });
@@ -49,16 +49,16 @@ const ConfirmButton = Button.withProps({ color: "red" });
  */
 function promptCopy(disconnects: boolean, revokes: boolean): string {
   const grant = revokes
-    ? ", and the grant revoked at the authorization server if it supports revocation"
+    ? "，授权服务器支持撤销的话，那边的授权也会撤掉"
     : "";
-  const session = disconnects ? ". The session will disconnect" : "";
+  const session = disconnects ? "。当前连接会断开" : "";
   const unrevoked = revokes
     ? ""
-    : ". Revoke on clear is off for this server, so tokens already issued stay valid until they expire";
+    : "。这台服务器关掉了「清除时撤销」，已经发出的 token 在过期前仍然有效";
   const next = disconnects
-    ? "Reconnect to run a fresh authorization flow."
-    : "Connect to run a fresh authorization flow.";
-  return `${grant}${session}${unrevoked}. ${next}`;
+    ? "重新连接会再走一遍授权。"
+    : "连接时会再走一遍授权。";
+  return `${grant}${session}${unrevoked}。${next}`;
 }
 
 export function ClearOAuthConfirmModal({
@@ -73,13 +73,14 @@ export function ClearOAuthConfirmModal({
     <ConfirmModal opened={opened} onClose={onCancel}>
       <Stack gap="md">
         <Text size="sm">
-          Are you sure? The stored OAuth tokens and client registration for{" "}
-          <BoldInline>{serverName}</BoldInline> will be removed
+          确定要清除吗？{" "}
+          <BoldInline>{serverName}</BoldInline>{" "}
+          存着的 OAuth token 和客户端注册会被删掉
           {promptCopy(disconnects, revokes)}
         </Text>
         <Actions>
-          <CancelButton onClick={onCancel}>Cancel</CancelButton>
-          <ConfirmButton onClick={onConfirm}>Clear OAuth</ConfirmButton>
+          <CancelButton onClick={onCancel}>取消</CancelButton>
+          <ConfirmButton onClick={onConfirm}>清除登录状态</ConfirmButton>
         </Actions>
       </Stack>
     </ConfirmModal>

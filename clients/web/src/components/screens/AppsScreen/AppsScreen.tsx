@@ -170,7 +170,7 @@ const BackToInputButton = Button.withProps({
 
 const CloseIconButton = ActionIcon.withProps({
   variant: "subtle",
-  "aria-label": "Close",
+  "aria-label": "关闭",
 });
 
 // The host-controlled box the running app sits within. Its size is driven by
@@ -575,7 +575,7 @@ export function AppsScreen({
       <ScreenLayout>
         <ContentCard>
           <EmptyState>
-            MCP Apps are unavailable — the sandbox could not be reached.
+            MCP 应用现在用不了，沙箱没连上。
           </EmptyState>
         </ContentCard>
       </ScreenLayout>
@@ -630,15 +630,15 @@ export function AppsScreen({
               <HeaderActions>
                 {running && selectedHasFields && (
                   <BackToInputButton onClick={handleBackToInput}>
-                    Back to Input
+                    返回填写
                   </BackToInputButton>
                 )}
                 {running && (
-                  <Tooltip label={maximized ? "Restore" : "Maximize"}>
+                  <Tooltip label={maximized ? "还原" : "最大化"}>
                     <ActionIcon
                       variant="subtle"
                       onClick={() => setMaximized((m) => !m)}
-                      aria-label={maximized ? "Restore" : "Maximize"}
+                      aria-label={maximized ? "还原" : "最大化"}
                     >
                       {maximized ? (
                         <MdFullscreenExit aria-hidden size={20} />
@@ -648,7 +648,7 @@ export function AppsScreen({
                     </ActionIcon>
                   </Tooltip>
                 )}
-                <Tooltip label="Close">
+                <Tooltip label="关闭">
                   <CloseIconButton onClick={handleClose}>
                     <MdClose aria-hidden size={20} />
                   </CloseIconButton>
@@ -691,7 +691,7 @@ export function AppsScreen({
                     retry path remains possible. */}
                 {appError && (
                   <AppErrorPanel data-testid="apps-error">
-                    <AppErrorTitle>App failed to load</AppErrorTitle>
+                    <AppErrorTitle>这个应用没打开</AppErrorTitle>
                     <AppErrorMessage>{errorMessage(appError)}</AppErrorMessage>
                   </AppErrorPanel>
                 )}
@@ -711,17 +711,17 @@ export function AppsScreen({
                       onClick={handleStagePartialInput}
                       data-testid="apps-stage"
                     >
-                      Stage partial input
+                      暂存一部分
                     </StagePartialButton>
                     {partialStages.length > 0 && (
                       <>
                         <PartialStageCount>
-                          {partialStages.length} staged
+                          已暂存 {partialStages.length} 份
                         </PartialStageCount>
                         <CompactSubtleButton
                           onClick={() => setPartialStages([])}
                         >
-                          Clear staged
+                          清掉暂存
                         </CompactSubtleButton>
                       </>
                     )}
@@ -741,7 +741,7 @@ export function AppsScreen({
             {running && messages.length > 0 && (
               <PinnedPanel data-testid="apps-messages">
                 <MessagesHeading>
-                  Messages from app ({messages.length})
+                  应用发来的消息（{messages.length}）
                 </MessagesHeading>
                 <LogScroll>
                   <MessageLogStack>
@@ -749,7 +749,7 @@ export function AppsScreen({
                       <MessageItem key={message.id}>
                         <MessageItemStack>
                           <MonoCaption>
-                            [{index}] role: {message.role}
+                            [{index}] 角色：{message.role}
                           </MonoCaption>
                           {message.content.map((block, blockIndex) => (
                             <ContentViewer
@@ -773,10 +773,10 @@ export function AppsScreen({
                     aria-expanded={appLogsExpanded}
                     aria-controls="apps-logs-region"
                   >
-                    App logs ({appLogs.length})
+                    应用日志（{appLogs.length}）
                   </CompactSubtleButton>
                   <CompactSubtleButton onClick={() => setAppLogs([])}>
-                    Clear
+                    清空
                   </CompactSubtleButton>
                 </PanelHeaderRow>
                 <Collapse in={appLogsExpanded} id="apps-logs-region">
@@ -798,7 +798,7 @@ export function AppsScreen({
             )}
           </ContentStack>
         ) : (
-          <EmptyState>Select an app to view details</EmptyState>
+          <EmptyState>先在左边选一个应用</EmptyState>
         )}
       </ContentCard>
     </ScreenLayout>

@@ -32,11 +32,11 @@ describe("ToolRunHistoryPanel", () => {
       <ToolRunHistoryPanel runs={runs} isExecuting={false} onRerun={vi.fn()} />,
     );
     expect(screen.getAllByTestId("tool-run")).toHaveLength(3);
-    expect(screen.getByText("Run #3")).toBeInTheDocument();
+    expect(screen.getByText("第 3 次")).toBeInTheDocument();
     expect(screen.getAllByText("OK")).toHaveLength(2);
-    expect(screen.getByText("Error")).toBeInTheDocument();
+    expect(screen.getByText("没成功")).toBeInTheDocument();
     expect(
-      screen.getByText("Tick two runs to compare them"),
+      screen.getByText("勾选两次运行来对比"),
     ).toBeInTheDocument();
   });
 
@@ -46,12 +46,12 @@ describe("ToolRunHistoryPanel", () => {
     const { rerender } = renderWithMantine(
       <ToolRunHistoryPanel runs={runs} isExecuting={false} onRerun={onRerun} />,
     );
-    await user.click(screen.getByRole("button", { name: "Re-run Run #2" }));
+    await user.click(screen.getByRole("button", { name: "再运行第 2 次" }));
     expect(onRerun).toHaveBeenCalledWith(runs[1]);
 
     rerender(<ToolRunHistoryPanel runs={runs} isExecuting onRerun={onRerun} />);
     expect(
-      screen.getByRole("button", { name: "Re-run Run #2" }),
+      screen.getByRole("button", { name: "再运行第 2 次" }),
     ).toBeDisabled();
   });
 
@@ -60,9 +60,9 @@ describe("ToolRunHistoryPanel", () => {
     renderWithMantine(
       <ToolRunHistoryPanel runs={runs} isExecuting={false} onRerun={vi.fn()} />,
     );
-    await user.click(screen.getByRole("button", { name: "Expand Run #3" }));
+    await user.click(screen.getByRole("button", { name: "展开第 3 次" }));
     expect(
-      screen.getByRole("button", { name: "Collapse Run #3" }),
+      screen.getByRole("button", { name: "收起第 3 次" }),
     ).toBeInTheDocument();
   });
 
@@ -71,14 +71,14 @@ describe("ToolRunHistoryPanel", () => {
     renderWithMantine(
       <ToolRunHistoryPanel runs={runs} isExecuting={false} onRerun={vi.fn()} />,
     );
-    const compare = screen.getByRole("button", { name: "Compare" });
+    const compare = screen.getByRole("button", { name: "对比" });
     expect(compare).toBeDisabled();
-    await user.click(screen.getByRole("checkbox", { name: "Compare Run #3" }));
+    await user.click(screen.getByRole("checkbox", { name: "对比第 3 次" }));
     expect(compare).toBeDisabled();
-    await user.click(screen.getByRole("checkbox", { name: "Compare Run #1" }));
-    expect(screen.getByText("Run #1 and Run #3 selected")).toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: "对比第 1 次" }));
+    expect(screen.getByText("已选第 1 次和第 3 次")).toBeInTheDocument();
     await user.click(compare);
-    expect(await screen.findByText("Run #1 → Run #3")).toBeInTheDocument();
+    expect(await screen.findByText("第 1 次 → 第 3 次")).toBeInTheDocument();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     await user.keyboard("{Escape}");
     await waitFor(() =>
@@ -86,14 +86,14 @@ describe("ToolRunHistoryPanel", () => {
     );
 
     // A third tick drops the oldest selection (Run #3).
-    await user.click(screen.getByRole("checkbox", { name: "Compare Run #2" }));
-    expect(screen.getByText("Run #1 and Run #2 selected")).toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: "对比第 2 次" }));
+    expect(screen.getByText("已选第 1 次和第 2 次")).toBeInTheDocument();
     expect(
-      screen.getByRole("checkbox", { name: "Compare Run #3" }),
+      screen.getByRole("checkbox", { name: "对比第 3 次" }),
     ).not.toBeChecked();
 
     // Unticking one leaves nothing to compare.
-    await user.click(screen.getByRole("checkbox", { name: "Compare Run #2" }));
+    await user.click(screen.getByRole("checkbox", { name: "对比第 2 次" }));
     expect(compare).toBeDisabled();
   });
 
@@ -102,9 +102,9 @@ describe("ToolRunHistoryPanel", () => {
     const { rerender } = renderWithMantine(
       <ToolRunHistoryPanel runs={runs} isExecuting={false} onRerun={vi.fn()} />,
     );
-    await user.click(screen.getByRole("checkbox", { name: "Compare Run #3" }));
-    await user.click(screen.getByRole("checkbox", { name: "Compare Run #1" }));
-    await user.click(screen.getByRole("button", { name: "Compare" }));
+    await user.click(screen.getByRole("checkbox", { name: "对比第 3 次" }));
+    await user.click(screen.getByRole("checkbox", { name: "对比第 1 次" }));
+    await user.click(screen.getByRole("button", { name: "对比" }));
     expect(await screen.findByTestId("tool-run-diff")).toBeInTheDocument();
     rerender(
       <ToolRunHistoryPanel
@@ -116,12 +116,12 @@ describe("ToolRunHistoryPanel", () => {
     await waitFor(() =>
       expect(screen.queryByTestId("tool-run-diff")).toBeNull(),
     );
-    expect(screen.getByRole("button", { name: "Compare" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "对比" })).toBeDisabled();
 
     // Ticking a replacement does not reopen the comparison by itself, and the
     // pruned run no longer holds a slot: #3 and #2 are both kept.
-    await user.click(screen.getByRole("checkbox", { name: "Compare Run #2" }));
-    expect(screen.getByText("Run #2 and Run #3 selected")).toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: "对比第 2 次" }));
+    expect(screen.getByText("已选第 2 次和第 3 次")).toBeInTheDocument();
     expect(screen.queryByTestId("tool-run-diff")).toBeNull();
   });
 });

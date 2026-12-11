@@ -62,14 +62,13 @@ const CLIENT_EXPERIMENTAL_TOGGLE_METADATA: Record<
   ClientToggleMetadata
 > = {
   "experimental/customSampling": {
-    label: "Custom sampling",
+    label: "自定义采样",
     description:
-      "Allow servers to invoke client-defined sampling strategies via experimental/sampling.* methods.",
+      "允许服务器通过 experimental/sampling.* 方法调用客户端自己定义的采样策略。",
   },
   "experimental/batchRequests": {
-    label: "Batch requests",
-    description:
-      "Send multiple JSON-RPC requests in a single call and receive a batched response.",
+    label: "批量请求",
+    description: "一次调用里发多条 JSON-RPC 请求，并收到打包的响应。",
   },
 };
 
@@ -99,17 +98,17 @@ const RemoveIcon = ActionIcon.withProps({
 });
 
 const HeaderNameInput = TextInput.withProps({
-  placeholder: "Header name",
+  placeholder: "请求头名",
   rightSectionPointerEvents: "auto",
 });
 
 const HeaderValueInput = TextInput.withProps({
-  placeholder: "Header value",
+  placeholder: "请求头值",
   rightSectionPointerEvents: "auto",
 });
 
 const ResponseTextarea = Textarea.withProps({
-  "aria-label": "Response",
+  "aria-label": "响应",
   ff: "monospace",
   readOnly: true,
   autosize: true,
@@ -127,7 +126,7 @@ const ErrorBadge = Badge.withProps({
 });
 
 function formatDuration(ms: number): string {
-  return `${ms}ms`;
+  return `${ms} 毫秒`;
 }
 
 function formatTimestamp(date: Date): string {
@@ -172,7 +171,7 @@ function getCapabilityMethods(value: object): string[] | undefined {
 }
 
 function formatMethods(methods: string[]): string {
-  return `Methods: ${methods.join(", ")}`;
+  return `方法：${methods.join(", ")}`;
 }
 
 function getClientToggleNames(
@@ -207,13 +206,13 @@ export function ExperimentalFeaturesPanel({
   return (
     <Stack gap="md">
       <Alert variant="warning">
-        These features are non-standard and may change or be removed.
+        这些功能不在标准里，以后可能改掉或拿掉。
       </Alert>
 
-      <Title order={5}>Server Experimental Capabilities:</Title>
+      <Title order={5}>服务器的实验功能：</Title>
 
       {serverEntries.length === 0 ? (
-        <Text c="dimmed">No experimental capabilities</Text>
+        <Text c="dimmed">还没有实验功能</Text>
       ) : (
         serverEntries.map(([name, value]) => {
           const description = getCapabilityDescription(value);
@@ -228,7 +227,7 @@ export function ExperimentalFeaturesPanel({
                 )}
                 <Group>
                   <CompactButton onClick={() => onTestCapability(name)}>
-                    Test →
+                    试试
                   </CompactButton>
                 </Group>
               </Stack>
@@ -239,7 +238,7 @@ export function ExperimentalFeaturesPanel({
 
       <Divider />
 
-      <Title order={5}>Client Experimental Capabilities:</Title>
+      <Title order={5}>客户端的实验功能：</Title>
 
       {getClientToggleNames(clientExperimental).map((name) => {
         const metadata = CLIENT_EXPERIMENTAL_TOGGLE_METADATA[name];
@@ -262,9 +261,9 @@ export function ExperimentalFeaturesPanel({
 
       <Divider />
 
-      <Title order={5}>Advanced JSON-RPC Tester</Title>
+      <Title order={5}>JSON-RPC 高级测试</Title>
 
-      <HintText>Send raw JSON-RPC requests to test ANY method</HintText>
+      <HintText>发原始 JSON-RPC 请求，测任意方法</HintText>
 
       {customHeaders.map((header, index) => (
         <Group key={index}>
@@ -301,12 +300,12 @@ export function ExperimentalFeaturesPanel({
       ))}
 
       <Group>
-        <CompactButton onClick={onAddHeader}>+ Add Header</CompactButton>
+        <CompactButton onClick={onAddHeader}>添加请求头</CompactButton>
       </Group>
 
       <JsonEditor
-        label="Request"
-        ariaLabel="Request"
+        label="请求"
+        ariaLabel="请求"
         value={requestDraft}
         onChange={onRequestChange}
         minLines={6}
@@ -314,12 +313,12 @@ export function ExperimentalFeaturesPanel({
       />
 
       <Group>
-        <Button onClick={onSendRequest}>Send Request</Button>
+        <Button onClick={onSendRequest}>发送请求</Button>
         {/* Beside Send rather than inside the editor: Ace renders its own
             DOM and has no `rightSection` to hang a control in. */}
         {requestDraft ? (
           <Button variant="default" onClick={() => onRequestChange("")}>
-            Clear
+            清除
           </Button>
         ) : null}
       </Group>
@@ -327,26 +326,26 @@ export function ExperimentalFeaturesPanel({
       {response && (
         <>
           <Group gap="xs">
-            <ResponseLabel>Response</ResponseLabel>
-            {isErrorResponse(response) && <ErrorBadge>Error</ErrorBadge>}
+            <ResponseLabel>响应</ResponseLabel>
+            {isErrorResponse(response) && <ErrorBadge>出错</ErrorBadge>}
           </Group>
           <ResponseTextarea value={formatResponse(response)} />
           <Group>
-            <CompactButton onClick={onCopyResponse}>Copy</CompactButton>
+            <CompactButton onClick={onCopyResponse}>复制</CompactButton>
           </Group>
         </>
       )}
 
       {requestHistory.length > 0 && (
         <>
-          <Title order={5}>Request History:</Title>
+          <Title order={5}>请求记录：</Title>
           <Table>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>Timestamp</Table.Th>
-                <Table.Th>Method</Table.Th>
-                <Table.Th>Status</Table.Th>
-                <Table.Th>Duration</Table.Th>
+                <Table.Th>时间</Table.Th>
+                <Table.Th>方法</Table.Th>
+                <Table.Th>状态</Table.Th>
+                <Table.Th>耗时</Table.Th>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>

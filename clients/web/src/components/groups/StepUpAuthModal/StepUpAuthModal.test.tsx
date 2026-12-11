@@ -22,7 +22,7 @@ describe("StepUpAuthModal", () => {
       />,
     );
     expect(
-      screen.queryByText(/Additional permissions required/i),
+      screen.queryByText(/还要再批权限/i),
     ).not.toBeInTheDocument();
   });
 
@@ -37,17 +37,17 @@ describe("StepUpAuthModal", () => {
       />,
     );
     expect(
-      screen.getByText(/Additional permissions required/i),
+      screen.getByText(/还要再批权限/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/get_temp/)).toBeInTheDocument();
-    expect(screen.getByText("Scopes to authorize")).toBeInTheDocument();
+    expect(screen.getByText("要授权的范围")).toBeInTheDocument();
     // The whole union renders — challenged scope tagged "new", the rest carried
     // over from the prior grant and tagged "already granted".
     expect(screen.getByText("weather:read")).toBeInTheDocument();
     expect(screen.getByText("tools:read")).toBeInTheDocument();
     expect(screen.getByText("mcp")).toBeInTheDocument();
-    expect(screen.getByText("new")).toBeInTheDocument();
-    expect(screen.getAllByText("already granted")).toHaveLength(2);
+    expect(screen.getByText("新增")).toBeInTheDocument();
+    expect(screen.getAllByText("已有")).toHaveLength(2);
     expect(
       screen.getByText(
         /redirected to authorize, then returned to the inspector/i,
@@ -66,9 +66,9 @@ describe("StepUpAuthModal", () => {
         onCancel={vi.fn()}
       />,
     );
-    expect(screen.getByText("Additional scopes needed")).toBeInTheDocument();
+    expect(screen.getByText("还要这些 scope")).toBeInTheDocument();
     expect(screen.getByText("weather:read")).toBeInTheDocument();
-    expect(screen.queryByText("Scopes to authorize")).not.toBeInTheDocument();
+    expect(screen.queryByText("要授权的范围")).not.toBeInTheDocument();
   });
 
   it("uses EMA copy when enterpriseManaged is true", () => {
@@ -120,7 +120,7 @@ describe("StepUpAuthModal", () => {
         onCancel={vi.fn()}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /^Authorize$/ }));
+    await user.click(screen.getByRole("button", { name: /^授权$/ }));
     expect(onAuthorize).toHaveBeenCalledOnce();
   });
 
@@ -135,7 +135,7 @@ describe("StepUpAuthModal", () => {
         onCancel={onCancel}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /^Cancel$/ }));
+    await user.click(screen.getByRole("button", { name: /^取消$/ }));
     expect(onCancel).toHaveBeenCalledOnce();
   });
 });

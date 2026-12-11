@@ -97,26 +97,26 @@ export function LogStreamPanel({
   return (
     <PanelContainer>
       <HeaderRow>
-        <PanelHeading>Log Stream</PanelHeading>
+        <PanelHeading>日志流</PanelHeading>
         <Group>
           <SortToggle
             value={sortDirection}
             onChange={onSortChange}
-            aria-label="Logs sort direction"
+            aria-label="日志排序"
           />
           <Button
             variant="default"
             onClick={onClear}
             disabled={entries.length === 0}
           >
-            Clear
+            清空
           </Button>
           <Button
             variant="default"
             onClick={onExport}
             disabled={entries.length === 0}
           >
-            Export
+            导出
           </Button>
         </Group>
       </HeaderRow>
@@ -132,7 +132,7 @@ export function LogStreamPanel({
         </EmbeddableScrollArea>
       ) : (
         <EmptyCenter>
-          <Text c="dimmed">No log entries</Text>
+          <Text c="dimmed">没有日志</Text>
         </EmptyCenter>
       )}
     </PanelContainer>

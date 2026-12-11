@@ -19,6 +19,11 @@ const FG: Record<FetchRequestCategory, string> = {
   auth: "var(--inspector-badge-auth-fg)",
 };
 
+const LABEL: Record<FetchRequestCategory, string> = {
+  transport: "传输",
+  auth: "认证",
+};
+
 /**
  * Badge tagging a Network entry's request category — `transport` (blue) or
  * `auth` (violet). Surfaces come from `--inspector-badge-*` tokens: a tinted
@@ -28,7 +33,7 @@ const FG: Record<FetchRequestCategory, string> = {
 export function CategoryBadge({ category }: CategoryBadgeProps) {
   return (
     <Badge autoContrast={false} bg={BG[category]} c={FG[category]}>
-      {category}
+      {LABEL[category]}
     </Badge>
   );
 }

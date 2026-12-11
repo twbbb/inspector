@@ -192,23 +192,23 @@ function ControlledAppsScreen(overrides: Partial<AppsScreenProps> = {}) {
 describe("AppsScreen", () => {
   it("renders the empty selection state", () => {
     renderWithMantine(<AppsScreen {...buildProps()} />);
-    expect(screen.getByText("Select an app to view details")).toBeVisible();
-    expect(screen.getByText("MCP Apps (3)")).toBeInTheDocument();
+    expect(screen.getByText("先在左边选一个应用")).toBeVisible();
+    expect(screen.getByText("MCP 应用 (3)")).toBeInTheDocument();
   });
 
   it("shows 'No apps available' when the tool list is empty", () => {
     renderWithMantine(<AppsScreen {...buildProps({ tools: [] })} />);
-    expect(screen.getByText("No apps available")).toBeInTheDocument();
-    expect(screen.getByText("MCP Apps (0)")).toBeInTheDocument();
+    expect(screen.getByText("还没有应用")).toBeInTheDocument();
+    expect(screen.getByText("MCP 应用 (0)")).toBeInTheDocument();
   });
 
   it("renders the unavailable state when no sandbox path is provided", () => {
     renderWithMantine(
       <AppsScreen {...buildProps({ sandboxPath: undefined })} />,
     );
-    expect(screen.getByText(/MCP Apps are unavailable/i)).toBeInTheDocument();
+    expect(screen.getByText(/沙箱没连上/)).toBeInTheDocument();
     // The sidebar / app list is not rendered in the unavailable state.
-    expect(screen.queryByText("MCP Apps (3)")).not.toBeInTheDocument();
+    expect(screen.queryByText("MCP 应用 (3)")).not.toBeInTheDocument();
   });
 
   it("surfaces a bridge factory failure via onError", async () => {
@@ -236,7 +236,7 @@ describe("AppsScreen", () => {
   it("filters the list via the search input", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledAppsScreen />);
-    await user.type(screen.getByPlaceholderText("Search apps..."), "weather");
+    await user.type(screen.getByPlaceholderText("搜索应用…"), "weather");
     expect(screen.getByText("Weather Widget")).toBeInTheDocument();
     expect(screen.queryByText("Ops Dashboard")).not.toBeInTheDocument();
   });
@@ -244,8 +244,8 @@ describe("AppsScreen", () => {
   it("shows 'No matching apps' when search yields no results", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledAppsScreen />);
-    await user.type(screen.getByPlaceholderText("Search apps..."), "zzz");
-    expect(screen.getByText("No matching apps")).toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText("搜索应用…"), "zzz");
+    expect(screen.getByText("没有匹配的应用")).toBeInTheDocument();
   });
 
   it("opens the detail panel when a fielded app is selected", async () => {
@@ -259,7 +259,7 @@ describe("AppsScreen", () => {
     expect(onSelectApp).toHaveBeenCalledWith("weather");
     expect(onOpenApp).not.toHaveBeenCalled();
     expect(
-      screen.getByRole("button", { name: /Open App/ }),
+      screen.getByRole("button", { name: /打开应用/ }),
     ).toBeInTheDocument();
   });
 
@@ -271,7 +271,7 @@ describe("AppsScreen", () => {
     expect(onOpenApp).toHaveBeenCalledWith("ops", {});
     // Renderer iframe replaces the form; Open App button is gone.
     expect(
-      screen.queryByRole("button", { name: /Open App/ }),
+      screen.queryByRole("button", { name: /打开应用/ }),
     ).not.toBeInTheDocument();
     expect(screen.getByTitle("Ops Dashboard")).toBeInTheDocument();
   });
@@ -296,7 +296,7 @@ describe("AppsScreen", () => {
     expect(onOpenApp).toHaveBeenCalledTimes(1);
     // Renderer mounted; the Open App button is gone.
     expect(
-      screen.queryByRole("button", { name: /Open App/ }),
+      screen.queryByRole("button", { name: /打开应用/ }),
     ).not.toBeInTheDocument();
     expect(screen.getByTitle("Weather Widget")).toBeInTheDocument();
   });
@@ -307,7 +307,7 @@ describe("AppsScreen", () => {
     // Give the effect a chance to run; with no selection it must stay idle.
     await Promise.resolve();
     expect(onOpenApp).not.toHaveBeenCalled();
-    expect(screen.getByText("Select an app to view details")).toBeVisible();
+    expect(screen.getByText("先在左边选一个应用")).toBeVisible();
   });
 
   it("invokes onOpenApp with form values when Open App is clicked", async () => {
@@ -317,7 +317,7 @@ describe("AppsScreen", () => {
     await user.click(screen.getByText("Weather Widget"));
     const cityField = screen.getByRole("textbox", { name: /city/i });
     await user.type(cityField, "Reykjavik");
-    await user.click(screen.getByRole("button", { name: /Open App/ }));
+    await user.click(screen.getByRole("button", { name: /打开应用/ }));
     expect(onOpenApp).toHaveBeenCalledWith("weather", { city: "Reykjavik" });
     expect(screen.getByTitle("Weather Widget")).toBeInTheDocument();
   });
@@ -340,14 +340,14 @@ describe("AppsScreen", () => {
       <ControlledAppsScreen tools={[numericApp]} onOpenApp={onOpenApp} />,
     );
     await user.click(screen.getByText("Chart Widget"));
-    await user.click(screen.getByLabelText("Edit as JSON"));
-    await setAceTextByLabel(/Arguments JSON/, '{"count":"01"}');
-    await user.click(screen.getByRole("button", { name: /Open App/ }));
+    await user.click(screen.getByLabelText("用 JSON 编辑"));
+    await setAceTextByLabel(/参数 JSON/, '{"count":"01"}');
+    await user.click(screen.getByRole("button", { name: /打开应用/ }));
 
     expect(onOpenApp).not.toHaveBeenCalled();
 
-    await setAceTextByLabel(/Arguments JSON/, '{"count":1}');
-    await user.click(screen.getByRole("button", { name: /Open App/ }));
+    await setAceTextByLabel(/参数 JSON/, '{"count":1}');
+    await user.click(screen.getByRole("button", { name: /打开应用/ }));
     expect(onOpenApp).toHaveBeenCalledWith("chart", { count: 1 });
   });
 
@@ -357,7 +357,7 @@ describe("AppsScreen", () => {
     renderWithMantine(<ControlledAppsScreen onOpenApp={onOpenApp} />);
     await user.click(screen.getByText("Cohort Data"));
     // Open without editing the metric field: its default must still be sent.
-    await user.click(screen.getByRole("button", { name: /Open App/ }));
+    await user.click(screen.getByRole("button", { name: /打开应用/ }));
     expect(onOpenApp).toHaveBeenCalledWith("cohorts", { metric: "retention" });
   });
 
@@ -369,10 +369,10 @@ describe("AppsScreen", () => {
       screen.getByRole("textbox", { name: /city/i }),
       "Reykjavik",
     );
-    await user.click(screen.getByRole("button", { name: /Open App/ }));
-    await user.click(screen.getByRole("button", { name: /Back to Input/ }));
+    await user.click(screen.getByRole("button", { name: /打开应用/ }));
+    await user.click(screen.getByRole("button", { name: /返回填写/ }));
     expect(
-      screen.getByRole("button", { name: /Open App/ }),
+      screen.getByRole("button", { name: /打开应用/ }),
     ).toBeInTheDocument();
   });
 
@@ -381,7 +381,7 @@ describe("AppsScreen", () => {
     renderWithMantine(<ControlledAppsScreen />);
     await user.click(screen.getByText("Ops Dashboard"));
     expect(
-      screen.queryByRole("button", { name: /Back to Input/ }),
+      screen.queryByRole("button", { name: /返回填写/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -389,11 +389,11 @@ describe("AppsScreen", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledAppsScreen />);
     await user.click(screen.getByText("Ops Dashboard"));
-    expect(screen.getByText("MCP Apps (3)")).toBeInTheDocument();
-    await user.click(screen.getByLabelText("Maximize"));
-    expect(screen.queryByText("MCP Apps (3)")).not.toBeInTheDocument();
-    await user.click(screen.getByLabelText("Restore"));
-    expect(screen.getByText("MCP Apps (3)")).toBeInTheDocument();
+    expect(screen.getByText("MCP 应用 (3)")).toBeInTheDocument();
+    await user.click(screen.getByLabelText("最大化"));
+    expect(screen.queryByText("MCP 应用 (3)")).not.toBeInTheDocument();
+    await user.click(screen.getByLabelText("还原"));
+    expect(screen.getByText("MCP 应用 (3)")).toBeInTheDocument();
   });
 
   it("sizes the renderer frame to the view-reported height", async () => {
@@ -460,7 +460,7 @@ describe("AppsScreen", () => {
     const { factory, bridges } = createEventBridgeFactory();
     renderWithMantine(<ControlledAppsScreen bridgeFactory={factory} />);
     await user.click(screen.getByText("Ops Dashboard"));
-    expect(screen.getByText("MCP Apps (3)")).toBeInTheDocument();
+    expect(screen.getByText("MCP 应用 (3)")).toBeInTheDocument();
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();
@@ -468,7 +468,7 @@ describe("AppsScreen", () => {
     const result = await requestDisplayMode(bridges, "fullscreen");
     expect(result).toEqual({ mode: "fullscreen" });
     // Fullscreen hides the sidebar (same effect as the Maximize button).
-    expect(screen.queryByText("MCP Apps (3)")).not.toBeInTheDocument();
+    expect(screen.queryByText("MCP 应用 (3)")).not.toBeInTheDocument();
   });
 
   it("declines an unsupported display mode, returning the current mode", async () => {
@@ -484,7 +484,7 @@ describe("AppsScreen", () => {
     // ("inline") returned, and the sidebar stays visible.
     const result = await requestDisplayMode(bridges, "pip");
     expect(result).toEqual({ mode: "inline" });
-    expect(screen.getByText("MCP Apps (3)")).toBeInTheDocument();
+    expect(screen.getByText("MCP 应用 (3)")).toBeInTheDocument();
   });
 
   it("restores inline via request-display-mode after maximizing", async () => {
@@ -497,10 +497,10 @@ describe("AppsScreen", () => {
       await Promise.resolve();
     });
     await requestDisplayMode(bridges, "fullscreen");
-    expect(screen.queryByText("MCP Apps (3)")).not.toBeInTheDocument();
+    expect(screen.queryByText("MCP 应用 (3)")).not.toBeInTheDocument();
     const result = await requestDisplayMode(bridges, "inline");
     expect(result).toEqual({ mode: "inline" });
-    expect(screen.getByText("MCP Apps (3)")).toBeInTheDocument();
+    expect(screen.getByText("MCP 应用 (3)")).toBeInTheDocument();
   });
 
   it("surfaces ui/message content from the view in the message log", async () => {
@@ -514,7 +514,7 @@ describe("AppsScreen", () => {
     await sendUiMessage(bridges, [
       { type: "text", text: "hello from the app" },
     ]);
-    expect(screen.getByText(/Messages from app \(1\)/)).toBeInTheDocument();
+    expect(screen.getByText(/应用发来的消息（1）/)).toBeInTheDocument();
     expect(screen.getByText(/hello from the app/)).toBeInTheDocument();
     expect(screen.getByTestId("apps-messages")).toBeInTheDocument();
   });
@@ -528,10 +528,10 @@ describe("AppsScreen", () => {
       expect(bridges.at(-1)?.onmessage).toBeTypeOf("function"),
     );
     await requestDisplayMode(bridges, "fullscreen");
-    expect(screen.queryByText("MCP Apps (3)")).not.toBeInTheDocument();
+    expect(screen.queryByText("MCP 应用 (3)")).not.toBeInTheDocument();
     await sendUiMessage(bridges, [{ type: "text", text: "hi" }]);
     expect(
-      screen.getByRole("heading", { level: 2, name: /Messages from app/ }),
+      screen.getByRole("heading", { level: 2, name: /应用发来的消息/ }),
     ).toBeInTheDocument();
   });
 
@@ -560,9 +560,9 @@ describe("AppsScreen", () => {
     await sendUiMessage(bridges, [
       { type: "text", text: "hello from the app" },
     ]);
-    expect(screen.getByText(/Messages from app/)).toBeInTheDocument();
-    await user.click(screen.getByLabelText("Close"));
-    expect(screen.queryByText(/Messages from app/)).not.toBeInTheDocument();
+    expect(screen.getByText(/应用发来的消息/)).toBeInTheDocument();
+    await user.click(screen.getByLabelText("关闭"));
+    expect(screen.queryByText(/应用发来的消息/)).not.toBeInTheDocument();
   });
 
   it("surfaces app log notifications in a default-expanded collapsible panel with a working Clear", async () => {
@@ -574,7 +574,7 @@ describe("AppsScreen", () => {
       await Promise.resolve();
       await Promise.resolve();
     });
-    expect(screen.queryByText(/App logs/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/应用日志/)).not.toBeInTheDocument();
     await act(async () => {
       emit("loggingmessage", { level: "warning", data: "disk almost full" });
       emit("loggingmessage", {
@@ -583,7 +583,7 @@ describe("AppsScreen", () => {
         data: { code: 500 },
       });
     });
-    const toggle = screen.getByRole("button", { name: /App logs \(2\)/ });
+    const toggle = screen.getByRole("button", { name: /应用日志（2）/ });
     expect(toggle).toBeInTheDocument();
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     // Default-expanded: entries are visible without clicking the toggle.
@@ -596,8 +596,8 @@ describe("AppsScreen", () => {
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     // The toggle points at the collapse region for assistive tech.
     expect(toggle.getAttribute("aria-controls")).toBe("apps-logs-region");
-    await user.click(screen.getByRole("button", { name: "Clear" }));
-    expect(screen.queryByText(/App logs/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "清空" }));
+    expect(screen.queryByText(/应用日志/)).not.toBeInTheDocument();
   });
 
   it("renders a log notification that carries no data without crashing", async () => {
@@ -612,7 +612,7 @@ describe("AppsScreen", () => {
       emit("loggingmessage", { level: "info" });
     });
     expect(
-      screen.getByRole("button", { name: /App logs \(1\)/ }),
+      screen.getByRole("button", { name: /应用日志（1）/ }),
     ).toBeInTheDocument();
   });
 
@@ -630,7 +630,7 @@ describe("AppsScreen", () => {
       }
     });
     expect(
-      screen.getByRole("button", { name: /App logs \(500\)/ }),
+      screen.getByRole("button", { name: /应用日志（500）/ }),
     ).toBeInTheDocument();
     // The very first entry was dropped; the most recent is retained.
     expect(screen.queryByText("log-0")).not.toBeInTheDocument();
@@ -642,9 +642,9 @@ describe("AppsScreen", () => {
     const onCloseApp = vi.fn();
     renderWithMantine(<ControlledAppsScreen onCloseApp={onCloseApp} />);
     await user.click(screen.getByText("Ops Dashboard"));
-    await user.click(screen.getByLabelText("Close"));
+    await user.click(screen.getByLabelText("关闭"));
     expect(onCloseApp).toHaveBeenCalledTimes(1);
-    expect(screen.getByText("Select an app to view details")).toBeVisible();
+    expect(screen.getByText("先在左边选一个应用")).toBeVisible();
   });
 
   it("ignores re-clicking the same app (no duplicate onSelectApp)", async () => {
@@ -672,7 +672,7 @@ describe("AppsScreen", () => {
     // Cohort form is fresh; Reykjavik (the previous tool's input) is gone.
     expect(screen.queryByDisplayValue("Reykjavik")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Open App/ }),
+      screen.getByRole("button", { name: /打开应用/ }),
     ).toBeInTheDocument();
   });
 
@@ -684,8 +684,8 @@ describe("AppsScreen", () => {
     );
     // The indicator's Refresh is the only refresh affordance — no standalone
     // toolbar button duplicating it.
-    expect(screen.getByText("List updated")).toBeInTheDocument();
-    const refreshButtons = screen.getAllByRole("button", { name: "Refresh" });
+    expect(screen.getByText("列表有更新")).toBeInTheDocument();
+    const refreshButtons = screen.getAllByRole("button", { name: "刷新" });
     expect(refreshButtons).toHaveLength(1);
     await user.click(refreshButtons[0]);
     expect(onRefreshList).toHaveBeenCalledTimes(1);
@@ -694,7 +694,7 @@ describe("AppsScreen", () => {
   it("shows no Refresh button when listChanged is false", () => {
     renderWithMantine(<AppsScreen {...buildProps()} />);
     expect(
-      screen.queryByRole("button", { name: "Refresh" }),
+      screen.queryByRole("button", { name: "刷新" }),
     ).not.toBeInTheDocument();
   });
 
@@ -735,11 +735,11 @@ describe("AppsScreen", () => {
     // Sidebar no longer shows Weather Widget; the right pane falls back
     // to the empty selection state since the lookup misses.
     expect(
-      within(screen.getByText("MCP Apps (2)").parentElement!).queryByText(
+      within(screen.getByText("MCP 应用 (2)").parentElement!).queryByText(
         "Weather Widget",
       ),
     ).not.toBeInTheDocument();
-    expect(screen.getByText("Select an app to view details")).toBeVisible();
+    expect(screen.getByText("先在左边选一个应用")).toBeVisible();
   });
 
   describe("data-app-status / data-app-error", () => {
@@ -793,7 +793,7 @@ describe("AppsScreen", () => {
       // The error panel is shown below the frame with the reason, so the
       // failure isn't a silent blank frame.
       expect(screen.getByTestId("apps-error")).toBeInTheDocument();
-      expect(screen.getByText("App failed to load")).toBeInTheDocument();
+      expect(screen.getByText("这个应用没打开")).toBeInTheDocument();
       expect(screen.getByText("connect refused")).toBeInTheDocument();
       // The error is also forwarded to the parent onError.
       expect(onError).toHaveBeenCalledWith(
@@ -814,7 +814,7 @@ describe("AppsScreen", () => {
         await Promise.resolve();
       });
       expect(screen.getByTestId("apps-error")).toBeInTheDocument();
-      await user.click(screen.getByLabelText("Close"));
+      await user.click(screen.getByLabelText("关闭"));
       expect(screen.queryByTestId("apps-error")).not.toBeInTheDocument();
     });
   });
@@ -825,18 +825,18 @@ describe("AppsScreen", () => {
     // No-fields apps don't show the control.
     await user.click(screen.getByText("Ops Dashboard"));
     expect(
-      screen.queryByRole("button", { name: "Stage partial input" }),
+      screen.queryByRole("button", { name: "暂存一部分" }),
     ).not.toBeInTheDocument();
     // Fielded apps do.
     await user.click(screen.getByText("Weather Widget"));
-    const stage = screen.getByRole("button", { name: "Stage partial input" });
+    const stage = screen.getByRole("button", { name: "暂存一部分" });
     expect(stage).toBeInTheDocument();
-    expect(screen.queryByText(/staged/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/已暂存/)).not.toBeInTheDocument();
     await user.click(stage);
     await user.click(stage);
-    expect(screen.getByText("2 staged")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Clear staged" }));
-    expect(screen.queryByText(/staged/)).not.toBeInTheDocument();
+    expect(screen.getByText("已暂存 2 份")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "清掉暂存" }));
+    expect(screen.queryByText(/已暂存/)).not.toBeInTheDocument();
   });
 
   it("replays staged partial inputs before the final tool-input on Open App", async () => {
@@ -874,10 +874,10 @@ describe("AppsScreen", () => {
     await user.click(screen.getByText("Weather Widget"));
     // Fill the required field so Open App is enabled, then stage two snapshots.
     await user.type(screen.getByRole("textbox", { name: /city/i }), "NYC");
-    const stage = screen.getByRole("button", { name: "Stage partial input" });
+    const stage = screen.getByRole("button", { name: "暂存一部分" });
     await user.click(stage);
     await user.click(stage);
-    await user.click(screen.getByRole("button", { name: /Open App/ }));
+    await user.click(screen.getByRole("button", { name: /打开应用/ }));
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();

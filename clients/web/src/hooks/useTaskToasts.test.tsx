@@ -168,7 +168,7 @@ describe("useTaskToasts", () => {
       expect(notificationsMock.show).toHaveBeenCalledTimes(1);
       expect(notificationsMock.show.mock.calls[0][0]).toMatchObject({
         id: taskToastId("t1"),
-        title: "Task working",
+        title: "任务进行中",
         autoClose: false,
       });
     });
@@ -180,7 +180,7 @@ describe("useTaskToasts", () => {
       expect(notificationsMock.show).toHaveBeenCalledTimes(1);
       expect(notificationsMock.update.mock.calls[0][0]).toMatchObject({
         id: taskToastId("t1"),
-        title: "Task input_required",
+        title: "任务等你填写",
       });
     });
 
@@ -219,7 +219,7 @@ describe("useTaskToasts", () => {
       expect(notificationsMock.update).toHaveBeenCalledTimes(1);
       expect(notificationsMock.update.mock.calls[0][0]).toMatchObject({
         id: taskToastId("t1"),
-        title: "Task cancelled",
+        title: "任务已取消",
       });
       // Dropped from the live set, so a trailing "cancelled" status tick must
       // not re-show it.
@@ -233,7 +233,7 @@ describe("useTaskToasts", () => {
       h.cancelled("t1");
       expect(notificationsMock.show).toHaveBeenCalledTimes(1);
       expect(notificationsMock.show.mock.calls[0][0]).toMatchObject({
-        title: "Task cancelled",
+        title: "任务已取消",
       });
     });
   });

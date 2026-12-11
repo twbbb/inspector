@@ -354,7 +354,7 @@ describe("AppElicitationHost (#1854)", () => {
     );
     await flushAsync();
     expect(onFail).toHaveBeenCalled();
-    expect(await screen.findByText(/App failed to render/)).toBeTruthy();
+    expect(await screen.findByText(/应用渲染失败/)).toBeTruthy();
   });
 
   it("falls back when the app never completes its handshake", async () => {

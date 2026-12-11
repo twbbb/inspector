@@ -133,7 +133,7 @@ const ValueBadge = Badge.withProps({ variant: "outline", fw: 400 });
 // plus an explicit note so the client-side catalog fallback is never mistaken
 // for a value the server sent. Exported so tests/stories assert against it
 // rather than re-typing the copy.
-export const SERVER_INFO_NOT_REPORTED_LABEL = "— (not reported by server)";
+export const SERVER_INFO_NOT_REPORTED_LABEL = "—（服务器没报）";
 
 const SectionHeading = Title.withProps({
   // `order: 3` (not 5) keeps the heading level one below the modal's `h2`
@@ -178,7 +178,7 @@ function formatScopes(scopes: string[]): string {
 }
 
 function formatProtocol(protocol: OAuthDetails["protocol"]): string {
-  return protocol === "ema" ? "Enterprise-managed" : "Standard";
+  return protocol === "ema" ? "企业统一授权" : "标准";
 }
 
 function formatIdpSession(
@@ -186,11 +186,11 @@ function formatIdpSession(
 ): string {
   switch (session) {
     case "logged_in":
-      return "Signed in";
+      return "已登录";
     case "expired":
-      return "Session expired";
+      return "登录过期";
     default:
-      return "Not signed in";
+      return "还没登录";
   }
 }
 
@@ -199,11 +199,11 @@ function formatClientRegistrationKind(
 ): string {
   switch (kind) {
     case "static":
-      return "Static (preregistered)";
+      return "预先登记（静态）";
     case "dcr":
-      return "Dynamic (DCR)";
+      return "动态注册（DCR）";
     case "cimd":
-      return "Client ID Metadata (CIMD)";
+      return "客户端 ID 元数据（CIMD）";
   }
 }
 
@@ -214,12 +214,23 @@ function formatClientRegistrationKind(
 // `Mcp-Session-Id`, nothing to DELETE on disconnect) while a legacy HTTP
 // connection may carry a server session. stdio has no HTTP session at all, so
 // the row is not applicable there.
+function transportLabel(transport: ServerType): string {
+  switch (transport) {
+    case "sse":
+      return "SSE（旧版推送）";
+    case "streamable-http":
+      return "可流式 HTTP";
+    default:
+      return "本地进程（stdio）";
+  }
+}
+
 function formatSession(
   era: ProtocolEra | undefined,
   transport: ServerType,
 ): string {
-  if (transport === "stdio") return "N/A (stdio)";
-  return isModernEra(era) ? "Sessionless" : "Session-based";
+  if (transport === "stdio") return "本地进程（stdio），没有会话";
+  return isModernEra(era) ? "无会话" : "有会话";
 }
 
 // The extension identifiers in an `extensions` capability map (SEP-2133), one
@@ -255,8 +266,7 @@ const CLIENT_CAPABILITY_KEYS: CapabilityKey[] = [
   "experimental",
 ];
 
-export const CLEAR_OAUTH_STATE_AND_DISCONNECT_LABEL =
-  "Clear OAuth state and disconnect";
+export const CLEAR_OAUTH_STATE_AND_DISCONNECT_LABEL = "清除登录状态并断开";
 
 /**
  * Server capabilities the modern (2026-07-28) era expresses as a negotiated
@@ -381,33 +391,33 @@ export function ConnectionInfoContent({
   return (
     <Stack gap="md">
       <Stack gap="xs">
-        <SectionHeading>Server Implementation</SectionHeading>
+        <SectionHeading>服务器实现</SectionHeading>
         <SimpleGrid cols={2}>
-          <FieldLabel>Name</FieldLabel>
+          <FieldLabel>名字</FieldLabel>
           <ValueText>{displayName}</ValueText>
 
-          <FieldLabel>Version</FieldLabel>
+          <FieldLabel>版本</FieldLabel>
           <ValueText>{displayVersion}</ValueText>
 
-          <FieldLabel>Protocol</FieldLabel>
+          <FieldLabel>协议</FieldLabel>
           <ValueText>{protocolVersion || "—"}</ValueText>
 
-          <FieldLabel>Transport</FieldLabel>
-          <ValueBadge>{transport}</ValueBadge>
+          <FieldLabel>传输方式</FieldLabel>
+          <ValueBadge>{transportLabel(transport)}</ValueBadge>
 
-          <FieldLabel>Era</FieldLabel>
+          <FieldLabel>代际</FieldLabel>
           <EraBadge era={protocolEra} fw={400} />
 
-          <FieldLabel>Session</FieldLabel>
+          <FieldLabel>会话</FieldLabel>
           <ValueText>{formatSession(protocolEra, transport)}</ValueText>
         </SimpleGrid>
       </Stack>
 
       {diagnostics && (
         <Stack gap="xs">
-          <SectionHeading>Connection Activity</SectionHeading>
+          <SectionHeading>连接动态</SectionHeading>
           <SimpleGrid cols={2}>
-            <FieldLabel>Unanswered requests</FieldLabel>
+            <FieldLabel>还没回的请求</FieldLabel>
             {/* A `Stack` so several in-flight requests read as a list, the
                 way the extension sections do; one line per request. */}
             <Stack gap={2} data-testid="connection-activity-outstanding">
@@ -424,10 +434,10 @@ export function ConnectionInfoContent({
               )}
             </Stack>
 
-            <FieldLabel>Last response</FieldLabel>
+            <FieldLabel>上次响应</FieldLabel>
             <ValueText>{formatLastResponse(diagnostics, now)}</ValueText>
 
-            <FieldLabel>Notification stream</FieldLabel>
+            <FieldLabel>通知流</FieldLabel>
             <ValueText>
               {formatNotificationStream(
                 diagnostics.notificationStream,
@@ -441,9 +451,9 @@ export function ConnectionInfoContent({
 
       {discoverResult && (
         <Stack gap="xs">
-          <SectionHeading>Discovery</SectionHeading>
+          <SectionHeading>发现</SectionHeading>
           <SimpleGrid cols={2}>
-            <FieldLabel>Supported versions</FieldLabel>
+            <FieldLabel>支持的版本</FieldLabel>
             <ValueText>
               {discoverResult.supportedVersions.length > 0
                 ? discoverResult.supportedVersions.join(", ")
@@ -455,7 +465,7 @@ export function ConnectionInfoContent({
 
       <SimpleGrid cols={2}>
         <Stack gap="xs">
-          <SectionHeading>Server Capabilities</SectionHeading>
+          <SectionHeading>服务器能力</SectionHeading>
           {serverCaps.map((cap) => {
             // A count only means something beside a ✓ — an unsupported
             // capability has no list to count.
@@ -474,7 +484,7 @@ export function ConnectionInfoContent({
           })}
         </Stack>
         <Stack gap="xs">
-          <SectionHeading>Client Capabilities</SectionHeading>
+          <SectionHeading>客户端能力</SectionHeading>
           {clientCaps.map((cap) => (
             <CapabilityItem
               key={cap.capability}
@@ -491,7 +501,7 @@ export function ConnectionInfoContent({
           capability columns above. (#1740) */}
       <SimpleGrid cols={2}>
         <Stack gap="xs">
-          <SectionHeading>Server Extensions</SectionHeading>
+          <SectionHeading>服务器扩展</SectionHeading>
           {/* A plain `Text`, not the bold `ValueText`: these sections list
               *items*, the way the capability columns above do, rather than
               giving the value half of a label/value pair. Bolding them made
@@ -503,7 +513,7 @@ export function ConnectionInfoContent({
           ))}
         </Stack>
         <Stack gap="xs">
-          <SectionHeading>Client Advertised Extensions</SectionHeading>
+          <SectionHeading>客户端声明的扩展</SectionHeading>
           {formatExtensions(clientCapabilities.extensions).map((extension) => (
             <Text key={extension}>{extension}</Text>
           ))}
@@ -520,7 +530,7 @@ export function ConnectionInfoContent({
           same kind of claim. */}
       {skillsExtension && (
         <Stack gap="xs">
-          <SectionHeading>Skills Extension Options</SectionHeading>
+          <SectionHeading>Skills 扩展选项</SectionHeading>
           <SubOptionRow
             data-testid="skills-directory-read"
             data-supported={skillsExtension.directoryRead}
@@ -529,7 +539,7 @@ export function ConnectionInfoContent({
               {skillsExtension.directoryRead ? "\u2713" : "\u2717"}
             </SubOptionMark>
             <Text>
-              Directory read — <Code>resources/directory/read</Code>
+              读目录 — <Code>resources/directory/read</Code>
             </Text>
           </SubOptionRow>
         </Stack>
@@ -537,7 +547,7 @@ export function ConnectionInfoContent({
 
       {instructions && (
         <Stack gap="xs">
-          <SectionHeading>Server Instructions</SectionHeading>
+          <SectionHeading>服务器说明</SectionHeading>
           {/* Cap the instructions block so a long server prompt scrolls
               inside the section instead of pushing the OAuth section and
               modal chrome off-screen. */}
@@ -552,20 +562,20 @@ export function ConnectionInfoContent({
 
       {oauth && (
         <Stack gap="xs">
-          <SectionHeading>OAuth Details</SectionHeading>
+          <SectionHeading>OAuth 详情</SectionHeading>
           <Stack gap="xs">
             <SimpleGrid cols={2}>
-              <FieldLabel>Protocol</FieldLabel>
+              <FieldLabel>协议</FieldLabel>
               <ValueText>{formatProtocol(oauth.protocol)}</ValueText>
 
-              <FieldLabel>Status</FieldLabel>
+              <FieldLabel>状态</FieldLabel>
               <ValueBadge color={oauth.authorized ? "green" : "gray"}>
-                {oauth.authorized ? "Authorized" : "Not authorized"}
+                {oauth.authorized ? "已授权" : "还没授权"}
               </ValueBadge>
             </SimpleGrid>
             {oauth.clientRegistrationKind && (
               <SimpleGrid cols={2}>
-                <FieldLabel>Client registration</FieldLabel>
+                <FieldLabel>客户端注册</FieldLabel>
                 <ValueText>
                   {formatClientRegistrationKind(oauth.clientRegistrationKind)}
                 </ValueText>
@@ -573,13 +583,13 @@ export function ConnectionInfoContent({
             )}
             {oauth.protocol === "ema" && oauth.idpSession && (
               <SimpleGrid cols={2}>
-                <FieldLabel>IdP session</FieldLabel>
+                <FieldLabel>IdP 登录</FieldLabel>
                 <ValueText>{formatIdpSession(oauth.idpSession)}</ValueText>
               </SimpleGrid>
             )}
             {oauth.scopes && oauth.scopes.length > 0 && (
               <SimpleGrid cols={2}>
-                <FieldLabel>Scopes</FieldLabel>
+                <FieldLabel>权限范围</FieldLabel>
                 <ValueText>{formatScopes(oauth.scopes)}</ValueText>
               </SimpleGrid>
             )}
@@ -591,19 +601,19 @@ export function ConnectionInfoContent({
                 was the worst offender (#2328). */}
             {oauth.authUrl && (
               <FullWidthField>
-                <FieldLabel>Auth URL</FieldLabel>
+                <FieldLabel>授权 URL</FieldLabel>
                 <ValueCode>{oauth.authUrl}</ValueCode>
               </FullWidthField>
             )}
             {oauth.clientId && (
               <FullWidthField>
-                <FieldLabel>Client ID</FieldLabel>
+                <FieldLabel>客户端 ID</FieldLabel>
                 <ValueCode>{oauth.clientId}</ValueCode>
               </FullWidthField>
             )}
             {oauth.accessToken && (
               <OAuthTokenField
-                label="Access Token"
+                label="访问 token"
                 token={oauth.accessToken}
                 onClear={onClearOAuth}
                 clearLabel={CLEAR_OAUTH_STATE_AND_DISCONNECT_LABEL}
@@ -614,7 +624,7 @@ export function ConnectionInfoContent({
                 one action for the whole token set, owned by the access-token
                 row (or the standalone button below when there is none). */}
             {oauth.idToken && (
-              <OAuthTokenField label="ID Token" token={oauth.idToken} />
+              <OAuthTokenField label="ID token" token={oauth.idToken} />
             )}
             {!oauth.accessToken && onClearOAuth && (
               <Flex justify="flex-end">

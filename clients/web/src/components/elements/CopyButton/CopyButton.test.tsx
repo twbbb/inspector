@@ -12,12 +12,12 @@ describe("CopyButton", () => {
 
   it("names itself 'Copy' with no label, and qualifies the name when given one", () => {
     const { unmount } = renderWithMantine(<CopyButton value="hello" />);
-    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "复制" })).toBeInTheDocument();
     unmount();
 
     renderWithMantine(<CopyButton value="hello" label="ID Token" />);
     expect(
-      screen.getByRole("button", { name: "Copy ID Token" }),
+      screen.getByRole("button", { name: "复制 ID Token" }),
     ).toBeInTheDocument();
   });
 

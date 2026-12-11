@@ -34,7 +34,7 @@ export function PdfFrame({ data }: PdfFrameProps) {
     // `.withProps()` extraction rule doesn't apply.
     <Box
       component="iframe"
-      title="PDF preview"
+      title="PDF 预览"
       src={`${url}#view=FitH`}
       w="100%"
       h={600}

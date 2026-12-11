@@ -27,7 +27,7 @@ const SidebarStack = Stack.withProps({
 });
 
 const SearchInput = TextInput.withProps({
-  placeholder: "Search prompts...",
+  placeholder: "搜索提示词…",
   rightSectionPointerEvents: "auto",
 });
 
@@ -86,7 +86,7 @@ export function PromptControls({
   // first load completes and after a failed one, where "(0)" would read as an
   // empty server.
   const title = formatCountedLabel(
-    "Prompts",
+    "提示词",
     listCountOf({
       items: prompts,
       canLoadMore: pagination.canLoadMore,
@@ -109,11 +109,11 @@ export function PromptControls({
         }
       />
       <ListPaginationControls {...pagination} />
-      <ListLoadError error={loadError} what="prompts" onRetry={onRefreshList} />
+      <ListLoadError error={loadError} what="提示词" onRetry={onRefreshList} />
       <MalformedItemsWarning
         items={malformedListItems}
         method="prompts/list"
-        what="prompts"
+        what="提示词"
       />
       <ListScroll viewportRef={viewportRef}>
         <Stack gap="xs">

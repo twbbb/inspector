@@ -7,14 +7,14 @@ describe("ListToggle", () => {
   it("renders a Button by default with 'Expand all' aria-label when compact", () => {
     renderWithMantine(<ListToggle compact onToggle={() => {}} />);
     expect(
-      screen.getByRole("button", { name: "Expand all" }),
+      screen.getByRole("button", { name: "全部展开" }),
     ).toBeInTheDocument();
   });
 
   it("renders 'Collapse all' aria-label when not compact", () => {
     renderWithMantine(<ListToggle compact={false} onToggle={() => {}} />);
     expect(
-      screen.getByRole("button", { name: "Collapse all" }),
+      screen.getByRole("button", { name: "全部收起" }),
     ).toBeInTheDocument();
   });
 
@@ -23,7 +23,7 @@ describe("ListToggle", () => {
       <ListToggle compact variant="subtle" onToggle={() => {}} />,
     );
     expect(
-      screen.getByRole("button", { name: "Expand all" }),
+      screen.getByRole("button", { name: "全部展开" }),
     ).toBeInTheDocument();
   });
 
@@ -31,7 +31,7 @@ describe("ListToggle", () => {
     const user = userEvent.setup();
     const onToggle = vi.fn();
     renderWithMantine(<ListToggle compact onToggle={onToggle} />);
-    await user.click(screen.getByRole("button", { name: "Expand all" }));
+    await user.click(screen.getByRole("button", { name: "全部展开" }));
     expect(onToggle).toHaveBeenCalledTimes(1);
   });
 
@@ -41,7 +41,7 @@ describe("ListToggle", () => {
     renderWithMantine(
       <ListToggle compact={false} variant="subtle" onToggle={onToggle} />,
     );
-    await user.click(screen.getByRole("button", { name: "Collapse all" }));
+    await user.click(screen.getByRole("button", { name: "全部收起" }));
     expect(onToggle).toHaveBeenCalledTimes(1);
   });
 });

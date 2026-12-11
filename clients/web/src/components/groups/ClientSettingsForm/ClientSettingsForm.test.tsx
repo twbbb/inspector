@@ -67,8 +67,8 @@ describe("ClientSettingsForm EMA IdP session", () => {
       />,
     );
 
-    expect(screen.getByText("Signed in")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(screen.getByText("已登录")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "退出" }));
     expect(onLogout).toHaveBeenCalled();
   });
 
@@ -88,9 +88,9 @@ describe("ClientSettingsForm EMA IdP session", () => {
       />,
     );
 
-    expect(screen.getByText(/Not signed in/i)).toBeInTheDocument();
+    expect(screen.getByText(/还没登录/)).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Sign out" }),
+      screen.queryByRole("button", { name: "退出" }),
     ).not.toBeInTheDocument();
   });
 
@@ -114,7 +114,7 @@ describe("ClientSettingsForm EMA IdP session", () => {
     // the field — no nagging while it may still be mid-typing.
     expect(screen.queryByText(ISSUER_URL_ERROR)).not.toBeInTheDocument();
 
-    await user.click(screen.getByLabelText("Issuer"));
+    await user.click(screen.getByLabelText("签发地址（Issuer）"));
     await user.tab(); // blur the issuer field
     expect(screen.getByText(ISSUER_URL_ERROR)).toBeInTheDocument();
   });
@@ -131,7 +131,7 @@ describe("ClientSettingsForm EMA IdP session", () => {
       />,
     );
 
-    const issuer = screen.getByLabelText("Issuer");
+    const issuer = screen.getByLabelText("签发地址（Issuer）");
     await user.click(issuer);
     await user.tab(); // touched -> error shows for the invalid value
     expect(screen.getByText(ISSUER_URL_ERROR)).toBeInTheDocument();
@@ -261,7 +261,7 @@ describe("ClientSettingsForm EMA IdP session", () => {
       screen.queryByText(CIMD_METADATA_URL_INVALID_ERROR),
     ).not.toBeInTheDocument();
 
-    await user.click(screen.getByLabelText("Client ID metadata document URL"));
+    await user.click(screen.getByLabelText("客户端 ID 元数据文档 URL"));
     await user.tab();
     expect(
       screen.getByText(CIMD_METADATA_URL_INVALID_ERROR),
@@ -281,7 +281,7 @@ describe("ClientSettingsForm EMA IdP session", () => {
       />,
     );
 
-    const url = screen.getByLabelText("Client ID metadata document URL");
+    const url = screen.getByLabelText("客户端 ID 元数据文档 URL");
     await user.click(url);
     await user.tab();
     expect(
@@ -334,13 +334,13 @@ describe("ClientSettingsForm EMA IdP session", () => {
     // HTTPS-only instruction here puts that back out of reach for a reader
     // even while the validator stays permissive. Both places that state the
     // requirement are asserted, since either one alone would still mislead.
-    const hint = screen.getByText(/must be served over HTTPS/);
-    expect(hint).toHaveTextContent("localhost, 127.0.0.1 or [::1]");
+    const hint = screen.getByText(/必须用 HTTPS 提供/);
+    expect(hint).toHaveTextContent("localhost、127.0.0.1 或 [::1]");
 
     expect(
-      screen.getByText(/HTTPS URL of your OAuth client metadata JSON document/),
+      screen.getByText(/OAuth 客户端元数据 JSON 的 HTTPS URL/),
     ).toHaveTextContent(
-      "http:// is accepted only on localhost, 127.0.0.1 or [::1]",
+      "只有 localhost、127.0.0.1 或 [::1] 才接受 http://",
     );
   });
 
@@ -407,9 +407,9 @@ describe("ClientSettingsForm EMA IdP session", () => {
       />,
     );
 
-    expect(screen.getByText("Session expired")).toBeInTheDocument();
+    expect(screen.getByText("登录过期")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Sign out" }),
+      screen.getByRole("button", { name: "退出" }),
     ).toBeInTheDocument();
   });
 });
@@ -430,7 +430,7 @@ describe("ClientSettingsForm interactions", () => {
     // Clicking the accordion control toggles the open section. Since it starts
     // open, collapsing it should report an empty section list.
     await user.click(
-      screen.getByRole("button", { name: /Enterprise-Managed Authorization/i }),
+      screen.getByRole("button", { name: /企业统一授权/ }),
     );
     expect(onExpandedSectionsChange).toHaveBeenCalledWith([]);
   });
@@ -449,7 +449,7 @@ describe("ClientSettingsForm interactions", () => {
 
     await user.click(
       screen.getByRole("checkbox", {
-        name: "Enable enterprise IdP configuration",
+        name: "启用企业 IdP",
       }),
     );
     expect(onSettingsChange).toHaveBeenCalledWith(expect.any(Function));
@@ -478,7 +478,7 @@ describe("ClientSettingsForm interactions", () => {
 
     await user.click(
       screen.getByRole("checkbox", {
-        name: "Use Client ID Metadata Document",
+        name: "使用客户端 ID 元数据文档",
       }),
     );
     expect(onSettingsChange).toHaveBeenCalledWith(expect.any(Function));
@@ -531,7 +531,7 @@ describe("ClientSettingsForm interactions", () => {
       />,
     );
 
-    await user.type(screen.getByLabelText("IdP Client ID"), "x");
+    await user.type(screen.getByLabelText("IdP 客户端 ID"), "x");
     expect(onSettingsChange).toHaveBeenLastCalledWith(expect.any(Function));
     expect(
       resolveSettingsChange(
@@ -541,7 +541,7 @@ describe("ClientSettingsForm interactions", () => {
     ).toBe("x");
 
     onSettingsChange.mockClear();
-    await user.type(screen.getByLabelText("IdP Client Secret"), "s");
+    await user.type(screen.getByLabelText("IdP 客户端密钥"), "s");
     expect(onSettingsChange).toHaveBeenLastCalledWith(expect.any(Function));
     expect(
       resolveSettingsChange(
@@ -623,8 +623,8 @@ describe("ClientSettingsForm interactions", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.queryByLabelText("Issuer")).not.toBeInTheDocument();
-    expect(screen.queryByText(/IdP sign-in/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("签发地址（Issuer）")).not.toBeInTheDocument();
+    expect(screen.queryByText(/IdP 登录/)).not.toBeInTheDocument();
   });
 
   it("defaults emaIdpLoginState to none and shows the not-signed-in hint", () => {
@@ -642,10 +642,10 @@ describe("ClientSettingsForm interactions", () => {
     );
     // emaIdpLoginState prop omitted -> defaults to "none"; sign-in section
     // renders (issuer present) but with no sign-out button.
-    expect(screen.getByText("IdP sign-in")).toBeInTheDocument();
-    expect(screen.getByText(/Not signed in/i)).toBeInTheDocument();
+    expect(screen.getByText("IdP 登录")).toBeInTheDocument();
+    expect(screen.getByText(/还没登录/)).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Sign out" }),
+      screen.queryByRole("button", { name: "退出" }),
     ).not.toBeInTheDocument();
   });
 
@@ -663,9 +663,9 @@ describe("ClientSettingsForm interactions", () => {
         emaIdpLoginState="logged_in"
       />,
     );
-    expect(screen.getByText("Signed in")).toBeInTheDocument();
+    expect(screen.getByText("已登录")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Sign out" }),
+      screen.queryByRole("button", { name: "退出" }),
     ).not.toBeInTheDocument();
   });
 });
@@ -686,13 +686,13 @@ describe("ClientSettingsForm SEP-837 registration UX", () => {
       />,
     );
     expect(
-      screen.getByText("Client registration was rejected"),
+      screen.getByText("客户端注册被拒绝了"),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/invalid_redirect_uri — .* — HTTP 400/),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/registers as a native client/i),
+      screen.getByText(/按本地客户端注册/),
     ).toBeInTheDocument();
   });
 
@@ -708,7 +708,7 @@ describe("ClientSettingsForm SEP-837 registration UX", () => {
     );
     expect(
       screen.getByText(
-        "The authorization server rejected client registration.",
+        "授权服务器拒绝了这次客户端注册。",
       ),
     ).toBeInTheDocument();
   });
@@ -723,7 +723,7 @@ describe("ClientSettingsForm SEP-837 registration UX", () => {
       />,
     );
     expect(
-      screen.queryByText("Client registration was rejected"),
+      screen.queryByText("客户端注册被拒绝了"),
     ).not.toBeInTheDocument();
   });
 
@@ -736,7 +736,7 @@ describe("ClientSettingsForm SEP-837 registration UX", () => {
         onSettingsChange={vi.fn()}
       />,
     );
-    expect(screen.getByText(/deprecated in favor of/i)).toBeInTheDocument();
+    expect(screen.getByText(/已经不推荐了/)).toBeInTheDocument();
   });
 });
 
@@ -774,9 +774,9 @@ describe("ClientSettingsForm OAuth redirect (#3024)", () => {
     );
     const origin = window.location.origin;
     expect(
-      screen.getByText(`Redirect URI: ${origin}/oauth/callback`),
+      screen.getByText(`回调 URI：${origin}/oauth/callback`),
     ).toBeInTheDocument();
-    const input = screen.getByLabelText("Callback path");
+    const input = screen.getByLabelText("回调路径");
     await user.type(input, "callback");
     expect(
       screen.getByText(OAUTH_CALLBACK_PATH_ABSOLUTE_ERROR),
@@ -787,7 +787,7 @@ describe("ClientSettingsForm OAuth redirect (#3024)", () => {
       screen.queryByText(OAUTH_CALLBACK_PATH_ABSOLUTE_ERROR),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByText(`Redirect URI: ${origin}/callback`),
+      screen.getByText(`回调 URI：${origin}/callback`),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /clear/i }));
     expect(input).toHaveValue("");
@@ -809,10 +809,10 @@ describe("ClientSettingsForm OAuth redirect (#3024)", () => {
     );
     const uri = `${window.location.origin}/callback`;
     expect(
-      screen.getByText(`Register this redirect URI with your IdP: ${uri}`),
+      screen.getByText(`把这个回调 URI 登记到你的 IdP：${uri}`),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(new RegExp(`list this redirect URI: ${uri}$`)),
+      screen.getByText(new RegExp(`并列出这个回调 URI：${uri}$`)),
     ).toBeInTheDocument();
   });
 });

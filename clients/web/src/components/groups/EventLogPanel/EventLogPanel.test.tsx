@@ -29,18 +29,18 @@ describe("EventLogPanel", () => {
       "event",
       "event",
     ]);
-    expect(screen.getByText("Occurrences (7)")).toBeInTheDocument();
-    expect(screen.getByText(/Resuming from cursor c-42/)).toBeInTheDocument();
+    expect(screen.getByText("记录 (7)")).toBeInTheDocument();
+    expect(screen.getByText(/从游标 c-42 继续/)).toBeInTheDocument();
     expect(
       screen.getByText("-32025 ResourceExhausted: Too many streams"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Reconnecting: no heartbeat for 90 s"),
+      screen.getByText("正在重连：no heartbeat for 90 s"),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/removed: -32023 NotFound: Event type removed/),
-    ).toHaveTextContent(/Resume is offered/);
-    expect(screen.getByText(/cursor c-41/)).toBeInTheDocument();
+    ).toHaveTextContent(/可以继续/);
+    expect(screen.getByText(/游标 c-41/)).toBeInTheDocument();
   });
 
   it("renders a payload as inert text, never as markup", () => {
@@ -64,9 +64,9 @@ describe("EventLogPanel", () => {
         onClear={vi.fn()}
       />,
     );
-    expect(screen.getByText("payload valid")).toBeInTheDocument();
-    expect(screen.getByText("payload not checked")).toBeInTheDocument();
-    await userEvent.hover(screen.getByText("payload invalid"));
+    expect(screen.getByText("内容合规")).toBeInTheDocument();
+    expect(screen.getByText("内容没校验")).toBeInTheDocument();
+    await userEvent.hover(screen.getByText("内容不合规"));
     expect(
       await screen.findByText("data must have required property 'from'"),
     ).toBeInTheDocument();
@@ -90,9 +90,9 @@ describe("EventLogPanel", () => {
       />,
     );
     expect(
-      screen.getByText("Occurrences — deploy.completed (push) (1)"),
+      screen.getByText("记录 — deploy.completed (push) (1)"),
     ).toBeInTheDocument();
-    expect(screen.queryByText(/Resume is offered/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/可以继续/)).not.toBeInTheDocument();
   });
 
   it("clears, and says when there is nothing yet", async () => {
@@ -100,12 +100,12 @@ describe("EventLogPanel", () => {
     const { rerender } = renderWithMantine(
       <EventLogPanel entries={eventLog} subscriptions={[]} onClear={onClear} />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    await userEvent.click(screen.getByRole("button", { name: "清空" }));
     expect(onClear).toHaveBeenCalled();
     rerender(
       <EventLogPanel entries={[]} subscriptions={[]} onClear={onClear} />,
     );
-    expect(screen.getByText("No occurrences yet.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Clear" })).toBeDisabled();
+    expect(screen.getByText("还没有记录。")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "清空" })).toBeDisabled();
   });
 });

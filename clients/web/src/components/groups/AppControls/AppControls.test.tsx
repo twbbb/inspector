@@ -54,8 +54,8 @@ function ControlledAppControls(props: Partial<AppControlsProps>) {
 describe("AppControls", () => {
   it("renders the title with the app count and a search input", () => {
     renderWithMantine(<AppControls {...baseProps} />);
-    expect(screen.getByText("MCP Apps (3)")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Search apps...")).toBeInTheDocument();
+    expect(screen.getByText("MCP 应用 (3)")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("搜索应用…")).toBeInTheDocument();
   });
 
   it("renders all apps by default", () => {
@@ -68,7 +68,7 @@ describe("AppControls", () => {
   it("filters apps by name when typing in the search input", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledAppControls />);
-    await user.type(screen.getByPlaceholderText("Search apps..."), "git");
+    await user.type(screen.getByPlaceholderText("搜索应用…"), "git");
     expect(screen.getByText("git_status")).toBeInTheDocument();
     expect(screen.queryByText("Weather Widget")).not.toBeInTheDocument();
   });
@@ -77,24 +77,24 @@ describe("AppControls", () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledAppControls />);
     await user.type(
-      screen.getByPlaceholderText("Search apps..."),
+      screen.getByPlaceholderText("搜索应用…"),
       "weather widget",
     );
     expect(screen.getByText("Weather Widget")).toBeInTheDocument();
     expect(screen.queryByText("Ops Dashboard")).not.toBeInTheDocument();
   });
 
-  it("shows 'No apps available' when the tool list is empty", () => {
+  it("shows '还没有应用' when the tool list is empty", () => {
     renderWithMantine(<AppControls {...baseProps} tools={[]} />);
-    expect(screen.getByText("No apps available")).toBeInTheDocument();
-    expect(screen.getByText("MCP Apps (0)")).toBeInTheDocument();
+    expect(screen.getByText("还没有应用")).toBeInTheDocument();
+    expect(screen.getByText("MCP 应用 (0)")).toBeInTheDocument();
   });
 
-  it("shows 'No matching apps' when search yields no results", async () => {
+  it("shows '没有匹配的应用' when search yields no results", async () => {
     const user = userEvent.setup();
     renderWithMantine(<ControlledAppControls />);
-    await user.type(screen.getByPlaceholderText("Search apps..."), "zzz");
-    expect(screen.getByText("No matching apps")).toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText("搜索应用…"), "zzz");
+    expect(screen.getByText("没有匹配的应用")).toBeInTheDocument();
   });
 
   it("clears the search via the clear button, invoking onSearchChange with empty string", async () => {
@@ -103,10 +103,10 @@ describe("AppControls", () => {
     renderWithMantine(
       <ControlledAppControls onSearchChange={onSearchChange} />,
     );
-    const input = screen.getByPlaceholderText("Search apps...");
+    const input = screen.getByPlaceholderText("搜索应用…");
     await user.type(input, "git");
     // The clear button only renders once searchText is non-empty (line 67).
-    const clearButton = screen.getByRole("button", { name: /clear/i });
+    const clearButton = screen.getByRole("button", { name: "清空" });
     await user.click(clearButton);
     expect(onSearchChange).toHaveBeenLastCalledWith("");
   });
@@ -135,11 +135,11 @@ describe("AppControls", () => {
 
   it("does not show the list-changed indicator (and no Refresh) when listChanged is false", () => {
     renderWithMantine(<AppControls {...baseProps} />);
-    expect(screen.queryByText("List updated")).not.toBeInTheDocument();
+    expect(screen.queryByText("列表有更新")).not.toBeInTheDocument();
     // The indicator is the sole refresh affordance, so there's no standalone
     // toolbar Refresh button to duplicate it.
     expect(
-      screen.queryByRole("button", { name: "Refresh" }),
+      screen.queryByRole("button", { name: "刷新" }),
     ).not.toBeInTheDocument();
   });
 
@@ -149,10 +149,10 @@ describe("AppControls", () => {
     renderWithMantine(
       <AppControls {...baseProps} listChanged onRefreshList={onRefreshList} />,
     );
-    expect(screen.getByText("List updated")).toBeInTheDocument();
+    expect(screen.getByText("列表有更新")).toBeInTheDocument();
     // Exactly one Refresh button — the indicator's — not a duplicate alongside
     // a standalone toolbar button.
-    const refreshButtons = screen.getAllByRole("button", { name: "Refresh" });
+    const refreshButtons = screen.getAllByRole("button", { name: "刷新" });
     expect(refreshButtons).toHaveLength(1);
     await user.click(refreshButtons[0]);
     expect(onRefreshList).toHaveBeenCalledTimes(1);

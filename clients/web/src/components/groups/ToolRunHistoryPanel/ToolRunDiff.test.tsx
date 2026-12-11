@@ -19,7 +19,7 @@ describe("ToolRunDiff", () => {
     renderWithMantine(
       <ToolRunDiff before={run(1, "a", 12)} after={run(3, "b", 2500)} />,
     );
-    expect(screen.getByText("Run #1 → Run #3")).toBeInTheDocument();
+    expect(screen.getByText("第 1 次 → 第 3 次")).toBeInTheDocument();
     expect(screen.getByText(/12 ms →\s*2\.50 s/)).toBeInTheDocument();
   });
 
@@ -42,7 +42,7 @@ describe("ToolRunDiff", () => {
     renderWithMantine(
       <ToolRunDiff before={run(1, "same")} after={run(2, "same", 99)} />,
     );
-    expect(screen.getByText("No differences")).toBeInTheDocument();
+    expect(screen.getByText("没有差别")).toBeInTheDocument();
   });
 
   it("declines to diff runs too large to compare", () => {
@@ -56,7 +56,7 @@ describe("ToolRunDiff", () => {
       },
     });
     renderWithMantine(<ToolRunDiff before={big(1)} after={big(2)} />);
-    expect(screen.getByText("Too large to compare")).toBeInTheDocument();
+    expect(screen.getByText("太大，比不了")).toBeInTheDocument();
   });
 
   it("folds unchanged context around a small change in a large result", () => {
@@ -77,7 +77,7 @@ describe("ToolRunDiff", () => {
     );
     // One fold before the change, one after it (the closing brackets).
     expect(container.querySelectorAll('[data-diff="folded"]').length).toBe(2);
-    expect(screen.getAllByText(/unchanged lines/)).toHaveLength(2);
+    expect(screen.getAllByText(/行没变/)).toHaveLength(2);
     expect(container.querySelectorAll('[data-diff="same"]').length).toBe(6);
   });
 
@@ -92,6 +92,6 @@ describe("ToolRunDiff", () => {
       },
     };
     renderWithMantine(<ToolRunDiff before={run(1, "x")} after={after} />);
-    expect(screen.getByText(/more lines not shown/)).toBeInTheDocument();
+    expect(screen.getByText(/行没显示/)).toBeInTheDocument();
   });
 });

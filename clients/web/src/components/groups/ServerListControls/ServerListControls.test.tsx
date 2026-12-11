@@ -18,9 +18,9 @@ describe("ServerListControls", () => {
     renderWithMantine(<ServerListControls {...baseProps} />);
     const buttons = screen.getAllByRole("button");
     expect(buttons).toHaveLength(2);
-    expect(screen.getByRole("button", { name: /Export/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /导出/ })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Add Servers/ }),
+      screen.getByRole("button", { name: /添加服务器/ }),
     ).toBeInTheDocument();
   });
 
@@ -40,19 +40,19 @@ describe("ServerListControls", () => {
       />,
     );
     await user.click(
-      screen.getByRole("button", { name: /Expand all|Collapse all/ }),
+      screen.getByRole("button", { name: /全部展开|全部收起/ }),
     );
     expect(onToggleList).toHaveBeenCalledTimes(1);
   });
 
   it("disables Export when the list is empty (nothing to download)", () => {
     renderWithMantine(<ServerListControls {...baseProps} />);
-    expect(screen.getByRole("button", { name: /Export/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /导出/ })).toBeDisabled();
   });
 
   it("enables Export when at least one server exists", () => {
     renderWithMantine(<ServerListControls {...baseProps} serverCount={1} />);
-    expect(screen.getByRole("button", { name: /Export/ })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: /导出/ })).not.toBeDisabled();
   });
 
   it("calls onExport when Export is clicked (with at least one server)", async () => {
@@ -61,7 +61,7 @@ describe("ServerListControls", () => {
     renderWithMantine(
       <ServerListControls {...baseProps} serverCount={1} onExport={onExport} />,
     );
-    await user.click(screen.getByRole("button", { name: /Export/ }));
+    await user.click(screen.getByRole("button", { name: /导出/ }));
     expect(onExport).toHaveBeenCalledTimes(1);
   });
 });

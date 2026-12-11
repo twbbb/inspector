@@ -81,7 +81,7 @@ describe("AppDetailPanel", () => {
     renderWithMantine(
       <AppDetailPanel {...baseProps} tool={requiredFieldTool} />,
     );
-    expect(screen.getByRole("button", { name: /open app/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "打开应用" })).toBeDisabled();
   });
 
   it("enables the Open App button when required fields are populated", () => {
@@ -93,14 +93,14 @@ describe("AppDetailPanel", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: /open app/i }),
+      screen.getByRole("button", { name: "打开应用" }),
     ).not.toBeDisabled();
   });
 
   it("enables the Open App button when there are no required fields", () => {
     renderWithMantine(<AppDetailPanel {...baseProps} tool={noFieldsTool} />);
     expect(
-      screen.getByRole("button", { name: /open app/i }),
+      screen.getByRole("button", { name: "打开应用" }),
     ).not.toBeDisabled();
   });
 
@@ -112,7 +112,7 @@ describe("AppDetailPanel", () => {
         formValues={{ name: null }}
       />,
     );
-    expect(screen.getByRole("button", { name: /open app/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "打开应用" })).toBeDisabled();
 
     rerender(
       <AppDetailPanel
@@ -121,7 +121,7 @@ describe("AppDetailPanel", () => {
         formValues={{ name: "" }}
       />,
     );
-    expect(screen.getByRole("button", { name: /open app/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "打开应用" })).toBeDisabled();
   });
 
   it("disables the Open App button while opening", () => {
@@ -133,7 +133,7 @@ describe("AppDetailPanel", () => {
         isOpening={true}
       />,
     );
-    expect(screen.getByRole("button", { name: /open app/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "打开应用" })).toBeDisabled();
   });
 
   // #2171: an App's arguments are a `tools/call` like any other, so its form
@@ -156,7 +156,7 @@ describe("AppDetailPanel", () => {
     expect(
       screen.getByText(/`count` would be converted to the type/),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /open app/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "打开应用" })).toBeDisabled();
   });
 
   it("invokes onOpenApp when the button is clicked", async () => {
@@ -170,7 +170,7 @@ describe("AppDetailPanel", () => {
         onOpenApp={onOpenApp}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /open app/i }));
+    await user.click(screen.getByRole("button", { name: "打开应用" }));
     expect(onOpenApp).toHaveBeenCalledTimes(1);
   });
 
@@ -212,7 +212,7 @@ describe("AppDetailPanel", () => {
       },
     };
     renderWithMantine(<AppDetailPanel {...baseProps} tool={jsonFieldTool} />);
-    const openApp = screen.getByRole("button", { name: /open app/i });
+    const openApp = screen.getByRole("button", { name: "打开应用" });
     expect(openApp).not.toBeDisabled();
 
     await setAceTextByLabel(/Series/, "x");

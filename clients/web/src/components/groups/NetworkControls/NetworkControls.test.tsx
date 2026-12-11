@@ -14,11 +14,11 @@ const baseProps = {
 describe("NetworkControls", () => {
   it("renders the title and inputs", () => {
     renderWithMantine(<NetworkControls {...baseProps} />);
-    expect(screen.getByText("Network")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "auth" })).toBeInTheDocument();
+    expect(screen.getByText("网络")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("搜索…")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "认证" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "transport" }),
+      screen.getByRole("button", { name: "传输" }),
     ).toBeInTheDocument();
   });
 
@@ -28,7 +28,7 @@ describe("NetworkControls", () => {
     renderWithMantine(
       <NetworkControls {...baseProps} onFilterChange={onFilterChange} />,
     );
-    await user.type(screen.getByPlaceholderText("Search..."), "x");
+    await user.type(screen.getByPlaceholderText("搜索…"), "x");
     expect(onFilterChange).toHaveBeenLastCalledWith("x");
   });
 
@@ -42,7 +42,7 @@ describe("NetworkControls", () => {
         onFilterChange={onFilterChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onFilterChange).toHaveBeenCalledWith("");
   });
 
@@ -53,11 +53,11 @@ describe("NetworkControls", () => {
         visibleCategories={{ auth: true, transport: false }}
       />,
     );
-    expect(screen.getByRole("button", { name: "auth" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "认证" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
-    expect(screen.getByRole("button", { name: "transport" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "传输" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
@@ -69,14 +69,14 @@ describe("NetworkControls", () => {
     renderWithMantine(
       <NetworkControls {...baseProps} onToggleCategory={onToggleCategory} />,
     );
-    await user.click(screen.getByRole("button", { name: "auth" }));
+    await user.click(screen.getByRole("button", { name: "认证" }));
     expect(onToggleCategory).toHaveBeenCalledWith("auth", false);
   });
 
   it("toggles between Select All and Deselect All", () => {
     const { rerender } = renderWithMantine(<NetworkControls {...baseProps} />);
     expect(
-      screen.getByRole("button", { name: "Deselect All" }),
+      screen.getByRole("button", { name: "取消全选" }),
     ).toBeInTheDocument();
     rerender(
       <NetworkControls
@@ -85,7 +85,7 @@ describe("NetworkControls", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Select All" }),
+      screen.getByRole("button", { name: "全选" }),
     ).toBeInTheDocument();
   });
 
@@ -98,7 +98,7 @@ describe("NetworkControls", () => {
         onToggleAllCategories={onToggleAllCategories}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Deselect All" }));
+    await user.click(screen.getByRole("button", { name: "取消全选" }));
     expect(onToggleAllCategories).toHaveBeenCalledTimes(1);
   });
 });

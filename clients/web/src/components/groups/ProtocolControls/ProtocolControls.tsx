@@ -11,7 +11,7 @@ import { MessageDirectionFilter } from "../MessageDirectionFilter/MessageDirecti
 const PanelHeading = Title.withProps({ order: 2, size: "h4" });
 
 const SearchInput = TextInput.withProps({
-  placeholder: "Search...",
+  placeholder: "搜索…",
   rightSectionPointerEvents: "auto",
 });
 
@@ -23,7 +23,7 @@ const MethodFilterTitle = Title.withProps({
 });
 
 const MethodSelect = Select.withProps({
-  placeholder: "All methods",
+  placeholder: "全部方法",
   clearable: true,
 });
 
@@ -50,7 +50,7 @@ export function ProtocolControls({
 }: ProtocolControlsProps) {
   return (
     <Stack gap="md">
-      <PanelHeading>Protocol</PanelHeading>
+      <PanelHeading>协议</PanelHeading>
       <SearchInput
         value={searchText}
         onChange={(event) => onSearchChange(event.currentTarget.value)}
@@ -59,7 +59,7 @@ export function ProtocolControls({
         }
       />
 
-      <MethodFilterTitle>Filter by Method</MethodFilterTitle>
+      <MethodFilterTitle>按方法筛选</MethodFilterTitle>
       <MethodSelect
         data={availableMethods}
         value={methodFilter ?? null}

@@ -12,7 +12,7 @@ const messages: PromptMessage[] = [
 describe("PromptMessagesDisplay", () => {
   it("renders the empty state when there are no messages", () => {
     renderWithMantine(<PromptMessagesDisplay messages={[]} />);
-    expect(screen.getByText("No messages to display")).toBeInTheDocument();
+    expect(screen.getByText("还没有消息")).toBeInTheDocument();
   });
 
   it("renders all messages with role labels", () => {
@@ -24,7 +24,7 @@ describe("PromptMessagesDisplay", () => {
   it("hides Copy All when no callback is provided", () => {
     renderWithMantine(<PromptMessagesDisplay messages={messages} />);
     expect(
-      screen.queryByRole("button", { name: "Copy All" }),
+      screen.queryByRole("button", { name: "全部复制" }),
     ).not.toBeInTheDocument();
   });
 
@@ -33,7 +33,7 @@ describe("PromptMessagesDisplay", () => {
       <PromptMessagesDisplay messages={[]} onCopyAll={() => {}} />,
     );
     expect(
-      screen.queryByRole("button", { name: "Copy All" }),
+      screen.queryByRole("button", { name: "全部复制" }),
     ).not.toBeInTheDocument();
   });
 
@@ -43,7 +43,7 @@ describe("PromptMessagesDisplay", () => {
     renderWithMantine(
       <PromptMessagesDisplay messages={messages} onCopyAll={onCopyAll} />,
     );
-    await user.click(screen.getByRole("button", { name: "Copy All" }));
+    await user.click(screen.getByRole("button", { name: "全部复制" }));
     expect(onCopyAll).toHaveBeenCalledTimes(1);
   });
 
@@ -53,14 +53,14 @@ describe("PromptMessagesDisplay", () => {
     renderWithMantine(
       <PromptMessagesDisplay messages={messages} onClose={onClose} />,
     );
-    await user.click(screen.getByRole("button", { name: "Close messages" }));
+    await user.click(screen.getByRole("button", { name: "关闭消息" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it("does not render a close button when onClose is omitted", () => {
     renderWithMantine(<PromptMessagesDisplay messages={messages} />);
     expect(
-      screen.queryByRole("button", { name: "Close messages" }),
+      screen.queryByRole("button", { name: "关闭消息" }),
     ).not.toBeInTheDocument();
   });
 });

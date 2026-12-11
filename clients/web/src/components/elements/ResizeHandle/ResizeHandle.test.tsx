@@ -35,7 +35,7 @@ describe("ResizeHandle", () => {
     expect(handle).toHaveAttribute("aria-valuenow", "400");
     expect(handle).toHaveAttribute("aria-valuemin", "320");
     expect(handle).toHaveAttribute("aria-valuemax", "720");
-    expect(handle).toHaveAccessibleName("Resize panel");
+    expect(handle).toHaveAccessibleName("调整面板宽度");
   });
 
   it("accepts a custom aria-label", () => {

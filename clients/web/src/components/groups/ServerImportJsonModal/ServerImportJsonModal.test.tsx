@@ -55,7 +55,7 @@ describe("ServerImportJsonModal", () => {
       />,
     );
     expect(
-      screen.queryByText("Import from registry config"),
+      screen.queryByText("从注册表配置导入"),
     ).not.toBeInTheDocument();
   });
 
@@ -68,8 +68,8 @@ describe("ServerImportJsonModal", () => {
         onAddServer={vi.fn()}
       />,
     );
-    expect(screen.queryByText("Validation Results")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Override")).not.toBeInTheDocument();
+    expect(screen.queryByText("校验结果")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("改成")).not.toBeInTheDocument();
   });
 
   it("validates a pasted npm server.json and surfaces env vars", async () => {
@@ -135,7 +135,7 @@ describe("ServerImportJsonModal", () => {
     await pasteJson(npmJson);
     // The env-var inputs appear after the debounced parse.
     await user.type(await screen.findByLabelText(/API_KEY/), "secret");
-    await user.click(screen.getByRole("button", { name: "Add Server" }));
+    await user.click(screen.getByRole("button", { name: "添加服务器" }));
     await waitFor(() => expect(onAddServer).toHaveBeenCalledTimes(1));
     const [id, config] = onAddServer.mock.calls[0];
     expect(id).toBe("weather");
@@ -162,9 +162,9 @@ describe("ServerImportJsonModal", () => {
     await pasteJson(npmJson);
     await user.type(screen.getByLabelText("Override"), "my-weather");
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Add Server" })).toBeEnabled(),
+      expect(screen.getByRole("button", { name: "添加服务器" })).toBeEnabled(),
     );
-    await user.click(screen.getByRole("button", { name: "Add Server" }));
+    await user.click(screen.getByRole("button", { name: "添加服务器" }));
     await waitFor(() => expect(onAddServer).toHaveBeenCalled());
     expect(onAddServer.mock.calls[0][0]).toBe("my-weather");
   });
@@ -183,7 +183,7 @@ describe("ServerImportJsonModal", () => {
     await pasteJson(multiPackageJson);
     // The package radios appear after the debounced parse.
     await user.click(await screen.findByLabelText(/pypi: multi-py/));
-    await user.click(screen.getByRole("button", { name: "Add Server" }));
+    await user.click(screen.getByRole("button", { name: "添加服务器" }));
     await waitFor(() => expect(onAddServer).toHaveBeenCalled());
     expect(onAddServer.mock.calls[0][1]).toMatchObject({ command: "uvx" });
   });
@@ -202,9 +202,9 @@ describe("ServerImportJsonModal", () => {
     );
     await pasteJson(npmJson);
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Add Server" })).toBeEnabled(),
+      expect(screen.getByRole("button", { name: "添加服务器" })).toBeEnabled(),
     );
-    await user.click(screen.getByRole("button", { name: "Add Server" }));
+    await user.click(screen.getByRole("button", { name: "添加服务器" }));
     await waitFor(() =>
       expect(screen.getByText(/disk full/)).toBeInTheDocument(),
     );
@@ -220,7 +220,7 @@ describe("ServerImportJsonModal", () => {
         onAddServer={vi.fn()}
       />,
     );
-    expect(screen.getByRole("button", { name: "Add Server" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "添加服务器" })).toBeDisabled();
   });
 
   // An edit disables Add until the debounce re-validates it, so a click inside
@@ -244,11 +244,11 @@ describe("ServerImportJsonModal", () => {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(VALIDATE_DEBOUNCE_MS);
       });
-      expect(screen.getByRole("button", { name: "Add Server" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "添加服务器" })).toBeEnabled();
       // Replace the content and do *not* advance: the debounce stays pending
       // and Add is disabled until it lands.
       await pasteJson("{not json");
-      const add = screen.getByRole("button", { name: "Add Server" });
+      const add = screen.getByRole("button", { name: "添加服务器" });
       expect(add).toBeDisabled();
       fireEvent.click(add);
       expect(onAddServer).not.toHaveBeenCalled();
@@ -291,7 +291,7 @@ describe("ServerImportJsonModal", () => {
         onAddServer={vi.fn()}
       />,
     );
-    const disclosure = screen.getByRole("button", { name: "File Contents" });
+    const disclosure = screen.getByRole("button", { name: "文件内容" });
     expect(disclosure).toHaveAttribute("aria-expanded", "true");
     await pasteJson(npmJson);
     await waitFor(
@@ -311,9 +311,9 @@ describe("ServerImportJsonModal", () => {
       />,
     );
     await pasteJson(npmJson);
-    const disclosure = screen.getByRole("button", { name: "File Contents" });
+    const disclosure = screen.getByRole("button", { name: "文件内容" });
     // Clear via the textarea's Clear button while still expanded.
-    await user.click(screen.getAllByRole("button", { name: "Clear" })[0]);
+    await user.click(screen.getAllByRole("button", { name: "清除" })[0]);
     expect(disclosure).toHaveAttribute("aria-expanded", "true");
   });
 
@@ -334,7 +334,7 @@ describe("ServerImportJsonModal", () => {
       await screen.findByText(/Server id must use only letters/),
     ).toBeInTheDocument();
     // An invalid id keeps the Add button disabled.
-    expect(screen.getByRole("button", { name: "Add Server" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "添加服务器" })).toBeDisabled();
     expect(onAddServer).not.toHaveBeenCalled();
   });
 

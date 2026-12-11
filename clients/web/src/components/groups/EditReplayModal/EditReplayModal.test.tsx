@@ -29,7 +29,7 @@ const baseProps = {
 describe("EditReplayModal", () => {
   it("renders nothing while closed", () => {
     renderWithMantine(<EditReplayModal {...baseProps} opened={false} />);
-    expect(screen.queryByRole("button", { name: "Send" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "发送" })).toBeNull();
   });
 
   it("seeds the editor with the entry's params and names the method", () => {
@@ -43,7 +43,7 @@ describe("EditReplayModal", () => {
   it("opens empty for a request that carried no params", () => {
     renderWithMantine(<EditReplayModal {...baseProps} method="tools/list" />);
     expect(getAceText()).toBe("");
-    expect(screen.getByRole("button", { name: "Send" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).not.toBeDisabled();
   });
 
   it("sends the edited params and closes", async () => {
@@ -59,7 +59,7 @@ describe("EditReplayModal", () => {
       />,
     );
     await setAceText('{"name":"add","arguments":{"a":1}}');
-    await user.click(screen.getByRole("button", { name: "Send" }));
+    await user.click(screen.getByRole("button", { name: "发送" }));
     expect(onSend).toHaveBeenCalledWith({
       name: "add",
       arguments: { a: 1 },
@@ -80,7 +80,7 @@ describe("EditReplayModal", () => {
       />,
     );
     await setAceText("");
-    await user.click(screen.getByRole("button", { name: "Send" }));
+    await user.click(screen.getByRole("button", { name: "发送" }));
     expect(onSend).toHaveBeenCalledWith(null);
   });
 
@@ -92,14 +92,14 @@ describe("EditReplayModal", () => {
       <EditReplayModal {...baseProps} params={{ name: "echo" }} />,
     );
     await setAceText('{"name":');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(screen.getByText(/Not valid JSON/)).toBeInTheDocument();
   });
 
   it("disables Send for JSON that is not an object", async () => {
     renderWithMantine(<EditReplayModal {...baseProps} />);
     await setAceText("42");
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(screen.getByText(/must be a JSON object/i)).toBeInTheDocument();
   });
 
@@ -109,7 +109,7 @@ describe("EditReplayModal", () => {
   it("disables Send for a number that cannot survive being sent", async () => {
     renderWithMantine(<EditReplayModal {...baseProps} />);
     await setAceText('{"limit":1e400}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(screen.getByText(/Numbers must be finite/)).toBeInTheDocument();
   });
 
@@ -159,7 +159,7 @@ describe("EditReplayModal", () => {
       <EditReplayModal {...baseProps} method="tools/list" params={undefined} />,
     );
     await setAceText('{"cursor":"abc","_meta":{"progressToken":1}}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(
       screen.getByText(/`_meta` is not carried by tools\/list/),
     ).toBeInTheDocument();
@@ -170,10 +170,10 @@ describe("EditReplayModal", () => {
       <EditReplayModal {...baseProps} method="tools/list" params={undefined} />,
     );
     await setAceText('{"cursor":"abc","_meta":{}}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
 
     await setAceText('{"cursor":"abc"}');
-    expect(screen.getByRole("button", { name: "Send" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).not.toBeDisabled();
     expect(screen.queryByText(/not carried by/)).toBeNull();
   });
 
@@ -184,10 +184,10 @@ describe("EditReplayModal", () => {
       <EditReplayModal {...baseProps} method="tools/call" />,
     );
     await setAceText('{"name":"echo","arguments":{"a":1}}');
-    expect(screen.getByRole("button", { name: "Send" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).not.toBeDisabled();
 
     rerender(<EditReplayModal {...baseProps} method="tools/list" />);
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(
       screen.getByText(/`name`, `arguments` are not carried by tools\/list/),
     ).toBeInTheDocument();
@@ -199,14 +199,14 @@ describe("EditReplayModal", () => {
   it("disables Send for a null arguments, which would be sent as {}", async () => {
     renderWithMantine(<EditReplayModal {...baseProps} method="tools/call" />);
     await setAceText('{"name":"echo","arguments":null}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(screen.getByText(/sent as `\{\}` when null/)).toBeInTheDocument();
   });
 
   it("disables Send for a non-object arguments", async () => {
     renderWithMantine(<EditReplayModal {...baseProps} method="tools/call" />);
     await setAceText('{"name":"echo","arguments":[1,2]}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(
       screen.getByText(/`arguments` must be a JSON object/),
     ).toBeInTheDocument();
@@ -217,14 +217,14 @@ describe("EditReplayModal", () => {
   it("disables Send for a whole number that loses digits when parsed", async () => {
     renderWithMantine(<EditReplayModal {...baseProps} method="tools/call" />);
     await setAceText('{"name":"echo","arguments":{"id":9007199254740993}}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(screen.getByText(/would not arrive as written/)).toBeInTheDocument();
   });
 
   it("disables Send for a non-string prompt argument", async () => {
     renderWithMantine(<EditReplayModal {...baseProps} method="prompts/get" />);
     await setAceText('{"name":"greet","arguments":{"count":2}}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(
       screen.getByText(/`count` would be sent as JSON text/),
     ).toBeInTheDocument();
@@ -237,7 +237,7 @@ describe("EditReplayModal", () => {
       <EditReplayModal {...baseProps} method="tools/call" tools={TOOLS} />,
     );
     await setAceText('{"name":"add","arguments":{"count":"2"}}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(screen.getByText(/`count` would be converted/)).toBeInTheDocument();
   });
 
@@ -252,15 +252,15 @@ describe("EditReplayModal", () => {
         tools={TOOLS}
       />,
     );
-    expect(screen.getByRole("button", { name: "Send" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).not.toBeDisabled();
 
     // Retargeted at `add`, whose `count` is a number — the string would coerce.
     await setAceText('{"name":"add","arguments":{"count":"2"}}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
 
     // And back: `echo`'s `message` is a string, so nothing is converted.
     await setAceText('{"name":"echo","arguments":{"message":"2"}}');
-    expect(screen.getByRole("button", { name: "Send" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).not.toBeDisabled();
   });
 
   // `JSON.parse` keeps only the last occurrence, so the draft would show two
@@ -268,7 +268,7 @@ describe("EditReplayModal", () => {
   it("disables Send for a document that names the same member twice", async () => {
     renderWithMantine(<EditReplayModal {...baseProps} method="tools/list" />);
     await setAceText('{"cursor":"first","cursor":"second"}');
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
     expect(screen.getByText(/`cursor` appears twice/)).toBeInTheDocument();
   });
 
@@ -279,7 +279,7 @@ describe("EditReplayModal", () => {
     renderWithMantine(
       <EditReplayModal {...baseProps} onSend={onSend} onClose={onClose} />,
     );
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "取消" }));
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(onSend).not.toHaveBeenCalled();
   });

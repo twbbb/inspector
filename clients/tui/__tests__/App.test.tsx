@@ -1840,7 +1840,7 @@ describe("App (OAuth flows)", () => {
       confirmedStepUp: true,
     });
     expect(h.callbackStart).not.toHaveBeenCalled();
-    await expectFrame(r, "Step-up authorization succeeded");
+    await expectFrame(r, "额外授权成功了");
   });
 });
 
@@ -2135,7 +2135,7 @@ describe("App (step-up authorize outcomes)", () => {
     });
     h.runner.override = async () => ({ kind: "success" });
     await press(r, ["a"]);
-    await expectFrame(r, "Step-up authorization succeeded");
+    await expectFrame(r, "额外授权成功了");
   });
 
   it("completes an EMA interactive step-up when OAuth returns already_authorized", async () => {
@@ -2147,7 +2147,7 @@ describe("App (step-up authorize outcomes)", () => {
     });
     h.runner.override = async () => ({ kind: "already_authorized" });
     await press(r, ["a"]);
-    await expectFrame(r, "Step-up authorization succeeded");
+    await expectFrame(r, "额外授权成功了");
   });
 });
 
@@ -2218,7 +2218,7 @@ describe("App (OAuth result branches)", () => {
     });
     await expectFrame(r, "needs additional OAuth scopes");
     await press(r, ["a"]);
-    await expectFrame(r, "Step-up authorization succeeded");
+    await expectFrame(r, "额外授权成功了");
   });
 
   it("completes a standard step-up authorize when OAuth returns already_authorized", async () => {
@@ -2232,7 +2232,7 @@ describe("App (OAuth result branches)", () => {
     });
     await expectFrame(r, "needs additional OAuth scopes");
     await press(r, ["a"]);
-    await expectFrame(r, "Step-up authorization succeeded");
+    await expectFrame(r, "额外授权成功了");
   });
 
   it("shows insufficient-scope message when step-up OAuth stays insufficient", async () => {

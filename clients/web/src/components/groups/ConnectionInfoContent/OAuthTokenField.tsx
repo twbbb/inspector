@@ -81,7 +81,7 @@ export function OAuthTokenField({
   label,
   token,
   onClear,
-  clearLabel = "Clear",
+  clearLabel = "清除",
 }: OAuthTokenFieldProps) {
   const [showDecoded, setShowDecoded] = useState(false);
   const isJwt = isJwtFormat(token);
@@ -110,9 +110,9 @@ export function OAuthTokenField({
             <ToolbarButton
               onClick={() => setShowDecoded((open) => !open)}
               aria-pressed={showDecoded}
-              aria-label={`${showDecoded ? "Show token" : "Decode JWT"} for ${label}`}
+              aria-label={`${showDecoded ? "显示 token" : "解码 JWT"}：${label}`}
             >
-              {showDecoded ? "Show token" : "Decode JWT"}
+              {showDecoded ? "显示 token" : "解码 JWT"}
             </ToolbarButton>
           )}
           {onClear && (

@@ -103,10 +103,10 @@ describe("ToolDetailPanel", () => {
   describe("Collapsible description", () => {
     it("renders the description shown by default (Hide description toggle)", () => {
       renderWithMantine(<ToolDetailPanel {...baseProps} tool={titledTool} />);
-      const toggle = screen.getByRole("button", { name: "Hide description" });
+      const toggle = screen.getByRole("button", { name: "收起说明" });
       expect(toggle).toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: "Show description" }),
+        screen.queryByRole("button", { name: "展开说明" }),
       ).not.toBeInTheDocument();
     });
 
@@ -114,13 +114,13 @@ describe("ToolDetailPanel", () => {
       const user = userEvent.setup();
       renderWithMantine(<ToolDetailPanel {...baseProps} tool={titledTool} />);
       await user.click(
-        screen.getByRole("button", { name: "Hide description" }),
+        screen.getByRole("button", { name: "收起说明" }),
       );
       expect(
-        screen.getByRole("button", { name: "Show description" }),
+        screen.getByRole("button", { name: "展开说明" }),
       ).toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: "Hide description" }),
+        screen.queryByRole("button", { name: "收起说明" }),
       ).not.toBeInTheDocument();
     });
 
@@ -128,13 +128,13 @@ describe("ToolDetailPanel", () => {
       const user = userEvent.setup();
       renderWithMantine(<ToolDetailPanel {...baseProps} tool={titledTool} />);
       await user.click(
-        screen.getByRole("button", { name: "Hide description" }),
+        screen.getByRole("button", { name: "收起说明" }),
       );
       await user.click(
-        screen.getByRole("button", { name: "Show description" }),
+        screen.getByRole("button", { name: "展开说明" }),
       );
       expect(
-        screen.getByRole("button", { name: "Hide description" }),
+        screen.getByRole("button", { name: "收起说明" }),
       ).toBeInTheDocument();
     });
 
@@ -144,23 +144,23 @@ describe("ToolDetailPanel", () => {
         <ToolDetailPanel {...baseProps} tool={titledTool} />,
       );
       await user.click(
-        screen.getByRole("button", { name: "Hide description" }),
+        screen.getByRole("button", { name: "收起说明" }),
       );
       expect(
-        screen.getByRole("button", { name: "Show description" }),
+        screen.getByRole("button", { name: "展开说明" }),
       ).toBeInTheDocument();
 
       // Switching tools (different name) should reset the local hidden state.
       rerender(<ToolDetailPanel {...baseProps} tool={annotatedTool} />);
       expect(
-        screen.getByRole("button", { name: "Hide description" }),
+        screen.getByRole("button", { name: "收起说明" }),
       ).toBeInTheDocument();
     });
 
     it("wires the toggle as an expandable control (aria-expanded + aria-controls)", async () => {
       const user = userEvent.setup();
       renderWithMantine(<ToolDetailPanel {...baseProps} tool={titledTool} />);
-      const toggle = screen.getByRole("button", { name: "Hide description" });
+      const toggle = screen.getByRole("button", { name: "收起说明" });
       expect(toggle).toHaveAttribute("aria-expanded", "true");
       // aria-controls points at the Collapse region holding the description.
       const regionId = toggle.getAttribute("aria-controls");
@@ -171,33 +171,33 @@ describe("ToolDetailPanel", () => {
 
       await user.click(toggle);
       expect(
-        screen.getByRole("button", { name: "Show description" }),
+        screen.getByRole("button", { name: "展开说明" }),
       ).toHaveAttribute("aria-expanded", "false");
     });
 
     it("does not render a description toggle when the tool has no description", () => {
       renderWithMantine(<ToolDetailPanel {...baseProps} tool={simpleTool} />);
       expect(
-        screen.queryByRole("button", { name: "Show description" }),
+        screen.queryByRole("button", { name: "展开说明" }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: "Hide description" }),
+        screen.queryByRole("button", { name: "收起说明" }),
       ).not.toBeInTheDocument();
     });
   });
 
   it("renders all annotation badges when annotations are present", () => {
     renderWithMantine(<ToolDetailPanel {...baseProps} tool={annotatedTool} />);
-    expect(screen.getByText("read-only")).toBeInTheDocument();
-    expect(screen.getByText("destructive")).toBeInTheDocument();
-    expect(screen.getByText("idempotent")).toBeInTheDocument();
-    expect(screen.getByText("open-world")).toBeInTheDocument();
+    expect(screen.getByText("只读")).toBeInTheDocument();
+    expect(screen.getByText("有破坏性")).toBeInTheDocument();
+    expect(screen.getByText("可重复")).toBeInTheDocument();
+    expect(screen.getByText("会访问外部")).toBeInTheDocument();
   });
 
   it("does not render annotation row when no annotation flags are set", () => {
     renderWithMantine(<ToolDetailPanel {...baseProps} tool={simpleTool} />);
-    expect(screen.queryByText("read-only")).not.toBeInTheDocument();
-    expect(screen.queryByText("destructive")).not.toBeInTheDocument();
+    expect(screen.queryByText("只读")).not.toBeInTheDocument();
+    expect(screen.queryByText("有破坏性")).not.toBeInTheDocument();
   });
 
   it("does not render annotation row when annotations object is empty", () => {
@@ -212,8 +212,8 @@ describe("ToolDetailPanel", () => {
     renderWithMantine(
       <ToolDetailPanel {...baseProps} tool={toolWithEmptyAnnotations} />,
     );
-    expect(screen.queryByText("read-only")).not.toBeInTheDocument();
-    expect(screen.queryByText("destructive")).not.toBeInTheDocument();
+    expect(screen.queryByText("只读")).not.toBeInTheDocument();
+    expect(screen.queryByText("有破坏性")).not.toBeInTheDocument();
     expect(screen.queryByText("idempotent")).not.toBeInTheDocument();
     expect(screen.queryByText("open-world")).not.toBeInTheDocument();
   });
@@ -226,7 +226,7 @@ describe("ToolDetailPanel", () => {
         formValues={{ message: "hi" }}
       />,
     );
-    const button = screen.getByRole("button", { name: "Execute Tool" });
+    const button = screen.getByRole("button", { name: "运行" });
     expect(button).toBeInTheDocument();
     expect(button).not.toBeDisabled();
   });
@@ -242,7 +242,7 @@ describe("ToolDetailPanel", () => {
         onExecute={onExecute}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Execute Tool" }));
+    await user.click(screen.getByRole("button", { name: "运行" }));
     expect(onExecute).toHaveBeenCalledTimes(1);
   });
 
@@ -255,7 +255,7 @@ describe("ToolDetailPanel", () => {
     const { rerender } = renderWithMantine(
       <ToolDetailPanel {...baseProps} tool={simpleTool} formValues={{}} />,
     );
-    expect(screen.queryByRole("button", { name: "Load test" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "压测" })).toBeNull();
     rerender(
       <ToolDetailPanel
         {...baseProps}
@@ -264,7 +264,7 @@ describe("ToolDetailPanel", () => {
         onLoadTest={onLoadTest}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Load test" }));
+    await user.click(screen.getByRole("button", { name: "压测" }));
     expect(onLoadTest).toHaveBeenLastCalledWith(false);
     rerender(
       <ToolDetailPanel
@@ -274,7 +274,7 @@ describe("ToolDetailPanel", () => {
         onLoadTest={onLoadTest}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Load test" }));
+    await user.click(screen.getByRole("button", { name: "压测" }));
     expect(onLoadTest).toHaveBeenLastCalledWith(true);
     rerender(
       <ToolDetailPanel
@@ -285,7 +285,7 @@ describe("ToolDetailPanel", () => {
         onLoadTest={onLoadTest}
       />,
     );
-    expect(screen.getByRole("button", { name: "Load test" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "压测" })).toBeDisabled();
   });
 
   // #2171: the panel opts its form into tool-argument type enforcement, so a
@@ -303,21 +303,21 @@ describe("ToolDetailPanel", () => {
     renderWithMantine(
       <ToolDetailPanel {...baseProps} tool={numericTool} formValues={{}} />,
     );
-    await user.click(screen.getByLabelText("Edit as JSON"));
-    await setAceTextByLabel(/Arguments JSON/, '{"count":"01"}');
+    await user.click(screen.getByLabelText("用 JSON 编辑"));
+    await setAceTextByLabel(/参数 JSON/, '{"count":"01"}');
 
     expect(
       screen.getByText(/`count` would be converted to the type/),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Execute Tool" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "运行" })).toBeDisabled();
   });
 
   it("disables the Execute Tool button while executing and renders Cancel", () => {
     renderWithMantine(
       <ToolDetailPanel {...baseProps} tool={simpleTool} isExecuting={true} />,
     );
-    expect(screen.getByRole("button", { name: "Execute Tool" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "运行" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "取消" })).toBeInTheDocument();
   });
 
   it("invokes onCancel when Cancel is clicked", async () => {
@@ -331,7 +331,7 @@ describe("ToolDetailPanel", () => {
         onCancel={onCancel}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "取消" }));
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
@@ -385,7 +385,7 @@ describe("ToolDetailPanel", () => {
           serverSupportsTaskToolCalls={false}
         />,
       );
-      expect(screen.queryByLabelText("Run as task")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("作为任务运行")).not.toBeInTheDocument();
     });
 
     it("hides the toggle for a task-forbidden tool even when the server supports tasks", () => {
@@ -396,7 +396,7 @@ describe("ToolDetailPanel", () => {
           serverSupportsTaskToolCalls={true}
         />,
       );
-      expect(screen.queryByLabelText("Run as task")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("作为任务运行")).not.toBeInTheDocument();
     });
 
     it("shows an unchecked, enabled toggle for an optional tool (off by default)", () => {
@@ -408,7 +408,7 @@ describe("ToolDetailPanel", () => {
           runAsTask={false}
         />,
       );
-      const toggle = screen.getByLabelText("Run as task");
+      const toggle = screen.getByLabelText("作为任务运行");
       expect(toggle).not.toBeChecked();
       expect(toggle).not.toBeDisabled();
     });
@@ -422,7 +422,7 @@ describe("ToolDetailPanel", () => {
           runAsTask={true}
         />,
       );
-      expect(screen.getByLabelText("Run as task")).toBeChecked();
+      expect(screen.getByLabelText("作为任务运行")).toBeChecked();
     });
 
     it("forces the toggle on and disabled for a required tool", () => {
@@ -434,7 +434,7 @@ describe("ToolDetailPanel", () => {
           runAsTask={false}
         />,
       );
-      const toggle = screen.getByLabelText("Run as task");
+      const toggle = screen.getByLabelText("作为任务运行");
       expect(toggle).toBeChecked();
       expect(toggle).toBeDisabled();
     });
@@ -451,7 +451,7 @@ describe("ToolDetailPanel", () => {
           onRunAsTaskChange={onRunAsTaskChange}
         />,
       );
-      await user.click(screen.getByLabelText("Run as task"));
+      await user.click(screen.getByLabelText("作为任务运行"));
       expect(onRunAsTaskChange).toHaveBeenCalledWith(true);
     });
 
@@ -468,7 +468,7 @@ describe("ToolDetailPanel", () => {
           onExecute={onExecute}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Execute Tool" }));
+      await user.click(screen.getByRole("button", { name: "运行" }));
       expect(onExecute).toHaveBeenCalledWith(true);
     });
 
@@ -484,7 +484,7 @@ describe("ToolDetailPanel", () => {
           onExecute={onExecute}
         />,
       );
-      await user.click(screen.getByRole("button", { name: "Execute Tool" }));
+      await user.click(screen.getByRole("button", { name: "运行" }));
       expect(onExecute).toHaveBeenCalledWith(true);
     });
 
@@ -502,8 +502,8 @@ describe("ToolDetailPanel", () => {
           onExecute={onExecute}
         />,
       );
-      expect(screen.queryByLabelText("Run as task")).not.toBeInTheDocument();
-      await user.click(screen.getByRole("button", { name: "Execute Tool" }));
+      expect(screen.queryByLabelText("作为任务运行")).not.toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "运行" }));
       expect(onExecute).toHaveBeenCalledWith(false);
     });
   });
@@ -523,7 +523,7 @@ describe("ToolDetailPanel", () => {
     it("lists each mirrored arg and its Mcp-Param header", () => {
       renderWithMantine(<ToolDetailPanel {...baseProps} tool={mirroredTool} />);
       expect(
-        screen.getByText("Mirrored request headers (SEP-2243)"),
+        screen.getByText("镜像的请求头（SEP-2243）"),
       ).toBeInTheDocument();
       // The header names are unique to this section (the arg names `city` /
       // `country` also appear as form-field labels below).
@@ -536,7 +536,7 @@ describe("ToolDetailPanel", () => {
     it("omits the section for a tool without x-mcp-header annotations", () => {
       renderWithMantine(<ToolDetailPanel {...baseProps} tool={simpleTool} />);
       expect(
-        screen.queryByText("Mirrored request headers (SEP-2243)"),
+        screen.queryByText("镜像的请求头（SEP-2243）"),
       ).not.toBeInTheDocument();
     });
   });
@@ -559,8 +559,8 @@ describe("ToolDetailPanel", () => {
       renderWithMantine(
         <ToolDetailPanel {...baseProps} tool={unportableTool} />,
       );
-      expect(screen.getByText("Schema portability")).toBeVisible();
-      expect(screen.getByText("1 error(s), 0 warning(s)")).toBeVisible();
+      expect(screen.getByText("schema 可移植性")).toBeVisible();
+      expect(screen.getByText("1 处出错，0 处警告")).toBeVisible();
       expect(
         screen.getByText("outputSchema.properties.data"),
       ).not.toBeVisible();
@@ -573,7 +573,7 @@ describe("ToolDetailPanel", () => {
       );
 
       await user.click(
-        screen.getByRole("button", { name: /Schema portability/ }),
+        screen.getByRole("button", { name: /schema 可移植性/ }),
       );
 
       expect(screen.getByText("outputSchema.properties.data")).toBeVisible();
@@ -589,7 +589,7 @@ describe("ToolDetailPanel", () => {
       );
 
       await user.click(
-        screen.getByRole("button", { name: /Schema portability/ }),
+        screen.getByRole("button", { name: /schema 可移植性/ }),
       );
 
       rerender(
@@ -600,7 +600,7 @@ describe("ToolDetailPanel", () => {
       );
 
       expect(
-        screen.getByRole("button", { name: /Schema portability/ }),
+        screen.getByRole("button", { name: /schema 可移植性/ }),
       ).toHaveAttribute("aria-expanded", "true");
     });
 
@@ -630,7 +630,7 @@ describe("ToolDetailPanel", () => {
         <ToolDetailPanel {...baseProps} tool={simpleTool} formValues={{}} />,
       );
       expect(
-        screen.getByRole("button", { name: "Execute Tool" }),
+        screen.getByRole("button", { name: "运行" }),
       ).toBeDisabled();
     });
 
@@ -643,7 +643,7 @@ describe("ToolDetailPanel", () => {
         />,
       );
       expect(
-        screen.getByRole("button", { name: "Execute Tool" }),
+        screen.getByRole("button", { name: "运行" }),
       ).not.toBeDisabled();
     });
 
@@ -651,7 +651,7 @@ describe("ToolDetailPanel", () => {
       renderWithMantine(
         <ToolDetailPanel {...baseProps} tool={optionalJsonTool} />,
       );
-      const execute = screen.getByRole("button", { name: "Execute Tool" });
+      const execute = screen.getByRole("button", { name: "运行" });
       expect(execute).not.toBeDisabled();
 
       // The draft never reaches `formValues` — the field reports `undefined`

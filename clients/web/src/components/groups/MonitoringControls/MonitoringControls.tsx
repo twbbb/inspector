@@ -28,17 +28,23 @@ const ControlsBar = Group.withProps({
 // Search box, styled to match the `*Controls` search fields; `flex:1`/`miw:0`
 // so it fills the space between the tabs and the row's edge.
 const SearchInput = TextInput.withProps({
-  placeholder: "Search...",
+  placeholder: "搜索…",
   size: "sm",
   flex: 1,
   miw: 0,
-  "aria-label": "Search",
+  "aria-label": "搜索",
 });
 
 const ScreenTabs = SegmentedControl.withProps({
   size: "sm",
-  "aria-label": "Monitoring screen",
+  "aria-label": "监控画面",
 });
+
+const TAB_LABEL: Record<string, string> = {
+  Logs: "日志",
+  Protocol: "协议",
+  Network: "网络",
+};
 
 /**
  * Tab row + search for the pinned monitoring sidebar (#1616). Renders only the
@@ -57,7 +63,14 @@ export function MonitoringControls({
 }: MonitoringControlsProps) {
   return (
     <ControlsBar>
-      <ScreenTabs value={value} onChange={onChange} data={tabs} />
+      <ScreenTabs
+        value={value}
+        onChange={onChange}
+        data={tabs.map((tab) => ({
+          value: tab,
+          label: TAB_LABEL[tab] ?? tab,
+        }))}
+      />
       <SearchInput
         value={searchValue}
         onChange={(e) => onSearchChange(e.currentTarget.value)}

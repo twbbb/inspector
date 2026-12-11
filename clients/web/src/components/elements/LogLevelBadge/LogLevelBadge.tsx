@@ -17,6 +17,17 @@ const levelColor: Record<LoggingLevel, string> = {
   emergency: "red",
 };
 
+const levelLabel: Record<LoggingLevel, string> = {
+  debug: "调试",
+  info: "信息",
+  notice: "通知",
+  warning: "警告",
+  error: "出错",
+  critical: "严重",
+  alert: "警报",
+  emergency: "紧急",
+};
+
 const boldLevels: Set<LoggingLevel> = new Set(["alert", "emergency"]);
 
 const FilledBadge = Badge.withProps({
@@ -31,7 +42,7 @@ export function LogLevelBadge({ level }: LogLevelBadgeProps) {
   // fills and the darker dark-mode `-filled` shades — see AnnotationBadge.
   return (
     <FilledBadge color={filledBadgeColor(levelColor[level])} fw={fw}>
-      {level}
+      {levelLabel[level]}
     </FilledBadge>
   );
 }

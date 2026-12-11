@@ -76,12 +76,12 @@ type Story = StoryObj<typeof ActiveSessionsModal>;
 export const WithSessions: Story = {
   play: async ({ canvasElement, args }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await expect(await body.findByText("Active Sessions")).toBeInTheDocument();
-    await expect(body.getByText("This tab")).toBeInTheDocument();
-    await expect(body.getByText("Detached")).toBeInTheDocument();
+    await expect(await body.findByText("正在开着的连接")).toBeInTheDocument();
+    await expect(body.getByText("当前标签页")).toBeInTheDocument();
+    await expect(body.getByText("没人在用")).toBeInTheDocument();
     body
       .getByRole("button", {
-        name: `Terminate session ${sessions[1]!.sessionId}`,
+        name: `断开 ${sessions[1]!.sessionId}`,
       })
       .click();
     await expect(args.onTerminate).toHaveBeenCalledWith(sessions[1]!.sessionId);
@@ -97,7 +97,7 @@ export const Empty: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await expect(
-      await body.findByText("No active sessions."),
+      await body.findByText("还没有正在开着的连接。"),
     ).toBeInTheDocument();
   },
 };

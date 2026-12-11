@@ -68,17 +68,17 @@ const MetaText = Text.withProps({
 
 const WarningAlert = Alert.withProps({
   variant: "warning",
-  title: "Warning",
+  title: "警告",
 });
 
 const RefusalAlert = Alert.withProps({
   color: "red",
   variant: "light",
-  title: "URL refused",
+  title: "URL 被拒绝",
 });
 
 function formatRequestId(id: string): string {
-  return `Request ID: ${id}`;
+  return `请求 ID：${id}`;
 }
 
 export function ElicitationUrlPanel({
@@ -99,18 +99,18 @@ export function ElicitationUrlPanel({
       <ItalicMessage>{message}</ItalicMessage>
       <MrtrOriginNote origin={origin} />
       <Divider />
-      <Text size="sm">The server is requesting you visit:</Text>
+      <Text size="sm">服务端要你打开：</Text>
       <WrappingCode>{url}</WrappingCode>
       <Group>
         <Button variant="light" onClick={onCopyUrl}>
-          Copy URL
+          复制 URL
         </Button>
         <Button
           variant="light"
           onClick={onOpenInBrowser}
           disabled={busy || openRefusal !== undefined}
         >
-          {isWaiting ? "Reopen in Browser" : "Open in Browser"}
+          {isWaiting ? "在浏览器里重新打开" : "在浏览器里打开"}
         </Button>
       </Group>
       {openRefusal !== undefined && <RefusalAlert>{openRefusal}</RefusalAlert>}
@@ -118,20 +118,20 @@ export function ElicitationUrlPanel({
       {isWaiting && (
         <Group>
           <Loader size="sm" />
-          <HintText>Waiting for completion...</HintText>
+          <HintText>等完成…</HintText>
         </Group>
       )}
       <MetaText>{formatRequestId(requestId)}</MetaText>
       <WarningAlert>
-        This will open an external URL. Verify the domain before proceeding.
+        这会打开外部 URL。先核对域名再继续。
       </WarningAlert>
       <Group justify="flex-end">
         <Button variant="light" onClick={onCancel} disabled={busy}>
-          Cancel
+          取消
         </Button>
         {isWaiting && (
           <Button onClick={onComplete} disabled={busy}>
-            I've completed it
+            我做完了
           </Button>
         )}
       </Group>

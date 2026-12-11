@@ -153,14 +153,14 @@ const ClearContentsButton = Button.withProps({
 });
 
 const DefaultNameInput = TextInput.withProps({
-  label: "From configuration",
-  description: "The id derived from the server.json name.",
+  label: "来自配置",
+  description: "从 server.json 的 name 推出的 id。",
   readOnly: true,
 });
 
 const OverrideNameInput = TextInput.withProps({
-  label: "Override",
-  description: "Optional. Used instead of the name above.",
+  label: "改成",
+  description: "可不填。填了就用这个，不用上面的名字。",
   rightSectionPointerEvents: "auto",
 });
 
@@ -198,7 +198,7 @@ const SecretBadge = Badge.withProps({
 
 const RuntimeControlAlert = Alert.withProps({
   variant: "warning",
-  title: "These variables change what runs",
+  title: "这些变量会改掉实际跑什么",
 });
 
 const AlertBody = Stack.withProps({ gap: "sm" });
@@ -206,17 +206,16 @@ const AlertBody = Stack.withProps({ gap: "sm" });
 const AlertText = Text.withProps({ size: "sm" });
 
 function formatLaunchTitle(preview: LaunchPreview): string {
-  return preview.kind === "command" ? "Command to Run:" : "Remote URL:";
+  return preview.kind === "command" ? "要运行的命令：" : "远程 URL：";
 }
 
 function formatRuntimeControlWarning(entries: LaunchEnvEntry[]): string {
   const names = entries.map((entry) => entry.name).join(", ");
+  const verb = entries.length === 1 ? "会改掉运行方式" : "都会改掉运行方式";
   return (
-    `${names} ${entries.length === 1 ? "controls" : "control"} the runtime ` +
-    "rather than the server: they can change which code the command loads, " +
-    "or where it downloads the package from, so the command line above does " +
-    "not by itself say what will run. Add this server only if you trust where " +
-    "this server.json came from and expect these values."
+    `${names} ${verb}，不是改服务器本身：它们能改命令加载哪段代码，` +
+    "或从哪里下载包，所以上面的命令行单独看不出实际会跑什么。只有你信任这份 " +
+    "server.json 的来源，并且就是要这些值，再添加这台服务器。"
   );
 }
 
@@ -227,15 +226,15 @@ interface LaunchEnvProps {
 /** The env vars the launch sets, one `NAME=value` row each, flags beside. */
 function LaunchEnv({ env }: LaunchEnvProps) {
   return (
-    <LaunchEnvList role="group" aria-label="Resolved environment">
-      <HintText>Environment variables set:</HintText>
+    <LaunchEnvList role="group" aria-label="解析后的环境变量">
+      <HintText>会设置这些环境变量：</HintText>
       {env.map((entry) => (
         <LaunchEnvRow key={entry.name}>
           <LaunchEnvCode>{entry.display}</LaunchEnvCode>
           {entry.runtimeControl && (
-            <RuntimeControlBadge>Runtime control</RuntimeControlBadge>
+            <RuntimeControlBadge>会改运行方式</RuntimeControlBadge>
           )}
-          {entry.masked && <SecretBadge>Secret</SecretBadge>}
+          {entry.masked && <SecretBadge>密钥</SecretBadge>}
         </LaunchEnvRow>
       ))}
     </LaunchEnvList>
@@ -259,7 +258,7 @@ function RuntimeControlWarning({
       <AlertBody>
         <AlertText>{formatRuntimeControlWarning(flagged)}</AlertText>
         <Checkbox
-          label="I have reviewed these values and want to run the command with them"
+          label="我看过这些值，仍要用它们运行"
           checked={acknowledged}
           onChange={(e) => onAcknowledgedChange?.(e.currentTarget.checked)}
         />
@@ -339,17 +338,17 @@ export function ImportServerJsonPanel({
   return (
     <Stack gap="md">
       <HeaderRow>
-        <HintText>Paste server.json content, or load it from a file:</HintText>
+        <HintText>粘贴 server.json，或从文件读入：</HintText>
         <HeaderActions>
           {hasContent && (
             <ClearContentsButton onClick={() => onJsonChange("")}>
-              Clear
+              清除
             </ClearContentsButton>
           )}
           {onPickFile ? (
             <FileButton accept="application/json,.json" onChange={onPickFile}>
               {(props) => (
-                <ChooseFileButton {...props}>Choose file…</ChooseFileButton>
+                <ChooseFileButton {...props}>选择文件…</ChooseFileButton>
               )}
             </FileButton>
           ) : null}
@@ -378,11 +377,11 @@ export function ImportServerJsonPanel({
                 : undefined
             }
           >
-            File Contents
+            文件内容
           </Accordion.Control>
           <Accordion.Panel>
             <JsonEditor
-              ariaLabel="File Contents"
+              ariaLabel="文件内容"
               value={draft.rawText}
               onChange={onJsonChange}
               minLines={8}
@@ -396,7 +395,7 @@ export function ImportServerJsonPanel({
         <>
           <Accordion variant="separated" defaultValue="validation">
             <Accordion.Item value="validation">
-              <Accordion.Control>Validation Results</Accordion.Control>
+              <Accordion.Control>校验结果</Accordion.Control>
               <Accordion.Panel>
                 <Stack gap="xs">
                   {validation.map((result, index) => {
@@ -416,7 +415,7 @@ export function ImportServerJsonPanel({
           {packages && packages.length > 1 && (
             <>
               <Divider />
-              <Title order={5}>Package Selection:</Title>
+              <Title order={5}>选一个包：</Title>
               <Radio.Group
                 value={String(draft.selectedPackageIndex ?? 0)}
                 onChange={(value) => onSelectPackage(Number(value))}
@@ -439,10 +438,9 @@ export function ImportServerJsonPanel({
               <Divider />
               <Title order={5}>{formatLaunchTitle(launchPreview)}</Title>
               <HintText>
-                Review this before adding: the command and environment below are
-                exactly what will be saved and run.
+                添加前先看一眼：下面的命令和环境变量就是会保存并运行的内容。
               </HintText>
-              <LaunchCode aria-label="Resolved launch">
+              <LaunchCode aria-label="解析后的启动命令">
                 {launchPreview.value}
               </LaunchCode>
               {launchPreview.env.length > 0 && (
@@ -461,7 +459,7 @@ export function ImportServerJsonPanel({
           {envVars.length > 0 && (
             <>
               <Divider />
-              <Title order={5}>Environment Variables:</Title>
+              <Title order={5}>环境变量：</Title>
               {envVars.map((envVar) => (
                 <EnvVarField
                   key={envVar.name}
@@ -474,7 +472,7 @@ export function ImportServerJsonPanel({
 
           <Accordion variant="separated" defaultValue="server-name">
             <Accordion.Item value="server-name">
-              <Accordion.Control>Server Name</Accordion.Control>
+              <Accordion.Control>服务器名</Accordion.Control>
               <Accordion.Panel>
                 <Stack gap="sm">
                   <DefaultNameInput value={defaultServerName ?? ""} />
@@ -496,7 +494,7 @@ export function ImportServerJsonPanel({
 
       <Group justify="flex-end">
         <Button onClick={onAddServer} disabled={addDisabled}>
-          Add Server
+          添加服务器
         </Button>
       </Group>
     </Stack>

@@ -510,7 +510,7 @@ export function AppRenderer({
         // handshake must learn that now and fall back, not block.
         if (!bridge || !initializedRef.current) {
           throw new Error(
-            "MCP App is not ready to receive an elicitation request",
+            "MCP App 还没准备好接收询问",
           );
         }
         return requestAppElicitation(bridge, params);

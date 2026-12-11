@@ -59,12 +59,12 @@ type Story = StoryObj<typeof ServerImportConfigModal>;
 export const SourcePicker: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await expect(await body.findByLabelText("Client")).toBeInTheDocument();
+    await expect(await body.findByLabelText("客户端")).toBeInTheDocument();
     await expect(
-      body.getByRole("button", { name: "Import" }),
+      body.getByRole("button", { name: "导入" }),
     ).toBeInTheDocument();
     await expect(
-      body.getByRole("button", { name: /From file/ }),
+      body.getByRole("button", { name: /从文件/ }),
     ).toBeInTheDocument();
   },
 };
@@ -73,11 +73,11 @@ export const ReviewWithConflict: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.selectOptions(
-      await body.findByLabelText("Client"),
+      await body.findByLabelText("客户端"),
       "Cursor",
     );
-    await userEvent.click(body.getByRole("button", { name: "Import" }));
-    await expect(await body.findByText("New servers (1)")).toBeInTheDocument();
-    await expect(body.getByText("Already exists (1)")).toBeInTheDocument();
+    await userEvent.click(body.getByRole("button", { name: "导入" }));
+    await expect(await body.findByText("新服务器（1）")).toBeInTheDocument();
+    await expect(body.getByText("已经有了（1）")).toBeInTheDocument();
   },
 };

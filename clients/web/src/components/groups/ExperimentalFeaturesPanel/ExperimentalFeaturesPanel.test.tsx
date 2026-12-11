@@ -27,22 +27,22 @@ describe("ExperimentalFeaturesPanel", () => {
     renderWithMantine(<ExperimentalFeaturesPanel {...baseProps} />);
     expect(
       screen.getByText(
-        "These features are non-standard and may change or be removed.",
+        "这些功能不在标准里，以后可能改掉或拿掉。",
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Server Experimental Capabilities:"),
+      screen.getByText("服务器的实验功能："),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Client Experimental Capabilities:"),
+      screen.getByText("客户端的实验功能："),
     ).toBeInTheDocument();
-    expect(screen.getByText("Advanced JSON-RPC Tester")).toBeInTheDocument();
+    expect(screen.getByText("JSON-RPC 高级测试")).toBeInTheDocument();
   });
 
   it("shows the empty state when no server experimental capabilities are present", () => {
     renderWithMantine(<ExperimentalFeaturesPanel {...baseProps} />);
     expect(
-      screen.getByText("No experimental capabilities"),
+      screen.getByText("还没有实验功能"),
     ).toBeInTheDocument();
   });
 
@@ -67,7 +67,7 @@ describe("ExperimentalFeaturesPanel", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Methods: experimental/stream.start, experimental/stream.cancel",
+        "方法：experimental/stream.start, experimental/stream.cancel",
       ),
     ).toBeInTheDocument();
   });
@@ -82,7 +82,7 @@ describe("ExperimentalFeaturesPanel", () => {
       />,
     );
     expect(screen.getByText("experimental/bare")).toBeInTheDocument();
-    expect(screen.queryByText(/^Methods:/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^方法：/)).not.toBeInTheDocument();
   });
 
   it("invokes onTestCapability when Test is clicked on a capability card", async () => {
@@ -97,17 +97,17 @@ describe("ExperimentalFeaturesPanel", () => {
         }}
       />,
     );
-    await user.click(screen.getByRole("button", { name: /Test/ }));
+    await user.click(screen.getByRole("button", { name: /试试/ }));
     expect(onTestCapability).toHaveBeenCalledWith("experimental/echo");
   });
 
   it("renders the known client capability toggles with their friendly labels", () => {
     renderWithMantine(<ExperimentalFeaturesPanel {...baseProps} />);
     expect(
-      screen.getByRole("checkbox", { name: "Custom sampling" }),
+      screen.getByRole("checkbox", { name: "自定义采样" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("checkbox", { name: "Batch requests" }),
+      screen.getByRole("checkbox", { name: "批量请求" }),
     ).toBeInTheDocument();
   });
 
@@ -119,10 +119,10 @@ describe("ExperimentalFeaturesPanel", () => {
       />,
     );
     const sampling = screen.getByRole("checkbox", {
-      name: "Custom sampling",
+      name: "自定义采样",
     }) as HTMLInputElement;
     const batch = screen.getByRole("checkbox", {
-      name: "Batch requests",
+      name: "批量请求",
     }) as HTMLInputElement;
     expect(sampling.checked).toBe(false);
     expect(batch.checked).toBe(true);
@@ -152,7 +152,7 @@ describe("ExperimentalFeaturesPanel", () => {
         onToggleClientCapability={onToggleClientCapability}
       />,
     );
-    await user.click(screen.getByRole("checkbox", { name: "Custom sampling" }));
+    await user.click(screen.getByRole("checkbox", { name: "自定义采样" }));
     expect(onToggleClientCapability).toHaveBeenCalledWith(
       "experimental/customSampling",
       true,
@@ -165,7 +165,7 @@ describe("ExperimentalFeaturesPanel", () => {
     renderWithMantine(
       <ExperimentalFeaturesPanel {...baseProps} onAddHeader={onAddHeader} />,
     );
-    await user.click(screen.getByRole("button", { name: "+ Add Header" }));
+    await user.click(screen.getByRole("button", { name: "添加请求头" }));
     expect(onAddHeader).toHaveBeenCalledTimes(1);
   });
 
@@ -251,8 +251,7 @@ describe("ExperimentalFeaturesPanel", () => {
       />,
     );
     // The request textarea shows a Clear button when non-empty (line 292).
-    const clearButtons = screen.getAllByRole("button", { name: "Clear" });
-    await user.click(clearButtons[clearButtons.length - 1]);
+    await user.click(screen.getByRole("button", { name: "清除" }));
     expect(onRequestChange).toHaveBeenCalledWith("");
   });
 
@@ -296,7 +295,7 @@ describe("ExperimentalFeaturesPanel", () => {
         onSendRequest={onSendRequest}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Send Request" }));
+    await user.click(screen.getByRole("button", { name: "发送请求" }));
     expect(onSendRequest).toHaveBeenCalledTimes(1);
   });
 
@@ -311,8 +310,8 @@ describe("ExperimentalFeaturesPanel", () => {
         }}
       />,
     );
-    expect(screen.getByText("Response")).toBeInTheDocument();
-    expect(screen.queryByText("Error")).not.toBeInTheDocument();
+    expect(screen.getByText("响应")).toBeInTheDocument();
+    expect(screen.queryByText("出错")).not.toBeInTheDocument();
   });
 
   it("renders an error response with the Error badge", () => {
@@ -326,8 +325,8 @@ describe("ExperimentalFeaturesPanel", () => {
         }}
       />,
     );
-    expect(screen.getByText("Response")).toBeInTheDocument();
-    expect(screen.getByText("Error")).toBeInTheDocument();
+    expect(screen.getByText("响应")).toBeInTheDocument();
+    expect(screen.getByText("出错")).toBeInTheDocument();
   });
 
   it("invokes onCopyResponse when Copy is clicked", async () => {
@@ -340,7 +339,7 @@ describe("ExperimentalFeaturesPanel", () => {
         onCopyResponse={onCopyResponse}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Copy" }));
+    await user.click(screen.getByRole("button", { name: "复制" }));
     expect(onCopyResponse).toHaveBeenCalledTimes(1);
   });
 
@@ -362,15 +361,15 @@ describe("ExperimentalFeaturesPanel", () => {
     renderWithMantine(
       <ExperimentalFeaturesPanel {...baseProps} requestHistory={items} />,
     );
-    expect(screen.getByText("Request History:")).toBeInTheDocument();
+    expect(screen.getByText("请求记录：")).toBeInTheDocument();
     expect(screen.getByText("experimental/metrics.get")).toBeInTheDocument();
     expect(screen.getByText("experimental/echo")).toBeInTheDocument();
-    expect(screen.getByText("42ms")).toBeInTheDocument();
-    expect(screen.getByText("120ms")).toBeInTheDocument();
+    expect(screen.getByText("42 毫秒")).toBeInTheDocument();
+    expect(screen.getByText("120 毫秒")).toBeInTheDocument();
   });
 
   it("does not render the history section when requestHistory is empty", () => {
     renderWithMantine(<ExperimentalFeaturesPanel {...baseProps} />);
-    expect(screen.queryByText("Request History:")).not.toBeInTheDocument();
+    expect(screen.queryByText("请求记录：")).not.toBeInTheDocument();
   });
 });

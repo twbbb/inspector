@@ -17,8 +17,8 @@ const baseProps = {
 describe("ProtocolControls", () => {
   it("renders the title and search input", () => {
     renderWithMantine(<ProtocolControls {...baseProps} />);
-    expect(screen.getByText("Protocol")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
+    expect(screen.getByText("协议")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("搜索…")).toBeInTheDocument();
   });
 
   it("invokes onSearchChange when typing in the search input", async () => {
@@ -27,7 +27,7 @@ describe("ProtocolControls", () => {
     renderWithMantine(
       <ProtocolControls {...baseProps} onSearchChange={onSearchChange} />,
     );
-    await user.type(screen.getByPlaceholderText("Search..."), "a");
+    await user.type(screen.getByPlaceholderText("搜索…"), "a");
     expect(onSearchChange).toHaveBeenCalledWith("a");
   });
 
@@ -41,13 +41,13 @@ describe("ProtocolControls", () => {
         onSearchChange={onSearchChange}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "清空" }));
     expect(onSearchChange).toHaveBeenCalledWith("");
   });
 
   it("keeps the search Clear button out of the keyboard tab order", () => {
     renderWithMantine(<ProtocolControls {...baseProps} searchText="abc" />);
-    expect(screen.getByRole("button", { name: "Clear" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "清空" })).toHaveAttribute(
       "tabindex",
       "-1",
     );
@@ -55,7 +55,7 @@ describe("ProtocolControls", () => {
 
   it("renders the method filter placeholder", () => {
     renderWithMantine(<ProtocolControls {...baseProps} />);
-    expect(screen.getByPlaceholderText("All methods")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("全部方法")).toBeInTheDocument();
   });
 
   it("displays the active method filter value", () => {
@@ -86,12 +86,12 @@ describe("ProtocolControls", () => {
 
   it("renders the Filter by Message Direction section with both directions", () => {
     renderWithMantine(<ProtocolControls {...baseProps} />);
-    expect(screen.getByText("Filter by Message Direction")).toBeInTheDocument();
+    expect(screen.getByText("按消息方向筛选")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "client → server" }),
+      screen.getByRole("button", { name: "客户端 → 服务端" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "server → client" }),
+      screen.getByRole("button", { name: "服务端 → 客户端" }),
     ).toBeInTheDocument();
   });
 
@@ -102,7 +102,7 @@ describe("ProtocolControls", () => {
       <ProtocolControls {...baseProps} onToggleDirection={onToggleDirection} />,
     );
     // Currently visible → clicking turns it off.
-    await user.click(screen.getByRole("button", { name: "server → client" }));
+    await user.click(screen.getByRole("button", { name: "服务端 → 客户端" }));
     expect(onToggleDirection).toHaveBeenCalledWith("server", false);
   });
 
@@ -116,7 +116,7 @@ describe("ProtocolControls", () => {
       />,
     );
     // Both visible → the control reads "Deselect All".
-    await user.click(screen.getByRole("button", { name: "Deselect All" }));
+    await user.click(screen.getByRole("button", { name: "取消全选" }));
     expect(onToggleAllDirections).toHaveBeenCalledTimes(1);
   });
 });

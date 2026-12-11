@@ -29,7 +29,7 @@ describe("StructuredOutputPanel", () => {
       <StructuredOutputPanel structuredContent={structuredContent} />,
     );
     expect(
-      screen.getByRole("heading", { name: "Structured Output" }),
+      screen.getByRole("heading", { name: "结构化输出" }),
     ).toBeInTheDocument();
     // Read through the editor rather than the DOM: Ace virtualizes its lines,
     // so only what a viewport would show is in the document — and happy-dom has
@@ -46,7 +46,7 @@ describe("StructuredOutputPanel", () => {
       <StructuredOutputPanel structuredContent={structuredContent} />,
     );
     expect(
-      screen.getByRole("button", { name: "Collapse structured output" }),
+      screen.getByRole("button", { name: "收起结构化输出" }),
     ).toHaveAttribute("aria-expanded", "true");
   });
 
@@ -58,7 +58,7 @@ describe("StructuredOutputPanel", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Expand structured output" }),
+      screen.getByRole("button", { name: "展开结构化输出" }),
     ).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -68,22 +68,22 @@ describe("StructuredOutputPanel", () => {
       <StructuredOutputPanel structuredContent={structuredContent} />,
     );
     await user.click(
-      screen.getByRole("button", { name: "Collapse structured output" }),
+      screen.getByRole("button", { name: "收起结构化输出" }),
     );
     const toggle = screen.getByRole("button", {
-      name: "Expand structured output",
+      name: "展开结构化输出",
     });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     await user.click(toggle);
     expect(
-      screen.getByRole("button", { name: "Collapse structured output" }),
+      screen.getByRole("button", { name: "收起结构化输出" }),
     ).toHaveAttribute("aria-expanded", "true");
   });
 
   it("renders an empty structured payload rather than nothing", () => {
     renderWithMantine(<StructuredOutputPanel structuredContent={{}} />);
     expect(
-      screen.getByRole("heading", { name: "Structured Output" }),
+      screen.getByRole("heading", { name: "结构化输出" }),
     ).toBeInTheDocument();
     expect(getAceText()).toBe("{}");
   });

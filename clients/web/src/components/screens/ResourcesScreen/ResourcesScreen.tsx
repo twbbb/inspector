@@ -159,7 +159,7 @@ const CenteredStatus = Stack.withProps({
 const ReadErrorAlert = Alert.withProps({
   color: "red",
   variant: "light",
-  title: "Read Error",
+  title: "读取没成功",
 });
 
 const SCROLL_MAX_HEIGHT =
@@ -266,13 +266,13 @@ export function ResourcesScreen({
           <Stack gap="md">
             <Group justify="flex-start">
               <CloseButton
-                aria-label="Close preview"
+                aria-label="关闭"
                 onClick={handleClosePreview}
               />
             </Group>
             <CenteredStatus>
               <Loader size="sm" />
-              <Text c="dimmed">Reading resource...</Text>
+              <Text c="dimmed">正在读取…</Text>
             </CenteredStatus>
           </Stack>
         </PreviewCard>
@@ -285,12 +285,12 @@ export function ResourcesScreen({
           <Stack gap="md">
             <Group justify="flex-start">
               <CloseButton
-                aria-label="Close preview"
+                aria-label="关闭"
                 onClick={handleClosePreview}
               />
             </Group>
             <ReadErrorAlert>
-              {readState.error ?? "Failed to read resource"}
+              {readState.error ?? "资源没读出来"}
             </ReadErrorAlert>
           </Stack>
         </PreviewCard>
@@ -399,7 +399,7 @@ export function ResourcesScreen({
         <PreviewPane mah={SCROLL_MAX_HEIGHT}>{renderReadState()}</PreviewPane>
       ) : (
         <DetailCard flex={1}>
-          <EmptyState>Select a resource to preview</EmptyState>
+          <EmptyState>先在左边选一个资源</EmptyState>
         </DetailCard>
       )}
     </ScreenLayout>

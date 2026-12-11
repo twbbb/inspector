@@ -17,12 +17,12 @@ const EditReplayActionIcon = ActionIcon.withProps({
   variant: "subtle",
   color: "gray",
   size: "md",
-  "aria-label": "Edit and replay",
+  "aria-label": "编辑并重放",
 });
 
 export function EditReplayButton({ onClick }: EditReplayButtonProps) {
   return (
-    <Tooltip label="Edit and replay">
+    <Tooltip label="编辑并重放">
       <EditReplayActionIcon onClick={onClick}>
         <MdEditNote size={20} />
       </EditReplayActionIcon>

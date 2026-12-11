@@ -45,9 +45,11 @@ const WarningAlert = Alert.withProps({ variant: "light", color: "orange" });
 
 function BreakdownTable({
   label,
+  nameHeader,
   rows,
 }: {
   label: string;
+  nameHeader: string;
   rows: LoadBreakdownRow[];
 }) {
   return (
@@ -56,12 +58,12 @@ function BreakdownTable({
       <FigureTable aria-label={label}>
         <Table.Thead>
           <Table.Tr>
-            <Table.Th>{label === "Steps" ? "Step" : "Stage"}</Table.Th>
-            <Table.Th>Requests</Table.Th>
-            <Table.Th>OK</Table.Th>
-            <Table.Th>Failed</Table.Th>
-            <Table.Th>Error rate</Table.Th>
-            <Table.Th>Throughput</Table.Th>
+            <Table.Th>{nameHeader}</Table.Th>
+            <Table.Th>请求数</Table.Th>
+            <Table.Th>成功</Table.Th>
+            <Table.Th>没成功</Table.Th>
+            <Table.Th>出错率</Table.Th>
+            <Table.Th>吞吐</Table.Th>
             <Table.Th>p50</Table.Th>
             <Table.Th>p99</Table.Th>
           </Table.Tr>
@@ -99,16 +101,16 @@ export function LoadTestSummary({ summary }: LoadTestSummaryProps) {
   return (
     <SummaryStack>
       {stop?.reason === "interrupted" && (
-        <StoppedAlert title="Stopped early">
-          The run was stopped; the figures cover the calls that completed.
+        <StoppedAlert title="提前停了">
+          这次跑被停了，数字只覆盖已经完成的调用。
         </StoppedAlert>
       )}
       {warnings.map((warning) => (
         <WarningAlert key={warning}>{warning}</WarningAlert>
       ))}
 
-      <SectionTitle>Overview</SectionTitle>
-      <FigureTable aria-label="Overview">
+      <SectionTitle>总览</SectionTitle>
+      <FigureTable aria-label="总览">
         <Table.Tbody>
           {figures.map((figure) => (
             <Table.Tr key={figure.label}>
@@ -119,11 +121,11 @@ export function LoadTestSummary({ summary }: LoadTestSummaryProps) {
         </Table.Tbody>
       </FigureTable>
 
-      <SectionTitle>Latency</SectionTitle>
-      <FigureTable aria-label="Latency">
+      <SectionTitle>延迟</SectionTitle>
+      <FigureTable aria-label="延迟">
         <Table.Thead>
           <Table.Tr>
-            <Table.Th>Calls</Table.Th>
+            <Table.Th>调用</Table.Th>
             {LOAD_LATENCY_COLUMNS.map(([key, label]) => (
               <Table.Th key={key}>{label}</Table.Th>
             ))}
@@ -131,13 +133,13 @@ export function LoadTestSummary({ summary }: LoadTestSummaryProps) {
         </Table.Thead>
         <Table.Tbody>
           <Table.Tr>
-            <Table.Th>Successful</Table.Th>
+            <Table.Th>成功</Table.Th>
             {loadLatencyCells(summary.latencyMs).map((cell, i) => (
               <Table.Td key={LOAD_LATENCY_COLUMNS[i]![0]}>{cell}</Table.Td>
             ))}
           </Table.Tr>
           <Table.Tr>
-            <Table.Th>Failed</Table.Th>
+            <Table.Th>没成功</Table.Th>
             {loadLatencyCells(summary.errorLatencyMs).map((cell, i) => (
               <Table.Td key={LOAD_LATENCY_COLUMNS[i]![0]}>{cell}</Table.Td>
             ))}
@@ -147,24 +149,26 @@ export function LoadTestSummary({ summary }: LoadTestSummaryProps) {
 
       {warmup && (
         <NoteText>
-          {`Warm-up: ${warmup.requests} calls (${warmup.ok} ok, ${warmup.failed} failed) over ${(warmup.durationMs / 1000).toFixed(1)} s, left out of every figure above.`}
+          {`预热：${warmup.requests} 次调用（成功 ${warmup.ok}，没成功 ${warmup.failed}），用时 ${(warmup.durationMs / 1000).toFixed(1)} 秒，不计入上面的数字。`}
         </NoteText>
       )}
 
-      {stepRows.length > 0 && <BreakdownTable label="Steps" rows={stepRows} />}
+      {stepRows.length > 0 && (
+        <BreakdownTable label="阶梯" nameHeader="档" rows={stepRows} />
+      )}
       {stageRows.length > 0 && (
-        <BreakdownTable label="Stages" rows={stageRows} />
+        <BreakdownTable label="阶段" nameHeader="阶段" rows={stageRows} />
       )}
 
       {tallies.length > 0 && (
         <>
-          <SectionTitle>Errors</SectionTitle>
-          <FigureTable aria-label="Errors">
+          <SectionTitle>出错</SectionTitle>
+          <FigureTable aria-label="出错">
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>Kind</Table.Th>
-                <Table.Th>Message</Table.Th>
-                <Table.Th>Count</Table.Th>
+                <Table.Th>类型</Table.Th>
+                <Table.Th>信息</Table.Th>
+                <Table.Th>次数</Table.Th>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>

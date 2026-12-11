@@ -97,9 +97,9 @@ const EnvTextarea = Textarea.withProps({
 });
 
 const MODE_TITLES: Record<ServerConfigModalMode, string> = {
-  add: "Add server",
-  edit: "Edit server",
-  clone: "Clone server",
+  add: "添加服务器",
+  edit: "编辑服务器",
+  clone: "复制服务器",
 };
 
 function configToFormState(
@@ -175,7 +175,10 @@ function parseEnv(raw: string):
   for (const line of lines) {
     const eq = line.indexOf("=");
     if (eq <= 0) {
-      return { ok: false, error: `Invalid env line "${line}". Use KEY=VALUE.` };
+      return {
+        ok: false,
+        error: `环境变量这一行不对：「${line}」。写成 KEY=VALUE。`,
+      };
     }
     const key = line.slice(0, eq).trim();
     // env values preserve trailing whitespace — they're shell-style strings
@@ -185,7 +188,10 @@ function parseEnv(raw: string):
        so the key slice always starts with a non-whitespace char and can never
        trim to empty; kept as a defensive guard. */
     if (!key)
-      return { ok: false, error: `Invalid env line "${line}". Empty key.` };
+      return {
+        ok: false,
+        error: `环境变量这一行不对：「${line}」。名字是空的。`,
+      };
     out[key] = value;
   }
   return { ok: true, value: out };
@@ -240,9 +246,9 @@ export function ServerConfigModal({
   const idError = !trimmedId
     ? undefined
     : !idIsValid
-      ? "Use only letters, numbers, hyphens, and underscores."
+      ? "只用字母、数字、连字符和下划线。"
       : idIsDuplicate
-        ? "A server with this id already exists."
+        ? "已经有这个 id 的服务器了。"
         : undefined;
 
   function buildConfig():
@@ -256,7 +262,7 @@ export function ServerConfigModal({
       } {
     if (form.transport === "stdio") {
       if (!form.command.trim()) {
-        return { ok: false, error: "Command is required for stdio." };
+        return { ok: false, error: "本地进程（stdio）要填命令。" };
       }
       const env = parseEnv(form.envText);
       if (!env.ok) return env;
@@ -272,7 +278,10 @@ export function ServerConfigModal({
       return { ok: true, config };
     }
     if (!form.url.trim()) {
-      return { ok: false, error: "URL is required for sse / streamable-http." };
+      return {
+        ok: false,
+        error: "SSE（旧版推送）和可流式 HTTP 要填 URL。",
+      };
     }
     const base = { url: form.url.trim() };
     // Custom headers live in ServerSettingsForm now (persisted under
@@ -288,7 +297,7 @@ export function ServerConfigModal({
   async function handleSubmit() {
     setSubmitError(undefined);
     if (!trimmedId) {
-      setSubmitError("Server id is required.");
+      setSubmitError("要填服务器 ID。");
       return;
     }
     if (idError) {
@@ -322,8 +331,8 @@ export function ServerConfigModal({
       <SectionStack>
         <FieldGrid>
           <RequiredTextInput
-            label="Server ID"
-            description="Used as the key in mcp.json. Letters, numbers, hyphens, underscores."
+            label="服务器 ID"
+            description="当作 mcp.json 里的键。字母、数字、连字符、下划线。"
             placeholder="my-server"
             value={form.id}
             onChange={setTextField("id")}
@@ -341,11 +350,11 @@ export function ServerConfigModal({
           />
 
           <Select
-            label="Transport"
+            label="传输方式"
             data={[
-              { value: "stdio", label: "stdio (local process)" },
-              { value: "sse", label: "sse (Server-Sent Events)" },
-              { value: "streamable-http", label: "streamable-http" },
+              { value: "stdio", label: "本地进程（stdio）" },
+              { value: "sse", label: "SSE（旧版推送）" },
+              { value: "streamable-http", label: "可流式 HTTP" },
             ]}
             value={form.transport}
             onChange={(value) =>
@@ -361,7 +370,7 @@ export function ServerConfigModal({
           {isStdio ? (
             <>
               <RequiredTextInput
-                label="Command"
+                label="命令"
                 placeholder="npx"
                 value={form.command}
                 onChange={setTextField("command")}
@@ -376,8 +385,8 @@ export function ServerConfigModal({
                 }
               />
               <ArgsTextarea
-                label="Arguments"
-                description="One argument per line."
+                label="参数"
+                description="一行一个参数。"
                 placeholder={"-y\n@modelcontextprotocol/server-everything"}
                 value={form.argsText}
                 onChange={setTextField("argsText")}
@@ -392,8 +401,8 @@ export function ServerConfigModal({
                 }
               />
               <EnvTextarea
-                label="Environment"
-                description="KEY=VALUE per line."
+                label="环境变量"
+                description="一行一个 KEY=VALUE。"
                 placeholder="DEBUG=1"
                 value={form.envText}
                 onChange={setTextField("envText")}
@@ -408,8 +417,8 @@ export function ServerConfigModal({
                 }
               />
               <ClearableTextInput
-                label="Working directory"
-                placeholder="(inherit)"
+                label="工作目录"
+                placeholder="（沿用）"
                 value={form.cwd}
                 onChange={setTextField("cwd")}
                 disabled={submitting}
@@ -446,7 +455,7 @@ export function ServerConfigModal({
 
         <Actions>
           <Button variant="default" onClick={onClose} disabled={submitting}>
-            Cancel
+            取消
           </Button>
           <Button
             onClick={() => {
@@ -454,7 +463,7 @@ export function ServerConfigModal({
             }}
             loading={submitting}
           >
-            {mode === "edit" ? "Save" : "Add"}
+            {mode === "edit" ? "保存" : "添加"}
           </Button>
         </Actions>
       </SectionStack>

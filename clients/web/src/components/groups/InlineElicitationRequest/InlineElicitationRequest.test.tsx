@@ -38,7 +38,7 @@ describe("InlineElicitationRequest", () => {
         values={{}}
       />,
     );
-    expect(screen.getByText("elicitation/create (form)")).toBeInTheDocument();
+    expect(screen.getByText("elicitation/create（表单）")).toBeInTheDocument();
     expect(screen.getByText(formRequest.message)).toBeInTheDocument();
     expect(screen.getByText("1 of 1")).toBeInTheDocument();
     // Default origin is a legacy server request — no MRTR note.
@@ -68,7 +68,7 @@ describe("InlineElicitationRequest", () => {
     );
     expect(screen.getByText("Host")).toBeInTheDocument();
     expect(screen.getByText("Port")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "提交" })).toBeInTheDocument();
   });
 
   it("invokes onSubmit when Submit is clicked", async () => {
@@ -82,7 +82,7 @@ describe("InlineElicitationRequest", () => {
         onSubmit={onSubmit}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "提交" }));
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
@@ -97,7 +97,7 @@ describe("InlineElicitationRequest", () => {
         onCancel={onCancel}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(screen.getByRole("button", { name: "取消" }));
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
@@ -120,7 +120,7 @@ describe("InlineElicitationRequest", () => {
     renderWithMantine(
       <InlineElicitationRequest {...baseProps} request={urlRequest} />,
     );
-    expect(screen.getByText("elicitation/create (url)")).toBeInTheDocument();
+    expect(screen.getByText("elicitation/create（URL）")).toBeInTheDocument();
     expect(screen.getByText(urlRequest.url)).toBeInTheDocument();
   });
 
@@ -129,7 +129,7 @@ describe("InlineElicitationRequest", () => {
       <InlineElicitationRequest {...baseProps} request={urlRequest} />,
     );
     expect(
-      screen.queryByRole("button", { name: "Submit" }),
+      screen.queryByRole("button", { name: "提交" }),
     ).not.toBeInTheDocument();
   });
 
@@ -141,7 +141,7 @@ describe("InlineElicitationRequest", () => {
         isWaiting
       />,
     );
-    expect(screen.getByText("Waiting...")).toBeInTheDocument();
+    expect(screen.getByText("等待中…")).toBeInTheDocument();
   });
 
   it("hides the waiting indicator when isWaiting is false", () => {
@@ -152,7 +152,7 @@ describe("InlineElicitationRequest", () => {
         isWaiting={false}
       />,
     );
-    expect(screen.queryByText("Waiting...")).not.toBeInTheDocument();
+    expect(screen.queryByText("等待中…")).not.toBeInTheDocument();
   });
 
   it("uses an empty values object when values prop is undefined", () => {
@@ -191,7 +191,7 @@ describe("InlineElicitationRequest", () => {
           values={{}}
         />,
       );
-      expect(screen.getByRole("button", { name: "Submit" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "提交" })).toBeDisabled();
     });
 
     it("enables Submit once the required answer is given", () => {
@@ -202,7 +202,7 @@ describe("InlineElicitationRequest", () => {
           values={{ name: "Ada" }}
         />,
       );
-      expect(screen.getByRole("button", { name: "Submit" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "提交" })).toBeEnabled();
     });
 
     it("disables Submit while a field holds text it cannot send", async () => {
@@ -214,7 +214,7 @@ describe("InlineElicitationRequest", () => {
           values={{}}
         />,
       );
-      const submit = screen.getByRole("button", { name: "Submit" });
+      const submit = screen.getByRole("button", { name: "提交" });
       expect(submit).toBeEnabled();
 
       // Past MAX_SAFE_INTEGER the field reports no value rather than a rounded

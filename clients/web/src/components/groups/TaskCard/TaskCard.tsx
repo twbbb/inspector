@@ -106,7 +106,7 @@ const SectionTitle = Text.withProps({
 });
 
 function formatTaskId(taskId: string): string {
-  return `ID: ${taskId}`;
+  return `编号：${taskId}`;
 }
 
 function formatTtl(ttl: number): string {
@@ -133,7 +133,7 @@ export function TaskCard({
       <Stack gap="sm">
         <HeaderRow>
           <HeaderLeftGroup>
-            <SectionTitle>Task Details</SectionTitle>
+            <SectionTitle>任务详情</SectionTitle>
             {/* Full-width screen: the id sits inline after the title. In the
                 narrow embedded sidebar it moves to its own line below (see
                 below) so it can't push the status badge / Cancel Task onto a
@@ -142,7 +142,7 @@ export function TaskCard({
           </HeaderLeftGroup>
           <HeaderRightGroup>
             {isActive && (
-              <CancelButton onClick={onCancel}>Cancel Task</CancelButton>
+              <CancelButton onClick={onCancel}>取消任务</CancelButton>
             )}
             <TaskStatusBadge status={status} />
           </HeaderRightGroup>
@@ -155,11 +155,11 @@ export function TaskCard({
         <SummaryRow>
           <DetailRow>
             <Stack gap={2}>
-              <DetailLabel>Last Updated</DetailLabel>
+              <DetailLabel>上次更新</DetailLabel>
               <DetailValue>{lastUpdatedAt}</DetailValue>
             </Stack>
             <Stack gap={2}>
-              <DetailLabel>Created At</DetailLabel>
+              <DetailLabel>创建时间</DetailLabel>
               <DetailValue>{createdAt}</DetailValue>
             </Stack>
             {ttl != null && (
@@ -186,7 +186,7 @@ export function TaskCard({
         <Collapse in={isExpanded}>
           <Stack gap="sm">
             <Divider />
-            <SectionTitle>Full Task Object</SectionTitle>
+            <SectionTitle>完整任务对象</SectionTitle>
             <ContentViewer
               block={{ type: "text", text: JSON.stringify(task) }}
               copyable

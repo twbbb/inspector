@@ -24,7 +24,7 @@ describe("HtmlFrame", () => {
     expect(iframe).toHaveAttribute("src", "blob:html-url");
     // Explicitly-empty sandbox: no scripts, forms, or same-origin.
     expect(iframe).toHaveAttribute("sandbox", "");
-    expect(iframe).toHaveAttribute("title", "HTML preview");
+    expect(iframe).toHaveAttribute("title", "HTML 预览");
   });
 
   it("serves an HTML blob with the CSP meta injected", async () => {

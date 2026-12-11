@@ -17,10 +17,10 @@ describe("ReAuthBanner", () => {
       />,
     );
 
-    expect(screen.getByText("Re-authentication required")).toBeInTheDocument();
+    expect(screen.getByText("需要重新登录")).toBeInTheDocument();
     expect(screen.getByText("Sign in again to continue.")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Re-authenticate" }));
+    await user.click(screen.getByRole("button", { name: "重新登录" }));
     expect(onReauthenticate).toHaveBeenCalledOnce();
 
     const [, closeButton] = screen.getAllByRole("button");
@@ -45,7 +45,7 @@ describe("ReAuthBanner", () => {
     expect(
       screen.getByText("Authorization state was lost"),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Re-authentication required")).toBeNull();
+    expect(screen.queryByText("需要重新登录")).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Authorize again" }));
     expect(onReauthenticate).toHaveBeenCalledOnce();

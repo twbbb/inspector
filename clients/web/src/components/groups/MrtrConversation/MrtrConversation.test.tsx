@@ -53,25 +53,25 @@ describe("MrtrConversation", () => {
     // method appears more than once — the MRTR label and count are unique.
     expect(screen.getAllByText("tools/call").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("MRTR")).toBeInTheDocument();
-    expect(screen.getByText("2 rounds")).toBeInTheDocument();
+    expect(screen.getByText("2 轮")).toBeInTheDocument();
   });
 
   it("singularizes a one-round conversation", () => {
     renderWithMantine(<MrtrConversation {...baseProps} rounds={[original]} />);
-    expect(screen.getByText("1 round")).toBeInTheDocument();
+    expect(screen.getByText("1 轮")).toBeInTheDocument();
   });
 
   it("derives Complete status from the final round", () => {
     renderWithMantine(
       <MrtrConversation {...baseProps} rounds={[original, retry]} />,
     );
-    expect(screen.getByTestId("mrtr-status")).toHaveTextContent("Complete");
+    expect(screen.getByTestId("mrtr-status")).toHaveTextContent("已完成");
   });
 
   it("shows Awaiting input when the final round is still input_required", () => {
     renderWithMantine(<MrtrConversation {...baseProps} rounds={[original]} />);
     expect(screen.getByTestId("mrtr-status")).toHaveTextContent(
-      "Awaiting input",
+      "等待输入",
     );
   });
 
@@ -96,7 +96,7 @@ describe("MrtrConversation", () => {
     renderWithMantine(
       <MrtrConversation {...baseProps} rounds={[original, failed]} />,
     );
-    expect(screen.getByTestId("mrtr-status")).toHaveTextContent("Error");
+    expect(screen.getByTestId("mrtr-status")).toHaveTextContent("出错");
   });
 
   it("shows Pending when the final round has no response yet", () => {
@@ -104,7 +104,7 @@ describe("MrtrConversation", () => {
     renderWithMantine(
       <MrtrConversation {...baseProps} rounds={[original, pending]} />,
     );
-    expect(screen.getByTestId("mrtr-status")).toHaveTextContent("Pending");
+    expect(screen.getByTestId("mrtr-status")).toHaveTextContent("等待中");
   });
 
   it("labels each round in chronological order regardless of input order", () => {
@@ -113,8 +113,8 @@ describe("MrtrConversation", () => {
     renderWithMantine(
       <MrtrConversation {...baseProps} rounds={[retry, original]} />,
     );
-    const round1 = screen.getByText("Round 1");
-    const round2 = screen.getByText("Round 2");
+    const round1 = screen.getByText("第 1 轮");
+    const round2 = screen.getByText("第 2 轮");
     expect(round1).toBeInTheDocument();
     expect(round2).toBeInTheDocument();
     // Round 1 appears before Round 2 in the DOM.
@@ -153,7 +153,7 @@ describe("MrtrConversation", () => {
       />,
     );
     // Each round has its own Pin control; clicking the first pins "orig".
-    const pinButtons = screen.getAllByRole("button", { name: "Pin" });
+    const pinButtons = screen.getAllByRole("button", { name: "固定" });
     await user.click(pinButtons[0]);
     expect(onTogglePin).toHaveBeenCalledWith("orig");
   });

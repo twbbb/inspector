@@ -81,7 +81,7 @@ describe("PromptsScreen", () => {
   it("renders the empty state when no prompt is selected", () => {
     renderWithMantine(<PromptsScreen {...baseProps} />);
     expect(
-      screen.getByText("Select a prompt to view details"),
+      screen.getByText("先在左边选一个提示词"),
     ).toBeInTheDocument();
   });
 
@@ -90,7 +90,7 @@ describe("PromptsScreen", () => {
     renderWithMantine(<ControlledPromptsScreen />);
     await user.click(screen.getByText("summarize"));
     expect(
-      screen.getByRole("button", { name: "Get Prompt" }),
+      screen.getByRole("button", { name: "获取提示词" }),
     ).toBeInTheDocument();
   });
 
@@ -107,7 +107,7 @@ describe("PromptsScreen", () => {
     expect(onGetPrompt).toHaveBeenCalledWith("ping", {});
     // The form pane is not rendered for no-argument prompts.
     expect(
-      screen.queryByRole("button", { name: "Get Prompt" }),
+      screen.queryByRole("button", { name: "获取提示词" }),
     ).not.toBeInTheDocument();
   });
 
@@ -134,7 +134,7 @@ describe("PromptsScreen", () => {
     expect(onGetPrompt).toHaveBeenCalledTimes(1);
   });
 
-  it("hides the argument form once the user clicks Get Prompt", async () => {
+  it("hides the argument form once the user clicks 获取提示词", async () => {
     const user = userEvent.setup();
     const onGetPrompt = vi.fn();
     renderWithMantine(
@@ -151,11 +151,11 @@ describe("PromptsScreen", () => {
     );
     await user.click(screen.getByText("summarize"));
     await user.type(screen.getByPlaceholderText("Enter topic..."), "math");
-    await user.click(screen.getByRole("button", { name: "Get Prompt" }));
+    await user.click(screen.getByRole("button", { name: "获取提示词" }));
     expect(onGetPrompt).toHaveBeenCalledWith("summarize", { topic: "math" });
     // After submit, the form is gone and the messages panel is shown.
     expect(
-      screen.queryByRole("button", { name: "Get Prompt" }),
+      screen.queryByRole("button", { name: "获取提示词" }),
     ).not.toBeInTheDocument();
     expect(screen.getByText("Messages")).toBeInTheDocument();
   });
@@ -169,8 +169,8 @@ describe("PromptsScreen", () => {
     );
     await user.click(screen.getByText("summarize"));
     await user.type(screen.getByPlaceholderText("Enter topic..."), "x");
-    await user.click(screen.getByRole("button", { name: "Get Prompt" }));
-    expect(screen.getByText("Loading prompt...")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "获取提示词" }));
+    expect(screen.getByText("正在加载提示词…")).toBeInTheDocument();
   });
 
   it("shows error state once the user has submitted", async () => {
@@ -186,8 +186,8 @@ describe("PromptsScreen", () => {
     );
     await user.click(screen.getByText("summarize"));
     await user.type(screen.getByPlaceholderText("Enter topic..."), "x");
-    await user.click(screen.getByRole("button", { name: "Get Prompt" }));
-    expect(screen.getByText("Prompt Error")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "获取提示词" }));
+    expect(screen.getByText("提示词没加载出来")).toBeInTheDocument();
     expect(screen.getByText("Bad prompt")).toBeInTheDocument();
   });
 
@@ -200,8 +200,8 @@ describe("PromptsScreen", () => {
     );
     await user.click(screen.getByText("summarize"));
     await user.type(screen.getByPlaceholderText("Enter topic..."), "x");
-    await user.click(screen.getByRole("button", { name: "Get Prompt" }));
-    expect(screen.getByText("Failed to get prompt")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "获取提示词" }));
+    expect(screen.getByText("这次没拿到提示词。")).toBeInTheDocument();
   });
 
   it("ignores a stale getPromptState whose name does not match the selection", async () => {
@@ -221,7 +221,7 @@ describe("PromptsScreen", () => {
     await user.click(screen.getByText("summarize"));
     // Form for the freshly-selected prompt, not the stale "translate" result.
     expect(
-      screen.getByRole("button", { name: "Get Prompt" }),
+      screen.getByRole("button", { name: "获取提示词" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("Messages")).not.toBeInTheDocument();
   });
@@ -269,11 +269,11 @@ describe("PromptsScreen", () => {
     );
     await user.click(screen.getByText("summarize"));
     await user.type(screen.getByPlaceholderText("Enter topic..."), "x");
-    await user.click(screen.getByRole("button", { name: "Get Prompt" }));
-    expect(screen.getByText("Prompt Error")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Close messages" }));
+    await user.click(screen.getByRole("button", { name: "获取提示词" }));
+    expect(screen.getByText("提示词没加载出来")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "关闭" }));
     expect(
-      screen.getByRole("button", { name: "Get Prompt" }),
+      screen.getByRole("button", { name: "获取提示词" }),
     ).toBeInTheDocument();
   });
 
@@ -292,11 +292,11 @@ describe("PromptsScreen", () => {
     );
     await user.click(screen.getByText("summarize"));
     await user.type(screen.getByPlaceholderText("Enter topic..."), "math");
-    await user.click(screen.getByRole("button", { name: "Get Prompt" }));
+    await user.click(screen.getByRole("button", { name: "获取提示词" }));
     // Preview is showing now — close it.
-    await user.click(screen.getByRole("button", { name: "Close messages" }));
+    await user.click(screen.getByRole("button", { name: "关闭" }));
     expect(
-      screen.getByRole("button", { name: "Get Prompt" }),
+      screen.getByRole("button", { name: "获取提示词" }),
     ).toBeInTheDocument();
     // Argument value is preserved so the user can edit + re-submit.
     expect(screen.getByPlaceholderText("Enter topic...")).toHaveValue("math");
@@ -317,10 +317,10 @@ describe("PromptsScreen", () => {
       />,
     );
     await user.click(screen.getByText("ping"));
-    await user.click(screen.getByRole("button", { name: "Close messages" }));
+    await user.click(screen.getByRole("button", { name: "关闭" }));
     // No form to fall back to → empty state.
     expect(
-      screen.getByText("Select a prompt to view details"),
+      screen.getByText("先在左边选一个提示词"),
     ).toBeInTheDocument();
   });
 
@@ -366,11 +366,11 @@ describe("PromptsScreen", () => {
     );
     await user.click(screen.getByText("summarize"));
     await user.type(screen.getByPlaceholderText("Enter topic..."), "x");
-    await user.click(screen.getByRole("button", { name: "Get Prompt" }));
+    await user.click(screen.getByRole("button", { name: "获取提示词" }));
     // No messages panel and no form (preview branch is active but empty).
     expect(screen.queryByText("Messages")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Get Prompt" }),
+      screen.queryByRole("button", { name: "获取提示词" }),
     ).not.toBeInTheDocument();
   });
 

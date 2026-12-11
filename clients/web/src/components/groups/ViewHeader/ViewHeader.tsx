@@ -145,12 +145,31 @@ const TabGlowLabel = Text.withProps({ span: true, variant: "tabGlow" });
 // SegmentedControl data with each label wrapped so the freshly-added tabs
 // (`glowing`) pulse on mount. `value` (used for selection and by tests) stays
 // the plain tab string.
+const TAB_LABELS: Record<string, string> = {
+  Servers: "服务器",
+  Apps: "应用",
+  Tools: "工具",
+  Prompts: "提示词",
+  Resources: "资源",
+  Skills: "技能",
+  Events: "事件",
+  Tasks: "任务",
+  Logs: "日志",
+  Protocol: "协议",
+  Network: "网络",
+  Console: "控制台",
+};
+
+function tabLabel(tab: string): string {
+  return TAB_LABELS[tab] ?? tab;
+}
+
 function toGlowingTabData(tabs: string[], glowing: string[]) {
   return tabs.map((tab) => ({
     value: tab,
     label: (
       <TabGlowLabel data-glow={glowing.includes(tab) ? "on" : undefined}>
-        {tab}
+        {tabLabel(tab)}
       </TabGlowLabel>
     ),
   }));
@@ -225,31 +244,31 @@ const HeaderStackCell = Group.withProps({
 const DisconnectIcon = ActionIcon.withProps({
   variant: "subtle",
   size: 36,
-  "aria-label": "Disconnect from server",
+  "aria-label": "断开连接",
 });
 
 const ClearOAuthIcon = ActionIcon.withProps({
   variant: "subtle",
   size: 36,
-  "aria-label": "Clear OAuth",
+  "aria-label": "清除登录状态",
 });
 
 const ActiveSessionsToggle = ActionIcon.withProps({
   variant: "subtle",
   size: 36,
-  "aria-label": "Active sessions",
+  "aria-label": "正在开着的连接",
 });
 
 const ClientSettingsToggle = ActionIcon.withProps({
   variant: "subtle",
   size: 36,
-  "aria-label": "Client settings",
+  "aria-label": "客户端设置",
 });
 
 const ThemeToggle = ActionIcon.withProps({
   variant: "subtle",
   size: 36,
-  "aria-label": "Toggle color scheme",
+  "aria-label": "切换明暗",
 });
 
 // Enter/exit animation for the monitoring-sidebar toggle (#1661). It occupies a
@@ -390,7 +409,7 @@ export function ViewHeader(props: ViewHeaderProps) {
   return (
     <HeaderBar>
       <LeftSection>
-        <Tooltip label="MCP Documentation">
+        <Tooltip label="MCP 官方文档">
           <LogoLink>
             <LogoImage src={logoSrc} />
           </LogoLink>
@@ -462,7 +481,7 @@ export function ViewHeader(props: ViewHeaderProps) {
         >
           {() => (
             <HeaderStackCell data-anim={props.connected ? "out" : "in"}>
-              <Title order={2}>MCP Inspector</Title>
+              <Title order={2}>MCP 调试器</Title>
             </HeaderStackCell>
           )}
         </Transition>
@@ -482,13 +501,13 @@ export function ViewHeader(props: ViewHeaderProps) {
                   status={headerData.status}
                   latencyMs={headerData.latencyMs}
                 />
-                <Tooltip label="Disconnect from server">
+                <Tooltip label="断开连接">
                   <DisconnectIcon onClick={handleDisconnect}>
                     <VscDebugDisconnect size={20} />
                   </DisconnectIcon>
                 </Tooltip>
                 {handleClearOAuth && (
-                  <Tooltip label="Clear OAuth">
+                  <Tooltip label="清除登录状态">
                     <ClearOAuthIcon
                       onClick={() => setClearOAuthConfirmOpen(true)}
                     >
@@ -506,27 +525,25 @@ export function ViewHeader(props: ViewHeaderProps) {
           }
         </Transition>
         {handleIdleClearOAuth && (
-          <Tooltip label="Clear OAuth">
+          <Tooltip label="清除登录状态">
             <ClearOAuthIcon onClick={() => setClearOAuthConfirmOpen(true)}>
               <TbBrandOauth size={20} />
             </ClearOAuthIcon>
           </Tooltip>
         )}
-        <Tooltip label="Active sessions">
+        <Tooltip label="正在开着的连接">
           <ActiveSessionsToggle onClick={props.onOpenActiveSessions}>
             <MdLan size={20} />
           </ActiveSessionsToggle>
         </Tooltip>
-        <Tooltip label="Client settings">
+        <Tooltip label="客户端设置">
           <ClientSettingsToggle onClick={props.onOpenClientSettings}>
             <MdSettings size={20} />
           </ClientSettingsToggle>
         </Tooltip>
         <Tooltip
           label={
-            colorScheme === "dark"
-              ? "Switch to light theme"
-              : "Switch to dark theme"
+            colorScheme === "dark" ? "换成浅色" : "换成深色"
           }
         >
           <ThemeToggle onClick={props.onToggleTheme}>
